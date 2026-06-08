@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+    <Operator name="DatabaseReader" type="Microsoft.Ceres.SearchAnalytics.Operators.LinkDBReader">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//LinkBlobExpander" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="chunkId" value="${ChunkId}" />
+        <Property name="rowIdMin" value="${RowIdMin}" />
+        <Property name="rowIdMax" value="${RowIdMax}" />
+        <Property name="databaseId" value="${DatabaseId}" />
+        <Property name="dumpMode" value="${DumpMode}" />
+        <Property name="outputFromUrlField" value="&quot;fromUrl&quot;" />
+        <Property name="outputIdField" value="&quot;id&quot;" />
+        <Property name="outputPayloadField" value="&quot;payload&quot;" />
+        <Property name="outputPidField" value="&quot;pid&quot;" />
+        <Property name="outputTenantIdField" value="&quot;tenantId&quot;" />
+        <Property name="outputDeletedField" value="&quot;deleted&quot;" />
+        <Property name="outputIndexedChecksumField" value="&quot;indexedChecksum&quot;" />
+        <Property name="outputTimeStampField" value="&quot;timeStamp&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="LinkBlobExpander" type="Microsoft.Ceres.SearchAnalytics.Operators.SearchAnalyticsBlobExpander">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="links" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="sitemapUri" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="ids" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="deleted" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="colleagues" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="socialtags" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="redirects" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="siteIds" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="followedSites" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="checksums" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="newsfeeds" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="filteredids" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="peopleExpertise" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="InputPayloadField" value="payload" />
+        <Property name="InputFromUrlField" value="fromUrl" />
+        <Property name="InputIdField"      value="id" />
+        <Property name="InputPidField"     value="pid" />
+        <Property name="InputTenantIdField" value="tenantId" />
+        <Property name="InputDeletedField" value="deleted" />
+        <Property name="InputIndexedChecksumField" value="indexedChecksum" />
+        <Property name="InputTimeStampField" value="timeStamp" />
+      </Properties>
+    </Operator>
+
+    <Operator name="links"      type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    <Operator name="sitemapUri" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    <Operator name="ids"        type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    <Operator name="deleted"    type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    <Operator name="colleagues" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    <Operator name="socialtags" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    <Operator name="redirects"  type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    <Operator name="siteIds" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    <Operator name="followedSites" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    <Operator name="checksums"  type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    <Operator name="newsfeeds"  type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    <Operator name="filteredids"  type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    <Operator name="peopleExpertise"  type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

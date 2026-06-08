@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+    <Operator name="FlowInput" type="Microsoft.Ceres.Evaluation.Operators.Core.Input">
+      <Targets>
+        <Target breakpointEnabled="false">
+            <operatorMoniker name="//ExtractSignalDocuments" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputName" value="&quot;Input&quot;" />
+        <Property name="useDisk" value="False" />
+        <Property name="sortedPrefix" value="0" />
+      </Properties>
+      <OutputSchema>
+        <Field name="CorrelationId" type="Guid" canBeNull="false" />
+        <Field name="TenantId" type="Guid" canBeNull="false" />
+        <Field name="Source" type="String" />
+        <Field name="Actor" type="String" />
+        <Field name="ActorPropertiesKeys" type="List&lt;String&gt;" canBeNull="true"/>
+        <Field name="ActorPropertiesValues" type="List&lt;String&gt;" canBeNull="true"/>
+        <Field name="Action" type="String" />
+        <Field name="ActionPropertiesKeys" type="List&lt;String&gt;" canBeNull="true"/>
+        <Field name="ActionPropertiesValues" type="List&lt;String&gt;" canBeNull="true"/>
+        <Field name="Item" type="String" />
+        <Field name="ItemPropertiesKeys" type="List&lt;String&gt;" canBeNull="true"/>
+        <Field name="ItemPropertiesValues" type="List&lt;String&gt;" canBeNull="true"/>
+        <Field name="UserTime" type="DateTime" canBeNull="true"/>
+        <Field name="Timeout" type="Int32"/>
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="ExtractSignalDocuments" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.ExtractSignalDocuments">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//TenantIndexSystemMapper" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="correlationIdField" value="&quot;CorrelationId&quot;" />
+        <Property name="actorField" value="&quot;Actor&quot;" />
+        <Property name="actionField" value="&quot;Action&quot;" />
+        <Property name="actionPropertiesField" value="&quot;ActionProperties&quot;" />
+        <Property name="actionPropertiesKeysField" value="&quot;ActionPropertiesKeys&quot;" />
+        <Property name="actionPropertiesValuesField" value="&quot;ActionPropertiesValues&quot;" />
+        <Property name="itemPropertiesField" value="&quot;ItemProperties&quot;" />
+        <Property name="itemPropertiesKeysField" value="&quot;ItemPropertiesKeys&quot;" />
+        <Property name="itemPropertiesValuesField" value="&quot;ItemPropertiesValues&quot;" />
+        <Property name="itemField" value="&quot;Item&quot;" />
+        <Property name="documentsField" value="&quot;Documents&quot;" />
+        <Property name="graphEdgesField" value="&quot;GraphEdges&quot;" />
+      </Properties>
+      <OutputSchema>
+        <Field name="Documents" value="Dictionary&lt;String,Bucket&gt;" />
+        <Field name="Users" value="Dictionary&lt;String,Int64&gt;" />
+        <Field name="GraphEdges" value="List&lt;String&gt;" />
+        <Field name="ActionProperties" value="Dictionary&lt;String,String&gt;" />
+        <Field name="ItemProperties" value="Dictionary&lt;String,String&gt;" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="TenantIndexSystemMapper" type="Microsoft.Office.Server.Search.TenantMapping.CTS.TenantIndexSystemFeedMapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//DocumentIdLookup" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="tenantIdField" value="TenantId" />
+        <Property name="indexSystemField" value="IndexSystem" />
+        <Property name="scratchIndexSystemField" value="ScratchIndexSystem" />
+      </Properties>
+    </Operator>
+
+    <Operator name="DocumentIdLookup" type="Microsoft.Ceres.SearchCore.Query.MarsLookupComponent.Operators.DocumentIdLookup">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//SignalRouter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="correlationIdFieldName" value="&quot;CorrelationId&quot;" />
+        <Property name="tenantIdFieldName" value="&quot;TenantId&quot;" />
+        <Property name="indexSystemFieldName" value="&quot;IndexSystem&quot;" />
+        <Property name="documentsFieldName" value="&quot;Documents&quot;" />
+        <Property name="usersFieldName" value="&quot;Users&quot;" />
+        <Property name="timeoutFieldName" value="&quot;Timeout&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="SignalRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//UnknownAction" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//PushDocumentTag" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="routerGroups" value="[
+          (0,
+            &quot;default&quot;,
+            &quot;&quot;,
+            &quot;UnknownAction&quot;
+          ),
+          (1,
+            &quot;PushDocumentTag&quot;,
+            &quot;Action == \&quot;Tag\&quot;&quot;,
+            &quot;PushDocumentTag&quot;
+          ),
+          (2,
+            &quot;FollowDoc&quot;,
+            &quot;Action == \&quot;Follow\&quot;&quot;,
+            &quot;PushDocumentTag&quot;
+          )]" />
+      </Properties>
+    </Operator>
+
+    <Operator name="PushDocumentTag" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.PushDocumentTag">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//Union" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="correlationIdField" value="&quot;CorrelationId&quot;" />
+        <Property name="tenantIdField" value="&quot;TenantId&quot;" />
+        <Property name="actorField" value="&quot;Actor&quot;" />
+        <Property name="actionField" value="&quot;Action&quot;" />
+        <Property name="actionPropertiesField" value="&quot;ActionProperties&quot;" />
+        <Property name="itemField" value="&quot;Item&quot;" />
+        <Property name="itemPropertiesField" value="&quot;ItemProperties&quot;" />
+        <Property name="documentsField" value="&quot;Documents&quot;" />
+        <Property name="usersField" value="&quot;Users&quot;" />
+        <Property name="graphEdgesField" value="&quot;GraphEdges&quot;" />
+        <Property name="userTimeField" value="&quot;UserTime&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="UnknownAction" type="Microsoft.Ceres.Evaluation.Operators.Core.NoOp">
+        <Targets>
+            <Target breakpointEnabled="false">
+                <operatorMoniker name="//Union" />
+            </Target>
+        </Targets>
+    </Operator>
+
+    <Operator name="Union" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Union">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//UpdateGraph" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="unionType" value="&quot;All&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="UpdateGraph" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.UpdateGraph">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//NullIndexSystemWriter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="correlationIdField" value="&quot;CorrelationId&quot;" />
+        <Property name="tenantIdField" value="&quot;TenantId&quot;" />
+        <Property name="graphEdgesField" value="&quot;GraphEdges&quot;" />
+        <Property name="graphFeederFlowName" value="&quot;Microsoft.ExplorerFlow&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="NullIndexSystemWriter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.NullWriter">
+      <Properties>
+        <Property name="provideCallbacks" value="True" />
+      </Properties>
+    </Operator>
+
+  </Operators>
+</OperatorGraph>

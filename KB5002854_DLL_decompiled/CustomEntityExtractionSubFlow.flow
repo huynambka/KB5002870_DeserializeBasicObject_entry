@@ -1,0 +1,2029 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+    <Operators>
+        <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//CustomWord1ExtractionRouter" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" expression="CreateEmptyList(&quot;String&quot;)" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" expression="CreateEmptyList(&quot;String&quot;)" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" expression="CreateEmptyList(&quot;String&quot;)" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" expression="CreateEmptyList(&quot;String&quot;)" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" expression="CreateEmptyList(&quot;String&quot;)" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" expression="CreateEmptyList(&quot;String&quot;)" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" expression="CreateEmptyList(&quot;String&quot;)" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" expression="CreateEmptyList(&quot;String&quot;)" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" expression="CreateEmptyList(&quot;String&quot;)" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" expression="CreateEmptyList(&quot;String&quot;)" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" expression="CreateEmptyList(&quot;String&quot;)" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" expression="CreateEmptyList(&quot;String&quot;)" />
+            </OutputSchema>
+        </Operator>
+      
+        <!-- CUSTOM EXTRACTOR Microsoft.UserDictionaries.EntityExtraction.Custom.Word.1 -->
+
+        <Operator name="CustomWord1ExtractionRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWord1ExtractionNoOp" />
+            </Target>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//Word1LookupJoin" />
+            </Target>
+          </Targets>
+          <Properties>
+            <Property name="routerGroups" value="[
+              (0,
+                &quot;default&quot;,
+                &quot;&quot;,
+                &quot;CustomWord1ExtractionNoOp&quot;
+              ),
+              (1,
+                &quot;Word1CustomExtraction&quot;,
+                &quot;IsPackagePresent(\&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.Word.1\&quot;)&quot;,
+                &quot;Word1LookupJoin&quot;
+                )]" />
+          </Properties>
+        </Operator>
+        
+        <Operator name="Word1SchemaReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Schema.SchemaReader">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word1LookupJoin" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="filterPredicate" value="&quot;WordExtractionCustom1&quot;" />
+                <Property name="identifierField" value="&quot;tenantId&quot;" />
+                <Property name="automaticPreview" value="True" />
+                <Property name="siteCollectionIdentifierField" value="&quot;sitecollectionid&quot;" />
+                <Property name="tenantIdentifierField" value="&quot;tenantId&quot;" />
+                <Property name="indexSystemField" value="&quot;indexSystem&quot;" />
+            </Properties>
+        </Operator>      
+        <Operator name="Word1LookupJoin" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.LookupJoin">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word1FieldIterator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="lookupSource" value="&quot;Word1SchemaReader&quot;" />
+                <Property name="rememberFailedLookups" value="False" />
+                <Property name="maxFailedToRemember" value="1024" />
+                <Property name="cacheMode" value="NonCaching" />
+                <Property name="returnMode" value="First" />
+                <Property name="cacheName" />
+                <Property name="condition" />
+            </Properties>
+        </Operator>
+        <Operator name="Word1IteratorTerminator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator" />
+        <Operator name="Word1FieldIterator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.FieldIterator">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word1RemoveFieldList" />
+                </Target>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word1DictionaryLookup" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldTypeName" value="&quot;Textual&quot;" />
+                <Property name="fieldOutputTypeName" />
+                <Property name="fieldList" />
+                <Property name="inputFieldList" value="&quot;FieldList&quot;" />
+                <Property name="includeInput" />
+                <Property name="inspectBuckets" value="True" />
+                <Property name="inspectCollections" value="True" />
+                <Property name="fieldName" value="&quot;nextField&quot;" />
+                <Property name="nameFieldName" value="&quot;originalFieldName&quot;" />
+                <Property name="additionalFields" />
+                <Property name="iteratorEdge" value="&quot;Word1DictionaryLookup&quot;" />
+                <Property name="breakCondition" />
+            </Properties>
+        </Operator>
+        <Operator name="Word1DictionaryLookup" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word1EntityCopy" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="inputField" value="&quot;nextField&quot;" />
+                <Property name="inputAnnotationName" value="&quot;token&quot;" />
+                <Property name="dictionaryPackage" value="&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.Word.1&quot;" />
+                <Property name="anchoring" value="Anywhere" />
+                <Property name="outputAnnotationName" value="&quot;word1entity&quot;" />
+                <Property name="matchingInput" value="Tokens" />
+            </Properties>
+        </Operator>
+        <Operator name="Word1RemoveFieldList" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//CustomWord1ExtractionUnion" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" value="[&quot;FieldList&quot;]" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" expression="Distinct(WordCustomRefiner1)" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="Word1EntityCopy" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word1IteratorTerminator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="nextField" type="Textual" />
+                <Field name="originalFieldName" type="String" canBeNull="false" />
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" expression="AppendAnnotationAttributeValues(WordCustomRefiner1, nextField, &quot;Name==\&quot;word1entity\&quot;&quot;, &quot;Value&quot;, true)"/>
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="FieldList" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+
+        <Operator name="CustomWord1ExtractionNoOp" type="NoOp">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWord1ExtractionUnion" />
+            </Target>
+          </Targets>
+        </Operator>
+        <Operator name="CustomWord1ExtractionUnion" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Union">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWord2ExtractionRouter" />
+            </Target>
+          </Targets>
+        </Operator>
+      
+        <!-- END OF EXTRACTOR -->
+        <!-- CUSTOM EXTRACTOR Microsoft.UserDictionaries.EntityExtraction.Custom.Word.2 -->
+
+        <Operator name="CustomWord2ExtractionRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWord2ExtractionNoOp" />
+            </Target>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//Word2LookupJoin" />
+            </Target>
+          </Targets>
+          <Properties>
+            <Property name="routerGroups" value="[
+                (0,
+                  &quot;default&quot;,
+                  &quot;&quot;,
+                  &quot;CustomWord2ExtractionNoOp&quot;
+                ),
+                (1,
+                  &quot;Word2CustomExtraction&quot;,
+                  &quot;IsPackagePresent(\&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.Word.2\&quot;)&quot;,
+                  &quot;Word2LookupJoin&quot;
+                  )]" />
+          </Properties>
+        </Operator>
+      
+        <Operator name="Word2LookupJoin" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.LookupJoin">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word2FieldIterator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="lookupSource" value="&quot;Word2SchemaReader&quot;" />
+                <Property name="rememberFailedLookups" value="False" />
+                <Property name="maxFailedToRemember" value="1024" />
+                <Property name="cacheMode" value="NonCaching" />
+                <Property name="returnMode" value="First" />
+                <Property name="cacheName" />
+                <Property name="condition" />
+            </Properties>
+        </Operator>
+        <Operator name="Word2FieldIterator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.FieldIterator">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word2RemoveFieldList" />
+                </Target>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word2DictionaryLookup" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldTypeName" value="&quot;Textual&quot;" />
+                <Property name="fieldOutputTypeName" />
+                <Property name="fieldList" />
+                <Property name="inputFieldList" value="&quot;FieldList&quot;" />
+                <Property name="includeInput" />
+                <Property name="inspectBuckets" value="True" />
+                <Property name="inspectCollections" value="True" />
+                <Property name="fieldName" value="&quot;nextField&quot;" />
+                <Property name="nameFieldName" value="&quot;originalFieldName&quot;" />
+                <Property name="additionalFields" />
+                <Property name="iteratorEdge" value="&quot;Word2DictionaryLookup&quot;" />
+                <Property name="breakCondition" />
+            </Properties>
+        </Operator>
+        <Operator name="Word2RemoveFieldList" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//CustomWord2ExtractionUnion" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" value="[&quot;FieldList&quot;]" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" expression="Distinct(WordCustomRefiner2)" />      
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="Word2DictionaryLookup" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word2EntityCopy" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="inputField" value="&quot;nextField&quot;" />
+                <Property name="inputAnnotationName" value="&quot;token&quot;" />
+                <Property name="dictionaryPackage" value="&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.Word.2&quot;" />
+                <Property name="anchoring" value="Anywhere" />
+                <Property name="outputAnnotationName" value="&quot;word2entity&quot;" />
+                <Property name="matchingInput" value="Tokens" />
+            </Properties>
+        </Operator>
+        <Operator name="Word2EntityCopy" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word2IteratorTerminator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="nextField" type="Textual" />
+                <Field name="originalFieldName" type="String" canBeNull="false" />
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" expression="AppendAnnotationAttributeValues(WordCustomRefiner2, nextField, &quot;Name==\&quot;word2entity\&quot;&quot;, &quot;Value&quot;, true)"/>
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="FieldList" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="Word2IteratorTerminator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator" />
+
+        <Operator name="CustomWord2ExtractionNoOp" type="NoOp">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWord2ExtractionUnion" />
+            </Target>
+          </Targets>
+        </Operator>
+        <Operator name="CustomWord2ExtractionUnion" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Union">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWord3ExtractionRouter" />
+            </Target>
+          </Targets>
+        </Operator>
+
+        <!-- END OF EXTRACTOR -->
+        <!-- CUSTOM EXTRACTOR Microsoft.UserDictionaries.EntityExtraction.Custom.Word.3 -->
+
+        <Operator name="CustomWord3ExtractionRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWord3ExtractionNoOp" />
+            </Target>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//Word3LookupJoin" />
+            </Target>
+          </Targets>
+          <Properties>
+            <Property name="routerGroups" value="[
+                  (0,
+                    &quot;default&quot;,
+                    &quot;&quot;,
+                    &quot;CustomWord3ExtractionNoOp&quot;
+                  ),
+                  (1,
+                    &quot;Word3CustomExtraction&quot;,
+                    &quot;IsPackagePresent(\&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.Word.3\&quot;)&quot;,
+                    &quot;Word3LookupJoin&quot;
+                    )]" />
+          </Properties>
+        </Operator>
+      
+        <Operator name="Word3LookupJoin" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.LookupJoin">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word3FieldIterator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="lookupSource" value="&quot;Word3SchemaReader&quot;" />
+                <Property name="rememberFailedLookups" value="False" />
+                <Property name="maxFailedToRemember" value="1024" />
+                <Property name="cacheMode" value="NonCaching" />
+                <Property name="returnMode" value="First" />
+                <Property name="cacheName" />
+                <Property name="condition" />
+            </Properties>
+        </Operator>
+        <Operator name="Word3FieldIterator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.FieldIterator">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word3RemoveFieldList" />
+                </Target>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word3DictionaryLookup" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldTypeName" value="&quot;Textual&quot;" />
+                <Property name="fieldOutputTypeName" />
+                <Property name="fieldList" />
+                <Property name="inputFieldList" value="&quot;FieldList&quot;" />
+                <Property name="includeInput" />
+                <Property name="inspectBuckets" value="True" />
+                <Property name="inspectCollections" value="True" />
+                <Property name="fieldName" value="&quot;nextField&quot;" />
+                <Property name="nameFieldName" value="&quot;originalFieldName&quot;" />
+                <Property name="additionalFields" />
+                <Property name="iteratorEdge" value="&quot;Word3DictionaryLookup&quot;" />
+                <Property name="breakCondition" />
+            </Properties>
+        </Operator>
+        <Operator name="Word3RemoveFieldList" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//CustomWord3ExtractionUnion" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" value="[&quot;FieldList&quot;]" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" expression="Distinct(WordCustomRefiner3)" />      
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="Word3DictionaryLookup" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word3EntityCopy" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="inputField" value="&quot;nextField&quot;" />
+                <Property name="inputAnnotationName" value="&quot;token&quot;" />
+                <Property name="dictionaryPackage" value="&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.Word.3&quot;" />
+                <Property name="anchoring" value="Anywhere" />
+                <Property name="outputAnnotationName" value="&quot;word3entity&quot;" />
+                <Property name="matchingInput" value="Tokens" />
+            </Properties>
+        </Operator>
+        <Operator name="Word3EntityCopy" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word3IteratorTerminator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="nextField" type="Textual" />
+                <Field name="originalFieldName" type="String" canBeNull="false" />
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" expression="AppendAnnotationAttributeValues(WordCustomRefiner3, nextField, &quot;Name==\&quot;word3entity\&quot;&quot;, &quot;Value&quot;, true)"/>
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="FieldList" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="Word3IteratorTerminator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator" />
+        
+        <Operator name="CustomWord3ExtractionNoOp" type="NoOp">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWord3ExtractionUnion" />
+            </Target>
+          </Targets>
+        </Operator>
+        <Operator name="CustomWord3ExtractionUnion" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Union">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWord4ExtractionRouter" />
+            </Target>
+          </Targets>
+        </Operator>
+
+        <!-- END OF EXTRACTOR -->
+        <!-- CUSTOM EXTRACTOR Microsoft.UserDictionaries.EntityExtraction.Custom.Word.4 -->
+
+        <Operator name="CustomWord4ExtractionRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWord4ExtractionNoOp" />
+            </Target>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//Word4LookupJoin" />
+            </Target>
+          </Targets>
+          <Properties>
+            <Property name="routerGroups" value="[
+                    (0,
+                      &quot;default&quot;,
+                      &quot;&quot;,
+                      &quot;CustomWord4ExtractionNoOp&quot;
+                    ),
+                    (1,
+                      &quot;Word4CustomExtraction&quot;,
+                      &quot;IsPackagePresent(\&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.Word.4\&quot;)&quot;,
+                      &quot;Word4LookupJoin&quot;
+                      )]" />
+          </Properties>
+        </Operator>      
+      
+        <Operator name="Word4LookupJoin" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.LookupJoin">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word4FieldIterator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="lookupSource" value="&quot;Word4SchemaReader&quot;" />
+                <Property name="rememberFailedLookups" value="False" />
+                <Property name="maxFailedToRemember" value="1024" />
+                <Property name="cacheMode" value="NonCaching" />
+                <Property name="returnMode" value="First" />
+                <Property name="cacheName" />
+                <Property name="condition" />
+            </Properties>
+        </Operator>
+        <Operator name="Word4FieldIterator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.FieldIterator">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word4RemoveFieldList" />
+                </Target>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word4DictionaryLookup" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldTypeName" value="&quot;Textual&quot;" />
+                <Property name="fieldOutputTypeName" />
+                <Property name="fieldList" />
+                <Property name="inputFieldList" value="&quot;FieldList&quot;" />
+                <Property name="includeInput" />
+                <Property name="inspectBuckets" value="True" />
+                <Property name="inspectCollections" value="True" />
+                <Property name="fieldName" value="&quot;nextField&quot;" />
+                <Property name="nameFieldName" value="&quot;originalFieldName&quot;" />
+                <Property name="additionalFields" />
+                <Property name="iteratorEdge" value="&quot;Word4DictionaryLookup&quot;" />
+                <Property name="breakCondition" />
+            </Properties>
+        </Operator>
+        <Operator name="Word4RemoveFieldList" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//CustomWord4ExtractionUnion" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" value="[&quot;FieldList&quot;]" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" expression="Distinct(WordCustomRefiner4)" />      
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="Word4DictionaryLookup" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word4EntityCopy" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="inputField" value="&quot;nextField&quot;" />
+                <Property name="inputAnnotationName" value="&quot;token&quot;" />
+                <Property name="dictionaryPackage" value="&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.Word.4&quot;" />
+                <Property name="anchoring" value="Anywhere" />
+                <Property name="outputAnnotationName" value="&quot;word4entity&quot;" />
+                <Property name="matchingInput" value="Tokens" />
+            </Properties>
+        </Operator>
+        <Operator name="Word4EntityCopy" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word4IteratorTerminator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="nextField" type="Textual" />
+                <Field name="originalFieldName" type="String" canBeNull="false" />
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" expression="AppendAnnotationAttributeValues(WordCustomRefiner4, nextField, &quot;Name==\&quot;word4entity\&quot;&quot;, &quot;Value&quot;, true)"/>
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="FieldList" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="Word4IteratorTerminator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator" />
+        
+        <Operator name="CustomWord4ExtractionNoOp" type="NoOp">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWord4ExtractionUnion" />
+            </Target>
+          </Targets>
+        </Operator>
+        <Operator name="CustomWord4ExtractionUnion" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Union">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWord5ExtractionRouter" />
+            </Target>
+          </Targets>
+        </Operator>
+
+        <!-- END OF EXTRACTOR -->
+        <!-- CUSTOM EXTRACTOR Microsoft.UserDictionaries.EntityExtraction.Custom.Word.5 -->
+
+        <Operator name="CustomWord5ExtractionRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWord5ExtractionNoOp" />
+            </Target>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//Word5LookupJoin" />
+            </Target>
+          </Targets>
+          <Properties>
+            <Property name="routerGroups" value="[
+                    (0,
+                      &quot;default&quot;,
+                      &quot;&quot;,
+                      &quot;CustomWord5ExtractionNoOp&quot;
+                    ),
+                    (1,
+                      &quot;Word5CustomExtraction&quot;,
+                      &quot;IsPackagePresent(\&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.Word.5\&quot;)&quot;,
+                      &quot;Word5LookupJoin&quot;
+                      )]" />
+          </Properties>
+        </Operator>  
+      
+        <Operator name="Word5LookupJoin" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.LookupJoin">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word5FieldIterator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="lookupSource" value="&quot;Word5SchemaReader&quot;" />
+                <Property name="rememberFailedLookups" value="False" />
+                <Property name="maxFailedToRemember" value="1024" />
+                <Property name="cacheMode" value="NonCaching" />
+                <Property name="returnMode" value="First" />
+                <Property name="cacheName" />
+                <Property name="condition" />
+            </Properties>
+        </Operator>
+        <Operator name="Word5FieldIterator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.FieldIterator">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word5RemoveFieldList" />
+                </Target>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word5DictionaryLookup" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldTypeName" value="&quot;Textual&quot;" />
+                <Property name="fieldOutputTypeName" />
+                <Property name="fieldList" />
+                <Property name="inputFieldList" value="&quot;FieldList&quot;" />
+                <Property name="includeInput" />
+                <Property name="inspectBuckets" value="True" />
+                <Property name="inspectCollections" value="True" />
+                <Property name="fieldName" value="&quot;nextField&quot;" />
+                <Property name="nameFieldName" value="&quot;originalFieldName&quot;" />
+                <Property name="additionalFields" />
+                <Property name="iteratorEdge" value="&quot;Word5DictionaryLookup&quot;" />
+                <Property name="breakCondition" />
+            </Properties>
+        </Operator>
+        <Operator name="Word5RemoveFieldList" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//CustomWord5ExtractionUnion" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" value="[&quot;FieldList&quot;]" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" expression="Distinct(WordCustomRefiner5)" />      
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="Word5DictionaryLookup" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word5EntityCopy" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="inputField" value="&quot;nextField&quot;" />
+                <Property name="inputAnnotationName" value="&quot;token&quot;" />
+                <Property name="dictionaryPackage" value="&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.Word.5&quot;" />
+                <Property name="anchoring" value="Anywhere" />
+                <Property name="outputAnnotationName" value="&quot;word5entity&quot;" />
+                <Property name="matchingInput" value="Tokens" />
+            </Properties>
+        </Operator>
+        <Operator name="Word5EntityCopy" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word5IteratorTerminator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="nextField" type="Textual" />
+                <Field name="originalFieldName" type="String" canBeNull="false" />
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" expression="AppendAnnotationAttributeValues(WordCustomRefiner5, nextField, &quot;Name==\&quot;word5entity\&quot;&quot;, &quot;Value&quot;, true)"/>
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="FieldList" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="Word5IteratorTerminator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator" />
+        
+        <Operator name="CustomWord5ExtractionNoOp" type="NoOp">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWord5ExtractionUnion" />
+            </Target>
+          </Targets>
+        </Operator>
+        <Operator name="CustomWord5ExtractionUnion" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Union">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordExactExtractionRouter" />
+            </Target>
+          </Targets>
+        </Operator>
+
+        <!-- END OF EXTRACTOR -->
+        <!-- CUSTOM EXTRACTOR Microsoft.UserDictionaries.EntityExtraction.Custom.ExactWord.1 -->
+
+        <Operator name="CustomWordExactExtractionRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordExactExtractionNoOp" />
+            </Target>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//WordExactLookupJoin" />
+            </Target>
+          </Targets>
+          <Properties>
+            <Property name="routerGroups" value="[
+                    (0,
+                      &quot;default&quot;,
+                      &quot;&quot;,
+                      &quot;CustomWordExactExtractionNoOp&quot;
+                    ),
+                    (1,
+                      &quot;WordExactCustomExtraction&quot;,
+                      &quot;IsPackagePresent(\&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.ExactWord.1\&quot;)&quot;,
+                      &quot;WordExactLookupJoin&quot;
+                      )]" />
+          </Properties>
+        </Operator>  
+      
+        <Operator name="WordExactLookupJoin" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.LookupJoin">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordExactFieldIterator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="lookupSource" value="&quot;WordExactSchemaReader&quot;" />
+                <Property name="rememberFailedLookups" value="False" />
+                <Property name="maxFailedToRemember" value="1024" />
+                <Property name="cacheMode" value="NonCaching" />
+                <Property name="returnMode" value="First" />
+                <Property name="cacheName" />
+                <Property name="condition" />
+            </Properties>
+        </Operator>
+        <Operator name="WordExactFieldIterator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.FieldIterator">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordExactRemoveFieldList" />
+                </Target>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordExactDictionaryLookup" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldTypeName" value="&quot;Textual&quot;" />
+                <Property name="fieldOutputTypeName" />
+                <Property name="fieldList" />
+                <Property name="inputFieldList" value="&quot;FieldList&quot;" />
+                <Property name="includeInput" />
+                <Property name="inspectBuckets" value="True" />
+                <Property name="inspectCollections" value="True" />
+                <Property name="fieldName" value="&quot;nextField&quot;" />
+                <Property name="nameFieldName" value="&quot;originalFieldName&quot;" />
+                <Property name="additionalFields" />
+                <Property name="iteratorEdge" value="&quot;WordExactDictionaryLookup&quot;" />
+                <Property name="breakCondition" />
+            </Properties>
+        </Operator>
+        <Operator name="WordExactRemoveFieldList" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//CustomWordExactExtractionUnion" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" value="[&quot;FieldList&quot;]" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" expression="Distinct(WordExactCustomRefiner)" />      
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="WordExactDictionaryLookup" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordExactEntityCopy" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="inputField" value="&quot;nextField&quot;" />
+                <Property name="inputAnnotationName" value="&quot;token&quot;" />
+                <Property name="dictionaryPackage" value="&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.ExactWord.1&quot;" />
+                <Property name="anchoring" value="Anywhere" />
+                <Property name="outputAnnotationName" value="&quot;wordexactentity&quot;" />
+                <Property name="matchingInput" value="Tokens" />
+            </Properties>
+        </Operator>
+        <Operator name="WordExactEntityCopy" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordExactIteratorTerminator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="nextField" type="Textual" />
+                <Field name="originalFieldName" type="String" canBeNull="false" />
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" expression="AppendAnnotationAttributeValues(WordExactCustomRefiner, nextField, &quot;Name==\&quot;wordexactentity\&quot;&quot;, &quot;Value&quot;, true)"/>
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="FieldList" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="WordExactIteratorTerminator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator" />
+
+        <Operator name="CustomWordExactExtractionNoOp" type="NoOp">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordExactExtractionUnion" />
+            </Target>
+          </Targets>
+        </Operator>
+        <Operator name="CustomWordExactExtractionUnion" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Union">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPart1ExtractionRouter" />
+            </Target>
+          </Targets>
+        </Operator>
+
+        <!-- END OF EXTRACTOR -->
+        <!-- CUSTOM EXTRACTOR Microsoft.UserDictionaries.EntityExtraction.Custom.WordPart.1 -->
+
+        <Operator name="CustomWordPart1ExtractionRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPart1ExtractionNoOp" />
+            </Target>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//WordPart1LookupJoin" />
+            </Target>
+          </Targets>
+          <Properties>
+            <Property name="routerGroups" value="[
+                      (0,
+                        &quot;default&quot;,
+                        &quot;&quot;,
+                        &quot;CustomWordPart1ExtractionNoOp&quot;
+                      ),
+                      (1,
+                        &quot;WordPart1CustomExtraction&quot;,
+                        &quot;IsPackagePresent(\&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.WordPart.1\&quot;)&quot;,
+                        &quot;WordPart1LookupJoin&quot;
+                        )]" />
+          </Properties>
+        </Operator>
+
+        <Operator name="WordPart1LookupJoin" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.LookupJoin">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart1FieldIterator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="lookupSource" value="&quot;WordPart1SchemaReader&quot;" />
+                <Property name="rememberFailedLookups" value="False" />
+                <Property name="maxFailedToRemember" value="1024" />
+                <Property name="cacheMode" value="NonCaching" />
+                <Property name="returnMode" value="First" />
+                <Property name="cacheName" />
+                <Property name="condition" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart1FieldIterator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.FieldIterator">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart1RemoveFieldList" />
+                </Target>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart1DictionaryLookup" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldTypeName" value="&quot;Textual&quot;" />
+                <Property name="fieldOutputTypeName" />
+                <Property name="fieldList" />
+                <Property name="inputFieldList" value="&quot;FieldList&quot;" />
+                <Property name="includeInput" />
+                <Property name="inspectBuckets" value="True" />
+                <Property name="inspectCollections" value="True" />
+                <Property name="fieldName" value="&quot;nextField&quot;" />
+                <Property name="nameFieldName" value="&quot;originalFieldName&quot;" />
+                <Property name="additionalFields" />
+                <Property name="iteratorEdge" value="&quot;WordPart1DictionaryLookup&quot;" />
+                <Property name="breakCondition" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart1RemoveFieldList" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//CustomWordPart1ExtractionUnion" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" value="[&quot;FieldList&quot;]" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" expression="Distinct(WordPartCustomRefiner1)" />      
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="WordPart1DictionaryLookup" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart1EntityCopy" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="inputField" value="&quot;nextField&quot;" />
+                <Property name="dictionaryPackage" value="&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.WordPart.1&quot;" />
+                <Property name="anchoring" value="Anywhere" />
+                <Property name="outputAnnotationName" value="&quot;wordpart1entity&quot;" />
+                <Property name="matchingInput" value="SurfaceString" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart1EntityCopy" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart1IteratorTerminator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="nextField" type="Textual" />
+                <Field name="originalFieldName" type="String" canBeNull="false" />
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" expression="AppendAnnotationAttributeValues(WordPartCustomRefiner1, nextField, &quot;Name==\&quot;wordpart1entity\&quot;&quot;, &quot;Value&quot;, true)"/>
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="FieldList" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="WordPart1IteratorTerminator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator" />
+
+        <Operator name="CustomWordPart1ExtractionNoOp" type="NoOp">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPart1ExtractionUnion" />
+            </Target>
+          </Targets>
+        </Operator>
+        <Operator name="CustomWordPart1ExtractionUnion" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Union">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPart2ExtractionRouter" />
+            </Target>
+          </Targets>
+        </Operator>
+
+        <!-- END OF EXTRACTOR -->
+        <!-- CUSTOM EXTRACTOR Microsoft.UserDictionaries.EntityExtraction.Custom.WordPart.2 -->
+
+        <Operator name="CustomWordPart2ExtractionRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPart2ExtractionNoOp" />
+            </Target>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//WordPart2LookupJoin" />
+            </Target>
+          </Targets>
+          <Properties>
+            <Property name="routerGroups" value="[
+                        (0,
+                          &quot;default&quot;,
+                          &quot;&quot;,
+                          &quot;CustomWordPart2ExtractionNoOp&quot;
+                        ),
+                        (1,
+                          &quot;WordPart2CustomExtraction&quot;,
+                          &quot;IsPackagePresent(\&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.WordPart.2\&quot;)&quot;,
+                          &quot;WordPart2LookupJoin&quot;
+                          )]" />
+          </Properties>
+        </Operator>
+      
+        <Operator name="WordPart2LookupJoin" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.LookupJoin">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart2FieldIterator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="lookupSource" value="&quot;WordPart2SchemaReader&quot;" />
+                <Property name="rememberFailedLookups" value="False" />
+                <Property name="maxFailedToRemember" value="1024" />
+                <Property name="cacheMode" value="NonCaching" />
+                <Property name="returnMode" value="First" />
+                <Property name="cacheName" />
+                <Property name="condition" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart2FieldIterator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.FieldIterator">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart2RemoveFieldList" />
+                </Target>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart2DictionaryLookup" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldTypeName" value="&quot;Textual&quot;" />
+                <Property name="fieldOutputTypeName" />
+                <Property name="fieldList" />
+                <Property name="inputFieldList" value="&quot;FieldList&quot;" />
+                <Property name="includeInput" />
+                <Property name="inspectBuckets" value="True" />
+                <Property name="inspectCollections" value="True" />
+                <Property name="fieldName" value="&quot;nextField&quot;" />
+                <Property name="nameFieldName" value="&quot;originalFieldName&quot;" />
+                <Property name="additionalFields" />
+                <Property name="iteratorEdge" value="&quot;WordPart2DictionaryLookup&quot;" />
+                <Property name="breakCondition" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart2RemoveFieldList" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//CustomWordPart2ExtractionUnion" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" value="[&quot;FieldList&quot;]" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" expression="Distinct(WordPartCustomRefiner2)" />      
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="WordPart2DictionaryLookup" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart2EntityCopy" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="inputField" value="&quot;nextField&quot;" />
+                <Property name="dictionaryPackage" value="&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.WordPart.2&quot;" />
+                <Property name="anchoring" value="Anywhere" />
+                <Property name="outputAnnotationName" value="&quot;wordpart2entity&quot;" />
+                <Property name="matchingInput" value="SurfaceString" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart2EntityCopy" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart2IteratorTerminator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="nextField" type="Textual" />
+                <Field name="originalFieldName" type="String" canBeNull="false" />
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" expression="AppendAnnotationAttributeValues(WordPartCustomRefiner2, nextField, &quot;Name==\&quot;wordpart2entity\&quot;&quot;, &quot;Value&quot;, true)"/>
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="FieldList" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="WordPart2IteratorTerminator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator" />
+
+        <Operator name="CustomWordPart2ExtractionNoOp" type="NoOp">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPart2ExtractionUnion" />
+            </Target>
+          </Targets>
+        </Operator>
+        <Operator name="CustomWordPart2ExtractionUnion" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Union">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPart3ExtractionRouter" />
+            </Target>
+          </Targets>
+        </Operator>
+
+        <!-- END OF EXTRACTOR -->
+        <!-- CUSTOM EXTRACTOR Microsoft.UserDictionaries.EntityExtraction.Custom.WordPart.3 -->
+
+        <Operator name="CustomWordPart3ExtractionRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPart3ExtractionNoOp" />
+            </Target>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//WordPart3LookupJoin" />
+            </Target>
+          </Targets>
+          <Properties>
+            <Property name="routerGroups" value="[
+                          (0,
+                            &quot;default&quot;,
+                            &quot;&quot;,
+                            &quot;CustomWordPart3ExtractionNoOp&quot;
+                          ),
+                          (1,
+                            &quot;WordPart3CustomExtraction&quot;,
+                            &quot;IsPackagePresent(\&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.WordPart.3\&quot;)&quot;,
+                            &quot;WordPart3LookupJoin&quot;
+                            )]" />
+          </Properties>
+        </Operator>
+      
+        <Operator name="WordPart3LookupJoin" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.LookupJoin">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart3FieldIterator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="lookupSource" value="&quot;WordPart3SchemaReader&quot;" />
+                <Property name="rememberFailedLookups" value="False" />
+                <Property name="maxFailedToRemember" value="1024" />
+                <Property name="cacheMode" value="NonCaching" />
+                <Property name="returnMode" value="First" />
+                <Property name="cacheName" />
+                <Property name="condition" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart3FieldIterator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.FieldIterator">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart3RemoveFieldList" />
+                </Target>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart3DictionaryLookup" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldTypeName" value="&quot;Textual&quot;" />
+                <Property name="fieldOutputTypeName" />
+                <Property name="fieldList" />
+                <Property name="inputFieldList" value="&quot;FieldList&quot;" />
+                <Property name="includeInput" />
+                <Property name="inspectBuckets" value="True" />
+                <Property name="inspectCollections" value="True" />
+                <Property name="fieldName" value="&quot;nextField&quot;" />
+                <Property name="nameFieldName" value="&quot;originalFieldName&quot;" />
+                <Property name="additionalFields" />
+                <Property name="iteratorEdge" value="&quot;WordPart3DictionaryLookup&quot;" />
+                <Property name="breakCondition" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart3RemoveFieldList" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//CustomWordPart3ExtractionUnion" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" value="[&quot;FieldList&quot;]" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" expression="Distinct(WordPartCustomRefiner3)" />      
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="WordPart3DictionaryLookup" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart3EntityCopy" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="inputField" value="&quot;nextField&quot;" />
+                <Property name="dictionaryPackage" value="&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.WordPart.3&quot;" />
+                <Property name="anchoring" value="Anywhere" />
+                <Property name="outputAnnotationName" value="&quot;wordpart3entity&quot;" />
+                <Property name="matchingInput" value="SurfaceString" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart3EntityCopy" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart3IteratorTerminator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="nextField" type="Textual" />
+                <Field name="originalFieldName" type="String" canBeNull="false" />
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" expression="AppendAnnotationAttributeValues(WordPartCustomRefiner3, nextField, &quot;Name==\&quot;wordpart3entity\&quot;&quot;, &quot;Value&quot;, true)"/>
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="FieldList" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="WordPart3IteratorTerminator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator" />
+
+        <Operator name="CustomWordPart3ExtractionNoOp" type="NoOp">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPart3ExtractionUnion" />
+            </Target>
+          </Targets>
+        </Operator>
+        <Operator name="CustomWordPart3ExtractionUnion" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Union">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPart4ExtractionRouter" />
+            </Target>
+          </Targets>
+        </Operator>
+
+        <!-- END OF EXTRACTOR -->
+        <!-- CUSTOM EXTRACTOR Microsoft.UserDictionaries.EntityExtraction.Custom.WordPart.4 -->
+
+        <Operator name="CustomWordPart4ExtractionRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPart4ExtractionNoOp" />
+            </Target>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//WordPart4LookupJoin" />
+            </Target>
+          </Targets>
+          <Properties>
+            <Property name="routerGroups" value="[
+                            (0,
+                              &quot;default&quot;,
+                              &quot;&quot;,
+                              &quot;CustomWordPart4ExtractionNoOp&quot;
+                            ),
+                            (1,
+                              &quot;WordPart4CustomExtraction&quot;,
+                              &quot;IsPackagePresent(\&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.WordPart.4\&quot;)&quot;,
+                              &quot;WordPart4LookupJoin&quot;
+                              )]" />
+          </Properties>
+        </Operator>
+      
+        <Operator name="WordPart4LookupJoin" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.LookupJoin">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart4FieldIterator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="lookupSource" value="&quot;WordPart4SchemaReader&quot;" />
+                <Property name="rememberFailedLookups" value="False" />
+                <Property name="maxFailedToRemember" value="1024" />
+                <Property name="cacheMode" value="NonCaching" />
+                <Property name="returnMode" value="First" />
+                <Property name="cacheName" />
+                <Property name="condition" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart4FieldIterator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.FieldIterator">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart4RemoveFieldList" />
+                </Target>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart4DictionaryLookup" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldTypeName" value="&quot;Textual&quot;" />
+                <Property name="fieldOutputTypeName" />
+                <Property name="fieldList" />
+                <Property name="inputFieldList" value="&quot;FieldList&quot;" />
+                <Property name="includeInput" />
+                <Property name="inspectBuckets" value="True" />
+                <Property name="inspectCollections" value="True" />
+                <Property name="fieldName" value="&quot;nextField&quot;" />
+                <Property name="nameFieldName" value="&quot;originalFieldName&quot;" />
+                <Property name="additionalFields" />
+                <Property name="iteratorEdge" value="&quot;WordPart4DictionaryLookup&quot;" />
+                <Property name="breakCondition" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart4RemoveFieldList" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//CustomWordPart4ExtractionUnion" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" value="[&quot;FieldList&quot;]" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" expression="Distinct(WordPartCustomRefiner4)" />      
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="WordPart4DictionaryLookup" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart4EntityCopy" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="inputField" value="&quot;nextField&quot;" />
+                <Property name="dictionaryPackage" value="&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.WordPart.4&quot;" />
+                <Property name="anchoring" value="Anywhere" />
+                <Property name="outputAnnotationName" value="&quot;wordpart4entity&quot;" />
+                <Property name="matchingInput" value="SurfaceString" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart4EntityCopy" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart4IteratorTerminator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="nextField" type="Textual" />
+                <Field name="originalFieldName" type="String" canBeNull="false" />
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" expression="AppendAnnotationAttributeValues(WordPartCustomRefiner4, nextField, &quot;Name==\&quot;wordpart4entity\&quot;&quot;, &quot;Value&quot;, true)"/>
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="FieldList" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="WordPart4IteratorTerminator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator" />
+
+        <Operator name="CustomWordPart4ExtractionNoOp" type="NoOp">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPart4ExtractionUnion" />
+            </Target>
+          </Targets>
+        </Operator>
+        <Operator name="CustomWordPart4ExtractionUnion" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Union">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPart5ExtractionRouter" />
+            </Target>
+          </Targets>
+        </Operator>
+
+        <!-- END OF EXTRACTOR -->
+        <!-- CUSTOM EXTRACTOR Microsoft.UserDictionaries.EntityExtraction.Custom.WordPart.5 -->
+
+        <Operator name="CustomWordPart5ExtractionRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPart5ExtractionNoOp" />
+            </Target>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//WordPart5LookupJoin" />
+            </Target>
+          </Targets>
+          <Properties>
+            <Property name="routerGroups" value="[
+                              (0,
+                                &quot;default&quot;,
+                                &quot;&quot;,
+                                &quot;CustomWordPart5ExtractionNoOp&quot;
+                              ),
+                              (1,
+                                &quot;WordPart5CustomExtraction&quot;,
+                                &quot;IsPackagePresent(\&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.WordPart.5\&quot;)&quot;,
+                                &quot;WordPart5LookupJoin&quot;
+                                )]" />
+          </Properties>
+        </Operator>
+
+        <Operator name="WordPart5LookupJoin" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.LookupJoin">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart5FieldIterator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="lookupSource" value="&quot;WordPart5SchemaReader&quot;" />
+                <Property name="rememberFailedLookups" value="False" />
+                <Property name="maxFailedToRemember" value="1024" />
+                <Property name="cacheMode" value="NonCaching" />
+                <Property name="returnMode" value="First" />
+                <Property name="cacheName" />
+                <Property name="condition" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart5FieldIterator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.FieldIterator">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart5RemoveFieldList" />
+                </Target>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart5DictionaryLookup" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldTypeName" value="&quot;Textual&quot;" />
+                <Property name="fieldOutputTypeName" />
+                <Property name="fieldList" />
+                <Property name="inputFieldList" value="&quot;FieldList&quot;" />
+                <Property name="includeInput" />
+                <Property name="inspectBuckets" value="True" />
+                <Property name="inspectCollections" value="True" />
+                <Property name="fieldName" value="&quot;nextField&quot;" />
+                <Property name="nameFieldName" value="&quot;originalFieldName&quot;" />
+                <Property name="additionalFields" />
+                <Property name="iteratorEdge" value="&quot;WordPart5DictionaryLookup&quot;" />
+                <Property name="breakCondition" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart5RemoveFieldList" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//CustomWordPart5ExtractionUnion" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" value="[&quot;FieldList&quot;]" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" expression="Distinct(WordPartCustomRefiner5)" />      
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="WordPart5DictionaryLookup" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart5EntityCopy" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="inputField" value="&quot;nextField&quot;" />
+                <Property name="dictionaryPackage" value="&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.WordPart.5&quot;" />
+                <Property name="anchoring" value="Anywhere" />
+                <Property name="outputAnnotationName" value="&quot;wordpart5entity&quot;" />
+                <Property name="matchingInput" value="SurfaceString" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart5EntityCopy" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart5IteratorTerminator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="nextField" type="Textual" />
+                <Field name="originalFieldName" type="String" canBeNull="false" />
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" expression="AppendAnnotationAttributeValues(WordPartCustomRefiner5, nextField, &quot;Name==\&quot;wordpart5entity\&quot;&quot;, &quot;Value&quot;, true)"/>
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="FieldList" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="WordPart5IteratorTerminator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator" />
+
+        <Operator name="CustomWordPart5ExtractionNoOp" type="NoOp">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPart5ExtractionUnion" />
+            </Target>
+          </Targets>
+        </Operator>
+        <Operator name="CustomWordPart5ExtractionUnion" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Union">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPartExactExtractionRouter" />
+            </Target>
+          </Targets>
+        </Operator>
+
+        <!-- END OF EXTRACTOR -->
+        <!-- CUSTOM EXTRACTOR Microsoft.UserDictionaries.EntityExtraction.Custom.ExactWordPart.1 -->
+
+        <Operator name="CustomWordPartExactExtractionRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPartExactExtractionNoOp" />
+            </Target>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//WordPartExactLookupJoin" />
+            </Target>
+          </Targets>
+          <Properties>
+            <Property name="routerGroups" value="[
+                                (0,
+                                  &quot;default&quot;,
+                                  &quot;&quot;,
+                                  &quot;CustomWordPartExactExtractionNoOp&quot;
+                                ),
+                                (1,
+                                  &quot;WordPartExactCustomExtraction&quot;,
+                                  &quot;IsPackagePresent(\&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.ExactWordPart.1\&quot;)&quot;,
+                                  &quot;WordPartExactLookupJoin&quot;
+                                  )]" />
+          </Properties>
+        </Operator>
+      
+        <Operator name="WordPartExactLookupJoin" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.LookupJoin">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPartExactFieldIterator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="lookupSource" value="&quot;WordPartExactSchemaReader&quot;" />
+                <Property name="rememberFailedLookups" value="False" />
+                <Property name="maxFailedToRemember" value="1024" />
+                <Property name="cacheMode" value="NonCaching" />
+                <Property name="returnMode" value="First" />
+                <Property name="cacheName" />
+                <Property name="condition" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPartExactFieldIterator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.FieldIterator">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPartExactRemoveFieldList" />
+                </Target>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPartExactDictionaryLookup" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldTypeName" value="&quot;Textual&quot;" />
+                <Property name="fieldOutputTypeName" />
+                <Property name="fieldList" />
+                <Property name="inputFieldList" value="&quot;FieldList&quot;" />
+                <Property name="includeInput" />
+                <Property name="inspectBuckets" value="True" />
+                <Property name="inspectCollections" value="True" />
+                <Property name="fieldName" value="&quot;nextField&quot;" />
+                <Property name="nameFieldName" value="&quot;originalFieldName&quot;" />
+                <Property name="additionalFields" />
+                <Property name="iteratorEdge" value="&quot;WordPartExactDictionaryLookup&quot;" />
+                <Property name="breakCondition" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPartExactRemoveFieldList" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//CustomWordPartExactExtractionUnion" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" value="[&quot;FieldList&quot;]" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" expression="Distinct(WordPartExactCustomRefiner)" />      
+            </OutputSchema>
+        </Operator>
+        <Operator name="WordPartExactDictionaryLookup" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPartExactEntityCopy" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="inputField" value="&quot;nextField&quot;" />
+                <Property name="dictionaryPackage" value="&quot;Microsoft.UserDictionaries.EntityExtraction.Custom.ExactWordPart.1&quot;" />
+                <Property name="anchoring" value="Anywhere" />
+                <Property name="outputAnnotationName" value="&quot;wordpartexactentity&quot;" />
+                <Property name="matchingInput" value="SurfaceString" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPartExactEntityCopy" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPartExactIteratorTerminator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldsToRemove" />
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema>
+                <Field name="nextField" type="Textual" />
+                <Field name="originalFieldName" type="String" canBeNull="false" />
+                <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+                <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+                <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" expression="AppendAnnotationAttributeValues(WordPartExactCustomRefiner, nextField, &quot;Name==\&quot;wordpartexactentity\&quot;&quot;, &quot;Value&quot;, true)"/>
+                <Field name="FieldList" type="List&lt;String&gt;" />
+            </OutputSchema>
+        </Operator>
+        <Operator name="WordPartExactIteratorTerminator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator" />
+
+        <Operator name="CustomWordPartExactExtractionNoOp" type="NoOp">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//CustomWordPartExactExtractionUnion" />
+            </Target>
+          </Targets>
+        </Operator>
+        <Operator name="CustomWordPartExactExtractionUnion" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Union">
+          <Targets>
+            <Target breakpointEnabled="false">
+              <operatorMoniker name="//SubFlowOutput" />
+            </Target>
+          </Targets>
+        </Operator>
+
+        <!-- END OF EXTRACTOR -->
+
+      <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+        <Operator name="WordPartExactSchemaReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Schema.SchemaReader">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPartExactLookupJoin" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="filterPredicate" value="&quot;WordPartExactExtractionCustom&quot;" />
+                <Property name="identifierField" value="&quot;tenantId&quot;" />
+                <Property name="automaticPreview" value="True" />
+                <Property name="siteCollectionIdentifierField" value="&quot;sitecollectionid&quot;" />
+                <Property name="tenantIdentifierField" value="&quot;tenantId&quot;" />
+                <Property name="indexSystemField" value="&quot;indexSystem&quot;" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart5SchemaReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Schema.SchemaReader">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart5LookupJoin" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="filterPredicate" value="&quot;WordPartExtractionCustom5&quot;" />
+                <Property name="identifierField" value="&quot;tenantId&quot;" />
+                <Property name="automaticPreview" value="True" />
+                <Property name="siteCollectionIdentifierField" value="&quot;sitecollectionid&quot;" />
+                <Property name="tenantIdentifierField" value="&quot;tenantId&quot;" />
+                <Property name="indexSystemField" value="&quot;indexSystem&quot;" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart4SchemaReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Schema.SchemaReader">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart4LookupJoin" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="filterPredicate" value="&quot;WordPartExtractionCustom4&quot;" />
+                <Property name="identifierField" value="&quot;tenantId&quot;" />
+                <Property name="automaticPreview" value="True" />
+                <Property name="siteCollectionIdentifierField" value="&quot;sitecollectionid&quot;" />
+                <Property name="tenantIdentifierField" value="&quot;tenantId&quot;" />
+                <Property name="indexSystemField" value="&quot;indexSystem&quot;" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart3SchemaReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Schema.SchemaReader">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart3LookupJoin" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="filterPredicate" value="&quot;WordPartExtractionCustom3&quot;" />
+                <Property name="identifierField" value="&quot;tenantId&quot;" />
+                <Property name="automaticPreview" value="True" />
+                <Property name="siteCollectionIdentifierField" value="&quot;sitecollectionid&quot;" />
+                <Property name="tenantIdentifierField" value="&quot;tenantId&quot;" />
+                <Property name="indexSystemField" value="&quot;indexSystem&quot;" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart2SchemaReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Schema.SchemaReader">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart2LookupJoin" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="filterPredicate" value="&quot;WordPartExtractionCustom2&quot;" />
+                <Property name="identifierField" value="&quot;tenantId&quot;" />
+                <Property name="automaticPreview" value="True" />
+                <Property name="siteCollectionIdentifierField" value="&quot;sitecollectionid&quot;" />
+                <Property name="tenantIdentifierField" value="&quot;tenantId&quot;" />
+                <Property name="indexSystemField" value="&quot;indexSystem&quot;" />
+            </Properties>
+        </Operator>
+        <Operator name="WordPart1SchemaReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Schema.SchemaReader">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordPart1LookupJoin" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="filterPredicate" value="&quot;WordPartExtractionCustom1&quot;" />
+                <Property name="identifierField" value="&quot;tenantId&quot;" />
+                <Property name="automaticPreview" value="True" />
+                <Property name="siteCollectionIdentifierField" value="&quot;sitecollectionid&quot;" />
+                <Property name="tenantIdentifierField" value="&quot;tenantId&quot;" />
+                <Property name="indexSystemField" value="&quot;indexSystem&quot;" />
+            </Properties>
+        </Operator>
+        <Operator name="WordExactSchemaReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Schema.SchemaReader">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//WordExactLookupJoin" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="filterPredicate" value="&quot;WordExactExtractionCustom&quot;" />
+                <Property name="identifierField" value="&quot;tenantId&quot;" />
+                <Property name="automaticPreview" value="True" />
+                <Property name="siteCollectionIdentifierField" value="&quot;sitecollectionid&quot;" />
+                <Property name="tenantIdentifierField" value="&quot;tenantId&quot;" />
+                <Property name="indexSystemField" value="&quot;indexSystem&quot;" />
+            </Properties>
+        </Operator>
+        <Operator name="Word2SchemaReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Schema.SchemaReader">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word2LookupJoin" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="filterPredicate" value="&quot;WordExtractionCustom2&quot;" />
+                <Property name="identifierField" value="&quot;tenantId&quot;" />
+                <Property name="automaticPreview" value="True" />
+                <Property name="siteCollectionIdentifierField" value="&quot;sitecollectionid&quot;" />
+                <Property name="tenantIdentifierField" value="&quot;tenantId&quot;" />
+                <Property name="indexSystemField" value="&quot;indexSystem&quot;" />
+            </Properties>
+        </Operator>
+        <Operator name="Word3SchemaReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Schema.SchemaReader">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word3LookupJoin" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="filterPredicate" value="&quot;WordExtractionCustom3&quot;" />
+                <Property name="identifierField" value="&quot;tenantId&quot;" />
+                <Property name="automaticPreview" value="True" />
+                <Property name="siteCollectionIdentifierField" value="&quot;sitecollectionid&quot;" />
+                <Property name="tenantIdentifierField" value="&quot;tenantId&quot;" />
+                <Property name="indexSystemField" value="&quot;indexSystem&quot;" />
+            </Properties>
+        </Operator>
+        <Operator name="Word4SchemaReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Schema.SchemaReader">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word4LookupJoin" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="filterPredicate" value="&quot;WordExtractionCustom4&quot;" />
+                <Property name="identifierField" value="&quot;tenantId&quot;" />
+                <Property name="automaticPreview" value="True" />
+                <Property name="siteCollectionIdentifierField" value="&quot;sitecollectionid&quot;" />
+                <Property name="tenantIdentifierField" value="&quot;tenantId&quot;" />
+                <Property name="indexSystemField" value="&quot;indexSystem&quot;" />
+            </Properties>
+        </Operator>
+        <Operator name="Word5SchemaReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Schema.SchemaReader">
+            <Targets>
+                <Target breakpointEnabled="false">
+                    <operatorMoniker name="//Word5LookupJoin" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="filterPredicate" value="&quot;WordExtractionCustom5&quot;" />
+                <Property name="identifierField" value="&quot;tenantId&quot;" />
+                <Property name="automaticPreview" value="True" />
+                <Property name="siteCollectionIdentifierField" value="&quot;sitecollectionid&quot;" />
+                <Property name="tenantIdentifierField" value="&quot;tenantId&quot;" />
+                <Property name="indexSystemField" value="&quot;indexSystem&quot;" />
+            </Properties>
+        </Operator>
+    </Operators>
+</OperatorGraph>

@@ -1,0 +1,1269 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="SettingsAccelerator" xml:space="preserve"><value>\</value></data>
+  <data name="VSAttributeMarkupShouldBeSpecfied" xml:space="preserve"><value>Unable to parse markup correctly. It is likely that the markup should be in Visual Studio Attribute format, but the given markup is in XML Format.</value></data>
+  <data name="MtgListCategoryName" xml:space="preserve"><value>Meetings</value></data>
+  <data name="MIDDLECOLUMN" xml:space="preserve"><value>Middle Column</value></data>
+  <data name="DataFormWebPartAutoRefreshInterval" xml:space="preserve"><value>Automatic Refreshing Interval (seconds)</value></data>
+  <data name="WebPartPreviewError" xml:space="preserve"><value>An error occurred when previewing the Web Part.</value></data>
+  <data name="NarrowToolPane" xml:space="preserve"><value>Narrow</value></data>
+  <data name="SkinInline" xml:space="preserve"><value>Inline</value></data>
+  <data name="DataViewWebPartIncompatibleQueryVersion" xml:space="preserve"><value>The version of the data query is not understood.</value></data>
+  <data name="CorpCuratedGallery_GettingStartedItemTitle_OfficeExtensionCatalog" xml:space="preserve"><value>Distribute apps for Office</value></data>
+  <data name="QueryLastModifiedByName" xml:space="preserve"><value>Include documents last modified by me</value></data>
+  <data name="ChangesOnlyForMeToolTipTitleBar" xml:space="preserve"><value>You are currently modifying this page for all users. Click to modify this page only for yourself.</value></data>
+  <data name="QueryLastModifiedByDesc" xml:space="preserve"><value>Include documents last modified by me</value></data>
+  <data name="ToolPaneCannotSetStaticPartProperties" xml:space="preserve"><value>This Web Part has been embedded in this page. You can modify its properties only by changing the HTML source code of the page. For assistance, see your site administrator.</value></data>
+  <data name="CommunicationXformEventArgsMissing" xml:space="preserve"><value>Some of the parameters that are required to connect these Web Parts are missing or have unexpected values. The columns this connection depends on may have been deleted or renamed.</value></data>
+  <data name="QueryCreatedByDesc" xml:space="preserve"><value>Include documents created by me</value></data>
+  <data name="QueryCreatedByName" xml:space="preserve"><value>Include documents created by me</value></data>
+  <data name="SPWebPartManager_CantConnectClosed" xml:space="preserve"><value>Cannot create a new connection to closed Web Part "|0".</value></data>
+  <data name="CommunicationErrorMustImplementITransformerConfigurationControl" xml:space="preserve"><value>Error: The configuration control for transformer control |0 must implement ITransformerConfigurationControl.</value></data>
+  <data name="FailToCreateErrorIntranet" xml:space="preserve"><value>An error occurred while loading one or more Tool Parts. See your site administrator for assistance.</value></data>
+  <data name="CommunicationNoWPQInterfaceName" xml:space="preserve"><value>The name of the |0 interface of the |1 Web Part does not contain the _WPQ_ token which is required for all interfaces intended for client-side connections. The Web Part developer must add "_WPQ_" to the name of this interface.</value></data>
+  <data name="CommunicationNoAllowP2P" xml:space="preserve"><value>The Web Part connections feature for this Web site has been disabled by the site administrator. You cannot create Web Part connections on this site. Contact the administrator of this site if you need to change this setting.</value></data>
+  <data name="TitlePartCaptionDescription" xml:space="preserve"><value>The caption is a text heading that appears above the title at the top of a Web Part Page.</value></data>
+  <data name="ContentPartDefaultMessageDL" xml:space="preserve"><value>To add content, {0} and then type HTML in the &lt;b&gt;Content Editor&lt;/b&gt; text box.</value></data>
+  <data name="MtgShowAllLists" xml:space="preserve"><value>Show All Lists</value></data>
+  <data name="PictureLibrarySlideshowWebPartFirstTimeMessage" xml:space="preserve"><value>Start by editing this webpart to select a Picture Library to display.</value></data>
+  <data name="TitlePartCaption" xml:space="preserve"><value>Caption</value></data>
+  <data name="BadGuid" xml:space="preserve"><value>Microsoft SharePoint Foundation attempts to create a unique identifier for a Web Part by generating a hash value based on the Web Part's assembly and type name. The Web Part you are trying to import or save has the same hash value as an existing Web Part. For assistance, contact the developer of this Web Part.</value></data>
+  <data name="ModifyMyPageToolTip" xml:space="preserve"><value>Change Web Parts in personal view. These changes will apply only to me.</value></data>
+  <data name="FlagsArgumentOutOfRange" xml:space="preserve"><value>Value for flags argument is out of range.  It should be either 1 or 2.</value></data>
+  <data name="PropertiesLocked" xml:space="preserve"><value>The WebPartZone's properties cannot be set after added to the Page.</value></data>
+  <data name="ImagePartCellConsumerMenuDescriptionText" xml:space="preserve"><value>This connection type takes a path or URL to an image file.</value></data>
+  <data name="SPWebPartManager_UnknownWebPart" xml:space="preserve"><value>The specified Web Part does not belong to the collection of Web Parts on this page.</value></data>
+  <data name="PictureLibrarySlideshowToolpartRandomMode" xml:space="preserve"><value>Random Order</value></data>
+  <data name="CorpCuratedGallery_GettingStartedItemDescription_OfficeExtensionCatalog" xml:space="preserve"><value>Make apps available to your end users</value></data>
+  <data name="InvalidContentErrorHelpLink" xml:space="preserve"><value>More about the Page Viewer Web Part</value></data>
+  <data name="NextAccelerator" xml:space="preserve"><value>.</value></data>
+  <data name="AllowHide" xml:space="preserve"><value>Specifies whether the Web Part can be hidden.</value></data>
+  <data name="AllowEdit" xml:space="preserve"><value>Specifies whether the properties of the Web Part can be modified.</value></data>
+  <data name="SPWebPartConnection_DisabledConnectionPoint" xml:space="preserve"><value>The connection point "|0" on "|1" is disabled.</value></data>
+  <data name="Untitled" xml:space="preserve"><value>Untitled</value></data>
+  <data name="lists_Folder" xml:space="preserve"><value>Lists</value></data>
+  <data name="FileNotEntered" xml:space="preserve"><value>You must specify a Web Part description file.</value></data>
+  <data name="AttemptToSaveAnErrorWebPartDuringBrowse" xml:space="preserve"><value>An ErrorWebPart cannot be saved during browse.</value></data>
+  <data name="ClientWebPart_ElementsHaveSameAttributeValue" xml:space="preserve"><value>The |0 ClientWebPart contains multiple |1 elements that have the value '|2' for the |3 attribute.</value></data>
+  <data name="ErrorMsgBelowObjectTag" xml:space="preserve"><value>The list is displayed in Standard view. It cannot be displayed in Datasheet view for one or more of the following reasons: A datasheet component compatible with Microsoft SharePoint Foundation is not installed, your browser does not support ActiveX controls, a component is not properly configured for 32-bit or 64-bit support, or support for ActiveX controls is disabled.</value></data>
+  <data name="DefaultScriptEditorWebPartTitle" xml:space="preserve"><value>Embed</value></data>
+  <data name="ExpandPanel" xml:space="preserve"><value>Expand category: |0</value></data>
+  <data name="SilverlightToolPartNeedsNewVisuals" xml:space="preserve"><value>The new SharePoint visuals must be enabled to re-configure the Web Part or to provide a different Silverlight application (.xap).</value></data>
+  <data name="WebPartAdder_ItemRemoved" xml:space="preserve"><value>The operation could not be completed because the item was removed from the gallery.</value></data>
+  <data name="CannotImportListViewWebPart" xml:space="preserve"><value>List View Web Parts cannot be imported.</value></data>
+  <data name="Export" xml:space="preserve"><value>Export...</value></data>
+  <data name="WebPartAdder_ClosedDescription" xml:space="preserve"><value>This is a Web Part that was added to the page and subsequently closed. Adding this item to the page will restore the Web Part.</value></data>
+  <data name="XMLToolPartNoRights" xml:space="preserve"><value>The custom properties of the XML Web Part are not available in personal view.</value></data>
+  <data name="IsIncluded" xml:space="preserve"><value>Specifies whether to include this Web Part on the page, or exclude it and keep it in the Closed Web Parts Gallery.</value></data>
+  <data name="WebPartAdder_InvalidDwpUrl" xml:space="preserve"><value>The dwp url {0} for web part {1} is invalid, or the data is not accessible. The error was: {2}</value></data>
+  <data name="CollapseToolPart" xml:space="preserve"><value>Collapse Toolpart: |0</value></data>
+  <data name="DataFormWebPartAutoRefreshIntervalDescription" xml:space="preserve"><value>Duration in seconds for auto-refreshing the dataview.</value></data>
+  <data name="PartChromeTypeBorderOnly" xml:space="preserve"><value>Border Only</value></data>
+  <data name="MtgReorderInstruction" xml:space="preserve"><value>To change page order, select a page in the list below, and then click the up or down arrows.</value></data>
+  <data name="CommunicationErrorCannotFindTransformerControl" xml:space="preserve"><value>Error: Cannot find the transformer control |0.  Verify it is in the list of available transformers (&lt;transformers/&gt;) in web.config.</value></data>
+  <data name="WhatsNewItemTooltip" xml:space="preserve"><value>Datetime: {0}
+User: {1}
+List: {2}</value></data>
+  <data name="TitlePartPersonalizationError" xml:space="preserve"><value>You cannot modify the Web Part Page title bar when you are in personal page view.</value></data>
+  <data name="MeetingToolPaneManager" xml:space="preserve"><value>ToolPane Manager</value></data>
+  <data name="ImagePartCellConsumerFieldName" xml:space="preserve"><value>Image Path</value></data>
+  <data name="MtgPageAlreadyExists" xml:space="preserve"><value>The specified page name is already in use for this meeting. A page cannot have the same name as another page in the same meeting. Please use a different name.</value></data>
+  <data name="DataViewNullResponse" xml:space="preserve"><value>Null response object returned from the data adapter.</value></data>
+  <data name="ErrorMsgInsideObjectTagLink" xml:space="preserve"><value>open the list in Standard view</value></data>
+  <data name="FriendlyCatalogIconImageUrl" xml:space="preserve"><value>Catalog Icon Image URL</value></data>
+  <data name="SPWebPartManager_UseSPWebPartConnectionForV2Interface" xml:space="preserve"><value>Connection point "|0" on "|1" is a Microsoft Windows SharePoint Services 2.0 connection interface.  Use SPWebPartConnection instead of ASP.NET connection.</value></data>
+  <data name="ProvidingFilterValues" xml:space="preserve"><value>Sending values to:</value></data>
+  <data name="OnlineLibraryFailure" xml:space="preserve"><value>Cannot open the |0.  The site server has not been configured to support an online gallery.  For more assistance, contact your site administrator.</value></data>
+  <data name="LeftLiteral" xml:space="preserve"><value>Left</value></data>
+  <data name="CommunicationCouldNotFindInterfaceObjectError" xml:space="preserve"><value>The |0 interface on the |1 Web Part is not valid or does not implement the |2 interface.</value></data>
+  <data name="PictureLibrarySlideshowWebPartNoViewErrorMessage" xml:space="preserve"><value>Either the selected view no longer exists, or there are no pictures in this view. Please select a different view.</value></data>
+  <data name="CantAddWebpart" xml:space="preserve"><value>Cannot add Web Part to the Web Part Page. For more assistance, contact your site administrator.</value></data>
+  <data name="MtgPageLocalScope" xml:space="preserve"><value>this meeting</value></data>
+  <data name="NewPostOnClientV15" xml:space="preserve"><value>Launch blogging app</value></data>
+  <data name="PropertyErrorRow" xml:space="preserve"><value>{0}:  {1}</value></data>
+  <data name="XslLiteral" xml:space="preserve"><value>XSL</value></data>
+  <data name="OldNamespaceError" xml:space="preserve"><value>Cannot import a Digital Dashboard Resource Kit (DDRK) version 3.0 Web Part. For more information, see the Microsoft SharePoint Foundation SDK or the SharePoint Products SDK.</value></data>
+  <data name="AllowZoneChange" xml:space="preserve"><value>Specifies whether the Web Part can be moved to a different zone.</value></data>
+  <data name="JSLinkLiteral" xml:space="preserve"><value>JS Link</value></data>
+  <data name="SharedListCaption" xml:space="preserve"><value>(Series Items)</value></data>
+  <data name="NoPTQueryOrDSQueryTagFoundBelowQueryRequestTagError" xml:space="preserve"><value>No ptQuery or dsQuery tag found under queryRequest.</value></data>
+  <data name="MinimizeWebPartTooltip" xml:space="preserve"><value>Collapse this web part.</value></data>
+  <data name="ContentSourceInstruction" xml:space="preserve"><value>To type HTML source code, click &lt;b&gt;Source Editor&lt;/b&gt;.</value></data>
+  <data name="AddXml" xml:space="preserve"><value>XML Editor...</value></data>
+  <data name="AddXsl" xml:space="preserve"><value>XSL Editor...</value></data>
+  <data name="CurrentResourceUsage" xml:space="preserve"><value>Current Usage (Today)</value></data>
+  <data name="DeactivateSolutionWarning" xml:space="preserve"><value>Deactivating this solution turns off the capabilities of this solution.  Some parts of this site may no longer function.  You may want to check the usage of this solution before deactivating it.</value></data>
+  <data name="FOOTER" xml:space="preserve"><value>Footer</value></data>
+  <data name="ZoneIndexError" xml:space="preserve"><value>Must be positive.</value></data>
+  <data name="PictureLibrarySlideshowToolpartSequentialMode" xml:space="preserve"><value>Sequential Order</value></data>
+  <data name="DefaultValuesSetBy" xml:space="preserve"><value>Receiving default value from: {0}.</value></data>
+  <data name="CurrentlySelected" xml:space="preserve"><value>Currently selected</value></data>
+  <data name="ExportControlledProperties" xml:space="preserve"><value>Controls whether sensitive properties can be exported or accessed by the WPSC and default Web services in personal view.</value></data>
+  <data name="InvalidContentError" xml:space="preserve"><value>&lt;FORM&gt; tags are not supported in the HTML specified in either the &lt;b&gt;Content&lt;/b&gt; property or the &lt;b&gt;Content Link&lt;/b&gt; property. You can remove the &lt;FORM&gt; tag, or use the Page Viewer Web Part, which supports the HTML &lt;FORM&gt; tag. The &lt;b&gt;Content&lt;/b&gt; property can be modified in the Rich Text Editor or Source Editor. {0}</value></data>
+  <data name="UnitOfMeasure" xml:space="preserve"><value>Select a unit of measure.</value></data>
+  <data name="DirectionAutoDetect" xml:space="preserve"><value>None</value></data>
+  <data name="Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="WebPartQuickAdd_AddANewWebPart" xml:space="preserve"><value>Add a Web Part</value></data>
+  <data name="SPWebPartConnection_NoConsumerConnectionPoint" xml:space="preserve"><value>There is no consumer connection point "|0" on "|1".</value></data>
+  <data name="SimpleFormWebPartRowDataProviderGroupDescription" xml:space="preserve"><value>Provide form field data to another Web Part.</value></data>
+  <data name="WebPartAdder_Section_Webparts" xml:space="preserve"><value>Web Parts</value></data>
+  <data name="IToolPaneControlNotAWebControl" xml:space="preserve"><value>The WebControl for IToolPaneControl is not specified or the control returned is not a valid Web Form Control.</value></data>
+  <data name="ErrorMsgInsideObjectTag" xml:space="preserve"><value>The Datasheet view of this list cannot be displayed. Please wait while the page is redirected to Standard view. If your list does not appear in a few moments, {0}</value></data>
+  <data name="SPWebPartConnection_NotSupportV2ToV2" xml:space="preserve"><value>Provider connection point "|1" on "|0" and consumer connection point "|3" on "|2" are Microsoft Windows SharePoint Services 2.0 connection interfaces.  Use Microsoft Windows SharePoint Services 2.0 Web Part Connection property instead.</value></data>
+  <data name="PictureLibrarySlideshowToolpartLibraryToolTip" xml:space="preserve"><value>Specifies the picture library to show pictures from</value></data>
+  <data name="DataFormWebPartAutoRefreshDescription" xml:space="preserve"><value>Setting this option will automatically refresh the dataview asynchronously.</value></data>
+  <data name="TitlePartImageDescription" xml:space="preserve"><value>The Image Link is the Web address path for the graphic image that appears to the left of the Web Part Page file name.</value></data>
+  <data name="FriendlyChromeType" xml:space="preserve"><value>Chrome Type</value></data>
+  <data name="ConfigFileLacksBaseTemplateId" xml:space="preserve"><value>The specified config file lacks a BaseTemplateID</value></data>
+  <data name="ChromeType" xml:space="preserve"><value>Style of the Web Part chrome.</value></data>
+  <data name="OptionWebPage" xml:space="preserve"><value>Web Page</value></data>
+  <data name="AbsoluteUriRequired" xml:space="preserve"><value>Uri must be absolute.</value></data>
+  <data name="CallInstructionNotSupported" xml:space="preserve"><value>Calling instruction is not implemented.</value></data>
+  <data name="FixedWidthPropertyQuery" xml:space="preserve"><value>Should the Web Part have a fixed width?</value></data>
+  <data name="CommunicationToolTipAlreadyConnectedParts" xml:space="preserve"><value>A Web Part can only be connected to another Web Part through one connection type. Each connection can have only one connection type.</value></data>
+  <data name="MtgGlobalPageLabel" xml:space="preserve"><value>Pages for all meetings</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="FULLPAGE" xml:space="preserve"><value>Full Page</value></data>
+  <data name="NotADataSourceControl" xml:space="preserve"><value>dscXml does not represent the markup of a data source control</value></data>
+  <data name="PersonalizationDefaultMessageLink" xml:space="preserve"><value>switch to shared view and open the tool pane</value></data>
+  <data name="TestLinkNewWindow" xml:space="preserve"><value>Test Link (new window)</value></data>
+  <data name="SimpleFormToolPartNoRights" xml:space="preserve"><value>The custom properties of the Form Web Part are not available in personal view.</value></data>
+  <data name="SourceViewLiteral" xml:space="preserve"><value>Source Editor...</value></data>
+  <data name="NoPartsToBrowse" xml:space="preserve"><value>The gallery you are browsing does not contain any Web Parts. Select a different gallery to browse.</value></data>
+  <data name="TOP_RIGHT" xml:space="preserve"><value>Top Right</value></data>
+  <data name="FailedToInitializeXmlSerializer" xml:space="preserve"><value>Cannot create XmlSerializers for this Web Part.</value></data>
+  <data name="Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Move Up</value></data>
+  <data name="IsIncludedFilterChanged" xml:space="preserve"><value>Some of the display criteria for this Web Part are not applicable. Define new criteria for the |0.</value></data>
+  <data name="NoQueryTagFoundBelowDSQueryTagError" xml:space="preserve"><value>No &lt;Query&gt; tag found below &lt;dsQuery&gt;.</value></data>
+  <data name="MembersLinkToManageUsers" xml:space="preserve"><value>Manage Users page</value></data>
+  <data name="GenericPropertyError" xml:space="preserve"><value>Some of the properties for this Web Part cannot be set or displayed properly. For more information, see your site administrator.</value></data>
+  <data name="ValidationOfWorkflowMarkupFailed" xml:space="preserve"><value>Validation of workflow markup failed.</value></data>
+  <data name="RCXformTitleLabel" xml:space="preserve"><value>Select a column in %0  to provide the %1 for %2.</value></data>
+  <data name="BOTTOM" xml:space="preserve"><value>Bottom</value></data>
+  <data name="PartChromeTypeTitleAndBorder" xml:space="preserve"><value>Title and Border</value></data>
+  <data name="MIDDLE" xml:space="preserve"><value>Middle</value></data>
+  <data name="NoResponses" xml:space="preserve"><value>There are no responses.</value></data>
+  <data name="SourceParamNameLiteral" xml:space="preserve"><value>Filter </value></data>
+  <data name="SignInButton" xml:space="preserve"><value>Sign In</value></data>
+  <data name="ImageLink" xml:space="preserve"><value>A URL that provides image for a Web Part.</value></data>
+  <data name="Browse" xml:space="preserve"><value>Browse</value></data>
+  <data name="FriendlyChromeState" xml:space="preserve"><value>Chrome State</value></data>
+  <data name="HorizontalAlignmentLabel" xml:space="preserve"><value>Image Horizontal Alignment</value></data>
+  <data name="SPWebPartManager_DisconnectTooLate" xml:space="preserve"><value>The SPDisconnectWebParts method cannot be called after connections have already been activated (in WebPartManager.PreRender).</value></data>
+  <data name="BottomLiteral" xml:space="preserve"><value>Bottom</value></data>
+  <data name="MtgSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="InvalidInitializeStrings" xml:space="preserve"><value>The InitializeStrings method returned an incorrect number of strings.  Note that these strings must not be null.</value></data>
+  <data name="TitleUrl" xml:space="preserve"><value>Web address path to an HTML file that holds optional information about the Web Part.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="DefaultImageWebPartDescription" xml:space="preserve"><value>Use to display pictures and photos.</value></data>
+  <data name="SilverlightWebPartCustomInitParamsDesc" xml:space="preserve"><value>Custom initialization parameters to be passed to the Silverlight Application.</value></data>
+  <data name="DocLibraries" xml:space="preserve"><value>Libraries</value></data>
+  <data name="ContentToolPartButtonWidth" xml:space="preserve"><value>165</value></data>
+  <data name="MtgDeletePageInstruction" xml:space="preserve"><value>To delete a page, select it in the list below, and then click &lt;b&gt;|0&lt;/b&gt;.</value></data>
+  <data name="ModifyMyPart" xml:space="preserve"><value>Edit My Web Part</value></data>
+  <data name="ModifyMyPage" xml:space="preserve"><value>Edit My Page</value></data>
+  <data name="CENTER" xml:space="preserve"><value>Center</value></data>
+  <data name="Advanced" xml:space="preserve"><value>Advanced</value></data>
+  <data name="Timeline_ConnectionConsumer_Label" xml:space="preserve"><value>Connection Consumer</value></data>
+  <data name="ViewSelectorTooltip" xml:space="preserve"><value>Select a view</value></data>
+  <data name="CannotAccessVirtualServerError" xml:space="preserve"><value>Server gallery cannot be accessed.</value></data>
+  <data name="SearchResults" xml:space="preserve"><value>Search Results</value></data>
+  <data name="COLUMN" xml:space="preserve"><value>Column</value></data>
+  <data name="CommunicationOverMaxDataFetchLimit" xml:space="preserve"><value>This page has exceeded its data fetch limit for connected Web Parts. Try disconnecting one or more Web Parts to correct the problem.</value></data>
+  <data name="InvalidManagedLink" xml:space="preserve"><value>The ManagedLinkAttribute is only supported on properties of type String or Uri, or on properties that implement IList and all members of the list are of type String or Uri.</value></data>
+  <data name="CurrentView" xml:space="preserve"><value>Current view</value></data>
+  <data name="FileUnavailable" xml:space="preserve"><value>The file is not available. Either the file does not exist or it cannot be edited from its current location.</value></data>
+  <data name="DataViewWebPartFireInitialRowLiteral" xml:space="preserve"><value>Send first row to connected Web Parts when page loads</value></data>
+  <data name="ClientWebPart_FeatureCannotBeFound" xml:space="preserve"><value>The |0 ClientWebPart feature |1 is not installed or is not Active.</value></data>
+  <data name="Import" xml:space="preserve"><value>Import</value></data>
+  <data name="WebPartAdder_ClosedWebParts" xml:space="preserve"><value>Closed Web Parts</value></data>
+  <data name="FilterList" xml:space="preserve"><value>Filter the Web Part list</value></data>
+  <data name="ExportMode_All" xml:space="preserve"><value>Export all data</value></data>
+  <data name="EmptyHeightInvalidForSilverlightWebPart" xml:space="preserve"><value>The Silverlight Web Part requires a fixed height.</value></data>
+  <data name="NewPostOnClient" xml:space="preserve"><value>Launch blog program to post</value></data>
+  <data name="AverageResourceUsage" xml:space="preserve"><value>Average Usage (Last |0 days)</value></data>
+  <data name="DataFormWebPartUpdateFailed" xml:space="preserve"><value>The data source control failed to execute the update command.</value></data>
+  <data name="ContentsSwitchToAllUsersTitle" xml:space="preserve"><value>Modify the Web Part page in shared view.</value></data>
+  <data name="ParamBindingsEditorLiteral" xml:space="preserve"><value>Parameters Editor</value></data>
+  <data name="CommunicationToolTipErrorOccured" xml:space="preserve"><value>Web Part connections cannot be created or modified at this time. One or more Web Parts on this page contains more information about the problem.</value></data>
+  <data name="PersonalizableManagedLink" xml:space="preserve"><value>This Web Part property is Personalizable with User Scope, the ManagedLinkAttribute is only supported on Personalizable properties with Shared Scope: </value></data>
+  <data name="ClientSideWebPartErrorFrameworkNotLoaded" xml:space="preserve"><value>Web Part framework is not loaded.</value></data>
+  <data name="WebPartAdder_NoPreview" xml:space="preserve"><value>This item does not have a preview.</value></data>
+  <data name="DeletePageToolTip" xml:space="preserve"><value>Delete Page</value></data>
+  <data name="RemoveConnection" xml:space="preserve"><value>Remove Connection</value></data>
+  <data name="MembersBrowseToUserInfo" xml:space="preserve"><value>If you want to see a list of all users who have participated in activity or have been invited to this workspace, browse to:</value></data>
+  <data name="Layout" xml:space="preserve"><value>Layout</value></data>
+  <data name="InvalidContentErrorDL" xml:space="preserve"><value>&lt;FORM&gt; tags are not supported in the HTML specified in either the &lt;b&gt;Content&lt;/b&gt; property or the &lt;b&gt;Content Link&lt;/b&gt; property. You can remove the &lt;FORM&gt; tag, or use the Page Viewer Web Part, which supports the HTML &lt;FORM&gt; tag. {0}</value></data>
+  <data name="ClientWebPart_TryingTChangePropertyName" xml:space="preserve"><value>The |0 property name cannot be changed.</value></data>
+  <data name="WebPartAdderError" xml:space="preserve"><value>Unable to add selected web part(s).</value></data>
+  <data name="XmlEditorLiteral" xml:space="preserve"><value>XML Editor</value></data>
+  <data name="DataViewPartDefaultMessage" xml:space="preserve"><value>To customize this view, open the page in a Microsoft SharePoint Foundation-compatible HTML editor, such as Microsoft SharePoint Designer.</value></data>
+  <data name="TitlePartToolTip" xml:space="preserve"><value>Description</value></data>
+  <data name="AWSDisabled" xml:space="preserve"><value>Cannot search the Web Part Gallery. This feature has been disabled by the site administrator.</value></data>
+  <data name="InvalidWebPartManager" xml:space="preserve"><value>Trying to use an SPWebPartManager object that has been disposed and is no longer valid.</value></data>
+  <data name="DefaultExportTitle" xml:space="preserve"><value>Web Part</value></data>
+  <data name="CommunicationMaxConnectionsExceeded" xml:space="preserve"><value>The |0 connection type  of the |1 Web Part can only support one connection.</value></data>
+  <data name="CommunicationCrossPageSameSourceTarget" xml:space="preserve"><value>Cannot create connection. The Web Part Page you are connecting to cannot be the same Web Part Page you are connecting from.</value></data>
+  <data name="Upload" xml:space="preserve"><value>Upload</value></data>
+  <data name="DataViewWebPartPartCacheDataTimeoutDescription" xml:space="preserve"><value>Duration in seconds for clearing cache; selecting '0' sets the value to default to 15 seconds.</value></data>
+  <data name="SummaryView" xml:space="preserve"><value>Summary view</value></data>
+  <data name="ViewEntries" xml:space="preserve"><value>View Entries...</value></data>
+  <data name="ViewXmlInstruction" xml:space="preserve"><value>To change ViewXml, click &lt;b&gt;ViewXML Editor&lt;/b&gt;.</value></data>
+  <data name="DataFormWebPartManualRefresh" xml:space="preserve"><value>Show Manual Refresh Button</value></data>
+  <data name="CommunicationDuplicateError" xml:space="preserve"><value>Web Parts can be connected over only one connection type. The |0 and |1 Web Parts are currently specified to connect over more than one connection type. For assistance, contact the Web Part developer.</value></data>
+  <data name="BackgroundColor" xml:space="preserve"><value>Description for BackgroundColor property (TBD).</value></data>
+  <data name="CantAddPart" xml:space="preserve"><value>Cannot add the Web Part to the page at this time. Try again later.  For assistance, contact your site administrator.</value></data>
+  <data name="HiddenFormatString" xml:space="preserve"><value>|0(Hidden)|1 |2</value></data>
+  <data name="CatalogIconImageUrl" xml:space="preserve"><value>Web address path to a small (16x16 pixel) icon image.</value></data>
+  <data name="CommunicationToolTipStaticPart" xml:space="preserve"><value>The "|0" Web Part is not in a zone. To modify this connection, you must use a Microsoft SharePoint Foundation-compatible HTML editor, such as Microsoft SharePoint Designer.</value></data>
+  <data name="ChromeState" xml:space="preserve"><value>Initial state of the Web Part chrome.</value></data>
+  <data name="ClientSideWebPartRenderError" xml:space="preserve"><value>Failed to render client side web part</value></data>
+  <data name="MtgGlobalScopeLabel" xml:space="preserve"><value>Appears for all meetings</value></data>
+  <data name="ContentToolPartNoRights" xml:space="preserve"><value>The custom properties of the Content Editor Web Part are not available in personal view.</value></data>
+  <data name="DataViewWebPartFilterConsumerGroupLabel" xml:space="preserve"><value>Filter View Using Data Values From</value></data>
+  <data name="BrowseIntro" xml:space="preserve"><value>Select the collection you want to browse.</value></data>
+  <data name="Timeline_DataSource_ToolPart_ViewName_Label" xml:space="preserve"><value>View Name</value></data>
+  <data name="DataViewGenericError" xml:space="preserve"><value>An error occurred while processing the data for this request.  Contact the server administrator for more information.</value></data>
+  <data name="ToolPaneButtonSize" xml:space="preserve"><value>60px</value></data>
+  <data name="SandboxedCodeActivationUpgradeNotAllowedHtmlLinkMessage" xml:space="preserve"><value>Activation of solutions with sandboxed code has been disabled in this site collection. Contact your administrator to enable activation using the guidance published {0}here{1}.</value></data>
+  <data name="HEADER" xml:space="preserve"><value>Header</value></data>
+  <data name="General" xml:space="preserve"><value>General</value></data>
+  <data name="SimpleFormPartDefaultMessagePersonal" xml:space="preserve"><value>The custom properties of this Web Part cannot be modified in personal view. To add content, {0}.</value></data>
+  <data name="Timeline_DataSource_ValidateURL_Button_Label" xml:space="preserve"><value>Verify URL</value></data>
+  <data name="ToolPaneCannotEditEmbedded" xml:space="preserve"><value>To edit embedded pages, you must use a Microsoft SharePoint Foundation-compatible HTML editor, such as Microsoft SharePoint Designer.</value></data>
+  <data name="DataSourceIDEditor" xml:space="preserve"><value>Data Source ID Editor...</value></data>
+  <data name="ToolPaneApplyAccelerator" xml:space="preserve"><value>Y</value></data>
+  <data name="WebPartError" xml:space="preserve"><value>Web Part Error: </value></data>
+  <data name="ClientWebPart_WebNotSet" xml:space="preserve"><value>No Web associated with the |0 ClientWebPart in feature |1.</value></data>
+  <data name="Hidden" xml:space="preserve"><value>Specifies whether the Web Part is actually hidden or displayed.</value></data>
+  <data name="PageViewerLinkDownLevelInstruction" xml:space="preserve"><value>To specify a link to a Web page, type a URL. </value></data>
+  <data name="SPWebPartConnection_IncompatibleProviderTransformer" xml:space="preserve"><value>The provider connection point "|0" on "|1" and the transformer do not use the same connection interface.</value></data>
+  <data name="Height" xml:space="preserve"><value>Adjust the height of this Web Part as it appears on your Web Part Page.</value></data>
+  <data name="BackgroundColorLabel" xml:space="preserve"><value>Web Part Background Color</value></data>
+  <data name="RSWWebPartFeedURL" xml:space="preserve"><value>RSS Feed URL</value></data>
+  <data name="NoProviderSchema" xml:space="preserve"><value>The provider Web Part did not provide schema information.</value></data>
+  <data name="StandardLayout" xml:space="preserve"><value>Standard Layout</value></data>
+  <data name="ImagePartConnectedMessage" xml:space="preserve"><value>The path of this image is currently provided by a connection to another Web Part. To type a path, you must first remove the connection.</value></data>
+  <data name="RowProviderDescription" xml:space="preserve"><value>Provides the currently selected row to another Web Part.</value></data>
+  <data name="GenericConnectionErrorText" xml:space="preserve"><value>An unexpected error has occurred for one or more Web Parts on this page. For assistance, see the Web Part developer or your site administrator.</value></data>
+  <data name="CommunicationInvalidCrossPageConnectionID" xml:space="preserve"><value>The information stored for this connection to another page is invalid. Try re-creating this connection in a Microsoft SharePoint Foundation-compatible HTML editor, such as Microsoft SharePoint Designer.</value></data>
+  <data name="ZoneDisallowPersonalization" xml:space="preserve"><value>Personalization has been disabled for this zone.</value></data>
+  <data name="ExpectNonGenericMethod" xml:space="preserve"><value>Generic methods are not supported.</value></data>
+  <data name="FriendlyExportControlledProperties" xml:space="preserve"><value>Allow Export Sensitive Properties</value></data>
+  <data name="InvalidFilterStringFormatError" xml:space="preserve"><value>Invalid filter string format.</value></data>
+  <data name="UpgradedWebPartEventMsg" xml:space="preserve"><value>|0 - |1. Upgraded webpart. Storagekey |2. Old TypeID |3. New TypeID |4</value></data>
+  <data name="Timeline_DataSource_ToolPart_Hint" xml:space="preserve"><value>Select the data source to connect to the timeline.</value></data>
+  <data name="ListProviderDescription" xml:space="preserve"><value>Provides all rows in the current view of this list to another Web Part.</value></data>
+  <data name="CantAddWebParts" xml:space="preserve"><value>Cannot add Web Parts to this Web Part Page. Either there are no zones on this page or you do not have permissions to add Web Parts.</value></data>
+  <data name="CENTERLEFTCOLUMN" xml:space="preserve"><value>Center-Left Column</value></data>
+  <data name="PictureLibrarySlideshowToolpartSpeedToolTip" xml:space="preserve"><value>Specifies the number of seconds to show each picture, not including transition time</value></data>
+  <data name="ClientWebPart_FailedToLoadContentHtml" xml:space="preserve"><value>Failed to Load |0 ClientWebPart HTML Content. The HTML Content must be within the Feature and be well-formed HTML.</value></data>
+  <data name="FileIsNotThereError" xml:space="preserve"><value>File is no longer there!</value></data>
+  <data name="WebPartAdder_InvalidDirectoryCulture" xml:space="preserve"><value>The name of the directory {0} does not match any supported culture.</value></data>
+  <data name="PageViewerPartDefaultMessagePersonal" xml:space="preserve"><value>The custom properties of this Web Part cannot be modified in personal view. To link to content, {0}.</value></data>
+  <data name="PictureLibrarySlideshowToolpartNoTitleOrDescriptionLayout" xml:space="preserve"><value>No Title or Description</value></data>
+  <data name="BlogToolsWPTitle" xml:space="preserve"><value>Blog tools</value></data>
+  <data name="ApplyXSLTError" xml:space="preserve"><value>Failed to apply XSLT to the content.</value></data>
+  <data name="LinkLiteral" xml:space="preserve"><value>Link</value></data>
+  <data name="ChangesOnlyForMeTitleBar" xml:space="preserve"><value>Click to modify this page only for me</value></data>
+  <data name="DataFormWebPartAsyncDataFetch" xml:space="preserve"><value>Enable Asynchronous Load</value></data>
+  <data name="MruDocsMaxLimitToolpaneTitle" xml:space="preserve"><value>Enter the maximum number of recent documents to display</value></data>
+  <data name="AllowRemove" xml:space="preserve"><value>Specifies whether the Web Part can be removed from a Web Part Page.</value></data>
+  <data name="TitleIconImageUrl" xml:space="preserve"><value>Web address path to a small (16x16 pixel) icon image.</value></data>
+  <data name="SimpleFormPartDefaultMessageDownLevel" xml:space="preserve"><value>To add content, {0} and add content into the editor text box.</value></data>
+  <data name="SwitchToPersonalView" xml:space="preserve"><value>Switch to personal view. Changes will apply only to me.</value></data>
+  <data name="ContentPartDefaultMessage" xml:space="preserve"><value>To add content, {0} and then click &lt;b&gt;Rich Text Editor&lt;/b&gt;.</value></data>
+  <data name="TOPROW" xml:space="preserve"><value>Top Row</value></data>
+  <data name="PictureLibrarySlideshowToolpartSpeedLiteral" xml:space="preserve"><value>Duration to Show Picture (seconds)</value></data>
+  <data name="CannotAddListViewWebPart" xml:space="preserve"><value>List View Web Part could not be added, list may be hidden.</value></data>
+  <data name="SPWebPartManager_CantConnectToSelf" xml:space="preserve"><value>A WebPart cannot be connected to itself.</value></data>
+  <data name="PartOrder" xml:space="preserve"><value>Integer value that specifies the order in which the Web Part appears within a zone.</value></data>
+  <data name="PictureLibrarySlideshowToolpartLibraryLiteral" xml:space="preserve"><value>Picture Library</value></data>
+  <data name="GenericErrorText" xml:space="preserve"><value>An error has occurred.</value></data>
+  <data name="SPWebPartConnection_CannotSerializeSchemaXml" xml:space="preserve"><value>The schema XML format is not correct for cross page connection.</value></data>
+  <data name="ModifyMyWebParts" xml:space="preserve"><value>Edit My Web Parts</value></data>
+  <data name="PictureLibrarySlideshowWebPartToolbarPrevButton" xml:space="preserve"><value>Previous Image</value></data>
+  <data name="SilverlightWebPartPreviewMessage" xml:space="preserve"><value>The Silverlight Web Part does not have a preview.</value></data>
+  <data name="ListWithTitleDoesNotExist" xml:space="preserve"><value>List '|0' does not exist.</value></data>
+  <data name="ToolPaneAlreadyRegistered" xml:space="preserve"><value>The ToolPane has already been registered for this page. </value></data>
+  <data name="FilterConsumerMenuName" xml:space="preserve"><value>Get Sort/Filter From</value></data>
+  <data name="ClientsideWebPartErrorClassicPageAppManifestIsNull" xml:space="preserve"><value>Web Part {0} failed to render as manifest is null</value></data>
+  <data name="FriendlyDateTimeFormatException" xml:space="preserve"><value>This date-time value is invalid.</value></data>
+  <data name="ClickToAuthenticate" xml:space="preserve"><value>Click here to authenticate</value></data>
+  <data name="WebPartAdder_InvalidIconUrl" xml:space="preserve"><value>The icon url {0} for web part {1} is invalid. The error was: {2}</value></data>
+  <data name="LayoutEmptyZoneMessage" xml:space="preserve"><value>Add a Web Part to this zone by dropping it here</value></data>
+  <data name="DetailLink" xml:space="preserve"><value>Web address path to an HTML file that holds optional information about the Web Part.</value></data>
+  <data name="ClientSideWebPartXmlLoadError" xml:space="preserve"><value>Cannot import this web part.</value></data>
+  <data name="AllContent" xml:space="preserve"><value>All content</value></data>
+  <data name="ExpectMethodBody" xml:space="preserve"><value>The method does not have a method body.</value></data>
+  <data name="SPWebPartTransformerCollection_ReadOnly" xml:space="preserve"><value>The SPWebPartTransformerCollection of SPWebPartConnection is read-only after it has been activated. </value></data>
+  <data name="DisplayCurrentWebUsersGroups" xml:space="preserve"><value>Show people and groups with direct permissions on this site</value></data>
+  <data name="DisableSaveAsNewViewButton" xml:space="preserve"><value>Disable 'Save This View' button</value></data>
+  <data name="StorageKeyFixed" xml:space="preserve"><value>Invalid operation.  You cannot set the StorageKey of a Web Part in a Web Part zone.</value></data>
+  <data name="EmptyTypeName" xml:space="preserve"><value>The &lt;|0&gt; element is empty. Add a value for this element in the Web Part file (.|1), and then try to import the Web Part.</value></data>
+  <data name="Timeline_DataSource_ToolPart_Title" xml:space="preserve"><value>Data Source</value></data>
+  <data name="ClientWebPart_SrcOrLocationPropertyNotSet" xml:space="preserve"><value>Either 'Location' or 'Src' attributes should be set for the |0 ClientWebPart.</value></data>
+  <data name="Minimize" xml:space="preserve"><value>Minimize</value></data>
+  <data name="TooManyMembers" xml:space="preserve"><value>There are too many members to display.</value></data>
+  <data name="ManageCategories" xml:space="preserve"><value>Manage categories</value></data>
+  <data name="MembersNoMembers" xml:space="preserve"><value>There are no people or groups to show in this view, or you do not have permissions to view the people or groups.</value></data>
+  <data name="DataFormWebPartXSLTCacheTimeoutDescription" xml:space="preserve"><value>Duration in seconds for clearing cache; selecting '0' sets the value to default to 86400 seconds(which is 1 day).</value></data>
+  <data name="SPWebPartConnection_SourceUrlAlreadyExists" xml:space="preserve"><value>For cross page connection target URL cannot be set when source URL is already set.</value></data>
+  <data name="MeetingSummary" xml:space="preserve"><value>Meeting Summary</value></data>
+  <data name="MtgLocalPageLabel" xml:space="preserve"><value>Pages for this meeting</value></data>
+  <data name="HideErrorDetails" xml:space="preserve"><value>Hide Error Details</value></data>
+  <data name="DataSourceControlDisabled" xml:space="preserve"><value>The server administrator has disabled the Data Source control required to execute this query. Contact the server administrator for more information.</value></data>
+  <data name="ControlNotInForm" xml:space="preserve"><value>WebPart and WebPartZone controls must live in a runat='server' HtmlForm.</value></data>
+  <data name="Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Source" xml:space="preserve"><value>Source</value></data>
+  <data name="siteactions_showribbondescription" xml:space="preserve"><value>Show the Ribbon for additional commands and actions</value></data>
+  <data name="CannotEditProperties" xml:space="preserve"><value>You cannot edit the properties for this Web Part.</value></data>
+  <data name="ModifySharedPartTooltip" xml:space="preserve"><value>Change properties of this shared Web Part. These changes will apply to all users.</value></data>
+  <data name="WhatsNewToolPartCaption" xml:space="preserve"><value>What's New</value></data>
+  <data name="AllItems" xml:space="preserve"><value>All Items</value></data>
+  <data name="AllowClose" xml:space="preserve"><value>Specifies whether the Web Part can be removed from a Web Part Page.</value></data>
+  <data name="DocumentUrlExtraFieldId" xml:space="preserve"><value>Document URL {0}</value></data>
+  <data name="WebPartAdder_ListsAndLibraries" xml:space="preserve"><value>Lists and Libraries</value></data>
+  <data name="ParamBindingsInstruction" xml:space="preserve"><value>To change parameters, click &lt;b&gt;Parameters Editor&lt;/b&gt;.</value></data>
+  <data name="ConnectionCycleDetected" xml:space="preserve"><value>A cycle was detected while trying to activate connections for the Web Part.</value></data>
+  <data name="WebPartPageTitleBar" xml:space="preserve"><value>Web Part Page Title Bar</value></data>
+  <data name="AddToolTip" xml:space="preserve"><value>Add selected part</value></data>
+  <data name="FixedHeightNoCaption" xml:space="preserve"><value>No. Adjust height to fit zone.</value></data>
+  <data name="OrphanedPartError" xml:space="preserve"><value>One or more Web Parts on this page references a zone that doesn't exist. It has been moved to the Closed Web Parts Gallery.</value></data>
+  <data name="SilverlightWebPartDefaultMessage" xml:space="preserve"><value>To re-configure the Web Part or to provide a different Silverlight application (.xap), {0} and then click &lt;b&gt;Configure&lt;/b&gt;.</value></data>
+  <data name="FriendlyZoneIndex" xml:space="preserve"><value>Zone Index</value></data>
+  <data name="SPWebPartConnection_NoProvider" xml:space="preserve"><value>Could not find the connection provider Web Part with ID "|0".</value></data>
+  <data name="PictureLibrarySlideshowWebPartToolbarNextButton" xml:space="preserve"><value>Next Image</value></data>
+  <data name="DataViewWebPartRowDataProviderGroupLabel" xml:space="preserve"><value>Provide Data Values To</value></data>
+  <data name="SPWebPartConnectionCollection_InvalidType" xml:space="preserve"><value>Only objects of type SPWebPartConnection can be used with this collection.</value></data>
+  <data name="FriendlyPartImageSmall" xml:space="preserve"><value>Icon File (Small)</value></data>
+  <data name="siteactions_hideribbondescription" xml:space="preserve"><value>Hide the Ribbon</value></data>
+  <data name="PictureLibrarySlideshowToolpartViewToolTip" xml:space="preserve"><value>Specifies a view in the picture library to select pictures from</value></data>
+  <data name="SecurityValidationTimedOut" xml:space="preserve"><value>The security validation for this page has timed out. Click on the following link to refresh the page, and try the operation again.</value></data>
+  <data name="FriendlyOverflowException" xml:space="preserve"><value>This value is out of range.</value></data>
+  <data name="DataFormWebPartAutoRefresh" xml:space="preserve"><value>Enable Asynchronous Automatic Refresh</value></data>
+  <data name="FailedToOpenConfigFile" xml:space="preserve"><value>Failed to open config file</value></data>
+  <data name="ContentsSwitchToPersonalTitle" xml:space="preserve"><value>Modify the Web Part page in personal view.</value></data>
+  <data name="WebPartAdder_ListsAndLibraries_15" xml:space="preserve"><value>Apps</value></data>
+  <data name="CrossWebPart" xml:space="preserve"><value>You cannot add a Grid view across webs.</value></data>
+  <data name="SPWebPartConnection_IncompatibleSecondaryInterfaces" xml:space="preserve"><value>The consumer connection point "|0" on "|1" does not support connecting on the secondary interfaces provided by connection point "|2" on "|3".</value></data>
+  <data name="ScriptPermissionError" xml:space="preserve"><value>Script Permissions Error</value></data>
+  <data name="FriendlyPartImageLarge" xml:space="preserve"><value>Icon File (Large)</value></data>
+  <data name="CommunicationDuplicateInterfaceName" xml:space="preserve"><value>The |0 interface object for the |1 Web Part cannot be created because its name is not unique. For assistance, contact the Web Part developer.</value></data>
+  <data name="MtgReorderPageStaleError" xml:space="preserve"><value>Someone else is editing the workspace and recently changed the page order. Select your page order again.</value></data>
+  <data name="NumberLimitException" xml:space="preserve"><value>Number of items to display: This property requires a number between 1 and 1000.</value></data>
+  <data name="AllowConnect" xml:space="preserve"><value>Specifies whether the Web Part can participate in connections.</value></data>
+  <data name="DataQueryInstruction" xml:space="preserve"><value>To change DataQuery, click &lt;b&gt;DataQuery Editor&lt;/b&gt;.</value></data>
+  <data name="UnsafeControlEditor" xml:space="preserve"><value>A Web Part or Web Form Control on this Web Part Page cannot be displayed or imported because it is not registered as safe on this site. You may not be able to open this page in an HTML editor that is compatible with Microsoft SharePoint Foundation, such as Microsoft SharePoint Designer. To fix this page, contact the site administrator to have the Web Part or Web Form Control configured as safe. You can also remove the Web Part or Web Form Control from the page by using the Web Parts Maintenance Page. If you have the necessary permissions, you can use this page to disable Web Parts temporarily or remove personal settings. For more information, contact your site administrator.</value></data>
+  <data name="PartImageSmall" xml:space="preserve"><value>Web address path to a small (16x16 pixel) icon image.</value></data>
+  <data name="XMLMarkupShouldBeSpecfied" xml:space="preserve"><value>Unable to parse markup correctly. It is likely that the markup should be in XML Format, but the given markup is in Visual Studio Attribute Format.</value></data>
+  <data name="ErrorWebPartTitle" xml:space="preserve"><value>Error</value></data>
+  <data name="VerticalAlignmentLabel" xml:space="preserve"><value>Image Vertical Alignment</value></data>
+  <data name="WebPartAdder_ItemCannotBeAdded" xml:space="preserve"><value>An error occurred while attempting to add the item to the page.</value></data>
+  <data name="SPRowToParametersTransformer_DifferentFieldNamesLength" xml:space="preserve"><value>The number of ConsumerFieldNames and ProviderFieldNames must be the same</value></data>
+  <data name="PartImageLarge" xml:space="preserve"><value>Web address path to a large (32x32 pixel) icon image.</value></data>
+  <data name="WebPartNotDeserialized" xml:space="preserve"><value>The WebPart could not be deserialized from the input markup format.</value></data>
+  <data name="DragSearchResult" xml:space="preserve"><value>To place the Web Part on the page, drag the icon into a zone.</value></data>
+  <data name="SPWebPartConnection_NoCommonInterface" xml:space="preserve"><value>The provider connection point "|0" on "|1" and the consumer connection point "|2" on "|3" do not use the same connection interface.</value></data>
+  <data name="ApplyToolTip" xml:space="preserve"><value>Apply Changes</value></data>
+  <data name="CommunicationInvalidConnectionError" xml:space="preserve"><value>The |0 Web Part contains invalid connection information. Remove and redefine the connections for this Web Part.</value></data>
+  <data name="DefaultPageViewerWebPartDescription" xml:space="preserve"><value>Use to display linked content, such as files, folders, or Web pages. The linked content is isolated from other content on the Web Part Page.</value></data>
+  <data name="DifferentFieldNamesLength" xml:space="preserve"><value>The mapping of consumer to provider parameter names is incorrect; the number of parameters don't match.</value></data>
+  <data name="NoChildrenOfWebPartZoneAllowed" xml:space="preserve"><value>No children of WebPartZone allowed.</value></data>
+  <data name="CommunicationInvalidInitArgXML" xml:space="preserve"><value>The Connections property for this cross-page connection contains invalid XML for the CrossPageInitEventArgs parameter.</value></data>
+  <data name="PageViewerPartDefaultMessageDesignMode" xml:space="preserve"><value>The ContentLink property of the Page Viewer Web Part is currently empty.  Please set the property to see a preview for this Web Part.</value></data>
+  <data name="WorkflowActionsMalFormed" xml:space="preserve"><value>Wss.Actions malformed on the server</value></data>
+  <data name="MtgCreateLists" xml:space="preserve"><value>Create Lists</value></data>
+  <data name="CallGetWebPart2Instead" xml:space="preserve"><value>This Web Part uses newer features that the obsolete GetWebPart method does not support, call GetWebPart2 instead.</value></data>
+  <data name="CommunicationInvalidConnectionRunAt" xml:space="preserve"><value>Invalid RunAtOption for the |0 Interface of the |1 Web Part. </value></data>
+  <data name="UnauthorizedWebPartsUninitialized" xml:space="preserve"><value>The UnauthorizedWebParts collection has not been initialized yet.</value></data>
+  <data name="ImagePartCellReadyErrorMessage" xml:space="preserve"><value>The image for this Web Part is provided by a connection from the |0 Web Part and the image URL or path is invalid. Check the URL or path from the other Web Part and make sure it is typed correctly.</value></data>
+  <data name="WebPartAdder_ItemCannotBeAddedULS" xml:space="preserve"><value>An error occurred while attempting to add the gallery item {0} to the page. The error was: {1}</value></data>
+  <data name="MtgPageGlobalScope" xml:space="preserve"><value>all meetings</value></data>
+  <data name="InvalidFilePath" xml:space="preserve"><value>The file name or path is not valid for the |0 property. Check the spelling and syntax, and then type it again.</value></data>
+  <data name="HorizontalAlignmentToolTip" xml:space="preserve"><value>Specifies the horizontal location of the image inside the Web Part: left aligned, centered, or right aligned.</value></data>
+  <data name="blog_month_quick_launch_error" xml:space="preserve"><value>Can't get local calendar information</value></data>
+  <data name="ServerRenderDescription" xml:space="preserve"><value>Use this property to disable client-side rendering for this Data View.</value></data>
+  <data name="NoPictureLibrarySelected" xml:space="preserve"><value>You need to select a picture library.</value></data>
+  <data name="SPWebPartManager_AlreadyDisconnected" xml:space="preserve"><value>SPWebPartConnection has already been disconnected.</value></data>
+  <data name="ZONE20" xml:space="preserve"><value>Zone 20</value></data>
+  <data name="ZONE18" xml:space="preserve"><value>Zone 18</value></data>
+  <data name="ZONE19" xml:space="preserve"><value>Zone 19</value></data>
+  <data name="ZONE12" xml:space="preserve"><value>Zone 12</value></data>
+  <data name="ZONE13" xml:space="preserve"><value>Zone 13</value></data>
+  <data name="ZONE10" xml:space="preserve"><value>Zone 10</value></data>
+  <data name="ZONE11" xml:space="preserve"><value>Zone 11</value></data>
+  <data name="ZONE16" xml:space="preserve"><value>Zone 16</value></data>
+  <data name="ZONE17" xml:space="preserve"><value>Zone 17</value></data>
+  <data name="ZONE14" xml:space="preserve"><value>Zone 14</value></data>
+  <data name="ZONE15" xml:space="preserve"><value>Zone 15</value></data>
+  <data name="DurationOutOfRange" xml:space="preserve"><value>You need to specify a duration between 1 and 3600 seconds.</value></data>
+  <data name="UserCodeWebPart_UnsupportedIPersonlizablePropertyType" xml:space="preserve"><value>Web part IPersonalizable property '|0' uses unsupported type (|1), and cannot be run as a sandboxed code web part.</value></data>
+  <data name="WebPartFormNotSameTypeAsThisError" xml:space="preserve"><value>webPartFrom must be of same type as this.</value></data>
+  <data name="WebPartAdder_ClosedWebParts_15" xml:space="preserve"><value>Closed Parts</value></data>
+  <data name="DataQueryDownLevelInstruction" xml:space="preserve"><value>To change DataQuery, type it into the text box.</value></data>
+  <data name="ManagePosts" xml:space="preserve"><value>Manage posts</value></data>
+  <data name="CustomizationDefaultMessageLink" xml:space="preserve"><value>open the tool pane</value></data>
+  <data name="WhatsNewDefaultMessageDesignMode" xml:space="preserve"><value>The Target Lists property of the What's New Web Part is currently empty.  Please set the property to see a preview for this Web Part.</value></data>
+  <data name="TitlePartImageAltText" xml:space="preserve"><value>Web Part Page Title Bar image</value></data>
+  <data name="ZoomBldr_AccessKeyOK" xml:space="preserve"><value>O</value></data>
+  <data name="XmlPartDefaultMessageDL" xml:space="preserve"><value>To add XML, {0} and then type XML in the &lt;b&gt;XML Editor&lt;/b&gt; text box.</value></data>
+  <data name="ZoneID" xml:space="preserve"><value>String identifier for the zone that the Web Part belongs to.</value></data>
+  <data name="ContentDownLevelInstruction" xml:space="preserve"><value>To add content, type the HTML into the text box.</value></data>
+  <data name="NoNameAttributeFoundOnFieldNodeError" xml:space="preserve"><value>No Name attribute found on Field node.</value></data>
+  <data name="DeleteConfirmation" xml:space="preserve"><value>You are about to permanently delete this Web Part. Are you sure you want to do this?</value></data>
+  <data name="CommunicationUnrecognizedCrossPageInterface" xml:space="preserve"><value>You have attempted to manually set the Connections property of this Web Part to connect to a Web Part on another page. However, one or both of these Web Parts do not support the connection as it is currently defined. To define connections between Web Parts across pages, use a Microsoft SharePoint Foundation-compatible HTML editor, such as Microsoft SharePoint Designer.</value></data>
+  <data name="DataFormWebPartConflictDetected" xml:space="preserve"><value>Data Source Conflict: Your changes conflict with those made concurrently by another user. Refresh the form and submit your changes again.</value></data>
+  <data name="SharedView" xml:space="preserve"><value>Shared View</value></data>
+  <data name="WebpartGoneInGallery" xml:space="preserve"><value>The Web Part you attempted to add no longer exists in the Closed Web Parts Gallery. Refresh your browser to update the Web Part Page and the Gallery.</value></data>
+  <data name="WebPartAdder_PreviewErrorULS_15" xml:space="preserve"><value>An error occurred while rendering a part preview for item {0}: {1}</value></data>
+  <data name="WebPartQuickAdd_AddANewWebPartAltTextFormat" xml:space="preserve"><value>{0} (opens in new window)</value></data>
+  <data name="ChangeSkin" xml:space="preserve"><value>Change post layout:</value></data>
+  <data name="Content" xml:space="preserve"><value>Custom HTML, XML, or script that provides content for a Web Part.</value></data>
+  <data name="FriendlyTitle" xml:space="preserve"><value>Title</value></data>
+  <data name="FriendlyWidth" xml:space="preserve"><value>Width</value></data>
+  <data name="MobileSummaryViewItemCount" xml:space="preserve"><value> (|0)</value></data>
+  <data name="ErrorWebPart_CorrelationId" xml:space="preserve"><value>Correlation ID: |0.</value></data>
+  <data name="ClientWebPart_PropertyValueIsInvalid" xml:space="preserve"><value>'|0' is not valid for the |1 Property on the |2 ClientWebPart.</value></data>
+  <data name="TimelineWebPartNoConnection_Info" xml:space="preserve"><value>Setup your timeline by editing the web part properties</value></data>
+  <data name="HybridClickToAuthenticate" xml:space="preserve"><value>Click on this link to enter your On-Premises credentials (only if you are connected to your corporate network).</value></data>
+  <data name="OptionFolder" xml:space="preserve"><value>Folder</value></data>
+  <data name="SetBlogPermissions" xml:space="preserve"><value>Set blog permissions</value></data>
+  <data name="MtgDeletePageError" xml:space="preserve"><value>Someone has recently changed the pages in the meeting workspace. Please try again.</value></data>
+  <data name="DataFormWebPartFilterConsumerConnectionPointDisplayName" xml:space="preserve"><value>Filter Values</value></data>
+  <data name="CommunicationToolTipDynamicallyPinnedTo" xml:space="preserve"><value>This Web Part can be connected only to a |0-side Web Part.</value></data>
+  <data name="InvalidPath" xml:space="preserve"><value>The path to the folder is not valid for the |0 property. Check the spelling and syntax, and then type a valid path.</value></data>
+  <data name="ModifySharedWebParts" xml:space="preserve"><value>Edit Web Parts</value></data>
+  <data name="InvalidLcid" xml:space="preserve"><value>Cannot complete the request. The locale identification number (LCID) is not valid.</value></data>
+  <data name="ContentInstruction" xml:space="preserve"><value>To enter formatted text and graphics, click &lt;b&gt;Rich Text Editor&lt;/b&gt;.</value></data>
+  <data name="DefWebPartDesignTimeHtml" xml:space="preserve"><value>Error rendering Web Part</value></data>
+  <data name="NotAWebPart" xml:space="preserve"><value>The |0 class does not derive from the |1 class and therefore cannot be imported or used in a WebPartZone control.</value></data>
+  <data name="ToolPaneOKAccelerator" xml:space="preserve"><value>O</value></data>
+  <data name="CommunicationToolTipNoInterfacesImplemented" xml:space="preserve"><value>The Web Part you are connecting from does not allow authoring of connections.</value></data>
+  <data name="MeetingNavigator" xml:space="preserve"><value>Meeting Navigator</value></data>
+  <data name="CSRCustomLayout" xml:space="preserve"><value>CSR Custom Layout</value></data>
+  <data name="WebPartAdder_UncategorizedItems" xml:space="preserve"><value>Miscellaneous</value></data>
+  <data name="FriendlyIsIncluded" xml:space="preserve"><value>Include on Page</value></data>
+  <data name="XmlInstruction" xml:space="preserve"><value>To add XML, click &lt;b&gt;XML Editor&lt;/b&gt;.</value></data>
+  <data name="FriendlyDetailLink" xml:space="preserve"><value>Detail Link</value></data>
+  <data name="SimpleFormPartDefaultMessage" xml:space="preserve"><value>To add content, {0} and then click &lt;b&gt;Source Editor&lt;/b&gt;.</value></data>
+  <data name="NoDatasheetOutsideZone" xml:space="preserve"><value>The list is displayed in Standard view, because a List View Web Part outside a Web Part zone does not support Datasheet view. To fix this problem, you can move the List View Web Part inside a Web Part zone.</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>An unexpected error has occurred.</value></data>
+  <data name="siteactions_showribbon" xml:space="preserve"><value>Show Ribbon</value></data>
+  <data name="ClientWebPart_NoWebDisplayName" xml:space="preserve"><value>The |0 ClientWebPart has the Property |1 marked as WebBrowsable but doesn't have a WebDisplayName attribute.</value></data>
+  <data name="UnexpectedArgsInParametersInReadyError" xml:space="preserve"><value>Unexpected arguments in ParametersInReady().</value></data>
+  <data name="AddNewMember" xml:space="preserve"><value>Add new user</value></data>
+  <data name="SPWebPartConnection_IncompatibleConsumerTransformer" xml:space="preserve"><value>The transformer and the consumer connection point "|0" on "|1" do not use the same connection interface.</value></data>
+  <data name="Catalog" xml:space="preserve"><value>|0 Gallery</value></data>
+  <data name="NoAvailableCatalogs" xml:space="preserve"><value>You cannot access any Web Part libraries at this time. For assistance, contact your site administrator.</value></data>
+  <data name="ChartViewErrorText" xml:space="preserve"><value>Cannot display the graphical summary view. Either no survey has been specified or the specified survey no longer exists.</value></data>
+  <data name="SearchText" xml:space="preserve"><value>Search text:</value></data>
+  <data name="RightLiteral" xml:space="preserve"><value>Right</value></data>
+  <data name="CommunicationNoInterfacesSupported" xml:space="preserve"><value>The |0 Web Part does not support connections.</value></data>
+  <data name="MtgNoPagesToReorder" xml:space="preserve"><value>No pages exist to change the order. Changing page order requires two or more new pages.</value></data>
+  <data name="CommunicationInvalidInterfaceName" xml:space="preserve"><value>The InterfaceName property of the |0 Web Part contains invalid characters. For assistance, contact the Web Part developer.</value></data>
+  <data name="LayoutLocked" xml:space="preserve"><value>The Web Part zone does not allow you to make layout and format changes to this Web Part. For assistance, contact your site administrator.</value></data>
+  <data name="PersonalView" xml:space="preserve"><value>Personal View</value></data>
+  <data name="JSLinkDescription" xml:space="preserve"><value>Use this property to link to an external JavaScript file for rendering the Data View.</value></data>
+  <data name="XmlToolPartCaption" xml:space="preserve"><value>XML</value></data>
+  <data name="ZoneMissing" xml:space="preserve"><value>The specified zone does not exist on the Web Part Page.</value></data>
+  <data name="XmlDownLevelInstruction" xml:space="preserve"><value>To add XML, type it into the text box.</value></data>
+  <data name="CENTERRIGHTCOLUMN" xml:space="preserve"><value>Center-Right Column</value></data>
+  <data name="OnlineMembersTitle" xml:space="preserve"><value>Online</value></data>
+  <data name="SPCatalog" xml:space="preserve"><value>Closed Web Parts</value></data>
+  <data name="FailedtoLoadXSLTError" xml:space="preserve"><value>The XSL specified by the &lt;b&gt;XSL&lt;/b&gt; property or &lt;b&gt;XSL Link&lt;/b&gt; property is not valid, or the XSL file cannot be accessed. Make sure you have specified a valid XSL style sheet for this Web Part, or if the XSL file is linked that it can be accessed by the server. For assistance, contact your site administrator. {0}</value></data>
+  <data name="ImageLinkInstruction" xml:space="preserve"><value>To link to an image file, type a URL or path.</value></data>
+  <data name="NoToolbar" xml:space="preserve"><value>No Toolbar</value></data>
+  <data name="AddPageToolTip" xml:space="preserve"><value>Add Page</value></data>
+  <data name="InvalidURLGeneral" xml:space="preserve"><value>The URL is not valid for the |0 property. Check the spelling and syntax, and then type a valid URL.</value></data>
+  <data name="CommunicationToolTipSwitchToSharedView" xml:space="preserve"><value>The connection type |0 is not compatible with any other Web Part on the page. Try switching to shared view.</value></data>
+  <data name="FailedToAssociateWorkflowMarkup" xml:space="preserve"><value>Workflow markup failed to associate.</value></data>
+  <data name="AlternativeText" xml:space="preserve"><value>The alternative text of the image inside the Web Part.</value></data>
+  <data name="WebPartFormatInvalidForType" xml:space="preserve"><value>Incompatible Web Part markup detected. Use *.dwp Web Part XML instead of *.webpart Web Part XML. </value></data>
+  <data name="SPWebPartConnection_CrossPageValueCannotSerializeToString" xml:space="preserve"><value>The provider's IDictionary value cannot be serialized to string type for going cross page.</value></data>
+  <data name="PartChromeTypeTitleOnly" xml:space="preserve"><value>Title Only</value></data>
+  <data name="WhatsNewHeaderShared" xml:space="preserve"><value>Shared Items</value></data>
+  <data name="ExpandToolPart" xml:space="preserve"><value>Expand Toolpart: |0</value></data>
+  <data name="MtgSettingsGenericError" xml:space="preserve"><value>Your changes were not applied because an error occurred. For assistance, contact your site administrator.</value></data>
+  <data name="CorpCuratedGallery_GettingStartedItemTitle_AppRequests" xml:space="preserve"><value>Manage requests for apps</value></data>
+  <data name="SilverlightToolPartWindowlessMode" xml:space="preserve"><value>Windowless Mode</value></data>
+  <data name="HelpToolTip" xml:space="preserve"><value>Help</value></data>
+  <data name="DesignTimeRenderingNotSupported" xml:space="preserve"><value>This control does not have design-time rendering and cannot be modified using this editor.</value></data>
+  <data name="ConfigureConnection" xml:space="preserve"><value>2. Configure Connection</value></data>
+  <data name="FullToolbar" xml:space="preserve"><value>Full Toolbar</value></data>
+  <data name="NoPersonalListViewToolPart" xml:space="preserve"><value>The custom properties of the List View Web Part are not available in personal view.</value></data>
+  <data name="ToolPaneCustomViewError" xml:space="preserve"><value>Error: Unable to render custom view.</value></data>
+  <data name="ParamBindingsEditor" xml:space="preserve"><value>Parameters Editor...</value></data>
+  <data name="DataViewWebPartXslLinkLiteral" xml:space="preserve"><value>XSL Link</value></data>
+  <data name="ClientWebPart_NoFeatureIdOrWebPartName" xml:space="preserve"><value>There is no FeatureId or WebPartName specified for the ClientWebPart.</value></data>
+  <data name="BuilderUrlNotSpecified" xml:space="preserve"><value>The Builder URL is not specified</value></data>
+  <data name="ClientWebPart_PropertyDeclaredOnBaseClass" xml:space="preserve"><value>The |0 ClientWebPart has the Property |1 which cannot be used since its declared on a base class.</value></data>
+  <data name="SaveChangesError" xml:space="preserve"><value>Cannot save all of the property settings for this Web Part. |0</value></data>
+  <data name="WebPartAdder_ItemRetrievalError" xml:space="preserve"><value>An error occurred while retrieving web part adder items from class {0}: {1}</value></data>
+  <data name="DataFormWebPartNoDesignTimeHtml" xml:space="preserve"><value>The DataFormWebPart does not provide a design-time preview.</value></data>
+  <data name="AggregationDesignTimeTitle" xml:space="preserve"><value>Task Title</value></data>
+  <data name="FilteredByFormat" xml:space="preserve"><value>Receiving values from: {0}.</value></data>
+  <data name="SummaryToolbar" xml:space="preserve"><value>Summary Toolbar</value></data>
+  <data name="FriendlyTitleIconImageUrl" xml:space="preserve"><value>Title Icon Image URL</value></data>
+  <data name="ListViewToolPartDescription" xml:space="preserve"><value>You can edit the current view or select another view.</value></data>
+  <data name="BuilderTextAreaName" xml:space="preserve"><value>Builder Text Area</value></data>
+  <data name="CorpCuratedGallery_GettingStartedItemDescription_AppRequests" xml:space="preserve"><value>Act on app requests from your end users</value></data>
+  <data name="blog_prevmonths_title" xml:space="preserve"><value>Archives</value></data>
+  <data name="QuerySiteCollectionDesc" xml:space="preserve"><value>Show items from the entire site collection (This could be slow on large site collections). </value></data>
+  <data name="QuerySiteCollectionName" xml:space="preserve"><value>Show items from the entire site collection (This could be slow on large site collections). </value></data>
+  <data name="CantLoadWebPartIntranet" xml:space="preserve"><value>Cannot load this Web Part. See your site administrator for assistance.</value></data>
+  <data name="PictureLibrarySlideshowToolpartModeLiteral" xml:space="preserve"><value>Picture Display Mode</value></data>
+  <data name="CorpCuratedGallery_GettingStartedItemTitle_CorporateCatalog" xml:space="preserve"><value>Distribute apps for SharePoint</value></data>
+  <data name="NoResultsFound" xml:space="preserve"><value>No results found. You may have typed text that generates too many results. Type a more specific word or phrase.</value></data>
+  <data name="ContentLiteral" xml:space="preserve"><value>Content</value></data>
+  <data name="WebParts" xml:space="preserve"><value>Web Parts</value></data>
+  <data name="CannotChangeType" xml:space="preserve"><value>The type specified for a Web Part cannot be changed when the Web Part is modified and saved.</value></data>
+  <data name="WebPartNotInCollection" xml:space="preserve"><value>The operation could not be completed because the Web Part is not on this page.</value></data>
+  <data name="FriendlyAllowZoneChange" xml:space="preserve"><value>Allow Zone Change</value></data>
+  <data name="blog_month_archive" xml:space="preserve"><value>show more &amp;rsaquo;</value></data>
+  <data name="blog_alertme_link" xml:space="preserve"><value>Alert Me</value></data>
+  <data name="SPRowToParametersTransformer_ConsumerFieldName" xml:space="preserve"><value>Consumer Field Name:</value></data>
+  <data name="ToolPaneDeleteAccelerator" xml:space="preserve"><value>L</value></data>
+  <data name="ToolPaneCannotSetProperties" xml:space="preserve"><value>You do not have administrative permissions to view or modify properties for this page. See your site administrator for assistance.</value></data>
+  <data name="NoDataProcedureError" xml:space="preserve"><value>No data procedure specified.</value></data>
+  <data name="ContentToolPartCaption" xml:space="preserve"><value>Content Editor</value></data>
+  <data name="ModifySharedPage" xml:space="preserve"><value>Edit Shared Page</value></data>
+  <data name="ModifySharedPart" xml:space="preserve"><value>Edit Web Part</value></data>
+  <data name="WebPartAdder_Section_Categories" xml:space="preserve"><value>Categories</value></data>
+  <data name="CannotOverrideStorageError" xml:space="preserve"><value>When overriding the WebPartStorage attribute, the value of the Storage parameter must be the same in the derived class as in the parent class.</value></data>
+  <data name="CommunicationToolTipUnSupportedTransformer" xml:space="preserve"><value>This connection was created in another program. To modify this connection, you must use a Microsoft SharePoint Foundation-compatible HTML editor, such as Microsoft SharePoint Designer.</value></data>
+  <data name="AccessDenied" xml:space="preserve"><value>Access denied.</value></data>
+  <data name="NoDatasheetWithoutClientIntegration" xml:space="preserve"><value>The Standard View of your list is being displayed because your site configuration does not support the Datasheet.</value></data>
+  <data name="SandboxedCodeActivationUpgradeNotAllowedAnywhereMessage" xml:space="preserve"><value>Activation of solutions with sandboxed code has been disabled.</value></data>
+  <data name="ViewSelectorLabel" xml:space="preserve"><value>Selected View</value></data>
+  <data name="InvalidSerializedData" xml:space="preserve"><value>The serialized data is invalid.</value></data>
+  <data name="PictureLibrarySlideshowToolpartLayoutToolTip" xml:space="preserve"><value>Specify whether and where the Title and Description appear</value></data>
+  <data name="ImageToolPartCaption" xml:space="preserve"><value>Image</value></data>
+  <data name="CloseWebPartAltText" xml:space="preserve"><value>Close |0</value></data>
+  <data name="MobileSummaryViewMoreItems" xml:space="preserve"><value>more...</value></data>
+  <data name="AddTwiceError" xml:space="preserve"><value>Cannot add a Web Part twice.</value></data>
+  <data name="CommunicationCrossPageSameSite" xml:space="preserve"><value>This Web Part is attempting to connect to a Web Part on a page within another top-level site, which is not supported. To create a connection to a Web Part on another page, that other page must be within the same top-level site as the current page.</value></data>
+  <data name="CommunicationInvalidMaxConnectionProperty" xml:space="preserve"><value>An invalid MaxConnection property has been specified for the |0 interface in the |1 Web Part. The permitted values are WebPart.LimitOneConnection and WebPart.UnlimitedConnections.</value></data>
+  <data name="ErrorDescription" xml:space="preserve"><value>Error description</value></data>
+  <data name="AddingToolPartsToAPageWithoutWebPartManagerError" xml:space="preserve"><value>You cannot add ToolParts or EditorParts to a Page which does not have a SPWebPartManager control.</value></data>
+  <data name="SPWebPartConnection_IncompatibleProviderTransformerWithType" xml:space="preserve"><value>The provider connection point "|0" on "|1" and the transformer of type "|2" do not use the same connection interface.</value></data>
+  <data name="MembersLinkToUserInfo" xml:space="preserve"><value>User Information page</value></data>
+  <data name="DataViewWebPartCacheDataStorageShared" xml:space="preserve"><value>Shared for All Users</value></data>
+  <data name="SourcePreamble" xml:space="preserve"><value>SourcePreamble</value></data>
+  <data name="MinimizeWebPartAltText" xml:space="preserve"><value>Minimize |0</value></data>
+  <data name="ImagePartDefaultMessagePersonal" xml:space="preserve"><value>The custom properties of this Web Part cannot be modified in personal view. To link to an image, {0}.</value></data>
+  <data name="AllowMinimize" xml:space="preserve"><value>Specifies whether the Web Part can be minimized.</value></data>
+  <data name="SPProxyWebPartManager_WebPartManagerRequired" xml:space="preserve"><value>You must enable Web Parts by adding the SPWebPartManager to the page. The SPWebPartManager must be placed before any Web Part controls on the page</value></data>
+  <data name="ExpectStaticMethod" xml:space="preserve"><value>The method is expected to be static.</value></data>
+  <data name="PictureLibrarySlideshowToolpartModeToolTip" xml:space="preserve"><value>Specify how you want to view the images</value></data>
+  <data name="InvalidInstanceOfPagePartsResultError" xml:space="preserve"><value>Invalid instance of PagePartsResult.</value></data>
+  <data name="AWSSearchTimeout" xml:space="preserve"><value>A timeout occurred while searching for matching Web Parts. Try again later.</value></data>
+  <data name="FriendlyDir" xml:space="preserve"><value>Direction</value></data>
+  <data name="FriendlyHidden" xml:space="preserve"><value>Hidden</value></data>
+  <data name="PoorlyFormedListViewPart" xml:space="preserve"><value>The List View type is not set. This list is unable to render.</value></data>
+  <data name="ErrorPagePart" xml:space="preserve"><value>(Web Part Error)</value></data>
+  <data name="FriendlyHeight" xml:space="preserve"><value>Height</value></data>
+  <data name="ToolPaneMustSelectWebPart" xml:space="preserve"><value>A Web Part you attempted to change is either invalid or has been removed by another user. &lt;a href='|0'&gt;Refresh page.&lt;/a&gt;</value></data>
+  <data name="IsVisible" xml:space="preserve"><value>Specifies whether the Web Part is actually displayed or hidden.</value></data>
+  <data name="Discuss" xml:space="preserve"><value>Discuss</value></data>
+  <data name="DataFormWebPartManualRefreshDescription" xml:space="preserve"><value>Setting this option will display a button to manually refresh the dataview.</value></data>
+  <data name="RuntimeFilterNotSupported" xml:space="preserve"><value>The assembly specified in Configuration file does not implement the IRuntimeFilter or IRuntimeFilter2 interfaces</value></data>
+  <data name="DeleteConfirmationForListForm" xml:space="preserve"><value>You are about to permanently delete this Web Part. Deleting this Web Part will render this form unusable. You will not be able to re-insert this Web Part using the browser. Are you sure you want to do this?\nTo delete this Web Part, click OK. To keep this Web Part, click Cancel.</value></data>
+  <data name="InvalidControlState" xml:space="preserve"><value>Invalid ControlState</value></data>
+  <data name="XmlPartDefaultMessagePersonal" xml:space="preserve"><value>The custom properties of this Web Part cannot be modified in personal view. To add XML, {0}.</value></data>
+  <data name="WebPartMarkupNotDeserialized" xml:space="preserve"><value>The WebPart could not be deserialized from the markup.</value></data>
+  <data name="Timeline_DataSource_Type_Webpart" xml:space="preserve"><value>Webpart</value></data>
+  <data name="DataQueryEditorLiteral" xml:space="preserve"><value>Data Query Editor</value></data>
+  <data name="DataFormWebPartInsertFailed" xml:space="preserve"><value>The data source control failed to execute the insert command.</value></data>
+  <data name="DefaultPageViewerWebPartTitle" xml:space="preserve"><value>Page Viewer</value></data>
+  <data name="CallGetWebPartProperties2Instead" xml:space="preserve"><value>This page contains one or more Web Parts that the obsolete GetWebPartProperties method does not support, call GetWebPartProperties2 instead.</value></data>
+  <data name="TaskDefaultListName" xml:space="preserve"><value>Tasks</value></data>
+  <data name="SilverlightApplicationExternalApplicationError" xml:space="preserve"><value>An error occurred in the External Application Provider.</value></data>
+  <data name="ListIdMustBeValidGuidFormat" xml:space="preserve"><value>The specified value is invalid because it is null or cannot be converted to a Guid.</value></data>
+  <data name="ContentLink" xml:space="preserve"><value>A URL that provides content for a Web Part.</value></data>
+  <data name="ClickImport" xml:space="preserve"><value>Once you have selected a Web Part file to import, click the {0} button.</value></data>
+  <data name="ClientSideWebPartId" xml:space="preserve"><value>Id</value></data>
+  <data name="WebPartIcon" xml:space="preserve"><value>Web Part icon</value></data>
+  <data name="WebPartList" xml:space="preserve"><value>Web Part List</value></data>
+  <data name="XlvTableConnectionPointDisplayName" xml:space="preserve"><value>Table</value></data>
+  <data name="blogpost_Folder" xml:space="preserve"><value>Posts</value></data>
+  <data name="DataViewWebPartSampleDataLiteral" xml:space="preserve"><value>Sample Data</value></data>
+  <data name="FriendlyNumericFormatException" xml:space="preserve"><value>This property requires a numeric value that is represented by single-byte characters (for example, '1').</value></data>
+  <data name="DefaultImageWebPartTitle" xml:space="preserve"><value>Image</value></data>
+  <data name="WebPartSelectionCbxAltText" xml:space="preserve"><value>Select or deselect |0 Web Part</value></data>
+  <data name="DesignPageParserError" xml:space="preserve"><value>An unexpected error occurred while parsing the Page.</value></data>
+  <data name="ContentEditorLiteral" xml:space="preserve"><value>Content Editor</value></data>
+  <data name="MtgInvalidCharsInPageName" xml:space="preserve"><value>The page name contains invalid characters. Please use a different name.</value></data>
+  <data name="InvalidWebPartTag" xml:space="preserve"><value>Invalid Web Part tag.</value></data>
+  <data name="PictureLibrarySlideshowToolpartViewLabel" xml:space="preserve"><value>Library View</value></data>
+  <data name="Go" xml:space="preserve"><value>Go</value></data>
+  <data name="No" xml:space="preserve"><value>No</value></data>
+  <data name="OK" xml:space="preserve"><value>OK</value></data>
+  <data name="XslInstruction" xml:space="preserve"><value>To add XSL, click &lt;b&gt;XSL Editor&lt;/b&gt;.</value></data>
+  <data name="ServerRender" xml:space="preserve"><value>Server Render</value></data>
+  <data name="FriendlyDimensionFormatException" xml:space="preserve"><value>This property requires a valid unit and a value that is compatible with that unit. For example, you must specify a whole number for pixels.</value></data>
+  <data name="WorkflowHistoryDefaultListName" xml:space="preserve"><value>Workflow History</value></data>
+  <data name="FrameType" xml:space="preserve"><value>Style of the Web Part frame.</value></data>
+  <data name="XmlLinkInstruction" xml:space="preserve"><value>To link to an XML file, type a URL. </value></data>
+  <data name="DataFormWebPartXSLTCacheTimeoutLiteral" xml:space="preserve"><value>Data View Caching Time-out (seconds)</value></data>
+  <data name="blog_month_archive_v15" xml:space="preserve"><value>Older Posts</value></data>
+  <data name="CSRRenderMode" xml:space="preserve"><value>CSR Render Mode</value></data>
+  <data name="PictureLibrarySlideshowWebPartToolbarPauseButton" xml:space="preserve"><value>Pause</value></data>
+  <data name="DataViewCannotInstantiateAdapter" xml:space="preserve"><value>Unable to connect to the Web server adapter for {0} data sources.  Try again or have your administrator verify that the adapter for {0} data sources is installed on the server and configured properly.</value></data>
+  <data name="WebPartAdder_Upload" xml:space="preserve"><value>Upload a Web Part</value></data>
+  <data name="ClientWebPart_ContentHtmlFileNotFound" xml:space="preserve"><value>The HTML Content for the |0 ClientWebPart at location |1 could not be found.</value></data>
+  <data name="ToolPaneAddAccelerator" xml:space="preserve"><value>R</value></data>
+  <data name="WebPartAdder_ClosedDescription_15" xml:space="preserve"><value>This is a part that was added to the page and subsequently closed. Adding this item to the page will restore the part.</value></data>
+  <data name="Timeline_List_DefaultViewName" xml:space="preserve"><value>Timeline</value></data>
+  <data name="IsIncludedFilterValidationFailure" xml:space="preserve"><value>The value for the |0 property cannot be validated.</value></data>
+  <data name="SearchAcross" xml:space="preserve"><value>Searches across all available galleries</value></data>
+  <data name="ZoneLocked" xml:space="preserve"><value>Layout changes have been disabled for this zone.</value></data>
+  <data name="ControlNotSPOrAspWebPart" xml:space="preserve"><value>Control with ID "|0" has to be an object derived from either System.Web.UI.WebControls.WebParts.WebPart or Microsoft.SharePoint.WebPartPages.WebPart.</value></data>
+  <data name="DirectionLeftToRight" xml:space="preserve"><value>Left to Right</value></data>
+  <data name="CallConventionNotSupported" xml:space="preserve"><value>VarArgs calling convention is not supported.</value></data>
+  <data name="AddToNullPageFormError" xml:space="preserve"><value>Microsoft SharePoint Foundation cannot add a Tool Pane to a null page or form</value></data>
+  <data name="ToolbarSelectorLabel" xml:space="preserve"><value>Toolbar Type</value></data>
+  <data name="ExportMode_NonSensitiveData" xml:space="preserve"><value>Non-sensitive data only</value></data>
+  <data name="DataFormWebPartXslLinkDescription" xml:space="preserve"><value>Use this property to link to an external XSL file for rendering the Data View.</value></data>
+  <data name="MaxItemsShownName" xml:space="preserve"><value>Maximum number of items shown (between 1 and 10,000).</value></data>
+  <data name="MaxItemsShownDesc" xml:space="preserve"><value>The maximum number of items that will be shown in the part at once.</value></data>
+  <data name="DefaultMissingAssemblyError" xml:space="preserve"><value>Could not locate this assembly: '|0'.</value></data>
+  <data name="CannotParseRegisterDirective" xml:space="preserve"><value>The Register Directive is badly formed or cannot be parsed</value></data>
+  <data name="PictureLibrarySlideshowToolpartLayoutLiteral" xml:space="preserve"><value>Display with</value></data>
+  <data name="DataViewWebPartSampleDataDescription" xml:space="preserve"><value>A Microsoft SharePoint Foundation-compatible editor such as Microsoft SharePoint Designer can use the sample XML data specified by this property to render the Data View at design time. Sample Data must be valid XML and have the same structure as the data returned by the data source.</value></data>
+  <data name="SilverlightWebPartCustomInitParamsLabel" xml:space="preserve"><value>Custom Initialization Parameters</value></data>
+  <data name="CssUnitCm" xml:space="preserve"><value>Centimeters</value></data>
+  <data name="CssUnitIn" xml:space="preserve"><value>Inches</value></data>
+  <data name="CssUnitPt" xml:space="preserve"><value>Points</value></data>
+  <data name="CssUnitPx" xml:space="preserve"><value>Pixels</value></data>
+  <data name="CssUnitPc" xml:space="preserve"><value>Picas</value></data>
+  <data name="CssUnitMm" xml:space="preserve"><value>Millimeters</value></data>
+  <data name="MtgAddListInstruction" xml:space="preserve"><value>Drag the part to a zone on the page, and a new list or library will be created.</value></data>
+  <data name="InvalidXMLContentError" xml:space="preserve"><value>The output from this Web Part may contain an HTML &lt;FORM&gt; tag, which is not supported in this Web Part. Edit the XML or XSLT source code to remove the HTML &lt;FORM&gt; tag.</value></data>
+  <data name="ConnectionsCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="CommunicationMissingFieldName" xml:space="preserve"><value>Invalid column. Select another column.</value></data>
+  <data name="DesignText" xml:space="preserve"><value>DesignText</value></data>
+  <data name="FriendlyHelpUrl" xml:space="preserve"><value>Help URL</value></data>
+  <data name="ConnectionsTooltip" xml:space="preserve"><value>Show connections options for this Web Part. These changes will apply to all users.</value></data>
+  <data name="NoConsumerSchema" xml:space="preserve"><value>The consumer Web Part did not provide schema information.</value></data>
+  <data name="TitlePartTitle" xml:space="preserve"><value>Title</value></data>
+  <data name="QueryCheckedOutByName" xml:space="preserve"><value>Include documents checked out to me</value></data>
+  <data name="QueryCheckedOutByDesc" xml:space="preserve"><value>Include documents checked out to me</value></data>
+  <data name="WebPartQuickAdd_MaxWebPartsExceededMsg" xml:space="preserve"><value>This page contains the maximum number of Web Parts allowed. To add a new Web Part, you must remove an existing Web Part.</value></data>
+  <data name="FriendlyExportMode" xml:space="preserve"><value>Export Mode</value></data>
+  <data name="V4CEWPDefaultMessageWiki" xml:space="preserve"><value>Edit this Web Part to add content to your page.</value></data>
+  <data name="DataViewWebPartFilterConsumerGroupDescription" xml:space="preserve"><value>Filter the Data View based on the contents of another Web Part.</value></data>
+  <data name="DataFormWebPartAsyncRefreshDescription" xml:space="preserve"><value>Setting this option will make sorting, paging, filtering and refresh operations asynchronous.</value></data>
+  <data name="XmlPartDefaultMessage" xml:space="preserve"><value>To add XML, {0} and then click &lt;b&gt;XML Editor&lt;/b&gt;.</value></data>
+  <data name="PictureLibrarySlideshowToolpartLibraryLabel" xml:space="preserve"><value>Picture Library</value></data>
+  <data name="TransparentLiteral" xml:space="preserve"><value>Transparent</value></data>
+  <data name="MtgModifyWorkspace" xml:space="preserve"><value>Modify This Workspace</value></data>
+  <data name="WebPartAdder_Section_About_15" xml:space="preserve"><value>About the part</value></data>
+  <data name="Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Dir" xml:space="preserve"><value>Direction of text within the Web Part.</value></data>
+  <data name="TOP" xml:space="preserve"><value>Top</value></data>
+  <data name="ROW" xml:space="preserve"><value>Row</value></data>
+  <data name="Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Xml" xml:space="preserve"><value>Custom XML that provides content for a Web Part.</value></data>
+  <data name="Xsl" xml:space="preserve"><value>Custom XSL that transforms XML content for a Web Part.</value></data>
+  <data name="XmlLinkLiteral" xml:space="preserve"><value>XML Link</value></data>
+  <data name="GenericToolpaneError" xml:space="preserve"><value>One or more errors have occurred. See below for details.</value></data>
+  <data name="TitlePartToolTipDescription" xml:space="preserve"><value>The description is a ScreenTip that appears when the mouse pointer rests on the title or caption of a Web Part Page.</value></data>
+  <data name="HorizontalAlignment" xml:space="preserve"><value>Description for Horizontal Alignment property (TBD).</value></data>
+  <data name="Error" xml:space="preserve"><value>Error</value></data>
+  <data name="TitlePartImage" xml:space="preserve"><value>Image Link</value></data>
+  <data name="SilverlightToolPartMinRuntimeVersion" xml:space="preserve"><value>Minimum Runtime Version</value></data>
+  <data name="AddTo" xml:space="preserve"><value>Add to: </value></data>
+  <data name="Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Modal" xml:space="preserve"><value>Modal</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="AlternativeTextToolTip" xml:space="preserve"><value>Specifies the alternative text of the image inside the Web Part.</value></data>
+  <data name="Lists" xml:space="preserve"><value>Lists</value></data>
+  <data name="Other" xml:space="preserve"><value>Other...</value></data>
+  <data name="DataSourceIDEditorLiteral" xml:space="preserve"><value>Data Source ID Editor</value></data>
+  <data name="LEFTCOLUMN" xml:space="preserve"><value>Left Column</value></data>
+  <data name="Value" xml:space="preserve"><value>Value</value></data>
+  <data name="blogcatagories_Folder" xml:space="preserve"><value>Categories</value></data>
+  <data name="Width" xml:space="preserve"><value>Adjust the width of this Web Part as it appears on your Web Part Page.</value></data>
+  <data name="Title" xml:space="preserve"><value>Text heading at the top of the Web Part.</value></data>
+  <data name="Total" xml:space="preserve"><value>Total</value></data>
+  <data name="ROW20" xml:space="preserve"><value>Row 20</value></data>
+  <data name="ROW18" xml:space="preserve"><value>Row 18</value></data>
+  <data name="ROW19" xml:space="preserve"><value>Row 19</value></data>
+  <data name="ROW16" xml:space="preserve"><value>Row 16</value></data>
+  <data name="ROW17" xml:space="preserve"><value>Row 17</value></data>
+  <data name="ROW14" xml:space="preserve"><value>Row 14</value></data>
+  <data name="ROW15" xml:space="preserve"><value>Row 15</value></data>
+  <data name="ROW12" xml:space="preserve"><value>Row 12</value></data>
+  <data name="ROW13" xml:space="preserve"><value>Row 13</value></data>
+  <data name="ROW10" xml:space="preserve"><value>Row 10</value></data>
+  <data name="ROW11" xml:space="preserve"><value>Row 11</value></data>
+  <data name="RIGHT" xml:space="preserve"><value>Right</value></data>
+  <data name="Setup" xml:space="preserve"><value>Setup</value></data>
+  <data name="ConnectionSettingsLabel" xml:space="preserve"><value>Connection Settings</value></data>
+  <data name="PercentageOfResponses" xml:space="preserve"><value>Percentage Of Responses</value></data>
+  <data name="ZONE9" xml:space="preserve"><value>Zone 9</value></data>
+  <data name="ZONE8" xml:space="preserve"><value>Zone 8</value></data>
+  <data name="ZONE3" xml:space="preserve"><value>Zone 3</value></data>
+  <data name="ZONE2" xml:space="preserve"><value>Zone 2</value></data>
+  <data name="ZONE1" xml:space="preserve"><value>Zone 1</value></data>
+  <data name="ZONE7" xml:space="preserve"><value>Zone 7</value></data>
+  <data name="ZONE6" xml:space="preserve"><value>Zone 6</value></data>
+  <data name="ZONE5" xml:space="preserve"><value>Zone 5</value></data>
+  <data name="ZONE4" xml:space="preserve"><value>Zone 4</value></data>
+  <data name="NumberOfResponses" xml:space="preserve"><value>Number Of Responses</value></data>
+  <data name="FixedWidthNoCaption" xml:space="preserve"><value>No. Adjust width to fit zone.</value></data>
+  <data name="MissingShouldSerializeMethod" xml:space="preserve"><value>Property |0 must have either a DefaultValueAttribute or a ShouldSerialize|0 method.</value></data>
+  <data name="ToolPaneZoneProhibitsSetProperties" xml:space="preserve"><value>Cannot edit this Web Part's properties. The zone this Web Part is in does not allow property changes.</value></data>
+  <data name="MtgSiteSettings" xml:space="preserve"><value>Site Settings</value></data>
+  <data name="GetWebPartInvalidGuid" xml:space="preserve"><value>The requested Web Part could not be found or has been deleted from this page by another user or in another session since the page was last refreshed.</value></data>
+  <data name="DataViewWebPartCacheDataStorageLiteral" xml:space="preserve"><value>Cache type</value></data>
+  <data name="ClientSideWebPartConfigureLiteral" xml:space="preserve"><value>After changing configuration remember to press OK to save them</value></data>
+  <data name="DataViewWebPartPartCacheDataTimeoutLiteral" xml:space="preserve"><value>Cache time-out (seconds)</value></data>
+  <data name="siteactions_hideribbon" xml:space="preserve"><value>Hide Ribbon</value></data>
+  <data name="AlternativeTextLiteral" xml:space="preserve"><value>Alternative Text</value></data>
+  <data name="RIGHTCOLUMN" xml:space="preserve"><value>Right Column</value></data>
+  <data name="CommunicationInterfaceNotFoundError" xml:space="preserve"><value>The |0 Web Part cannot find the |1 interface. For assistance, contact the Web Part developer.</value></data>
+  <data name="PreviousAccelerator" xml:space="preserve"><value>,</value></data>
+  <data name="DataViewWebPartParameterBindingsDescription" xml:space="preserve"><value>This property holds the Data View's parameter descriptions.</value></data>
+  <data name="GenericWebPart_ChildControlIsNull" xml:space="preserve"><value>The child control inside the GenericWebPart is null.</value></data>
+  <data name="WebPartAdder_PreviewErrorULS" xml:space="preserve"><value>An error occurred while rendering a web part preview for item {0}: {1}</value></data>
+  <data name="FriendlyAllowHide" xml:space="preserve"><value>Allow Hide</value></data>
+  <data name="FriendlyAllowEdit" xml:space="preserve"><value>Allow Editing in Personal View</value></data>
+  <data name="MaximumSolutionResourceUsage" xml:space="preserve"><value>Your resource quota is |0 server resources. Solutions can consume resources and may be temporarily disabled if your resource usage exceeds your quota.</value></data>
+  <data name="WebPartAdder_NavAccessKey" xml:space="preserve"><value>w</value></data>
+  <data name="WebPartAdder_RecommendedItems" xml:space="preserve"><value>Recommended Items</value></data>
+  <data name="TATWebpart_ParentToolPane_Error" xml:space="preserve"><value>This toolpart can only be used with the Tasks And Tools webpart.</value></data>
+  <data name="CommunicationErrorCannotFindTransformerConfigurationControl" xml:space="preserve"><value>Error: Cannot find the configuration control for transformer control |0.  You must override the CreateConfigurationControl() method in custom transformers.</value></data>
+  <data name="PageViewerPartDefaultMessage" xml:space="preserve"><value>To link to content, {0} and then type a URL in the &lt;b&gt;Link&lt;/b&gt; text box.</value></data>
+  <data name="RowProviderMenuName" xml:space="preserve"><value>Provide Row To</value></data>
+  <data name="Timeline_DataSource_ValidateURL_Button_Description" xml:space="preserve"><value>Verify the URL is valid and retrieve all valid Timeline sources.</value></data>
+  <data name="WebPartMenuEditText" xml:space="preserve"><value>edit</value></data>
+  <data name="NoPartsOnPage" xml:space="preserve"><value>(No modifiable parts on page)</value></data>
+  <data name="Collection_CantAddNull" xml:space="preserve"><value>Cannot add null to this collection. </value></data>
+  <data name="WebPartNotFoundInDBError" xml:space="preserve"><value>Cannot find the Web Part in the database.</value></data>
+  <data name="ListFormCSRServerRender" xml:space="preserve"><value>Server Render (|0)</value></data>
+  <data name="ClientWebPart_InvalidPropertyName" xml:space="preserve"><value>The |0 ClientWebPart Property |1 contains an invalid character '|2' at position |3.</value></data>
+  <data name="DataFormWebPartRefreshing" xml:space="preserve"><value>Refreshing data...</value></data>
+  <data name="SPRowToParametersTransformer_NoProviderSchema" xml:space="preserve"><value>No Provider Schema</value></data>
+  <data name="Timeline_DataSource_ToolPart_ViewName_Desc" xml:space="preserve"><value>The name of a particular view for the project data.</value></data>
+  <data name="ConnectionsFinish" xml:space="preserve"><value>Finish</value></data>
+  <data name="CommunicationMaxInterfaceLimitReached" xml:space="preserve"><value>The maximum number of interfaces has been exceeded for the |0 Web Part.  For assistance, contact the Web Part developer.</value></data>
+  <data name="Timeline_DataSource_Source_Descr" xml:space="preserve"><value>Select the data source to connect to the timeline.</value></data>
+  <data name="CENTERCOLUMN" xml:space="preserve"><value>Center Column</value></data>
+  <data name="ImportRequiresAPTCA" xml:space="preserve"><value>Assemblies that implement ASP.NET Web Parts and are installed into a partially trusted location, such as the bin directory, must be compiled with the AllowPartiallyTrustedCallersAttribute set for import to succeed.</value></data>
+  <data name="WebPartAdder_InvalidSelector" xml:space="preserve"><value>The selector string '{0}' is invalid. The string should be of the format [!]SITE[:ZONE], where SITE and ZONE are strings that cannot contain any of these characters: ! : ,</value></data>
+  <data name="AWSMaximumRedirections" xml:space="preserve"><value>A maximum number of redirections were taken to retrieve the online gallery parts. For assistance, contact your site administrator.</value></data>
+  <data name="Timeline_DataSource_Source_Label" xml:space="preserve"><value>Source</value></data>
+  <data name="SPWebPartManager_InvalidConnectionPoint" xml:space="preserve"><value>ConnectionPoint must be from a Web Part's ConnectionPoints collection.</value></data>
+  <data name="SPWebPartManager_ConnectTooLate" xml:space="preserve"><value>The ConnectWebParts method cannot be called after connections have already been activated (in SPWebPartManager.PreRender).</value></data>
+  <data name="ExpGroupCallbackError" xml:space="preserve"><value>An error has occurred with the data fetch.  Please refresh the page and retry.</value></data>
+  <data name="TooManyWebParts" xml:space="preserve"><value>The maximum number of Web Parts for all zones on this page has been exceeded.</value></data>
+  <data name="NumberLimitLiteral" xml:space="preserve"><value>Number Limit</value></data>
+  <data name="FriendlyUnitFormatException" xml:space="preserve"><value>This unit value is not supported.</value></data>
+  <data name="ConfigureButton" xml:space="preserve"><value>Configure</value></data>
+  <data name="WebPartAdder_AddToZone_15" xml:space="preserve"><value>Add part to:</value></data>
+  <data name="SwitchToSharedView" xml:space="preserve"><value>Switch to shared view. Changes will apply to all users.</value></data>
+  <data name="PictureLibrarySlideshowToolpartLayoutLabel" xml:space="preserve"><value>Title and Description Placement</value></data>
+  <data name="ZoneUnknownState" xml:space="preserve"><value>Editing restrictions could not be determined for this zone.</value></data>
+  <data name="ClientSideWebPartErrorManifestNotFound" xml:space="preserve"><value>Web Part {0} failed to render as manifest is not found</value></data>
+  <data name="FriendlyIsClosed" xml:space="preserve"><value>Close the Web Part</value></data>
+  <data name="DataFormWebPartParamConsumerConnectionPointDisplayName" xml:space="preserve"><value>Parameters</value></data>
+  <data name="MtgPageLimit" xml:space="preserve"><value>The maximum number of pages that can appear for |0 has been reached. A page must be deleted before a new one can be added.</value></data>
+  <data name="CommunicationInitArgsLengthMisMatchError" xml:space="preserve"><value>The length of the array provided for the FieldNames property does not match the length of the array provided for the FieldDisplayNames property for the |0 connection interface of the |1 Web Part. For assistance, contact the Web Part developer.</value></data>
+  <data name="XslLinkLiteral" xml:space="preserve"><value>XSL Link</value></data>
+  <data name="VerticalAlignmentToolTip" xml:space="preserve"><value>Specifies the vertical location of the image inside the Web Part: at the top, in the middle, or at the bottom.</value></data>
+  <data name="PartStorage" xml:space="preserve"><value>A string value used to store Web Part-specific data.</value></data>
+  <data name="DataFormWebPartAJAXOptions" xml:space="preserve"><value>AJAX Options</value></data>
+  <data name="MtgNoPagesToDelete" xml:space="preserve"><value>There are no pages that can be deleted.</value></data>
+  <data name="WebPartAdder_ItemRetrievalError_15" xml:space="preserve"><value>An error occurred while retrieving part adder items from class {0}: {1}</value></data>
+  <data name="DatabasePartCacheDeserializeError" xml:space="preserve"><value>Failed to deserialize cached data for WebPart |0 (|1): |2</value></data>
+  <data name="WhatsNewTemplateModified" xml:space="preserve"><value>{0} {1}: {2} is modified by {3}</value></data>
+  <data name="CommunicationCrossPageError" xml:space="preserve"><value>Cannot complete the request to connect to another page. Verify that your connection to another page was formed correctly by re-creating or modifying it in a Microsoft SharePoint Foundation-compatible HTML editor, such as Microsoft SharePoint Designer.</value></data>
+  <data name="SPWebPartConnection_Duplicate" xml:space="preserve"><value>The connection point "|0" on "|1" does not allow multiple connections.</value></data>
+  <data name="GenericPathError" xml:space="preserve"><value>|0 is not a valid URL, UNC or local path. Please check the spelling and syntax, and then type a valid path.</value></data>
+  <data name="DataViewWebPartNoDefaultStyleLiteral" xml:space="preserve"><value>No Default Style</value></data>
+  <data name="NoRootError" xml:space="preserve"><value>No Root.</value></data>
+  <data name="TitlePartEditPageProperties" xml:space="preserve"><value>Edit Title Bar Properties</value></data>
+  <data name="DataSourceIDInstruction" xml:space="preserve"><value>To change the Data Source ID, click &lt;b&gt;Data Source ID Editor&lt;/b&gt;.</value></data>
+  <data name="PictureLibrarySlideshowToolpartShowToolbar" xml:space="preserve"><value>Show Toolbar</value></data>
+  <data name="LayoutSaveFailed" xml:space="preserve"><value>Cannot save layout changes for this Web Part Page at this time. Please try again later.</value></data>
+  <data name="BuilderToolTip" xml:space="preserve"><value>Click to use builder</value></data>
+  <data name="BadXmlNamespace" xml:space="preserve"><value>The default namespace "http://schemas.microsoft.com/WebPart/v2" is a reserved namespace for base Web Part properties. Custom Web Part properties require a unique namespace (specified through an XmlElementAttribute on the property, or an XmlRootAttribute on the class).</value></data>
+  <data name="DataFormToolPartCaption" xml:space="preserve"><value>Data View Properties</value></data>
+  <data name="SilverlightWebPartCustomInitParamsCategory" xml:space="preserve"><value>Other Settings</value></data>
+  <data name="SimpleFormToolPartCaption" xml:space="preserve"><value>Form Content</value></data>
+  <data name="RSWWebPartFeedURLDescription" xml:space="preserve"><value>Use this property to set RSS feed URL.</value></data>
+  <data name="FriendlyZoneID" xml:space="preserve"><value>Zone</value></data>
+  <data name="DefaultSimpleFormWebPartTitle" xml:space="preserve"><value>Form Web Part</value></data>
+  <data name="ClientWebPart_NoFeatureIdButHaveName" xml:space="preserve"><value>There is no FeatureId for the |0 ClientWebPart.</value></data>
+  <data name="ClientWebPart_MissingSPClientWebPartElement" xml:space="preserve"><value>The |0 ClientWebPart in feature |1 is missing an SPClientWebPartElement with a |2 Name attribute.</value></data>
+  <data name="Timeline_DataSource_Type_Descr" xml:space="preserve"><value>Select the data source to connect to the timeline.</value></data>
+  <data name="OptionsOf" xml:space="preserve"><value>|0 Options</value></data>
+  <data name="ZoneDisallowCustomization" xml:space="preserve"><value>Customization has been disabled for this zone.</value></data>
+  <data name="Timeline_DataSource_Type_Label" xml:space="preserve"><value>Type</value></data>
+  <data name="UpgradeSolutionWarning" xml:space="preserve"><value>You should only upgrade this solution if you trust this solution.  An upgraded solution can read, modify and delete your data.</value></data>
+  <data name="NumberLimit" xml:space="preserve"><value>Number of items to display</value></data>
+  <data name="ShowToolbarWithRibbon" xml:space="preserve"><value>Show Toolbar With Ribbon</value></data>
+  <data name="InvalidColorError" xml:space="preserve"><value>The value for the Web Part Background Color is not valid.</value></data>
+  <data name="ImagePartDefaultMessage" xml:space="preserve"><value>To link to an image, {0} and then type a URL in the &lt;b&gt;Image Link&lt;/b&gt; text box.</value></data>
+  <data name="WebPartAdder_ItemNotFound" xml:space="preserve"><value>That item is no longer available.</value></data>
+  <data name="ResetWebPartContent" xml:space="preserve"><value>Reset Web Part Content</value></data>
+  <data name="FriendlyAllowConnect" xml:space="preserve"><value>Allow Connections</value></data>
+  <data name="SimpleFormWebPartRowDataProviderGroupLabel" xml:space="preserve"><value>Provide Form Values To</value></data>
+  <data name="ModifyMyPartTooltip" xml:space="preserve"><value>Change properties of my Web Part. These changes will apply only to me.</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="WhatsNewTemplateCreated" xml:space="preserve"><value>{0} {1}: {2} is created by {3}</value></data>
+  <data name="ReadOnlyPersonalizableProperty" xml:space="preserve"><value>This Web Part property is ReadOnly, Personalizable properties must be ReadWrite: </value></data>
+  <data name="ImageLinkLiteral" xml:space="preserve"><value>Image Link</value></data>
+  <data name="DisplayFolderColumnName" xml:space="preserve"><value>Display a link to the containing folder or list.</value></data>
+  <data name="DisplayFolderColumnDesc" xml:space="preserve"><value>Display containing folder or list.</value></data>
+  <data name="ContentEditorEmptyText" xml:space="preserve"><value>Click here to add new content</value></data>
+  <data name="CommunicationTransformerNotFoundCrossPageEror" xml:space="preserve"><value>The connection between the |0 Web Part and a Web Part on another page is requesting an unsupported or invalid interface transformer. You should delete or modify this connection. </value></data>
+  <data name="ClientSideWebPartErrorManifestParsingFailed" xml:space="preserve"><value>Web Part {0} failed to render as we encountered an error in parsing the manifest</value></data>
+  <data name="ClientSideWebPartErrorInvalidIdFormat" xml:space="preserve"><value>Web Part {0} failed to render due invalid ID</value></data>
+  <data name="COLUMN20" xml:space="preserve"><value>Column 20</value></data>
+  <data name="COLUMN12" xml:space="preserve"><value>Column 12</value></data>
+  <data name="COLUMN13" xml:space="preserve"><value>Column 13</value></data>
+  <data name="COLUMN10" xml:space="preserve"><value>Column 10</value></data>
+  <data name="COLUMN11" xml:space="preserve"><value>Column 11</value></data>
+  <data name="COLUMN16" xml:space="preserve"><value>Column 16</value></data>
+  <data name="COLUMN17" xml:space="preserve"><value>Column 17</value></data>
+  <data name="COLUMN14" xml:space="preserve"><value>Column 14</value></data>
+  <data name="COLUMN15" xml:space="preserve"><value>Column 15</value></data>
+  <data name="COLUMN18" xml:space="preserve"><value>Column 18</value></data>
+  <data name="COLUMN19" xml:space="preserve"><value>Column 19</value></data>
+  <data name="DataFormWebPartAsyncRefresh" xml:space="preserve"><value>Enable Asynchronous Update</value></data>
+  <data name="CommunicationPartNotFoundError" xml:space="preserve"><value>The connection between these Web Parts has been removed. The other Web Part was deleted or disabled after the original connection was made. For more assistance, contact your site administrator.</value></data>
+  <data name="BrowseButton" xml:space="preserve"><value>Browse...</value></data>
+  <data name="TemplateName" xml:space="preserve"><value>Form Template Name</value></data>
+  <data name="NoWebPartDescriptionToolTip" xml:space="preserve"><value>(No description defined)</value></data>
+  <data name="FriendlyHelpMode" xml:space="preserve"><value>Help Mode</value></data>
+  <data name="NonMtgWPContent" xml:space="preserve"><value>This Web Part was designed for use on a Microsoft Meeting Workspace. For more information about creating a Microsoft Meeting Workspace, see your site administrator.</value></data>
+  <data name="ImagePartConnectedInitialMessage" xml:space="preserve"><value>No image available. To display an image, perform an operation in the |0 Web Part, such as selecting a row or cell.</value></data>
+  <data name="DataFormWebPartAsyncDataFetchDescription" xml:space="preserve"><value>Setting this option causes the data view to request data asynchronously. The data view displays a loading image until the data is returned.</value></data>
+  <data name="DeleteTooltip" xml:space="preserve"><value>Delete this Web Part from the page. These changes will apply to all users.</value></data>
+  <data name="BadConfigAttribute" xml:space="preserve"><value>The value of the |0 setting in the web.config file is invalid.</value></data>
+  <data name="SkinBoxed" xml:space="preserve"><value>Boxed</value></data>
+  <data name="SkinBasic" xml:space="preserve"><value>Basic</value></data>
+  <data name="FrameState" xml:space="preserve"><value>Initial state of the Web Part frame.</value></data>
+  <data name="FluidWebPartSourceUrlMustBeAbsolute" xml:space="preserve"><value>The Application Url must be absolute.</value></data>
+  <data name="MobileSummaryViewItemBullet" xml:space="preserve"><value>+</value></data>
+  <data name="WebPartAdder_ImportedWebParts" xml:space="preserve"><value>Imported Web Parts</value></data>
+  <data name="ToolPaneCancelAccelerator" xml:space="preserve"><value>C</value></data>
+  <data name="CommunicationInterfaceClientReferenceNullOrEmpty" xml:space="preserve"><value>To support client connections, the InterfaceClientReference property of the |0 Web Part cannot have a null or empty value. For assistance, contact the Web Part developer.</value></data>
+  <data name="ShowToolbar" xml:space="preserve"><value>Show Toolbar</value></data>
+  <data name="SubQuestion" xml:space="preserve"><value>Sub Question</value></data>
+  <data name="VerticalAlignment" xml:space="preserve"><value>Description for Vertical Alignment property (TBD).</value></data>
+  <data name="ZoneIndex" xml:space="preserve"><value>Integer value that specifies the index of the Web Part within a zone.</value></data>
+  <data name="ConsumerFieldName" xml:space="preserve"><value>Consumer Field Name </value></data>
+  <data name="DataViewThrottleServiceWindow" xml:space="preserve"><value>Operations that exceed the list view threshold are allowed in the following time window defined by the administrator: &lt;br/&gt;&lt;b&gt;Daily, from  |0 to |1 . &lt;/b&gt;</value></data>
+  <data name="DuplicateWebPartId" xml:space="preserve"><value>A Web Part with this ID has already been added to this page.</value></data>
+  <data name="CantPersonalizeWebPart" xml:space="preserve"><value>Access Denied saving Web Part properties: either the Web Part is embedded directly in the page, or you do not have sufficient permissions to save properties (Web Part '|0').</value></data>
+  <data name="CommunicationUnsupportedInterface" xml:space="preserve"><value>The |0 Web Part was created with an unsupported interface: |1.</value></data>
+  <data name="DataQueryEditor" xml:space="preserve"><value>DataQuery Editor...</value></data>
+  <data name="COLUMN3" xml:space="preserve"><value>Column 3</value></data>
+  <data name="COLUMN2" xml:space="preserve"><value>Column 2</value></data>
+  <data name="COLUMN1" xml:space="preserve"><value>Column 1</value></data>
+  <data name="COLUMN7" xml:space="preserve"><value>Column 7</value></data>
+  <data name="COLUMN6" xml:space="preserve"><value>Column 6</value></data>
+  <data name="COLUMN5" xml:space="preserve"><value>Column 5</value></data>
+  <data name="COLUMN4" xml:space="preserve"><value>Column 4</value></data>
+  <data name="COLUMN9" xml:space="preserve"><value>Column 9</value></data>
+  <data name="COLUMN8" xml:space="preserve"><value>Column 8</value></data>
+  <data name="CommunicationToolTipSourceMaxConnectionsReached" xml:space="preserve"><value>The |0 Web Part allows only one connection. To create a new connection, you must first remove the current connection from this Web Part.</value></data>
+  <data name="FriendlyDescription" xml:space="preserve"><value>Description</value></data>
+  <data name="DataFormWebPartFireInitialRowDescription" xml:space="preserve"><value>If this property is set TRUE (checked), the Web Part will initiate (fire) its connection when the page containing the part is first loaded in the web browser. The Data View sends the data for the first row in the result set XML data to the Web Part that is the consumer of the connection. This property allows a Web Part page with connected Data Views to have a reasonable initial state when the page is opened in the web browser.</value></data>
+  <data name="CommunicationTransformerNotFoundError" xml:space="preserve"><value>The interface transformer that is required to create a connection between Web Parts |0 and |1 cannot be found.</value></data>
+  <data name="LoadingText" xml:space="preserve"><value>Loading...</value></data>
+  <data name="DataViewEmptyXslText" xml:space="preserve"><value>An error occurred processing the data view.  The XslText property is empty.</value></data>
+  <data name="ErrorPageRequestGuid" xml:space="preserve"><value>Correlation ID:</value></data>
+  <data name="ContentsPageOperationFailed" xml:space="preserve"><value>Could not complete the operation. |0</value></data>
+  <data name="CommunicationMaxedErrorMessageInGroupDialog" xml:space="preserve"><value>The maximum number of connections for this connection type has been reached. Select another connection type.</value></data>
+  <data name="CommunicationWebPartDidNotImplementGetInitEventArgs" xml:space="preserve"><value>Web Part |0 did not implement the GetInitEventArgs method</value></data>
+  <data name="MissingSetMethod" xml:space="preserve"><value>Web Part property must have a public set method.</value></data>
+  <data name="WebPartErrorDetails" xml:space="preserve"><value>Error Details:</value></data>
+  <data name="AggregationDesignTimeFileLeafRef" xml:space="preserve"><value>mydocument.doc</value></data>
+  <data name="CommunicationInitArgsAndClientSideRefNullError" xml:space="preserve"><value>The InitEventArgs object and InterfaceClientReference property of the |0 Web Part are either null or empty. To support connections, this Web Part must supply a non-null or non-empty value for at least one of these items. For assistance, contact the Web Part developer.</value></data>
+  <data name="MtgBlankTitle" xml:space="preserve"><value>You must specify a name for the page.</value></data>
+  <data name="RestoreWebPartTooltip" xml:space="preserve"><value>Expand this web part.</value></data>
+  <data name="FrameStateMinimized" xml:space="preserve"><value>Minimized</value></data>
+  <data name="CommunicationCannotRunAt" xml:space="preserve"><value>There is no valid configuration for these connected parts to run in.</value></data>
+  <data name="FriendlyFrameState" xml:space="preserve"><value>Frame State</value></data>
+  <data name="DirectionRightToLeft" xml:space="preserve"><value>Right to Left</value></data>
+  <data name="MobileInvalidWebPartMapping" xml:space="preserve"><value>Valid web part is not mapped to |0.</value></data>
+  <data name="MissingAssembly" xml:space="preserve"><value>Message used to indicate that the Web Part assembly file is missing.</value></data>
+  <data name="WebPartAdder_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="ListProviderMenuName" xml:space="preserve"><value>Provide Data To</value></data>
+  <data name="RestoreDefaultsMenuOptionTooltip" xml:space="preserve"><value>Remove all personalized settings and private Web Parts.</value></data>
+  <data name="BackgroundColorToolTip" xml:space="preserve"><value>Specifies the color behind the image.</value></data>
+  <data name="FindWebParts" xml:space="preserve"><value>Find Web Parts</value></data>
+  <data name="AWSCatalog" xml:space="preserve"><value>Online Gallery</value></data>
+  <data name="MtgLocalScopeLabel" xml:space="preserve"><value>Appears for this meeting only</value></data>
+  <data name="DisableViewSelectorMenu" xml:space="preserve"><value>Disable view selector menu</value></data>
+  <data name="XmlLink" xml:space="preserve"><value>A URL that provides content for a Web Part.</value></data>
+  <data name="PictureLibrarySlideshowToolpartOnlyTitleBelowImageLayout" xml:space="preserve"><value>Title only below image</value></data>
+  <data name="CommunicationToolTipAllTargetsMaxConnectionsReached" xml:space="preserve"><value>All compatible connection types to the |0 Web Part are in use.  To create a new connection, you must first remove one of the connections from the |0 Web Part.</value></data>
+  <data name="DefaultPictureLibrarySlideshowWebPartTitle" xml:space="preserve"><value>Picture Slideshow</value></data>
+  <data name="Modeless" xml:space="preserve"><value>Modeless</value></data>
+  <data name="ParamsFromUrlError" xml:space="preserve"><value>Cannot get the parameters from the URL.</value></data>
+  <data name="DisplayItemLinkColumnName" xml:space="preserve"><value>Display Item Link column.</value></data>
+  <data name="DisplayItemLinkColumnDesc" xml:space="preserve"><value>Display a link to the workflow item that this task is associated with.</value></data>
+  <data name="DataFormWebPartRowProviderConnectionPointDisplayName" xml:space="preserve"><value>Row of Data</value></data>
+  <data name="blog_rss_link" xml:space="preserve"><value>RSS Feed</value></data>
+  <data name="DataFormWebPartDeleteFailed" xml:space="preserve"><value>The data source control failed to execute the delete command.</value></data>
+  <data name="ContentPartDefaultMessagePersonal" xml:space="preserve"><value>The custom properties of this Web Part cannot be modified in personal view. To add content, {0}.</value></data>
+  <data name="WebPartAdder_AddToZone" xml:space="preserve"><value>Add Web Part to:</value></data>
+  <data name="ContentLinkInstruction" xml:space="preserve"><value>To link to a text file, type a URL. </value></data>
+  <data name="ProviderFieldName" xml:space="preserve"><value>Provider Field Name </value></data>
+  <data name="XslLink" xml:space="preserve"><value>A URL that provides an XSL file used to transform Web Part content.</value></data>
+  <data name="SPWebPartConnection_NoConsumer" xml:space="preserve"><value>Could not find the connection consumer Web Part with ID "|0".</value></data>
+  <data name="CantRemove" xml:space="preserve"><value>You do not have permission to modify this Web Part. For assistance, contact your site administrator.</value></data>
+  <data name="DataSourceIDDownLevelInstruction" xml:space="preserve"><value>To change the Data Source ID, type it into the text box.</value></data>
+  <data name="Options" xml:space="preserve"><value>Options</value></data>
+  <data name="PartChromeTypeNoFrame" xml:space="preserve"><value>None</value></data>
+  <data name="ClientWebPart_AttributeValueCannotBeEmpty" xml:space="preserve"><value>|0 ClientWebPart. A null or empty string is not valid for the |1 attribute on the |2 element.</value></data>
+  <data name="SPRowToParametersTransformer_ProviderFieldName" xml:space="preserve"><value>Provider Field Name:</value></data>
+  <data name="ZoomBldr_AccessKeyCancel" xml:space="preserve"><value>C</value></data>
+  <data name="SilverlightWebPartDefaultMessagePersonal" xml:space="preserve"><value>The custom properties of this Web Part cannot be modified in personal view. To re-configure the Web Part or to provide a different Silverlight application (.xap), {0} and then click &lt;b&gt;Configure&lt;/b&gt;.</value></data>
+  <data name="WebPartPreviewNotSupported" xml:space="preserve"><value>The Web Part does not have a preview.</value></data>
+  <data name="ClientWebPart_UnsupportedAttributeValue" xml:space="preserve"><value>|0 ClientWebPart. '|1' is an unsupported value for the |2 attribute on the |3 element.</value></data>
+  <data name="ClientWebPart_TryingToValidatePropertyValueWhenNoPropertyData" xml:space="preserve"><value>The |0 property cannot be validated.</value></data>
+  <data name="DefaultScriptEditorWebPartDescription" xml:space="preserve"><value>Use to insert an HTML snippet or script.</value></data>
+  <data name="SPWebPartConnection_IncompatibleConsumerTransformerWithType" xml:space="preserve"><value>The transformer of type "|0" and the consumer connection point "|1" on "|2" do not use the same connection interface.</value></data>
+  <data name="GroupsHeading" xml:space="preserve"><value>Groups</value></data>
+  <data name="TOP_LEFT" xml:space="preserve"><value>Top Left</value></data>
+  <data name="PTQueryTagHasNoChildrenError" xml:space="preserve"><value>ptQuery tag has no children.</value></data>
+  <data name="SPWebPartConnection_ConsumerRequiresSecondaryInterfaces" xml:space="preserve"><value>The consumer connection point "|0" on "|1" does not support a connection with no secondary interfaces, so it cannot be connected via a transformer.</value></data>
+  <data name="ActiveFiltersFormat" xml:space="preserve"><value>Active filters: {0}.</value></data>
+  <data name="PictureLibrarySlideshowToolpartViewLiteral" xml:space="preserve"><value>Library View</value></data>
+  <data name="DataViewWebPartXslLinkDescription" xml:space="preserve"><value>Use this property to link to an external XSL file for rendering the Data View.</value></data>
+  <data name="NoDynamicZones" xml:space="preserve"><value>A program is attempting to add a new Web Part Zone to this page. Web Part Zones must be defined at the time a Web Part Page is created.</value></data>
+  <data name="PageViewerToolPartCaption" xml:space="preserve"><value>Page Viewer</value></data>
+  <data name="MembersAnonymousAccess" xml:space="preserve"><value>The list of members cannot be displayed because this site can be accessed by anonymous users.</value></data>
+  <data name="PropertyGetError" xml:space="preserve"><value>Some of the properties for this Web Part cannot be displayed properly. For more information, see your site administrator.</value></data>
+  <data name="ClientWebPart_PropertyValueCannotBeNull" xml:space="preserve"><value>A null or empty value is not valid for the |0 Property on the |1 ClientWebPart.</value></data>
+  <data name="V4CEWPDefaultMessage" xml:space="preserve"><value>Edit this page to modify your web part content.</value></data>
+  <data name="OrientationContainerWidthMismatch" xml:space="preserve"><value>ContainerWidth incompatible with Horizontal Orientation in WebPartZone ID=|0.</value></data>
+  <data name="MembersBrowseToManageUsers" xml:space="preserve"><value>If you want to add or remove new members, browse to:</value></data>
+  <data name="NoActiveX" xml:space="preserve"><value>The Standard View of your list is being displayed because your browser does not support running ActiveX controls.</value></data>
+  <data name="Collection_InvalidType" xml:space="preserve"><value>Only objects of type |0 can be used with this collection.  </value></data>
+  <data name="IsClosed" xml:space="preserve"><value>Specifies whether this Web Part is closed and keep it in the Closed Web Parts Gallery, or leave it on the page.</value></data>
+  <data name="CannotDeserialize" xml:space="preserve"><value>One of the properties of the Web Part has an incorrect format. Microsoft SharePoint Foundation cannot deserialize the Web Part.  Check the format of the properties and try again.</value></data>
+  <data name="InplaceSearchEnabled" xml:space="preserve"><value>Display search box</value></data>
+  <data name="ViewXmlDownLevelInstruction" xml:space="preserve"><value>To update ViewXml, type it into the text box.</value></data>
+  <data name="ImportToolPartTitle" xml:space="preserve"><value>Import Web Part</value></data>
+  <data name="CommunicationEmptyInterfaceName" xml:space="preserve"><value>InterfaceName cannot be a string.Empty in |0 Web Part. The Web Part developer should rewrite this Web Part using a valid interface name. For more information, see the Microsoft SharePoint Products Software Development Kit.</value></data>
+  <data name="DataViewToolPartCaption" xml:space="preserve"><value>Data View Properties</value></data>
+  <data name="ConflictingAttributes" xml:space="preserve"><value>Web Part cannot contain members with WebPartStorageAttribute and certain other XmlAttributes.</value></data>
+  <data name="FluidWebPartForwardingUrlCouldNotBeFormed" xml:space="preserve"><value>The URL to the Request Handler is invalid.</value></data>
+  <data name="EditView" xml:space="preserve"><value>Edit the current view</value></data>
+  <data name="GridErrorMsg" xml:space="preserve"><value>The list cannot be displayed in Datasheet view for one or more of the following reasons: A Microsoft SharePoint Foundation-compatible datasheet control is not installed, your browser does not support ActiveX controls, a component is not properly configured for 32-bit or 64-bit support, or support for ActiveX controls is disabled.</value></data>
+  <data name="CommunicationBadXformPersistence" xml:space="preserve"><value>The information stored for this connection is invalid. Modify or re-create this connection.</value></data>
+  <data name="fld_empty" xml:space="preserve"><value>(Empty)</value></data>
+  <data name="PageViewerLinkInstruction" xml:space="preserve"><value>To specify a link, type a URL or path. </value></data>
+  <data name="SPWebPartConnection_NoProviderConnectionPoint" xml:space="preserve"><value>There is no provider connection point "|0" on "|1".</value></data>
+  <data name="CanNotParseDWP" xml:space="preserve"><value>The file you imported is not valid. Verify that the file is a Web Part description file (*.webpart or *.dwp) and that it contains well-formed XML.</value></data>
+  <data name="ListViewXmlLiteral" xml:space="preserve"><value>ViewXml markup</value></data>
+  <data name="BadToolPaneTemplate" xml:space="preserve"><value>Cannot display the tool pane. For assistance, contact the site administrator.</value></data>
+  <data name="MustBeIntegerException" xml:space="preserve"><value>The property requires an integer value.</value></data>
+  <data name="ContentsSwitchToPersonalText" xml:space="preserve"><value>Switch to personal view</value></data>
+  <data name="CancelToolTip" xml:space="preserve"><value>Cancel Changes</value></data>
+  <data name="MobileDetailViewNotImplemented" xml:space="preserve"><value>No mobile detail view.</value></data>
+  <data name="InvalidXml" xml:space="preserve"><value>The XmlDefinition property contains invalid XML.</value></data>
+  <data name="MeetingTabs" xml:space="preserve"><value>Page Tabs</value></data>
+  <data name="WhatsNewHeaderPersonal" xml:space="preserve"><value>Personal Items</value></data>
+  <data name="MtgCreate" xml:space="preserve"><value>Add</value></data>
+  <data name="Timeline_DataSource_TypeOrSource_Error" xml:space="preserve"><value>Invalid timeline source and type. Select a valid timeline source and type from the dropdown menus.</value></data>
+  <data name="PageViewerToolPartNoRights" xml:space="preserve"><value>The custom properties of the Page Viewer Web Part are not available in personal view.</value></data>
+  <data name="MethodMustHaveValueQueryError" xml:space="preserve"><value>The 'method' attribute must have value 'query'.</value></data>
+  <data name="PartChromeStateNormal" xml:space="preserve"><value>Normal</value></data>
+  <data name="ConnDropDownLabel" xml:space="preserve"><value>Connection Type</value></data>
+  <data name="ImageLinkInstructionCustomToolPane" xml:space="preserve"><value>To link to an image file, type a URL or path. If this Web Part is connected to another Web Part, this property will be ignored.</value></data>
+  <data name="SPWebPartConnection_TransformerNotAvailable" xml:space="preserve"><value>The transformer type "|0" is not allowed to be used on this page.</value></data>
+  <data name="ErrorFormatString" xml:space="preserve"><value>|0 (Error)</value></data>
+  <data name="ErrorWebPartDescription" xml:space="preserve"><value>An unexpected error has been encountered in this Web Part.</value></data>
+  <data name="NoNameAttributeFoundOnServerParameterNodeError" xml:space="preserve"><value>No Name attribute found on ServerParameter node.</value></data>
+  <data name="SPWebPartManager_NoSPWebPartConnectionFound" xml:space="preserve"><value>Unable to disconnect because a matching SPWebPartConnection was not found.</value></data>
+  <data name="FilterConsumerDelimiterFormatHtml" xml:space="preserve"><value>{0}&lt;br /&gt;&amp;nbsp;&amp;nbsp;{1}</value></data>
+  <data name="SearchTextToolTip" xml:space="preserve"><value>Enter search words</value></data>
+  <data name="Connections" xml:space="preserve"><value>Connections</value></data>
+  <data name="PictureLibrarySlideshowToolpartSpeedLabel" xml:space="preserve"><value>Seconds between pictures</value></data>
+  <data name="PictureLibrarySlideshowToolpartTitleAndDescriptionBelowImageLayout" xml:space="preserve"><value>Title and Description below image</value></data>
+  <data name="MtgLoadWebpartError" xml:space="preserve"><value>The meeting list was not added to the Meeting Workspace site because an error occurred.  For assistance, contact your site administrator.</value></data>
+  <data name="PreviewImageLiteral" xml:space="preserve"><value>Preview Image</value></data>
+  <data name="PictureLibrarySlideshowToolpartModeLabel" xml:space="preserve"><value>Picture Display Mode</value></data>
+  <data name="PartStorageLiteral" xml:space="preserve"><value>Part Storage</value></data>
+  <data name="InvalidUrlArgument" xml:space="preserve"><value>Invalid URL argument.</value></data>
+  <data name="TITLEBAR" xml:space="preserve"><value>Title Bar</value></data>
+  <data name="NoParameters" xml:space="preserve"><value>No Parameters</value></data>
+  <data name="RestoreWebPartAltText" xml:space="preserve"><value>Restore |0</value></data>
+  <data name="DefaultContentEditorWebPartDescription" xml:space="preserve"><value>Use for formatted text, tables, and images.</value></data>
+  <data name="ExportMode" xml:space="preserve"><value>What level of Export should be allowed for this WebPart. </value></data>
+  <data name="DataViewWebPartFireInitialRowDescription" xml:space="preserve"><value>If this property is set TRUE (checked), the Web Part will initiate (fire) its connection when the page containing the part is first loaded in the web browser.  The Data View Web Part sends the data for the first row in the result set XML data to the Web Part that is the consumer of the connection. This property allows a Web Part page with connected Data View Web Parts to have a reasonable initial state when the page is opened in the web browser.</value></data>
+  <data name="DefaultImportErrorMessage" xml:space="preserve"><value>Cannot import this Web Part.</value></data>
+  <data name="CommunicationMissingInterfaceDescription" xml:space="preserve"><value>The Description property must be defined for the |0 interface of the |1 Web Part. For assistance, contact the Web Part developer.</value></data>
+  <data name="Restore" xml:space="preserve"><value>Restore</value></data>
+  <data name="VirtualServerLibrary" xml:space="preserve"><value>Server Gallery</value></data>
+  <data name="MissingGetMethod" xml:space="preserve"><value>Web Part property must have a public get method.</value></data>
+  <data name="MtgPages" xml:space="preserve"><value>Pages</value></data>
+  <data name="PictureLibrarySlideshowWebPartNoLibraryErrorMessage" xml:space="preserve"><value>This library either no longer exists or has no images in it. Please select a different library.</value></data>
+  <data name="MtgOrder" xml:space="preserve"><value>Order</value></data>
+  <data name="MiddleLiteral" xml:space="preserve"><value>Middle</value></data>
+  <data name="ChangesForAllUsersToolTipTitleBar" xml:space="preserve"><value>You are currently modifying this page only for yourself. Click to modify this page for all users.</value></data>
+  <data name="XslLinkInstruction" xml:space="preserve"><value>To link to an XSL file, type a URL. </value></data>
+  <data name="fld_no" xml:space="preserve"><value>No</value></data>
+  <data name="CantDeleteAllUserPart" xml:space="preserve"><value>You cannot delete a shared Web Part in personal view. If you have permission, switch to shared view and then delete it.</value></data>
+  <data name="UnsafeMobileRenderingAdapter" xml:space="preserve"><value>|0 is not registered as safe.</value></data>
+  <data name="ClientSideToolPartCaption" xml:space="preserve"><value>Configure web part</value></data>
+  <data name="SPWebPartConnection_ProviderIDNotSet" xml:space="preserve"><value>The ProviderID property is not set.</value></data>
+  <data name="ImagePartCellConsumerMenuText" xml:space="preserve"><value>Get Image From</value></data>
+  <data name="ClientWebPart_PropertyDoesNotExist" xml:space="preserve"><value>The |0 property does not exist on the |1 ClientWebPart.</value></data>
+  <data name="DefaultXmlWebPartDescription" xml:space="preserve"><value>Use for XML, and XSL Transformation of the XML.</value></data>
+  <data name="SPWebPartManager_SPWebPartConnectionsReadOnly" xml:space="preserve"><value>The |0 collection of SPWebPartManager is read-only after connections have been activated.</value></data>
+  <data name="CommunicationToolTipCausesCycles" xml:space="preserve"><value>A web part connection cannot be created here because it would cause a circular connection.</value></data>
+  <data name="EmptyAssemblyName" xml:space="preserve"><value>The AssemblyName property specified in the Web Part XML schema is not defined. Check the Web Part file (.dwp) and make sure the AssemblyName property has a valid value.</value></data>
+  <data name="ClientWebPart_CannotSetBothSrcAndLocationProperty" xml:space="preserve"><value>Cannot set both 'Location' and 'Src' attributes for the |0 ClientWebPart.</value></data>
+  <data name="XslDownLevelInstruction" xml:space="preserve"><value>To add XSL, type it into the text box.</value></data>
+  <data name="TitlePartTitleDescription" xml:space="preserve"><value>The title is the main text heading near the top of a Web Part Page.</value></data>
+  <data name="FailedToSavePropertiesOnGetEventMsg" xml:space="preserve"><value>|0 - |1. Failed to set SaveProperties=true on GET. |2</value></data>
+  <data name="CommunicationMenuLabelReceiveDataFrom" xml:space="preserve"><value>Get |0 From</value></data>
+  <data name="BLOGNAVIGATOR" xml:space="preserve"><value>Blog Navigator</value></data>
+  <data name="PictureLibrarySlideshowToolpartTitleAndDescriptionBesideImageLayout" xml:space="preserve"><value>Title and Description beside image</value></data>
+  <data name="CloseWebPartTooltip" xml:space="preserve"><value>Close this Web Part. You can still find it under closed Web Parts section in the insert ribbon. These changes will apply to all users.</value></data>
+  <data name="DatasheetOnWikiPage" xml:space="preserve"><value>In order to complete inserting the datasheet view on this page, save the page and then click refresh in the browser.</value></data>
+  <data name="TargetParamNameLiteral" xml:space="preserve"><value>Filtered Parameter </value></data>
+  <data name="CollapsePanel" xml:space="preserve"><value>Collapse category: |0</value></data>
+  <data name="SPWebPartConnection_CantConnectOutsideZoneWebPartsThruOM" xml:space="preserve"><value>Web Part with ID "|0" is outside a zone and cannot be connected in browser.  Please use Microsoft SharePoint Designer or other editors to connect outside zone Web Parts.</value></data>
+  <data name="CommunicationToolTipAdminCreatedConnection" xml:space="preserve"><value>This Web Part was connected in shared view and cannot be modified in personal view.</value></data>
+  <data name="WhatsNewDefaultMessage" xml:space="preserve"><value>Web Part is not bound to any list. To add lists {0}.</value></data>
+  <data name="DefaultXmlWebPartTitle" xml:space="preserve"><value>XML</value></data>
+  <data name="ErrorSerializingValue" xml:space="preserve"><value>Error serializing value '|0' of type '|1'.</value></data>
+  <data name="MakeANewPost" xml:space="preserve"><value>Create a post</value></data>
+  <data name="AggregationDesignTimeFieldRef" xml:space="preserve"><value>1;#subsite1/subsite2/library1/folder1/mydocument.doc</value></data>
+  <data name="PropertySizeLimit" xml:space="preserve"><value>The storage limit for all properties of this Web Part has been exceeded.</value></data>
+  <data name="FailedtoLoadXSLTErrorHelpLink" xml:space="preserve"><value>More about making XSL files accessible</value></data>
+  <data name="DataViewWebPartRowDataProviderGroupDescription" xml:space="preserve"><value>Send data for a selected item in the Data View to another Web Part.</value></data>
+  <data name="OfflineMembersTitle" xml:space="preserve"><value>Not Online</value></data>
+  <data name="ListViewProps_ShowTimeline" xml:space="preserve"><value>Show timeline</value></data>
+  <data name="SPWebPartConnection_TargetUrlAlreadyExists" xml:space="preserve"><value>For cross page connection source URL cannot be set when target URL is already set.</value></data>
+  <data name="UnitValue" xml:space="preserve"><value>Type a number for the |0.</value></data>
+  <data name="NotAllSupportObjectsCreated" xml:space="preserve"><value>Not all support objects were created.</value></data>
+  <data name="Properties" xml:space="preserve"><value>Properties</value></data>
+  <data name="ExportTooltip" xml:space="preserve"><value>Export this Web Part. These changes will apply to all users.</value></data>
+  <data name="RestoreDefaultsMenuOption" xml:space="preserve"><value>Reset Page Content</value></data>
+  <data name="Timeline_DataSource_PageURL_Valid" xml:space="preserve"><value>Valid URL</value></data>
+  <data name="SilverlightWebPartApplicationXmlAndSourceUrlNotSpecified" xml:space="preserve"><value>No Silverlight Application (.xap) or Application Definition is specified.</value></data>
+  <data name="Timeline_DataSource_PageURL_Error" xml:space="preserve"><value>The URL provided is invalid or does not have a valid timeline source. Check the provided URL and validate again.</value></data>
+  <data name="Timeline_DataSource_PageURL_Descr" xml:space="preserve"><value>Select the data source to connect to the timeline.</value></data>
+  <data name="FriendlyTitleUrl" xml:space="preserve"><value>Title URL</value></data>
+  <data name="DataViewWebPartParameterBindingsLiteral" xml:space="preserve"><value>Parameter Bindings</value></data>
+  <data name="ImagePartDefaultMessageDesignMode" xml:space="preserve"><value>The ImageLink property of the Image Web Part is currently empty.  Please set the property to see a preview for this Web Part.</value></data>
+  <data name="PropertySetError" xml:space="preserve"><value>An error occurred while setting the value of this property: </value></data>
+  <data name="Timeline_DataSource_PageURL_Label" xml:space="preserve"><value>Web URL</value></data>
+  <data name="DisplayMemberGroupMembership" xml:space="preserve"><value>Show people in this site's member group</value></data>
+  <data name="DataViewWebPartCacheXslStorageDescription" xml:space="preserve"><value>Setting this option will cache the XSL transform as well as the Data Source Control instance.</value></data>
+  <data name="WebPartAdder_InvalidWebPartData" xml:space="preserve"><value>An error occurred while parsing a web part file {0}. The file contents may be malformed. {1}</value></data>
+  <data name="ShowErrorDetails" xml:space="preserve"><value>Show Error Details</value></data>
+  <data name="DesignThisPage" xml:space="preserve"><value>Design this Page</value></data>
+  <data name="TopLiteral" xml:space="preserve"><value>Top</value></data>
+  <data name="WebPartInCollection" xml:space="preserve"><value>The operation could not be completed because the Web Part is already on this page.</value></data>
+  <data name="DataViewWebPartCacheDataStorageDefault" xml:space="preserve"><value>Default</value></data>
+  <data name="NoFieldNodesFoundInQueryError" xml:space="preserve"><value>No Field nodes found in query.</value></data>
+  <data name="RatingText" xml:space="preserve"><value>Rating text</value></data>
+  <data name="DataViewWebPartCacheXslStorageLiteral" xml:space="preserve"><value>Enable Data View Caching</value></data>
+  <data name="Selected" xml:space="preserve"><value>(selected)</value></data>
+  <data name="DesignViewLiteral" xml:space="preserve"><value>Rich Text Editor...</value></data>
+  <data name="DataViewWebPartCacheDataStorageOff" xml:space="preserve"><value>No Caching</value></data>
+  <data name="ContentEditorNotAllowed" xml:space="preserve"><value>You do not have the Add and Customize Pages permission, which is required to edit the contents of this web part.</value></data>
+  <data name="WebPartClientOM_PropertyDoesNotExist" xml:space="preserve"><value>The |0 property does not exist.</value></data>
+  <data name="FriendlyAllowMinimize" xml:space="preserve"><value>Allow Minimize</value></data>
+  <data name="WebPartAdder_CloseAccessKey" xml:space="preserve"><value>x</value></data>
+  <data name="RFFirstXformTitleLabel" xml:space="preserve"><value>Select a column in %0  to filter %1.</value></data>
+  <data name="ChooseConnection" xml:space="preserve"><value>1. Choose Connection</value></data>
+  <data name="TestLink" xml:space="preserve"><value>Test Link</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Move Down</value></data>
+  <data name="FriendlyAllowClose" xml:space="preserve"><value>Allow Close</value></data>
+  <data name="SPWebPartConnection_ConsumerIDNotSet" xml:space="preserve"><value>The ConsumerID property is not set.</value></data>
+  <data name="NullAssemblyName" xml:space="preserve"><value>The &lt;Assembly&gt; element is required. Add this element to the Web Part file (.dwp), and then try to import the Web Part.</value></data>
+  <data name="CommunicationToolTipCrossPageConnectionMenuOption" xml:space="preserve"><value>This Web Part connects to a Web Part on another page. To modify this connection, you must use a Microsoft SharePoint Foundation-compatible HTML editor, such as Microsoft SharePoint Designer.</value></data>
+  <data name="Description" xml:space="preserve"><value>Text description that appears when a user rests the mouse point on the title or icons of the Web Part.</value></data>
+  <data name="ClientWebPart_NoNameButHaveFeatureId" xml:space="preserve"><value>There is no WebPartName set for the ClientWebPart in the feature |0.</value></data>
+  <data name="ContentsSwitchToAllUsersText" xml:space="preserve"><value>Switch to shared view</value></data>
+  <data name="SPWebPartManager_NoStaticConnectionsAllowed" xml:space="preserve"><value>Use SPWebPartConnections instead of StaticConnections inside SPWebPartManager</value></data>
+  <data name="WebPartAdder_InvalidIconUrl_15" xml:space="preserve"><value>The icon url {0} for part {1} is invalid. The error was: {2}</value></data>
+  <data name="PartChromeStateMinimized" xml:space="preserve"><value>Minimized</value></data>
+  <data name="UnknownServerTag" xml:space="preserve"><value>Unknown server tag.</value></data>
+  <data name="DataFormWebPartFireInitialRowLiteral" xml:space="preserve"><value>Send first row to connected Web Parts when page loads</value></data>
+  <data name="ClientSideWebPartManifest" xml:space="preserve"><value>Manifest</value></data>
+  <data name="MtgReorderPageGenericError" xml:space="preserve"><value>A error occurred while changing the page order in the meeting workspace. For assistance, contact your site administrator.</value></data>
+  <data name="DataViewWebPartParamsInConsumerGroupLabel" xml:space="preserve"><value>Modify View Using Parameters From</value></data>
+  <data name="RFSecondXformTitleLabel" xml:space="preserve"><value>Select a column in %0 that contains %1 data.</value></data>
+  <data name="ImportErrorMessage" xml:space="preserve"><value>Message used to indicate that importing of the WebPart failed.</value></data>
+  <data name="FilterConsumerDescription" xml:space="preserve"><value>Allows other Web Parts to specify criteria to sort or filter the current view of this list.</value></data>
+  <data name="IncorrectMarkupTypeSpecified" xml:space="preserve"><value>Incorrect Markup Type specified</value></data>
+  <data name="NoIDForWebPartZone" xml:space="preserve"><value>The required attribute ID was not specified on a WebPartZone control.</value></data>
+  <data name="TooManyUserCodeWebParts" xml:space="preserve"><value>The maximum number of Sandbox Solution Web Parts on this page has been exceeded.</value></data>
+  <data name="UserCodeWebPart_UnsupportedPropertyType" xml:space="preserve"><value>Web part property '|0' uses unsupported type (|1), and cannot be run as a sandboxed code web part.</value></data>
+  <data name="SolutionWarningLabel" xml:space="preserve"><value>Warning:</value></data>
+  <data name="NoWebPartManagerForWebPartZone" xml:space="preserve"><value>A WebPartZone can only exist on a page which contains a SPWebPartManager. The SPWebPartManager must be placed before any WebPartZones on the page.</value></data>
+  <data name="DisplayGroupMembership" xml:space="preserve"><value>Show people in the group:</value></data>
+  <data name="ActivateSolutionWarning" xml:space="preserve"><value>You should only activate this solution if you trust this solution.  An activated solution can read, modify and delete your data.</value></data>
+  <data name="ListViewChanged" xml:space="preserve"><value>Switching to a different view removes changes you have made to this view, and may disable Web Part connections that depend on columns in this view.</value></data>
+  <data name="WebPartTimeout" xml:space="preserve"><value>The Web Part has timed out.</value></data>
+  <data name="IFramesNotSupported" xml:space="preserve"><value>The current browser does not support Web pages that contain the IFRAME element. To use this Web Part, you must use a browser that supports this element, such as Internet Explorer 7.0 or later.</value></data>
+  <data name="CSRRenderModeDescription" xml:space="preserve"><value>Use this property to modify or disable the client-side rendering mode of this Form.</value></data>
+  <data name="DeclarativeWorkflowAssociationNameFormatTiebreak" xml:space="preserve"><value>{0} (Previous Version:{1}) ({2})</value></data>
+  <data name="HelpMode" xml:space="preserve"><value>The type of help window used to display the help topic.</value></data>
+  <data name="HelpLink" xml:space="preserve"><value>Web address path to a help file in HTML format.</value></data>
+  <data name="NoOfflineMembers" xml:space="preserve"><value>None of the users are offline.</value></data>
+  <data name="CommunicationMethodNotImplementedError" xml:space="preserve"><value>The |1 Web Part is attempting to establish a connection, but it is missing an implementation of the |0 method. The Web Part developer must implement this method before this Web Part can be used to connect to other Web Parts.</value></data>
+  <data name="FriendlyImportErrorMessage" xml:space="preserve"><value>Import Error Message</value></data>
+  <data name="DataFormParameterUnsafePropertyName" xml:space="preserve"><value>A Web Part or Web Form Control on this Web Part Page cannot be displayed because an unsafe PropertyName, |0,  was set for a DataFormParameter.</value></data>
+  <data name="SPWebPartConnection_NoID" xml:space="preserve"><value>SPWebPartConnection does not have an ID.</value></data>
+  <data name="ImportToolPartInstruction" xml:space="preserve"><value>Type a file name (*.webpart or *.dwp) or click {0} to locate a Web Part description file.</value></data>
+  <data name="DataViewWebPartConnectionsDeniedBecauseOfCAS" xml:space="preserve"><value>This Web Part has been blocked from creating connections by the server administrators for security reasons.</value></data>
+  <data name="XformColumnLabel" xml:space="preserve"><value>Column:</value></data>
+  <data name="ImportedWebPart" xml:space="preserve"><value>Uploaded Web Part</value></data>
+  <data name="XslEditorLiteral" xml:space="preserve"><value>XSL Editor</value></data>
+  <data name="ListFormCSRStandard" xml:space="preserve"><value>Standard (|0)</value></data>
+  <data name="SelectGroupTitleLabel" xml:space="preserve"><value>Select the connection type for %0.</value></data>
+  <data name="NullTypeName" xml:space="preserve"><value>The &lt;|0&gt; element is required. Add this element to the Web Part file (.|1), and then try to import the Web Part.</value></data>
+  <data name="ContentLinkLiteral" xml:space="preserve"><value>Content Link</value></data>
+  <data name="ToolPaneButtonMaxCharsForSize" xml:space="preserve"><value>7</value></data>
+  <data name="DataViewWebPartCacheDataStoragePerUser" xml:space="preserve"><value>Per User</value></data>
+  <data name="SPWebPartConnection_DuplicateConnectionID" xml:space="preserve"><value>An SPWebPartConnection has already been added with ID "|0".</value></data>
+  <data name="Timeline_DataSource_Type_List" xml:space="preserve"><value>List</value></data>
+  <data name="SPWebPartManager_UseSPWebPartConnectionForOutsideZone" xml:space="preserve"><value>Web Part with ID "|0" is outside of a zone.  Use SPWebPartConnection instead of ASP.NET connection.</value></data>
+  <data name="MtgDropDownTitle" xml:space="preserve"><value>Add Web Parts and pages that all users will see.</value></data>
+  <data name="CannotRetrieveContent" xml:space="preserve"><value>Cannot retrieve the URL specified in the |0 property. For more assistance, contact your site administrator.</value></data>
+  <data name="MembersToolPartTitle" xml:space="preserve"><value>Site Users</value></data>
+  <data name="PartChromeTypeDefault" xml:space="preserve"><value>Default</value></data>
+  <data name="DeclarativeWorkflowAssociationNameFormat" xml:space="preserve"><value>{0} (Previous Version:{1})</value></data>
+  <data name="MtgFPDesignMessage" xml:space="preserve"><value>This Web Part is required for the workspace to function properly. It should not be removed.</value></data>
+  <data name="InvalidInstanceOfSearchResultError" xml:space="preserve"><value>Invalid instance of SearchResult.</value></data>
+  <data name="InvalidWebPartChild" xml:space="preserve"><value>A Web Part on this page has property settings defined in tags that contain invalid XML.</value></data>
+  <data name="CommunicationSaveError" xml:space="preserve"><value>Connection cannot be saved at this time. Try again later.</value></data>
+  <data name="WebPartAdder_PreviewError" xml:space="preserve"><value>An error occurred while rendering the preview for this item.</value></data>
+  <data name="FailtoInitializeRuntimeFilterCriticalEvent" xml:space="preserve"><value>Error: RuntimeFilter: Failed to load all runtime filter configurations or the runtime filter component. |0</value></data>
+  <data name="ChangesForAllUsersTitleBar" xml:space="preserve"><value>Click to modify this page for all users</value></data>
+  <data name="SPRowToParametersTransformer_NoConsumerSchema" xml:space="preserve"><value>No Consumer Schema</value></data>
+  <data name="EditAdminSettings" xml:space="preserve"><value>Edit Administrative Settings</value></data>
+  <data name="AddListViewXml" xml:space="preserve"><value>ViewXml Editor...</value></data>
+  <data name="PostsListTitle" xml:space="preserve"><value>Posts</value></data>
+  <data name="NoNameAttributeFoundOnFieldRefNodeError" xml:space="preserve"><value>No Name attribute found on FieldRef node.</value></data>
+  <data name="fld_yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="fld_all" xml:space="preserve"><value>(All)</value></data>
+  <data name="ContentLinkNotSupportedMessage" xml:space="preserve"><value>The current browser does not support links to files or folders. To display the content in this Web Part, you must use Microsoft Internet Explorer 7.0 or later.</value></data>
+  <data name="RestorePartsDefaultsTooltip" xml:space="preserve"><value>Restore the defaults of this Web Part. These changes will apply to all users.</value></data>
+  <data name="ResultCount" xml:space="preserve"><value>|0 to |1 (of |2)</value></data>
+  <data name="DisplayType" xml:space="preserve"><value>Display Type</value></data>
+  <data name="ManageComments" xml:space="preserve"><value>Manage comments</value></data>
+  <data name="DefaultContentEditorWebPartTitle" xml:space="preserve"><value>Content</value></data>
+  <data name="FailedToDeserializeBadMarkup" xml:space="preserve"><value>Failed to deserialize markup stored in the ErrorWebPart from the Database</value></data>
+  <data name="WebPartAdder_Section_Webparts_15" xml:space="preserve"><value>Parts</value></data>
+  <data name="NoOnlineMembers" xml:space="preserve"><value>None of the users are online.</value></data>
+  <data name="FixedHeightPropertyQuery" xml:space="preserve"><value>Should the Web Part have a fixed height?</value></data>
+  <data name="RequestIsEmptyError" xml:space="preserve"><value>Request is empty.</value></data>
+  <data name="UnsafeControlWithType" xml:space="preserve"><value>A Web Part or Web Form Control of type |0 on this Web Part Page cannot be displayed or imported because it is not registered as safe on this site.</value></data>
+  <data name="DataViewWebPartParamsInConsumerGroupDescription" xml:space="preserve"><value>Modify the Data View based on the contents of another Web Part. The values can be passed as parameters to the data source.</value></data>
+  <data name="DataViewWebPartNoDefaultStyleDescription" xml:space="preserve"><value>No Default Style description</value></data>
+  <data name="FormEditorLiteral" xml:space="preserve"><value>Form Content Editor</value></data>
+  <data name="ListViewToolPartTitle" xml:space="preserve"><value>List Views</value></data>
+  <data name="blogcomments_Folder" xml:space="preserve"><value>Comments</value></data>
+  <data name="AddWebParts" xml:space="preserve"><value>Add Web Parts</value></data>
+  <data name="WebPartNotInResultSet" xml:space="preserve"><value>The Web Part you attempted to add no longer exists in the Closed Web Parts Gallery. It may have already been added to the Web Part Page. Refresh your browser to update the Web Part Page and the Gallery.</value></data>
+  <data name="ChartViewPreviewText" xml:space="preserve"><value>This Web Part was designed for a Microsoft SharePoint Foundation Survey Graphical Summary View. To use this Web Part, you must create a survey.  For more information about surveys, use the help link or see your site administrator.</value></data>
+  <data name="FrameStateNormal" xml:space="preserve"><value>Normal</value></data>
+  <data name="ModifySharedPageToolTip" xml:space="preserve"><value>Change Web Parts in shared view. These changes will apply to all users.</value></data>
+  <data name="WebPartNotFound" xml:space="preserve"><value>The operation could not be completed because the Web Part was deleted by another user or is invalid.</value></data>
+  <data name="PageViewerInstruction" xml:space="preserve"><value>Select whether you want to display a file, folder, or Web page in the Page Viewer Web Part.</value></data>
+  <data name="ListFormCSRCustom" xml:space="preserve"><value>Custom (|0)</value></data>
+  <data name="SPWebPartTransformerCollection_NotEmpty" xml:space="preserve"><value>The SPWebPartTransformerCollection may contain at most one WebPartTransformer.</value></data>
+  <data name="OptionFile" xml:space="preserve"><value>File</value></data>
+  <data name="ListViewXmlLiteralDescription" xml:space="preserve"><value>Use this property to set view/form xml property</value></data>
+  <data name="ClientSideWebPartErrorManifestIsNull" xml:space="preserve"><value>Web Part {0} failed to render as manifest is null</value></data>
+  <data name="ImageToolPartNoRights" xml:space="preserve"><value>The custom properties of the Image Web Part are not available in personal view.</value></data>
+  <data name="DefaultPictureLibrarySlideshowWebPartDescription" xml:space="preserve"><value>Use to display a slideshow of images and photos from a picture library.</value></data>
+  <data name="DataViewBadXslXmlText" xml:space="preserve"><value>Unable to display this Web Part. To troubleshoot the problem, open this Web page in a Microsoft SharePoint Foundation-compatible HTML editor such as Microsoft SharePoint Designer. If the problem persists, contact your Web server administrator.</value></data>
+  <data name="CommunicationInitArgsMisMatchError" xml:space="preserve"><value>The |0 Web Part implements the |1 interface, but is providing the |2 class, which is incompatible with this interface. For assistance, contact the Web Part developer.</value></data>
+  <data name="ParamBindingsDownLevelInstruction" xml:space="preserve"><value>To change Parameter Bindings property, type it into the text box.</value></data>
+  <data name="DefaultSimpleFormWebPartDescription" xml:space="preserve"><value>Use for simple forms</value></data>
+  <data name="Navigate" xml:space="preserve"><value>Navigate</value></data>
+  <data name="FilteredByDelimiterFormat" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="SimpleFormInstruction" xml:space="preserve"><value>To type HTML source code, click &lt;b&gt;Source Editor&lt;/b&gt;.</value></data>
+  <data name="WebPartAdder_Section_About" xml:space="preserve"><value>About the Web Part</value></data>
+  <data name="Miscellaneous" xml:space="preserve"><value>Miscellaneous</value></data>
+  <data name="CommunicationMissingInterfaceMenuLabel" xml:space="preserve"><value>The MenuLabel property must be defined for the |0 interface of the |1 Web Part. For assistance, contact the Web Part developer.</value></data>
+  <data name="MustAcceptEULA" xml:space="preserve"><value>Before using this Web Part, you must accept its Microsoft Software License Terms.</value></data>
+  <data name="WiderToolPane" xml:space="preserve"><value>Widen</value></data>
+  <data name="MtgDefaultPageSettingsText" xml:space="preserve"><value>The page settings for the "Home" page cannot be modified.</value></data>
+  <data name="WebPartMenuAltText" xml:space="preserve"><value>Web Part Menu</value></data>
+  <data name="CenterLiteral" xml:space="preserve"><value>Center</value></data>
+  <data name="MtgPageNameToolTip" xml:space="preserve"><value>Page Name</value></data>
+  <data name="CommunicationCrossPageConnectionMenuOption" xml:space="preserve"><value>A Web Part on another page</value></data>
+  <data name="InvalidStorage" xml:space="preserve"><value>Invalid property storage value. Valid values are Storage.Shared or Storage.Personal.</value></data>
+  <data name="MtgErrCantDisplayWebPart" xml:space="preserve"><value>The content of this Web Part cannot be displayed.</value></data>
+  <data name="MtgDeletePageGenericError" xml:space="preserve"><value>The page was not deleted from the meeting workspace because an error occurred. For assistance, contact your site administrator.</value></data>
+  <data name="Data" xml:space="preserve"><value>Data</value></data>
+  <data name="BODY" xml:space="preserve"><value>Body</value></data>
+  <data name="MAIN" xml:space="preserve"><value>Main</value></data>
+  <data name="Icon" xml:space="preserve"><value>Icon</value></data>
+  <data name="Next" xml:space="preserve"><value>Next</value></data>
+  <data name="LEFT" xml:space="preserve"><value>Left</value></data>
+  <data name="Help" xml:space="preserve"><value>Help</value></data>
+  <data name="Type" xml:space="preserve"><value>Type</value></data>
+  <data name="ROW9" xml:space="preserve"><value>Row 9</value></data>
+  <data name="ROW8" xml:space="preserve"><value>Row 8</value></data>
+  <data name="ROW7" xml:space="preserve"><value>Row 7</value></data>
+  <data name="ROW6" xml:space="preserve"><value>Row 6</value></data>
+  <data name="ROW5" xml:space="preserve"><value>Row 5</value></data>
+  <data name="ROW4" xml:space="preserve"><value>Row 4</value></data>
+  <data name="ROW3" xml:space="preserve"><value>Row 3</value></data>
+  <data name="ROW2" xml:space="preserve"><value>Row 2</value></data>
+  <data name="ROW1" xml:space="preserve"><value>Row 1</value></data>
+  <data name="Size" xml:space="preserve"><value>Size</value></data>
+  <data name="Show" xml:space="preserve"><value>Show:</value></data>
+  <data name="ZONE" xml:space="preserve"><value>Zone</value></data>
+  <data name="CommunicationToolTipNoCompatibleParts" xml:space="preserve"><value>The connection type "|0" is not compatible with any other Web Parts on the page.</value></data>
+  <data name="FriendlyHeightWidthInvalidUnitType" xml:space="preserve"><value>The Height and Width properties do not support proportional metrics (for example, 20%).</value></data>
+  <data name="CorpCuratedGallery_GettingStartedItemDescription_CorporateCatalog" xml:space="preserve"><value>Make apps available to your end users</value></data>
+  <data name="DataViewWebPartCacheDataStorageDescription" xml:space="preserve"><value>Storage scheme for caching XML.</value></data>
+  <data name="CommunicationMenuLabelSendDataTo" xml:space="preserve"><value>Send |0 To</value></data>
+  <data name="UnknownNamespace" xml:space="preserve"><value>Cannot recognize the XML namespace of this Web Part.</value></data>
+  <data name="MtgHome" xml:space="preserve"><value>Home</value></data>
+  <data name="CommunicationNullInterfaceName" xml:space="preserve"><value>The InterfaceName property cannot be null or empty in the |0 Web Part. For assistance, contact the Web Part developer.</value></data>
+  <data name="MtgPageNameLabel" xml:space="preserve"><value>Page Name:</value></data>
+  <data name="SimpleFormToolPartButtonWidth" xml:space="preserve"><value>140</value></data>
+  <data name="CustomProperties" xml:space="preserve"><value>Custom Properties</value></data>
+  <data name="ExportMode_None" xml:space="preserve"><value>Do not allow</value></data>
+  <data name="MtgAddToolPartTitle" xml:space="preserve"><value>Web Parts</value></data>
+  </root>

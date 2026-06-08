@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="Microsoft.CrawlerContentEnrichmentSubFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//ContentEnrichment" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="ContentEnrichment" type="Microsoft.Office.Server.Search.ContentProcessing.Operators.ContentEnrichmentClient">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//ContentEnrichmentCleanup" />
+        </Target>
+      </Targets>
+      <Properties>    
+        <Property name="maxFieldSize" value="2048" />
+        <Property name="maxRecordSize" value="8192" />
+        <Property name="maxRawDataSize" value="8192" />
+        <Property name="managedPropertyBucket" value="ManagedPropertiesBucket" />
+        <Property name="rawDataField" value="contentenrichmentrawdata" />
+      </Properties>
+    </Operator>
+
+    <Operator name="ContentEnrichmentCleanup" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="fieldsToRemove" value="[&quot;contentenrichmentrawdata&quot;]" />
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema />
+    </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

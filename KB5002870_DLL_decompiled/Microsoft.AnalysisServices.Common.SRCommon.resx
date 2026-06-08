@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="SQMTrayNotificationText" xml:space="preserve"><value>Participate in the Customer Experience Improvement Program.  Click here to learn how...</value></data>
+  <data name="Error_UserNameIsBlank" xml:space="preserve"><value>User Name is blank</value></data>
+  <data name="ComboTargetColumnAccessibleName" xml:space="preserve"><value>Sort Column</value></data>
+  <data name="FWC_Warning" xml:space="preserve"><value>Using {0} will upgrade the data model and block Excel 2013 from loading or refreshing the data model.
+
+The data model upgrade cannot be undone.</value></data>
+  <data name="SortAlphabetically" xml:space="preserve"><value>Sort Alphabetically</value></data>
+  <data name="FWC_Dialog" xml:space="preserve"><value>Warning - Data Model Upgrade</value></data>
+  <data name="FWC_DatetimeToDate" xml:space="preserve"><value>a relationship of type datetime-to-date</value></data>
+  <data name="SQMTitle_Excel" xml:space="preserve"><value>Microsoft Office PowerPivot For Excel Feedback Options</value></data>
+  <data name="SQMTrayNotificationCaption" xml:space="preserve"><value>Help make PowerPivot For Excel better!</value></data>
+  <data name="TranslationsError_ErrorLogMessage" xml:space="preserve"><value>Error: Sheet:'{0}'; Cell:'{1}'; Object:'{2}'.</value></data>
+  <data name="FWC_TwoWayCrossFilter" xml:space="preserve"><value>two-way cross filtering in a relationship</value></data>
+  <data name="SortByCategory" xml:space="preserve"><value>Sort by Category</value></data>
+  <data name="FWC_CannotDisplayLong" xml:space="preserve"><value>Some items created in a newer version of Excel cannot be shown.</value></data>
+  <data name="ComboSourceColumnAccessibleName" xml:space="preserve"><value>By Column</value></data>
+  <data name="FWC_CannotDisplayShort" xml:space="preserve"><value>Some items cannot be displayed.</value></data>
+  <data name="SQMTitle" xml:space="preserve"><value>Microsoft SQL Server Customer Feedback Options</value></data>
+  <data name="FWC_NewCalcTable" xml:space="preserve"><value>a calculated table</value></data>
+  <data name="FWC_OneToOne" xml:space="preserve"><value>a one-to-one relationship</value></data>
+  </root>

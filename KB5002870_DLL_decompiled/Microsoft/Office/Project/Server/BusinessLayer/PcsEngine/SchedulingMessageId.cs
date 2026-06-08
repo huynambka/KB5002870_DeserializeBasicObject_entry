@@ -1,0 +1,35 @@
+namespace Microsoft.Office.Project.Server.BusinessLayer.PcsEngine;
+
+public enum SchedulingMessageId
+{
+	AdjustActual,
+	AssnPushesTaskStart,
+	AssnPushesTaskFinish,
+	BadField,
+	BaseCalsOverwrittenByVirtPool,
+	BckConstraintRemovesDelay,
+	CanDeleteActualAssns,
+	CanDeleteActualDate,
+	CanPinWithActExcOrOvertimeWork,
+	ChangingAnchoredDuration,
+	ClearDelay,
+	ConstraintRemovesDelay,
+	EscapeFromLevel,
+	ExtendLastUnits,
+	FieldTooLong,
+	FinishAfterProjFinish,
+	FormulaEvaluationFailed,
+	LineTooLong,
+	MergeKeyOutOfContext,
+	NoMessage,
+	NoRescheduleDueToConstraint,
+	NoTaskAsstsOnCut,
+	PasteLineTooLong,
+	RenamingWCResource,
+	ResourceInOtherProjects,
+	ResReplaceFinishedTask,
+	StartB4ProjStart,
+	Unknown,
+	WBSCodeTooLarge,
+	WCResourceNameError
+}

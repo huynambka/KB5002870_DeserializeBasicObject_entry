@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<OperatorGraph dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+    <Operator name="AzureInput" type="Microsoft.Ceres.SearchAnalytics.Operators.AzureChangelogReader">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="documentsChangelogDiff" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="readFrom" value="${ReadFrom}" />
+        <Property name="readTo" value="${ReadTo}" />
+        <Property name="changelogType" value="${ChangelogType}" />
+      </Properties>
+    </Operator>
+
+    <Operator name="documentsChangelogDiff" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

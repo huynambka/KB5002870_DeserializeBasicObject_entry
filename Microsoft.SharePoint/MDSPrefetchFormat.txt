@@ -1,0 +1,96 @@
+<script type='text/javascript'>
+// <![CDATA[
+var g_initUrl='';
+var hashSaverUrl = '';
+var g_MDSStartTime;var g_MinimalDownload;var g_mdsReady;var isStartPlt1;var startDate;var initContentComplete;
+(function()
+{{
+function getHash(u) {{
+if (null==u) return '';
+var i = u.indexOf('#');
+i = i > 0 ? i : u.length;
+return u.substr(i);
+}};
+var url = window.location.href;
+if(typeof(url) != 'undefined'){{
+var keyName = '{2}';var idx = url.indexOf('&' + keyName + '=');
+if (idx != -1) {{
+    var idx2 = url.indexOf('&', idx + 1);
+    if (idx2 == -1)
+        idx2 = url.length;
+    hashSaverUrl = url.substring(idx + keyName.length + 2, idx2);
+    hashSaverUrl = decodeURIComponent(hashSaverUrl);
+}}
+if (!hashSaverUrl || hashSaverUrl == '') {{
+    g_MDSStartTime = new Date();
+    g_MinimalDownload = true;g_mdsReady=false;isStartPlt1 = true;startDate = g_MDSStartTime.valueOf().toString();
+    initContentComplete=false;
+    var hashParts=getHash(url).substr(1).split('#');
+    var ch=hashParts[0];var localAnc=null;
+    for (var i=1;i<hashParts.length;i++){{
+      var s=hashParts[i];
+      if (s.indexOf('=') == -1) {{
+        localAnc=s;
+        break;
+      }}
+    }}
+
+    var requestUrlFull;
+    if (typeof(ch) != 'undefined' && ch.length >= 2 && ch[0] === '/' && ch[1] === '/')
+    {{
+        if (ch[2] !== '/')
+        {{
+            g_initUrl = ch.substr(1);
+            requestUrlFull = getHash(url).substr(2);
+        }}
+    }} else if (typeof(ch) != 'undefined' && ch.length >= 1 && ch[0] === '/')
+    {{
+        var loc = window.location.pathname;
+        var pos = loc.indexOf('{1}');
+        var hash = getHash(url).substr(1);
+        var hPos = hash.indexOf('#');
+        hPos = hPos >= 0 ? hPos : typeof(hash) != 'undefined' ? hash.length : 0;
+        g_initUrl = loc.substr(0, pos) + ch;
+        requestUrlFull = g_initUrl + (typeof(hash) != 'undefined' ? hash.substr(hPos) : '');
+    }}
+
+    if(g_initUrl){{
+      if ((function(u){{
+        var a = document.createElement('a');
+        a.href=u;
+        var l=a.href;
+        if(typeof URL == 'function'){{
+          var m = new URL(l);
+          h=m.hostname;
+          return h;
+        }} else {{
+          var i = l.indexOf('//'); if (i < 0) return null;
+          var j = l.indexOf('/', i +2);
+          var h = l.substring(i+2,j<0 ? l.length : j);
+          i = h.indexOf(':');
+          h = h.substring(0, i < 0 ? h.length : i);
+          return h;}} }})(g_initUrl) != window.location.hostname) {{
+      g_initUrl = window.location.protocol + '//' + window.location.hostname;
+      if (window.location.port != null && window.location.port.length > 0) {{
+        g_initUrl += ':' + window.location.port;
+      }}
+      window.location.replace(g_initUrl);
+    }}
+    var delim=ch.indexOf('?')!=-1 ? '&' : '?';
+    var xhr=new XMLHttpRequest();
+    xhr.open('GET',g_initUrl+delim+'{3}=1&{4}=' + startDate, true);
+    xhr.setRequestHeader('Pragma', 'SharePointAjaxDelta={0}');
+    xhr.onreadystatechange=function(){{
+     if(xhr.readyState==4){{
+      if(g_mdsReady){{
+       asyncDeltaManager._navigate(requestUrlFull, localAnc);}}
+      else
+      {{g_mdsReady=true;}}}}}};
+    xhr.send(null);}}
+     else
+    {{g_mdsReady=true;}}
+}}
+}}
+}})();
+// ]]>
+</script>

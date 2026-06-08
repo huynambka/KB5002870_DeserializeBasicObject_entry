@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+
+    <!-- *******************************************************************************
+         ** Main branch 
+         ****************************************************************************** -->
+    <Operator name="SubFlowInput" type="SubFlowInput">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SubFlowInit" />
+        </Target>
+      </Targets>      
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties> 
+    </Operator>
+
+    <!-- Initializes the input fields, making sure all required fields are available -->
+    <Operator name="SubFlowInit" type="ParseSubFlowInit">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DocParser" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="spy" value="False" />
+      </Properties>
+    </Operator>
+
+    <!-- main doc parser -->
+    <Operator name="DocParser" type="DocumentParser">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//StrPropFieldIter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputField" value="&quot;data&quot;" />
+        <Property name="intIdField" value="&quot;id&quot;" />
+        <Property name="idField" value="&quot;Path&quot;" />
+        <Property name="titleField" value="&quot;title&quot;" />
+        <Property name="contentField" value="&quot;body&quot;" />
+        <Property name="propertiesField" value="&quot;properties&quot;" />
+        <Property name="propertyNamePrefix" value="&quot;64AE120F-487D-445A-8D5A-5258F99CB970:&quot;" />
+        <Property name="encodingField" value="encoding" />
+        <Property name="maxInputSize" value="0" />
+        <Property name="maxOutputSize" value="2000000" />
+        <Property name="formatIdField" value="&quot;FileType&quot;" />
+        <!-- For the metadata extractor -->
+        <Property name="formatNameField" value="&quot;FormatName&quot;" />
+        <Property name="wordMetroExtractStyle" value="True" />
+        <Property name="powerPointMetroExtractStyle" value="True" />
+        <Property name="filterBasedExtractStyle" value="True" />   
+        <Property name="enablePartialProcessing" value="True" />
+        <Property name="parsingErrorsField" value="ParsingErrors" />
+      </Properties>      
+    </Operator>
+
+    <!-- attachments iterator, connects the attachments branch -->
+    <Operator name="AttachIter" type="ListIterator">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SubFlowOutput" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//AttachDocParser" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="currentField" value="Current" />
+        <Property name="iteratorEdge" value="AttachDocParser" />
+        <Property name="iteratorField" value="Attachments" />
+        <Property name="removeList" value="False" />
+        <Property name="updateList" value="False" />
+      </Properties>
+    </Operator>
+
+    <!-- *******************************************************************************
+      ** Attachemnts branch 
+      ****************************************************************************** -->         
+    <Operator name="AttachDocParser" type="DocumentParser">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DocMerger" />
+        </Target>
+      </Targets>
+      <Properties>
+        <!-- use different names to avoid collision with the main document -->
+        <Property name="contentField" value="AttachContent" />
+		<Property name="contentLengthField" value="&quot;ContentLength&quot;" />
+        <!-- use different names to avoid collision with the main document -->
+        <Property name="encodingField" value="AttachEncoding" />
+        <!-- use different names to avoid collision with the main document -->
+        <Property name="formatIdField" value="AttachmentFileType" />
+        <!-- use different names to avoid collision with the main document -->
+        <Property name="formatNameField" value="AttachFormatName" />
+        <!-- use different names to avoid collision with the main document -->
+        <Property name="idField" value="AttachFilename" />
+        <Property name="inputField" value="Current" />
+        <Property name="maxInputSize" value="0" />
+        <Property name="maxOutputSize" value="2000000" />
+        <!-- use different names to avoid collision with the main document -->
+        <Property name="mimeTypeField" value="AttachMimeType" />
+        <!-- use a different bucket for attachment properties -->
+        <Property name="propertiesField" value="AttachmentCrawledProperties" />
+		<Property name="embeddedPropertiesField" value="&quot;&quot;" />
+        <Property name="removeInputField" value="False" />
+        <Property name="titleField" value="AttachTitle" />
+        <Property name="parsingErrorsField" value="ParsingErrors" />
+        <Property name="propertyNamePrefix" value="&quot;64AE120F-487D-445A-8D5A-5258F99CB970:&quot;" />
+      </Properties>
+    </Operator>
+	
+    <!-- Merge the attachment with the main document -->
+    <Operator name="DocMerger" type="DocumentMerger">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//AttachMapper" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="targetField" value="body" />
+        <Property name="targetPropertiesField" value="properties" />
+        <Property name="mergedField" value="AttachContent" />
+	    <Property name="mergedPropertiesField" value="AttachmentCrawledProperties" />
+        <Property name="propertyNamePrefix" value="&quot;64AE120F-487D-445A-8D5A-5258F99CB970:&quot;" />
+      </Properties>
+    </Operator>
+
+    <!-- this mapper is necessary because the terminator output schema must match the iterator input schema -->
+    <Operator name="AttachMapper" type="Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//AttachTerm" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+        <Property name="fieldsToRemove" value="[AttachTitle,AttachmentFileType,AttachFormatName,AttachMimeType,AttachEncoding,AttachContent]" />
+      </Properties>
+      <OutputSchema/>
+    </Operator>
+
+    <Operator name="AttachTerm" type="IteratorTerminator" />
+
+    <!-- *******************************************************************************
+      ** Properties branch 
+      ****************************************************************************** -->
+    <Operator name="StrPropFieldIter" type="FieldIterator">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//BlobPropFieldIter" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//StrPropDocParser" />
+        </Target>        
+      </Targets>
+      <Properties>
+        <Property name="iteratorEdge" value="StrPropDocParser" />
+        <!-- look for fields of this type inside the bucket -->
+        <Property name="fieldTypeName" value="String" />
+        <!-- type of the field (parsed content) that will replace the original field (string) inside the bucket -->
+        <Property name="fieldOutputTypeName" value="String" />
+        <!-- also check fields inside the bucket (this is what really matters for us) -->
+        <Property name="inspectBuckets" value="true" />
+        <!-- name of the string field added to the record that is a copy of the selected field inside the bucket -->
+        <Property name="fieldName" value="PropData" />
+        <!-- name of the string field added to record to hold the name of the selected field inside the bucket -->
+        <Property name="nameFieldName" value="PropName" />
+        <!-- name of the fields to iterate over -->
+        <Property name="fieldList" value="[CrawledProperties]" />
+        <!-- name of the list field containing the name of the fields that should be processed (avoid unnecessary parsing) -->
+        <Property name="inputFieldList" value="CrawledPropertiesToParse" />
+        <!-- because the terminator output schema must match the iterator input schema we should keep the number of fields in the iterator branch as low as possible. -->
+        <Property name="additionalFields" value="[CrawledPropertiesToParse]" /> 
+      </Properties>
+    </Operator>
+
+    <!-- iterator for blob fields inside the bucket -->
+    <Operator name="BlobPropFieldIter" type="FieldIterator">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//StreamPropFieldIter" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//BlobPropDocParser" />
+        </Target>        
+      </Targets>
+      <Properties>
+        <Property name="iteratorEdge" value="BlobPropDocParser" />
+        <Property name="fieldTypeName" value="Blob" />
+        <Property name="fieldOutputTypeName" value="String" />
+        <Property name="inspectBuckets" value="true" />
+        <Property name="fieldName" value="PropData" />
+        <Property name="nameFieldName" value="PropName" />
+        <Property name="fieldList" value="[CrawledProperties]" />
+        <Property name="inputFieldList" value="CrawledPropertiesToParse" />
+        <Property name="additionalFields" value="[CrawledPropertiesToParse]" />
+      </Properties>  
+    </Operator>
+
+    <!-- iterator for stream fields inside the bucket -->
+    <Operator name="StreamPropFieldIter" type="FieldIterator">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//AttachIter" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//StreamPropDocParser" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="iteratorEdge" value="StreamPropDocParser" />
+        <Property name="fieldTypeName" value="Stream" />
+        <Property name="fieldOutputTypeName" value="String" />
+        <Property name="inspectBuckets" value="true" />
+        <Property name="fieldName" value="PropData" />
+        <Property name="nameFieldName" value="PropName" />
+        <Property name="fieldList" value="[CrawledProperties]" />
+        <Property name="inputFieldList" value="CrawledPropertiesToParse" />
+        <Property name="additionalFields" value="[CrawledPropertiesToParse]" />
+      </Properties>
+    </Operator>
+
+    <!-- parser for string properties -->
+    <Operator name="StrPropDocParser" type="DocumentParser">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//StrPropMapper" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="contentField" value="PropContent" />
+        <Property name="encodingField" value="PropEncoding" />
+        <Property name="formatIdField" value="PropFormatId" />
+        <Property name="formatNameField" value="PropFormatName" />
+        <Property name="inputField" value="PropData" />
+        <Property name="maxInputSize" value="0" />
+        <Property name="maxOutputSize" value="2000000" />
+        <Property name="propertiesField" value="PropProperties" />
+        <Property name="titleField" value="PropTitle" />
+      </Properties>  
+    </Operator>
+
+    <!-- parser for blob properties -->
+    <Operator name="BlobPropDocParser" type="DocumentParser">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//BlobPropMapper" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="contentField" value="PropContent" />
+        <Property name="encodingField" value="PropEncoding" />
+        <Property name="formatIdField" value="PropFormatId" />
+        <Property name="formatNameField" value="PropFormatName" />
+        <Property name="inputField" value="PropData" />
+        <Property name="maxInputSize" value="0" />
+        <Property name="maxOutputSize" value="2000000" />
+        <Property name="propertiesField" value="PropProperties" />
+        <Property name="titleField" value="PropTitle" />
+      </Properties>
+    </Operator>
+
+    <!-- parser for stream properties -->
+    <Operator name="StreamPropDocParser" type="DocumentParser">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//StreamPropMapper" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="contentField" value="PropContent" />
+        <Property name="encodingField" value="PropEncoding" />
+        <Property name="formatIdField" value="PropFormatId" />
+        <Property name="formatNameField" value="PropFormatName" />
+        <Property name="inputField" value="PropData" />
+        <Property name="maxInputSize" value="0" />
+        <Property name="maxOutputSize" value="2000000" />
+        <Property name="propertiesField" value="PropProperties" />
+        <Property name="titleField" value="PropTitle" />
+      </Properties>
+    </Operator>
+
+
+    <!-- makes sure the terminator output schema matches the iterator input schema -->
+    <Operator name="StrPropMapper" type="Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//StrPropTerm" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="False" />
+      </Properties>
+      <OutputSchema>
+        <!-- the parser output must have the same name as the field that holds the value taken from the bucket because this value will replace the original value in the bucket -->
+        <Field name="PropData" type="String" expression="ToString(PropContent)" />
+        <Field name="PropName" type="String" canBeNull="false" /> 
+        <Field name="CrawledPropertiesToParse" type="List&lt;String&gt;" expression="CrawledPropertiesToParse" /> 
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="BlobPropMapper" type="Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//BlobPropTerm" />
+        </Target>
+      </Targets>      
+      <Properties>
+        <Property name="adaptableType" value="False" />
+      </Properties>
+      <OutputSchema>
+        <Field name="PropData" type="String" expression="ToString(PropContent)" />
+        <Field name="PropName" type="String" canBeNull="false" />
+        <Field name="CrawledPropertiesToParse" type="List&lt;String&gt;" expression="CrawledPropertiesToParse" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="StreamPropMapper" type="Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//StreamPropTerm" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="False" />
+      </Properties>
+      <OutputSchema>
+        <Field name="PropData" type="String" expression="ToString(PropContent)" />
+        <Field name="PropName" type="String" canBeNull="false" />
+        <Field name="CrawledPropertiesToParse" type="List&lt;String&gt;" expression="CrawledPropertiesToParse" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="StrPropTerm" type="IteratorTerminator" />
+    <Operator name="BlobPropTerm" type="IteratorTerminator" />
+    <Operator name="StreamPropTerm" type="IteratorTerminator" />
+
+    <Operator name="SubFlowOutput" type="SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

@@ -1,0 +1,35 @@
+namespace Microsoft.Office.OpenWebApplication;
+
+internal enum WopiAction
+{
+	Invalid,
+	View,
+	Edit,
+	EditNew,
+	ImagePreview,
+	InteractivePreview,
+	MobileView,
+	EmbedView,
+	EmbedEdit,
+	Present,
+	PresentService,
+	Attend,
+	AttendService,
+	Convert,
+	FormSubmit,
+	FormEdit,
+	Rest,
+	Syndicate,
+	LegacyWebService,
+	RealTimeService,
+	PreloadEdit,
+	PreloadView,
+	GetInfo,
+	Collab,
+	FormPreview,
+	DocumentChat,
+	EmbedPreview,
+	EmbedConfigurator,
+	Open,
+	PreloadUnifiedApp
+}

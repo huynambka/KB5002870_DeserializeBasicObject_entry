@@ -1,0 +1,173 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|d:\\research\\kb5002870\\microsoft.sharepoint\\microsoft.sharepoint\\microsoft\\sharepoint\\webpartpages\\spobjectstateformatter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|solutionrelative:microsoft.sharepoint\\microsoft\\sharepoint\\webpartpages\\spobjectstateformatter.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|d:\\research\\kb5002870\\microsoft.sharepoint\\microsoft.sharepoint\\microsoft\\sharepoint\\clientsidecomponent\\clientsidepagegenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|solutionrelative:microsoft.sharepoint\\microsoft\\sharepoint\\clientsidecomponent\\clientsidepagegenerator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|d:\\research\\kb5002870\\microsoft.sharepoint\\microsoft.sharepoint\\microsoft\\sharepoint\\spweb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|solutionrelative:microsoft.sharepoint\\microsoft\\sharepoint\\spweb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|D:\\Research\\KB5002870\\Microsoft.Sharepoint\\microsoft.sharepoint\\microsoft\\sharepoint\\administration\\spautoserializingobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|solutionrelative:microsoft.sharepoint\\microsoft\\sharepoint\\administration\\spautoserializingobject.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|D:\\Research\\KB5002870\\Microsoft.Sharepoint\\microsoft.sharepoint\\microsoft\\sharepoint\\activities\\spactivitycollection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|solutionrelative:microsoft.sharepoint\\microsoft\\sharepoint\\activities\\spactivitycollection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|d:\\research\\kb5002870\\microsoft.sharepoint\\microsoft.sharepoint\\microsoft\\sharepoint\\activities\\itemeditorshelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|solutionrelative:microsoft.sharepoint\\microsoft\\sharepoint\\activities\\itemeditorshelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|D:\\Research\\KB5002870\\Microsoft.Sharepoint\\microsoft.sharepoint\\microsoft\\sharepoint\\soapserver\\webpartpageswebservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|solutionrelative:microsoft.sharepoint\\microsoft\\sharepoint\\soapserver\\webpartpageswebservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|d:\\research\\kb5002870\\microsoft.sharepoint\\microsoft.sharepoint\\microsoft\\sharepoint\\serverwebapplication.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|solutionrelative:microsoft.sharepoint\\microsoft\\sharepoint\\serverwebapplication.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|d:\\research\\kb5002870\\microsoft.sharepoint\\microsoft.sharepoint\\microsoft\\sharepoint\\editingpageparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6778FED4-25DC-4490-96AE-BCE1D95455B3}|Microsoft.SharePoint\\Microsoft.SharePoint.csproj|solutionrelative:microsoft.sharepoint\\microsoft\\sharepoint\\editingpageparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 5,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ClientSidePageGenerator.cs",
+              "DocumentMoniker": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\ClientSideComponent\\ClientSidePageGenerator.cs",
+              "RelativeDocumentMoniker": "Microsoft.SharePoint\\Microsoft\\SharePoint\\ClientSideComponent\\ClientSidePageGenerator.cs",
+              "ToolTip": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\ClientSideComponent\\ClientSidePageGenerator.cs",
+              "RelativeToolTip": "Microsoft.SharePoint\\Microsoft\\SharePoint\\ClientSideComponent\\ClientSidePageGenerator.cs",
+              "ViewState": "AgIAABkAAAAAAAAAAAAAwCsAAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-03T07:57:20.86Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SPWeb.cs",
+              "DocumentMoniker": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\SPWeb.cs",
+              "RelativeDocumentMoniker": "Microsoft.SharePoint\\Microsoft\\SharePoint\\SPWeb.cs",
+              "ToolTip": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\SPWeb.cs",
+              "RelativeToolTip": "Microsoft.SharePoint\\Microsoft\\SharePoint\\SPWeb.cs",
+              "ViewState": "AgIAAKcNAAAAAAAAAAA8wMANAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-03T07:30:47.986Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ItemEditorsHelper.cs",
+              "DocumentMoniker": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\Activities\\ItemEditorsHelper.cs",
+              "RelativeDocumentMoniker": "Microsoft.SharePoint\\Microsoft\\SharePoint\\Activities\\ItemEditorsHelper.cs",
+              "ToolTip": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\Activities\\ItemEditorsHelper.cs",
+              "RelativeToolTip": "Microsoft.SharePoint\\Microsoft\\SharePoint\\Activities\\ItemEditorsHelper.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAcwD8AAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-03T07:05:09.954Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ServerWebApplication.cs",
+              "DocumentMoniker": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\ServerWebApplication.cs",
+              "RelativeDocumentMoniker": "Microsoft.SharePoint\\Microsoft\\SharePoint\\ServerWebApplication.cs",
+              "ToolTip": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\ServerWebApplication.cs",
+              "RelativeToolTip": "Microsoft.SharePoint\\Microsoft\\SharePoint\\ServerWebApplication.cs",
+              "ViewState": "AgIAAH8AAAAAAAAAAAAAAJwAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-03T02:55:30.071Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "EditingPageParser.cs",
+              "DocumentMoniker": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\EditingPageParser.cs",
+              "RelativeDocumentMoniker": "Microsoft.SharePoint\\Microsoft\\SharePoint\\EditingPageParser.cs",
+              "ToolTip": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\EditingPageParser.cs",
+              "RelativeToolTip": "Microsoft.SharePoint\\Microsoft\\SharePoint\\EditingPageParser.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAAASwFIAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-03T02:46:11.121Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SPObjectStateFormatter.cs",
+              "DocumentMoniker": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\WebPartPages\\SPObjectStateFormatter.cs",
+              "RelativeDocumentMoniker": "Microsoft.SharePoint\\Microsoft\\SharePoint\\WebPartPages\\SPObjectStateFormatter.cs",
+              "ToolTip": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\WebPartPages\\SPObjectStateFormatter.cs",
+              "RelativeToolTip": "Microsoft.SharePoint\\Microsoft\\SharePoint\\WebPartPages\\SPObjectStateFormatter.cs",
+              "ViewState": "AgIAAEABAAAAAAAAAAAAwFIBAABDAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-02T09:22:58.922Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "SPActivityCollection.cs",
+              "DocumentMoniker": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\Activities\\SPActivityCollection.cs",
+              "RelativeDocumentMoniker": "Microsoft.SharePoint\\Microsoft\\SharePoint\\Activities\\SPActivityCollection.cs",
+              "ToolTip": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\Activities\\SPActivityCollection.cs",
+              "RelativeToolTip": "Microsoft.SharePoint\\Microsoft\\SharePoint\\Activities\\SPActivityCollection.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-02T04:32:21.338Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "WebPartPagesWebService.cs",
+              "DocumentMoniker": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\SoapServer\\WebPartPagesWebService.cs",
+              "RelativeDocumentMoniker": "Microsoft.SharePoint\\Microsoft\\SharePoint\\SoapServer\\WebPartPagesWebService.cs",
+              "ToolTip": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\SoapServer\\WebPartPagesWebService.cs",
+              "RelativeToolTip": "Microsoft.SharePoint\\Microsoft\\SharePoint\\SoapServer\\WebPartPagesWebService.cs",
+              "ViewState": "AgIAAFQHAAAAAAAAAAAcwGsHAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-02T00:44:22.812Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "SPAutoSerializingObject.cs",
+              "DocumentMoniker": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\Administration\\SPAutoSerializingObject.cs",
+              "RelativeDocumentMoniker": "Microsoft.SharePoint\\Microsoft\\SharePoint\\Administration\\SPAutoSerializingObject.cs",
+              "ToolTip": "D:\\Research\\KB5002870\\Microsoft.Sharepoint\\Microsoft.SharePoint\\Microsoft\\SharePoint\\Administration\\SPAutoSerializingObject.cs",
+              "RelativeToolTip": "Microsoft.SharePoint\\Microsoft\\SharePoint\\Administration\\SPAutoSerializingObject.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABkAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-01T13:24:19.14Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

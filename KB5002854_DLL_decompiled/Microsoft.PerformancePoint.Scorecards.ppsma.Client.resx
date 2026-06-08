@@ -1,0 +1,1186 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="DataSource_Name" xml:space="preserve"><value>Data Source</value></data>
+  <data name="KpiMeasure_OverrideFormatProperties_FormatType" xml:space="preserve"><value>Format of the DisplayProperties</value></data>
+  <data name="DataSource_Roles" xml:space="preserve"><value>Roles</value></data>
+  <data name="IndicatorBand_ImageDataChangedValue" xml:space="preserve"><value>See Indicator Band image</value></data>
+  <data name="SPRequestCrossesWebApp" xml:space="preserve"><value>The requested data does not exist within the current web application.</value></data>
+  <data name="OLAPChartAxis_GridLinesColor" xml:space="preserve"><value>OLAP Chart Axis grid lines color</value></data>
+  <data name="ValueMustBeMemberType" xml:space="preserve"><value>Value must be of type Member.</value></data>
+  <data name="Invalid_Permission_Report" xml:space="preserve"><value>You do not have permission to see this report. ({0})</value></data>
+  <data name="FirstClassElement_Folder_Name" xml:space="preserve"><value>Display Folder</value></data>
+  <data name="OLAPChartAxis_GridLinesStyle" xml:space="preserve"><value>OLAP Chart Axis grid lines style</value></data>
+  <data name="ConfiguredView_ToolbarOptions_ShowStatusFilterByDefault" xml:space="preserve"><value>Display Status Filter By Default</value></data>
+  <data name="InvalidPermission_CreateReportViewNew" xml:space="preserve"><value>Create ReportView (New)</value></data>
+  <data name="OLAPChartAxis_GridLinesWidth" xml:space="preserve"><value>OLAP Chart Axis grid lines width</value></data>
+  <data name="EndPoint_AcceptsMultipleFilterLinks" xml:space="preserve"><value>EndPoint AcceptsMultipleFilterLinks</value></data>
+  <data name="KpiMeasure_OverrideFormatProperties_Multiplier" xml:space="preserve"><value>Multiplier</value></data>
+  <data name="MDX_Unsupported" xml:space="preserve"><value>Some elements of the MDX statement are not supported.</value></data>
+  <data name="ParameterMapping_ParameterUniqueName" xml:space="preserve"><value>Parameter Unique Name</value></data>
+  <data name="InvalidPermission_CreateDataSourceNew" xml:space="preserve"><value>Create DataSource (New)</value></data>
+  <data name="ConfiguredView_enableCellWrap" xml:space="preserve"><value>Enable text wrap in cells</value></data>
+  <data name="ConfiguredView_ToolbarOptions_ShowRefresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="SPFileCreateComment" xml:space="preserve"><value>Created by {0}</value></data>
+  <data name="ParameterMapping_IsConditionalDataEnabled" xml:space="preserve"><value>Is Conditional Data Enabled</value></data>
+  <data name="Target_Indicator" xml:space="preserve"><value>Indicator</value></data>
+  <data name="GridFormatInfo_FontInfo" xml:space="preserve"><value>Font</value></data>
+  <data name="ChildrenOperationTemplate" xml:space="preserve"><value>Children of "{0}"</value></data>
+  <data name="ConfiguredView_ToolbarOptions_AnnotationOffByDefault" xml:space="preserve"><value>Off by default</value></data>
+  <data name="MemberNode" xml:space="preserve"><value>memberNode</value></data>
+  <data name="Null_ArgumentValue" xml:space="preserve"><value>Argument 'value' was null.</value></data>
+  <data name="DashboardItem_CacheOption" xml:space="preserve"><value>Cache Option</value></data>
+  <data name="OLAPChartMember_Name" xml:space="preserve"><value>OLAP Chart Member name</value></data>
+  <data name="TimeIntelligence_FormulaNotConfigured" xml:space="preserve"><value>Time Intelligence formula {0} '{1}' at position {2} to {3} is not configured.</value></data>
+  <data name="Filter_MaxExceededTooltipFormatString" xml:space="preserve"><value>Tree filter limit of {0} items was reached. This limit is set in the PerformancePoint Services Settings page in SharePoint Central Administration.</value></data>
+  <data name="DataValidation_Kpi_InvalidMdxExpression" xml:space="preserve"><value>Error querying custom MDX formula for KPI '{0}' ('{1}').</value></data>
+  <data name="Invalid_Permission_Datasource" xml:space="preserve"><value>You do not have permission to use this data source. ({0})</value></data>
+  <data name="ExpectingType_BpmPropertyCollection" xml:space="preserve"><value>Expecting object of type BpmPropertyCollection</value></data>
+  <data name="AlternateGroup_Type_Name" xml:space="preserve"><value>Alternate Group Type</value></data>
+  <data name="ErrorCode_InvalidElementField" xml:space="preserve"><value>Invalid field '{0}' for object '{1}' with Id '{2}'.</value></data>
+  <data name="Level_DimensionUniqueName" xml:space="preserve"><value>Dimension Unique Name</value></data>
+  <data name="ValueMustBeEndPointType" xml:space="preserve"><value>Value must be of type EndPoint.</value></data>
+  <data name="TimeIntelligence_ProductionFormulaInvalidToken" xml:space="preserve"><value>Time Intelligence formula '{0}{1}{2}' is invalid.</value></data>
+  <data name="CommentCollection_FieldChangedFormat" xml:space="preserve"><value>Comments </value></data>
+  <data name="ErrorCode_InvalidCommandTextType" xml:space="preserve"><value>Invalid command text type (should always be Text).</value></data>
+  <data name="ErrorCode_InvalidRepositoryLocation" xml:space="preserve"><value>{0} cannot be empty</value></data>
+  <data name="DashBoard_MasterPagePath_Name" xml:space="preserve"><value>Dashboard Master Page Path Name</value></data>
+  <data name="Export_RelatedInfo_Label_DashboardItemName" xml:space="preserve"><value>View</value></data>
+  <data name="ConfiguredView_ToolbarOptions_ShowCollapseButton" xml:space="preserve"><value>Show Collapse button</value></data>
+  <data name="AliasInfo_AliasName" xml:space="preserve"><value>Alias Name</value></data>
+  <data name="InvalidPermission_AccessReport" xml:space="preserve"><value>Access '{0}' Report</value></data>
+  <data name="DataSource_TargetApplicationId" xml:space="preserve"><value>Target Application ID</value></data>
+  <data name="ErrorCode_CreateReturnedNull" xml:space="preserve"><value>Error: CreateInstance on '{0}' returned null.</value></data>
+  <data name="ErrorCode_Unknown" xml:space="preserve"><value>An unknown error has occurred. If the problem persists contact an administrator. There may be additional information in the server application event log.</value></data>
+  <data name="KpiGroup_Parent" xml:space="preserve"><value>Parent ID</value></data>
+  <data name="OLAPGrid_FontDisplayName" xml:space="preserve"><value>(default)</value></data>
+  <data name="ValueMustBeRepositoryLocationType" xml:space="preserve"><value>Value must be of type RepositoryLocation.</value></data>
+  <data name="GridHeaderItem_OverrideIndicatorId" xml:space="preserve"><value>Override indicator id</value></data>
+  <data name="KpiMeasure_OverrideFormatProperties_AdditionalTextLeft" xml:space="preserve"><value>Symbols on the right</value></data>
+  <data name="ErrorCode_DataSource_QueryError" xml:space="preserve"><value>Error running data source query.</value></data>
+  <data name="InvalidTimeIntelligenceSetting" xml:space="preserve"><value>Invalid Time Intelligence setting '{0}' for object '{1}'.</value></data>
+  <data name="SqlReportView_ServerAddress_Name" xml:space="preserve"><value>Server Address</value></data>
+  <data name="Banding_SpreadEqually" xml:space="preserve"><value>Spread Equally</value></data>
+  <data name="AS_KPI_Not_Exist" xml:space="preserve"><value>KPI with id '{0}' does not exist on AS server.</value></data>
+  <data name="ConfiguredView_ToolbarOptions_AnnotationOnOrOffByDefaultDropDown" xml:space="preserve"><value>Drop-down list for Annotation On/Off By Default</value></data>
+  <data name="ParameterUIElement_RendererClassName" xml:space="preserve"><value>Renderer Class Name</value></data>
+  <data name="DataSource_CubeDisplayName" xml:space="preserve"><value>CubeDisplayName</value></data>
+  <data name="OlapViewControl_ErrorLogDetails" xml:space="preserve"><value>An exception occurred while running a report.  The following details may help you to diagnose the problem:
+Error Message: {0}
+Dashboard Name: {1}
+Dashboard Item name: {2}
+Report Location: {3}
+Request Duration: {4}
+User: {5}
+Parameters: {6}
+	</value></data>
+  <data name="Office_Indicator_Not_Published" xml:space="preserve"><value>The corresponding Office indicator is not published in the SharePoint Server.</value></data>
+  <data name="ErrorCode_InvalidScorecardView_NoColumnHeaders" xml:space="preserve"><value>Invalid scorecard view configuration: no column headers!</value></data>
+  <data name="GridTargetSettings_FilterEmptyRows" xml:space="preserve"><value>Filter empty rows flag</value></data>
+  <data name="Template" xml:space="preserve"><value>template</value></data>
+  <data name="TimeIntelligence_InvalidConfiguration" xml:space="preserve"><value>Data source {0} has an invalid Time Intelligence configuration. To resolve this issue, go to the time intelligence properties for this data source and verify that the configuration has been set correctly.</value></data>
+  <data name="ConfiguredView_AllowShowDetails" xml:space="preserve"><value>Allow Show Details</value></data>
+  <data name="ErrorCode_InvalidLinkedScorecard" xml:space="preserve"><value>Scorecard with id '{0}' does not exist on the server.</value></data>
+  <data name="SqlReportView_DocMapId_Name" xml:space="preserve"><value>DocMap ID</value></data>
+  <data name="ErrorCode_InvalidOverrideFormatSettings" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="GridVarianceSettings_NumDecimalPlaces" xml:space="preserve"><value>Number of decimal places</value></data>
+  <data name="NullArgumentLogin" xml:space="preserve"><value>Argument 'login' was null.</value></data>
+  <data name="SPSiteNotExist" xml:space="preserve"><value>The requested SharePoint site does not exist or you do not have access to it.</value></data>
+  <data name="InvalidPermission_CreateKpiNewVersion" xml:space="preserve"><value>Create KPI (New Version)</value></data>
+  <data name="BpmProperty_Required" xml:space="preserve"><value>Required</value></data>
+  <data name="NewValueMustBeKpiMeasureValueType" xml:space="preserve"><value>New value must be of type KpiMeasureValue.</value></data>
+  <data name="GridViewTransformReference_Parameters" xml:space="preserve"><value>Parameters</value></data>
+  <data name="ErrorCode_InvalidAnnotation_UnmatchedFields" xml:space="preserve"><value>Invalid empty field '{0}' for object '{1}' with Id '{2}' when field '{3}' is not empty.</value></data>
+  <data name="BpmPropertyDateRange_Format" xml:space="preserve"><value>{0} - {1}</value></data>
+  <data name="OLAPChartAxis_LabelFont" xml:space="preserve"><value>OLAP Chart Axis label font</value></data>
+  <data name="IndicatorBand_BackColor" xml:space="preserve"><value>Back Color</value></data>
+  <data name="GridFormatInfo_ForeColor" xml:space="preserve"><value>Foreground color</value></data>
+  <data name="NameInfo_UniqueName" xml:space="preserve"><value>UniqueName</value></data>
+  <data name="GridHeaderItem_TrendIndicatorId" xml:space="preserve"><value>Trend indicator id</value></data>
+  <data name="ErrorCode_InvalidBanding" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="Indicator_Level_Centered_Under_Best" xml:space="preserve"><value>Level {0} - Under (Best)</value></data>
+  <data name="DateAggregationTypes_Hour" xml:space="preserve"><value>Hour</value></data>
+  <data name="DateAggregationTypes_None" xml:space="preserve"><value>None</value></data>
+  <data name="DateAggregationTypes_Year" xml:space="preserve"><value>Year</value></data>
+  <data name="DateAggregationTypes_Week" xml:space="preserve"><value>Week</value></data>
+  <data name="ConfiguredView_DefaultView" xml:space="preserve"><value>Default View</value></data>
+  <data name="TreeViewControl.Expand" xml:space="preserve"><value>Expand {0}</value></data>
+  <data name="GridHeaderItem_Properties" xml:space="preserve"><value>Properties</value></data>
+  <data name="ErrorCode_CmdletReattachFailed" xml:space="preserve"><value>The re-attach process failed with the following error.  {0}</value></data>
+  <data name="KpiMeasure_OverrideFormatSettings" xml:space="preserve"><value>Override Format Settings</value></data>
+  <data name="ExpectingObject_TypeGridViewDefinition" xml:space="preserve"><value>Expecting object of type GridViewDefinition</value></data>
+  <data name="KpiMeasure_AggregateBy" xml:space="preserve"><value>Aggregate By</value></data>
+  <data name="ParameterMustBeTypeComment" xml:space="preserve"><value>Parameters must be of type Comment.</value></data>
+  <data name="ErrorCode_ExtInvalidSetting" xml:space="preserve"><value>Invalid field '{0}' for object '{2}' of type '{1}'.</value></data>
+  <data name="GridHeaderItem_IsDynamicCellExpansionEnabled" xml:space="preserve"><value>Is Dynamic Cell Expansion Enabled</value></data>
+  <data name="ErrorCode_InvalidCacheKey" xml:space="preserve"><value>Cache key cannot be empty or null.</value></data>
+  <data name="GridViewDefinition_EmptyCell_Default" xml:space="preserve"><value /></data>
+  <data name="DateAggregationTypes_Quarter" xml:space="preserve"><value>Quarter</value></data>
+  <data name="ColumnProperty_ShowRollUp" xml:space="preserve"><value>Show Roll Up</value></data>
+  <data name="TimeIntelligence_FormulaInconsistentLevels" xml:space="preserve"><value>Time Intelligence formula levels of '{0}' and '{1}' are inconsistent for {2} '{3}' at position {4} to {5}.</value></data>
+  <data name="TreeViewControl.GetAll" xml:space="preserve"><value>Get all results</value></data>
+  <data name="OLAPChartViewData_DrillThruMaxRows" xml:space="preserve"><value>OLAP Chart View Data drill through maximum rows</value></data>
+  <data name="MissingReportView" xml:space="preserve"><value>*** Missing ReportView ***</value></data>
+  <data name="ErrorCode_InvalidScorecardView_NoKPIMeasuresOnColumns" xml:space="preserve"><value>Invalid scorecard view configuration: no KPI measures as column headers!</value></data>
+  <data name="ServerRequest_GenericSoapExceptionError" xml:space="preserve"><value>An unexpected system error has occurred. Additional details have been logged for your administrator.</value></data>
+  <data name="GridViewDef_DefaultRollupIndicatorLocation" xml:space="preserve"><value>Default Rollup Indicator Location</value></data>
+  <data name="DataTableMapping_ColumnMappings" xml:space="preserve"><value>ColumnMappings</value></data>
+  <data name="NameCanNotBeNullOrEmpty" xml:space="preserve"><value>Name cannot be null or empty</value></data>
+  <data name="EndPoint_Row" xml:space="preserve"><value>Row</value></data>
+  <data name="EndPoint_URL" xml:space="preserve"><value>URL</value></data>
+  <data name="NewValue" xml:space="preserve"><value>New Value</value></data>
+  <data name="OLAPChartSeries_PrimaryAxis" xml:space="preserve"><value>OLAP Chart Series primary axis</value></data>
+  <data name="SPNotDocLib" xml:space="preserve"><value>The requested list is not a valid document library.</value></data>
+  <data name="Server_Perfmon_persistedParameterCacheHitDescription" xml:space="preserve"><value>The percentage of persisted filter queries read from the cache vs. the database.</value></data>
+  <data name="GridHeaderItem_IsDrillEnabled" xml:space="preserve"><value>Is drill enabled</value></data>
+  <data name="DataSource_CustomData" xml:space="preserve"><value>CustomData</value></data>
+  <data name="GridHeaderItem_Tag" xml:space="preserve"><value>Tag</value></data>
+  <data name="RepositoryLocation_ItemType" xml:space="preserve"><value>Item Type</value></data>
+  <data name="RepositoryLocation_ItemGuid" xml:space="preserve"><value>Item Guid</value></data>
+  <data name="NamedSetSetting_Expression" xml:space="preserve"><value>Expression</value></data>
+  <data name="DataSource_MinutesToCache" xml:space="preserve"><value>Minutes To Cache</value></data>
+  <data name="InvalidPermission_CreateDataSourceNewVersion" xml:space="preserve"><value>Create DataSource (New Version)</value></data>
+  <data name="ErrorCode_InvalidVersion" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="ErrorCode_WebRenderingException" xml:space="preserve"><value>Error: Encountered exception during rendering.</value></data>
+  <data name="GridHeaderItem_IsNamedSetEmpty" xml:space="preserve"><value>Is named set empty</value></data>
+  <data name="Middle" xml:space="preserve"><value>Middle</value></data>
+  <data name="Report_Missing" xml:space="preserve"><value>The specified report could not be found.</value></data>
+  <data name="ErrorCode_InvalidGuid" xml:space="preserve"><value>{0} cannot be an empty Guid</value></data>
+  <data name="GridHeaderItem_LinkedKpiId" xml:space="preserve"><value>Linked KPI ID</value></data>
+  <data name="TimeIntelligence_FormulaEmpty" xml:space="preserve"><value>Time Intelligence formula is not specified.</value></data>
+  <data name="Dashboard_Name" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Banding_IncreasingIsBetter" xml:space="preserve"><value>Increasing Is Better</value></data>
+  <data name="SPDeleteFailedCheckedOut" xml:space="preserve"><value>You cannot delete this item because it is checked out by another user.</value></data>
+  <data name="ConfiguredView_AllowAnnotations" xml:space="preserve"><value>Allow Comments</value></data>
+  <data name="ConfiguredViewCollection_FieldChangedFormat" xml:space="preserve"><value>Configured View '{0}'</value></data>
+  <data name="Element_Name_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="ParameterMessage_DashboardItemId" xml:space="preserve"><value>Dashboard Item ID</value></data>
+  <data name="GridViewDefinition_DefaultCellBorderColor" xml:space="preserve"><value>Default Cell border color</value></data>
+  <data name="Bottom" xml:space="preserve"><value>Bottom</value></data>
+  <data name="Invalid_Scorecard" xml:space="preserve"><value>Invalid scorecard.</value></data>
+  <data name="Indicator_Level_Centered_Over_Best" xml:space="preserve"><value>Level {0} - Over (Best)</value></data>
+  <data name="Indicator_Level_Centered_Over_Worst" xml:space="preserve"><value>Level {0} - Over (Worst)</value></data>
+  <data name="OLAPChartAxis_ScaleIncrement" xml:space="preserve"><value>OLAP Chart Axis scale increment</value></data>
+  <data name="ErrorCode_UnableToLoadCustomViewTransform" xml:space="preserve"><value>Unable to load custom view transfrom type: {0}</value></data>
+  <data name="BpmPropertyRequiredChanged" xml:space="preserve"><value>'{0}' Required</value></data>
+  <data name="Center" xml:space="preserve"><value>Center</value></data>
+  <data name="GridHeaderItem_OverrideIndicatorLocation" xml:space="preserve"><value>Override Indicator Location</value></data>
+  <data name="OLAPChartAxis_AutoGenerateText" xml:space="preserve"><value>OLAP Chart Axis auto generate text</value></data>
+  <data name="DataSource_DataTableMapping" xml:space="preserve"><value>DataTable Mapping</value></data>
+  <data name="Scorecard_Name" xml:space="preserve"><value>Scorecard</value></data>
+  <data name="TreeViewControl.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="KpiMeasure_IsCustomCurrentFormula_Name" xml:space="preserve"><value>Current Formula Flag</value></data>
+  <data name="CloserToTargetIsBetter_Not_Supported" xml:space="preserve"><value>The Scoring Pattern, CloserToTargetIsBetter, is not supported.</value></data>
+  <data name="DataValidation_NoAccessToDashboard" xml:space="preserve"><value>You do not have permission to see this report. {0} Contact your administrator for more details"</value></data>
+  <data name="CustomReportView_CustomType_Name" xml:space="preserve"><value>Custom Report View type</value></data>
+  <data name="ParameterUIElement_DataSourceLocation" xml:space="preserve"><value>Data Source Location</value></data>
+  <data name="ParameterMapping_DashboardItemId" xml:space="preserve"><value>Dashboard Item ID</value></data>
+  <data name="SeeItem" xml:space="preserve"><value>See Item</value></data>
+  <data name="GridHeaderItem_DepthFirstSpan" xml:space="preserve"><value>Depth first span</value></data>
+  <data name="BpmProperty_Description" xml:space="preserve"><value>Description</value></data>
+  <data name="ConfiguredView_AllowDynamicColumnCellExpansion" xml:space="preserve"><value>Allow dynamic column cell expansion </value></data>
+  <data name="ConfiguredView_AllowColumnDrill" xml:space="preserve"><value>Allow column drill operation</value></data>
+  <data name="ObjectiveCollection_ObjectiveOrderChanged" xml:space="preserve"><value>The order of the Objectives or KPI's has changed</value></data>
+  <data name="OlapChartReportView_Name" xml:space="preserve"><value>Analytic Chart</value></data>
+  <data name="LeafOperationTemplate" xml:space="preserve"><value>Leaves of "{0}"</value></data>
+  <data name="ParameterMappingCollection_SourceColumnName" xml:space="preserve"><value>Column</value></data>
+  <data name="InvalidServerUri" xml:space="preserve"><value>The supplied URL is not valid.</value></data>
+  <data name="MicroCubeCalendar_June" xml:space="preserve"><value>June</value></data>
+  <data name="MicroCubeCalendar_July" xml:space="preserve"><value>July</value></data>
+  <data name="MicroCubeCalendar_Sept" xml:space="preserve"><value>September</value></data>
+  <data name="OLAPChartSeries_BarStyle" xml:space="preserve"><value>OLAP Chart Series barstyle</value></data>
+  <data name="ErrorCode_AnnotationDeletePermission" xml:space="preserve"><value>The option, Deletion of Comments, is off.</value></data>
+  <data name="DataSource_ModelSiteName" xml:space="preserve"><value>ModelSite Name</value></data>
+  <data name="Level_DisplayName" xml:space="preserve"><value>Display Name</value></data>
+  <data name="PasReportView_ConfigOptions_Name" xml:space="preserve"><value>Configuration Options</value></data>
+  <data name="OLAPChartAxis_Visible" xml:space="preserve"><value>OLAP Chart Axis visible</value></data>
+  <data name="ValueMustBeStringType" xml:space="preserve"><value>Key must be of type String.</value></data>
+  <data name="ErrorCode_OlapView_TooManyResults" xml:space="preserve"><value>Unable to create report. Query produced too many results.</value></data>
+  <data name="ErrorCode_InvalidConfiguredView" xml:space="preserve"><value>Invalid field '{0}' for object '{1}' with Id '{2}'.</value></data>
+  <data name="FirstClassElement_CreatedBy_Name" xml:space="preserve"><value>Created By</value></data>
+  <data name="GridFontInfo_FamilyName" xml:space="preserve"><value>Family name</value></data>
+  <data name="ConfiguredView_DataSource" xml:space="preserve"><value>Data Source</value></data>
+  <data name="ErrorCode_AnnotationNotEnabled" xml:space="preserve"><value>The option, Comments, is off.</value></data>
+  <data name="TimeIntelligence_ProductionFormulaNotConfigured" xml:space="preserve"><value>Time Intelligence formula element '{0}' is not configured.</value></data>
+  <data name="ErrorCode_InvalidExcelServer" xml:space="preserve"><value>The SharePoint Server you selected does not support Excel Services.</value></data>
+  <data name="TreeViewControl.SelectAll" xml:space="preserve"><value>Select all</value></data>
+  <data name="GridHeaderItem_DescendantCount" xml:space="preserve"><value>Descendant count</value></data>
+  <data name="Dimension_Levels" xml:space="preserve"><value>Levels</value></data>
+  <data name="InvalidPermission_CreateKpiNew" xml:space="preserve"><value>Create KPI (New)</value></data>
+  <data name="CalculationMaximum" xml:space="preserve"><value>Max</value></data>
+  <data name="DashboardViewControl_ErrorLogDetails" xml:space="preserve"><value>An exception occurred while running a report.  The following details may help you to diagnose the problem:
+Error Message: {0}
+Detailed Error Message: {1}
+Dashboard Name: {2}
+Dashboard Item name: {3}
+Report ID: {4}
+User: {5}
+Parameters: {6}
+	</value></data>
+  <data name="ErrorCode_InvalidResourcePath" xml:space="preserve"><value>Error: The specified resource path is invalid.</value></data>
+  <data name="Indicator_Level_Standard" xml:space="preserve"><value>Level {0}</value></data>
+  <data name="DataTableMapping_MasterTimeColumn" xml:space="preserve"><value>Master Time Column</value></data>
+  <data name="KpiMeasure_OverrideFormatProperties_DecimalPlaces" xml:space="preserve"><value>Number of decimal digits</value></data>
+  <data name="ServerRequest_SoapExceptionError" xml:space="preserve"><value>A general SOAP exception has occurred.  Contact an administrator.</value></data>
+  <data name="ColumnProperty_Type" xml:space="preserve"><value>Column Property Type</value></data>
+  <data name="GridHeaderItem_TargetSettings" xml:space="preserve"><value>Target settings</value></data>
+  <data name="Element_Description_Description" xml:space="preserve"><value>Description Description</value></data>
+  <data name="DateAggregationTypes_Second" xml:space="preserve"><value>Second</value></data>
+  <data name="Kpi_Pattern_Name" xml:space="preserve"><value>Pattern</value></data>
+  <data name="CredentialException_UnknownAuthScheme" xml:space="preserve"><value>Unknown authentication scheme</value></data>
+  <data name="CanNotInsertNullValues" xml:space="preserve"><value>Cannot insert null values</value></data>
+  <data name="SiteName" xml:space="preserve"><value>PerformancePoint </value></data>
+  <data name="MicroCubeColType_Ignore" xml:space="preserve"><value>Ignore</value></data>
+  <data name="GridHeaderItem_HeaderFormatInfo" xml:space="preserve"><value>Header format info</value></data>
+  <data name="OLAPChartLegend_FontColor" xml:space="preserve"><value>OLAP Chart Legend font color</value></data>
+  <data name="ServiceTypeDescriptionLong" xml:space="preserve"><value>Supports the monitoring and analytic capabilities of PerformancePoint Services such as the storage and publication of dashboards and related content.</value></data>
+  <data name="ParameterType_BpmProperty" xml:space="preserve"><value>Parameters must be of type BpmProperty.</value></data>
+  <data name="ItemName" xml:space="preserve"><value>Item Name</value></data>
+  <data name="OLAPChartSeries_Index" xml:space="preserve"><value>OLAP Chart Series index</value></data>
+  <data name="ServerRequest_ServerConnectionTimeout" xml:space="preserve"><value>The request took too long to complete. SharePoint is currently unavailable or experiencing heavy traffic. Try again later.</value></data>
+  <data name="GridViewDefinition_DefaultCellFormatInfo" xml:space="preserve"><value>Default cell format info</value></data>
+  <data name="AnalyticCtrl_CurrencySymbol" xml:space="preserve"><value>$</value></data>
+  <data name="ParameterDefinition_ParameterProviderId" xml:space="preserve"><value>Parameter Provider ID</value></data>
+  <data name="ObjMustBeCommentType" xml:space="preserve"><value>Argument must be of type Comment.</value></data>
+  <data name="SPItemDeleteFailed" xml:space="preserve"><value>Failed to delete the item from list '{0}'. {1}</value></data>
+  <data name="MemberOperationDescendants_LevelUniqueNameMismatch" xml:space="preserve"><value>Levels Unique Name does not match</value></data>
+  <data name="GridHeaderItem_IsNamedSetInError" xml:space="preserve"><value>Is named set in error</value></data>
+  <data name="Annotation.CreateError" xml:space="preserve"><value>Comment creation failed because the copy you have is not the latest in the database. Please try again.</value></data>
+  <data name="Filter_MorePagingString" xml:space="preserve"><value>Show more items</value></data>
+  <data name="ErrorCode_InvalidId" xml:space="preserve"><value>The requested item cannot be found. Verify that it exists and that you have access permissions.</value></data>
+  <data name="TimeIntelligence_OpenParenthesesToken" xml:space="preserve"><value>Open Parentheses</value></data>
+  <data name="Member_Expression" xml:space="preserve"><value>Calculated Member Expression</value></data>
+  <data name="OLAPChartViewData_BackColor" xml:space="preserve"><value>OLAP Chart Report View Data back color</value></data>
+  <data name="ColumnPropertyProperty_DisplayName" xml:space="preserve"><value>Column Property Display Name</value></data>
+  <data name="KpiMeasure_ValueSource" xml:space="preserve"><value>Value Source</value></data>
+  <data name="TimeIntelligence_LeadOperatorToken" xml:space="preserve"><value>Lead Operator</value></data>
+  <data name="Dimension_UniqueName" xml:space="preserve"><value>Unique Name</value></data>
+  <data name="ErrorCode_InvalidFirstClassElementField" xml:space="preserve"><value>Invalid field '{0}' for object '{1}' at location '{2}'.</value></data>
+  <data name="ParameterDefinition_ParentKeyColumn" xml:space="preserve"><value>Parent Key Column</value></data>
+  <data name="GridFontInfo_Strikeout" xml:space="preserve"><value>Strikeout</value></data>
+  <data name="Undefined" xml:space="preserve"><value>Undefined</value></data>
+  <data name="ErrorCode_UnknownUserName" xml:space="preserve"><value>Permission information for the specified user name could not be found.</value></data>
+  <data name="SqlReportView_ReportUrl_Name" xml:space="preserve"><value>SQL Report Url</value></data>
+  <data name="ValueMustBeDimensionType" xml:space="preserve"><value>Value must be of type Dimension.</value></data>
+  <data name="CompareTarget" xml:space="preserve"><value>compareTarget</value></data>
+  <data name="CredentialException_CannotConfirmCredentials" xml:space="preserve"><value>Cannot confirm credentials. PromptForCredentialsWithSave has not been called or the credentials were modified after the call.</value></data>
+  <data name="SPFileUpdateComment" xml:space="preserve"><value>Updated by {0}</value></data>
+  <data name="TimeIntelligence_FormulaInvalidToken" xml:space="preserve"><value>Time Intelligence formula {0} '{1}' at position {2} to {3} is invalid.</value></data>
+  <data name="ExpectingObject_TypeGridFontInfo" xml:space="preserve"><value>Expecting object of type GridFontInfo</value></data>
+  <data name="OLAPChartAxis_MaxScale" xml:space="preserve"><value>OLAP Chart Axis maximum scale</value></data>
+  <data name="ErrorCode_OlapView_MultipleMeasuresOnFilterAxis" xml:space="preserve"><value>Multiple measures can only be selected when the Measures are on Rows or Columns. A multi-select filter should not be connected to an Analytic Grid or Chart with the Measures on Background.</value></data>
+  <data name="LoggedByAdminErrorMessage" xml:space="preserve"><value>Additional details have been logged for your administrator.</value></data>
+  <data name="SiteUrlUnique" xml:space="preserve"><value>PerformancePoint{0}</value></data>
+  <data name="Element_Name_Description" xml:space="preserve"><value>Name Description</value></data>
+  <data name="ParameterMapping_SourceElementType" xml:space="preserve"><value>Element Type</value></data>
+  <data name="OLAPChartAxis_LabelStagger" xml:space="preserve"><value>OLAP Chart Axis label stagger</value></data>
+  <data name="ServiceProxyTypeDescriptionLong" xml:space="preserve"><value>Connects to the PerformancePoint Service Application.</value></data>
+  <data name="MemberCollection_Count" xml:space="preserve"><value>Number of items are different</value></data>
+  <data name="CalculationIfThenElse" xml:space="preserve"><value>If</value></data>
+  <data name="TimeIntelligence_NotConfigured" xml:space="preserve"><value>Data source {0} is not configured for Time Intelligence.</value></data>
+  <data name="ConfiguredView_AllowRowDrill" xml:space="preserve"><value>Allow row drill operation</value></data>
+  <data name="OLAPChartAxis_Index" xml:space="preserve"><value>OLAP Chart Axis index</value></data>
+  <data name="CalculationMinimum" xml:space="preserve"><value>Min</value></data>
+  <data name="DataSource_FormattingDimensionType" xml:space="preserve"><value>Formatting Dimension Type</value></data>
+  <data name="DataSource_FormattingDimensionName" xml:space="preserve"><value>Formatting Dimension Name</value></data>
+  <data name="ErrorCode_InvalidRequest" xml:space="preserve"><value>Invalid request.</value></data>
+  <data name="Toolbar_Options" xml:space="preserve"><value>options</value></data>
+  <data name="ErrorCode_OlapConnection" xml:space="preserve"><value>Unable to connect to data source.</value></data>
+  <data name="ErrorCode_SettingOutOfRangeMin" xml:space="preserve"><value>The proposed value for '{0}' is below the minimum value of '{1}'.</value></data>
+  <data name="ErrorCode_SettingOutOfRangeMax" xml:space="preserve"><value>The proposed value for '{0}' is above the maximum value of '{1}'.</value></data>
+  <data name="PasReportView_Name" xml:space="preserve"><value>ProClarity Analytics Server Page</value></data>
+  <data name="SiteUrl" xml:space="preserve"><value>PerformancePoint</value></data>
+  <data name="Target" xml:space="preserve"><value>target</value></data>
+  <data name="Banding_SpreadMinimum" xml:space="preserve"><value>Spread Minimum</value></data>
+  <data name="QueryState_HierarchyMismatch" xml:space="preserve"><value>The hierarchy of the existing MemberList does not match the hierarchy of the new MemberList</value></data>
+  <data name="GridIndicatorSettings_ShowText" xml:space="preserve"><value>Show Indicator Text</value></data>
+  <data name="Member_MemberType" xml:space="preserve"><value>Member Type</value></data>
+  <data name="ErrorCode_DomainCompatabilityFailed" xml:space="preserve"><value>The specified SharePoint URL '{0}' is not accessible from the current SharePoint site '{1}'.</value></data>
+  <data name="CustomReportView_Data_Name" xml:space="preserve"><value>Data</value></data>
+  <data name="GridTargetSettings_IgnoreScoreFilter" xml:space="preserve"><value>Ignore score filter</value></data>
+  <data name="OLAPChartViewData_GradientDirection" xml:space="preserve"><value>OLAP Chart View Data gradient direction</value></data>
+  <data name="Invalid_ConfiguredView" xml:space="preserve"><value>Invalid scorecard configured view.</value></data>
+  <data name="KpiMeasure_OverrideFormatSettings_UseNegativeSign" xml:space="preserve"><value>Use negative sign or parenthesis</value></data>
+  <data name="ReportView_TypeName" xml:space="preserve"><value>ReportView type</value></data>
+  <data name="ErrorCode_Invalid_Objects_Fields" xml:space="preserve"><value>Invalid field '{0}' for object of type '{1}'.</value></data>
+  <data name="ErrorCode_InvalidDataSource" xml:space="preserve"><value>Invalid field '{0}' for object '{1}' at location '{2}'.</value></data>
+  <data name="ValueMustBeRepositoryListType" xml:space="preserve"><value>Value must be of type RepositoryList.</value></data>
+  <data name="SPUpdateFailedCheckedOut" xml:space="preserve"><value>You cannot save this item because it is checked out by the user '{0}'.</value></data>
+  <data name="NamedSetSetting_IsCustomFormula" xml:space="preserve"><value>Is custom expression</value></data>
+  <data name="ErrorCode_InvalidStatusFilter" xml:space="preserve"><value>Invalid indicator band index in status filter.</value></data>
+  <data name="ConfiguredView_ToolbarOptions_ShowExpandButton" xml:space="preserve"><value>Show Expand button</value></data>
+  <data name="Banding_BandValue" xml:space="preserve"><value>Band Value</value></data>
+  <data name="Banding_UseCustomBoundary" xml:space="preserve"><value>Use Custom Threshold</value></data>
+  <data name="ODCNoCubeSpecified_Error_Text" xml:space="preserve"><value>The ODC file does not specify a cube.</value></data>
+  <data name="DefaultDimensionSetting_IsChangeable" xml:space="preserve"><value>Is Changeable</value></data>
+  <data name="FirstClassElement_CheckedOutTo_Name" xml:space="preserve"><value>Checked Out To</value></data>
+  <data name="TimeIntelligence_CalculatedMemberCaptionParallelChain_ForDisplay" xml:space="preserve"><value>{0} by {1}</value></data>
+  <data name="Validation_TooLong" xml:space="preserve"><value>{0} has property '{1}' that is longer than {2} characters.</value></data>
+  <data name="ObjectiveCollection_FieldChangedValue" xml:space="preserve"><value>See Objective</value></data>
+  <data name="ErrorCode_UnableToReadCustomViewTransformConfig" xml:space="preserve"><value>Unable to load custom view transform configuration information. Please check your application's configuration file.</value></data>
+  <data name="ErrorCode_InvalidAnnotation_MissingFields" xml:space="preserve"><value>Invalid field '{0}' for object '{1}' with Id '{2}'.</value></data>
+  <data name="Dimension_DisplayName" xml:space="preserve"><value>Display Name</value></data>
+  <data name="ParameterMapping_SourceColumnName" xml:space="preserve"><value>Source Column Name</value></data>
+  <data name="Indicator_Level_Standard_Best" xml:space="preserve"><value>Level {0} (Best)</value></data>
+  <data name="PasReportView_PageId_Name" xml:space="preserve"><value>Page ID</value></data>
+  <data name="GridFontInfo_SizeInPoints" xml:space="preserve"><value>Size in points</value></data>
+  <data name="ExpectingObject_TypeGridScoreSettings" xml:space="preserve"><value>Expecting object of type GridScoreSettings</value></data>
+  <data name="ConfiguredViewDimension_Members" xml:space="preserve"><value>Members</value></data>
+  <data name="ErrorCode_DataSource_NotRegistered" xml:space="preserve"><value>The data source provider for data sources of type '{0}' is not registered. Please contact an administrator.</value></data>
+  <data name="Server" xml:space="preserve"><value>Server</value></data>
+  <data name="SqlReportView_ShowDocMap_Name" xml:space="preserve"><value>Show DocMap</value></data>
+  <data name="GridVarianceSettings_Position" xml:space="preserve"><value>Variance Position</value></data>
+  <data name="kpiLocation" xml:space="preserve"><value>kpiLocation</value></data>
+  <data name="SPItemUpdateFailed" xml:space="preserve"><value>Failed to update the item '{0}'. {1}</value></data>
+  <data name="AnalyticCtrl_ShowZeroAs" xml:space="preserve"><value /></data>
+  <data name="TreeViewControl.Search" xml:space="preserve"><value>Search</value></data>
+  <data name="ErrorCode_CmdletDBNotFound" xml:space="preserve"><value>A database with the name {0} could not be opened. The spelling or table schemas may be incorrect.</value></data>
+  <data name="ParameterDefinition_ParameterUniqueName" xml:space="preserve"><value>Parameter Unique Name</value></data>
+  <data name="Server_Perfmon_persistedParameterQueriesSecDescription" xml:space="preserve"><value>The number of persisted filter queries per second.</value></data>
+  <data name="ExpectingObject_TypeGridViewTransformReference" xml:space="preserve"><value>Expecting object of type GridViewTransformReference</value></data>
+  <data name="ErrorCode_InvalidOverrideFormatProperties" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="SharePointDocumentLibrary_AccessDenied" xml:space="preserve"><value>You do not have permissions to export to the "{0}" documents library. Please choose a different location and try again.
+</value></data>
+  <data name="DataValidation_View_InvalidRowMember" xml:space="preserve"><value>Error querying for row member '{0}' used in View '{1}' of Scorecard '{2}'.</value></data>
+  <data name="ErrorCode_InvalidDataReaderColumnName" xml:space="preserve"><value>Column name was not found.</value></data>
+  <data name="AS_Database_Not_Exist" xml:space="preserve"><value>Database '{0}' does not exist.</value></data>
+  <data name="KpiMeasure_OverrideFormatSettings_RightSymbols" xml:space="preserve"><value>Symbols on the right</value></data>
+  <data name="Kpi_UnitOfMeasure_Name" xml:space="preserve"><value>Unit of Measure</value></data>
+  <data name="ErrorCode_InvalidControlType" xml:space="preserve"><value>The Dashboard item was not found on the server. Contact your system administrator for assistance.</value></data>
+  <data name="ReportView_ScorecardLocation" xml:space="preserve"><value>Scorecard Location</value></data>
+  <data name="SPItemReadFailed" xml:space="preserve"><value>Failed to retrieve the item from list '{0}'. {1}</value></data>
+  <data name="ErrorCode_UnknownCacheType" xml:space="preserve"><value>Unknown cache type.</value></data>
+  <data name="ValueMustBeCustomFCODefinitionType" xml:space="preserve"><value>Value must be of CustomFCODefinition type</value></data>
+  <data name="Export_RelatedInfo_Label_ExportDate" xml:space="preserve"><value>Date</value></data>
+  <data name="ConfiguredView_AlwaysShowAnnotationCellFlags" xml:space="preserve"><value>Show Cell Comment Flags</value></data>
+  <data name="KpiMeasure_OverrideFormatSettings_ShowZeroAs" xml:space="preserve"><value>Show zero as</value></data>
+  <data name="GridFormatInfo_BackColor" xml:space="preserve"><value>Background color</value></data>
+  <data name="ErrorCode_InvalidDashboardIdentity" xml:space="preserve"><value>The Dashboard is unavailable. Contact your system administrator for assistance.</value></data>
+  <data name="DataValidation_View_InvalidRowNamedSet" xml:space="preserve"><value>Error querying for row named set in View '{0}' of Scorecard '{1}'.</value></data>
+  <data name="SqlReportView_DocLibrary_Name" xml:space="preserve"><value>Document Library</value></data>
+  <data name="MemberOperationDescendants_LevelDepthMismatch" xml:space="preserve"><value>Levels Depth does not match</value></data>
+  <data name="CalculationSummation" xml:space="preserve"><value>Sum</value></data>
+  <data name="KpiGroup_LinkedKpi" xml:space="preserve"><value>Linked KPI ID</value></data>
+  <data name="GridViewDefinition_ShowHiddenHeaders" xml:space="preserve"><value>Show hidden headers</value></data>
+  <data name="Banding_ActualWorst" xml:space="preserve"><value>Actual Worst</value></data>
+  <data name="OLAPChartSeries_ColorSet" xml:space="preserve"><value>OLAP Chart Series color set</value></data>
+  <data name="DateAggregationTypes_Semester" xml:space="preserve"><value>Semester</value></data>
+  <data name="ErrorCode_InvalidDataSet" xml:space="preserve"><value>The data set obtained from the server is invalid.</value></data>
+  <data name="DashBoard_DeploymentPath_Name" xml:space="preserve"><value>Dashboard Deployment Path Name</value></data>
+  <data name="Production" xml:space="preserve"><value>production</value></data>
+  <data name="ErrorCode_RunQuery" xml:space="preserve"><value>An error occurred querying the DataSource named '{0}'.
+Server: {1}
+Database: {2}
+Cube: {3}
+Exception:
+{4}</value></data>
+  <data name="DataSource_DatabaseName" xml:space="preserve"><value>Database Name</value></data>
+  <data name="GridIndicatorSettings_ShowImage" xml:space="preserve"><value>Show Indicator Image</value></data>
+  <data name="DataValidation_View_InvalidDataSourceReference" xml:space="preserve"><value>Scorecard '{0}' has View '{1}' that references a Data Source that does not exist on the server or to which you do not have Read access.</value></data>
+  <data name="Banding_SpreadMaximum" xml:space="preserve"><value>Spread Maximum</value></data>
+  <data name="ConfiguredView_ToolbarOptions_PassCellSelectionToRVRadioButton" xml:space="preserve"><value>Radio button for Pass Cell Selection to Report View</value></data>
+  <data name="GridTargetSettings_ShowValue" xml:space="preserve"><value>Show value</value></data>
+  <data name="GridViewDefinition_PostQueryTransforms" xml:space="preserve"><value>Post-query transforms</value></data>
+  <data name="ReportViewCollection_FieldChangedValue" xml:space="preserve"><value>See Report View</value></data>
+  <data name="GridTargetSettings_ShowScore" xml:space="preserve"><value>Show score</value></data>
+  <data name="ContentTypePpsDataSource" xml:space="preserve"><value>PerformancePoint Data Source</value></data>
+  <data name="InvalidInput_LessThanZero" xml:space="preserve"><value>Input cannot be less than zero.</value></data>
+  <data name="ConfiguredView_ToolbarOptions_ShowModeButton" xml:space="preserve"><value>Show Mode button</value></data>
+  <data name="TimeIntelligence_FormulaUnexpectedException" xml:space="preserve"><value>Unexpected Time Intelligence formula error.</value></data>
+  <data name="ErrorCode_InvalidBpmMessage" xml:space="preserve"><value>Invalid field '{0}' for object '{1}' with Id '{2}'.</value></data>
+  <data name="Server_EventLog_InitializationMessage" xml:space="preserve"><value>Logger installed and initialized.</value></data>
+  <data name="GridTargetSettings_ShowImage" xml:space="preserve"><value>Show image</value></data>
+  <data name="Unsupported_Export_DataSource" xml:space="preserve"><value>Unsupported export datasource.</value></data>
+  <data name="UnExceptedErrorMessage" xml:space="preserve"><value>An unexpected error has occurred. Please contact your administrator.</value></data>
+  <data name="ErrorCode_InvalidLinkedKpi" xml:space="preserve"><value>KPI with id '{0}' does not exist on the server.</value></data>
+  <data name="GridHeaderItem_IsCollapsed" xml:space="preserve"><value>Is collapsed</value></data>
+  <data name="ParameterUIElement_SelectionMode" xml:space="preserve"><value>Selection Mode</value></data>
+  <data name="ErrorCode_InvalidElement" xml:space="preserve"><value>Invalid object '{0}' with Id '{1}'.</value></data>
+  <data name="MicroCubeCalendar_Apr" xml:space="preserve"><value>April</value></data>
+  <data name="MicroCubeCalendar_Aug" xml:space="preserve"><value>August</value></data>
+  <data name="MicroCubeCalendar_Dec" xml:space="preserve"><value>December</value></data>
+  <data name="MicroCubeCalendar_Feb" xml:space="preserve"><value>February</value></data>
+  <data name="MicroCubeCalendar_Jan" xml:space="preserve"><value>January</value></data>
+  <data name="MicroCubeCalendar_May" xml:space="preserve"><value>May</value></data>
+  <data name="MicroCubeCalendar_Mar" xml:space="preserve"><value>March</value></data>
+  <data name="MicroCubeCalendar_Nov" xml:space="preserve"><value>November</value></data>
+  <data name="MicroCubeCalendar_Oct" xml:space="preserve"><value>October</value></data>
+  <data name="ErrorCode_InvalidOdbcDataSource" xml:space="preserve"><value>Invalid property '{0}' for object '{1}' at location '{2}'.</value></data>
+  <data name="ErrorCode_DatabaseGrantAccessError" xml:space="preserve"><value>An error occurred while trying to grant the user {0} access to the {1} database on the SQL server, {2}.  To ensure that PerformancePoint functions correctly, manually grant this user access to the database before performing this operation. The following information was provided with this error: {3}</value></data>
+  <data name="ValueMustBeGUIDType" xml:space="preserve"><value>Value must be of type Guid.</value></data>
+  <data name="CantDelete_LastActual" xml:space="preserve"><value>The last ACTUAL measure cannot be deleted from a KPI</value></data>
+  <data name="SqlReportView_ReportName_Name" xml:space="preserve"><value>SQL Report Name</value></data>
+  <data name="GridHeaderItem_Depth" xml:space="preserve"><value>Depth</value></data>
+  <data name="GridViewDefinition_RowHeader_Format" xml:space="preserve"><value>Row headers - {0}</value></data>
+  <data name="InvalidPermission_CreateDashboardNew" xml:space="preserve"><value>Create Dashboard (New)</value></data>
+  <data name="ErrorCode_NoPredictionData" xml:space="preserve"><value>No prediction being done</value></data>
+  <data name="CalculationRound" xml:space="preserve"><value>Round</value></data>
+  <data name="ErrorCode_DataSourceUnsupportedOdbc" xml:space="preserve"><value>The connection failed because ODBC Data Sources are no longer supported in PerformancePoint Services. Items that use this Data Source will not be functional.</value></data>
+  <data name="StatusFilterCollection_Count" xml:space="preserve"><value>Number of items are different</value></data>
+  <data name="DataValidation_Kpi_InvalidMember" xml:space="preserve"><value>Error querying member '{0}' used in KPI '{1}' ({2}).</value></data>
+  <data name="ActualCollection_FieldOrderFormat" xml:space="preserve"><value>Actual Order</value></data>
+  <data name="PasReportView_PagePath_Name" xml:space="preserve"><value>Page Path</value></data>
+  <data name="EndPoint_Category_ColumnHiearchies" xml:space="preserve"><value>Column Hierarchies</value></data>
+  <data name="TargetCollection_FieldChangedValue" xml:space="preserve"><value>See Target</value></data>
+  <data name="GridHeaderItem_DimensionValue" xml:space="preserve"><value>Dimension value</value></data>
+  <data name="Invalid_Datasource_missing" xml:space="preserve"><value>This data source no longer exists.</value></data>
+  <data name="Scorecard_TemplateType_Name" xml:space="preserve"><value>Scorecard Template Type Name</value></data>
+  <data name="ConfiguredViewDimension_LevelstoDisplay" xml:space="preserve"><value>Levels to Display</value></data>
+  <data name="ReportView_ConfiguredViewId" xml:space="preserve"><value>Scorecard View ID</value></data>
+  <data name="RepositoryLocation_ItemUrl" xml:space="preserve"><value>Item URL</value></data>
+  <data name="GridViewDefinition_InvalidCell_Default" xml:space="preserve"><value>Error</value></data>
+  <data name="TreeViewControl.Apply" xml:space="preserve"><value>OK</value></data>
+  <data name="DashboardElementSize_Units" xml:space="preserve"><value>Units</value></data>
+  <data name="GridViewDefinition_ShowGridLines" xml:space="preserve"><value>Show grid lines</value></data>
+  <data name="CustomData_FieldChangedValue" xml:space="preserve"><value>See Custom Data</value></data>
+  <data name="TimeIntelligence_CalculatedMemberCaptionParallelConstruct" xml:space="preserve"><value>Parallel Period to Date({0})</value></data>
+  <data name="DashBoard_SitePath_Name" xml:space="preserve"><value>Dashboard Site Path Name</value></data>
+  <data name="GridHeaderItem_DimensionName" xml:space="preserve"><value>Dimension name</value></data>
+  <data name="ErrorCode_InvalidPageName" xml:space="preserve"><value>Page deployment failed. Page name contains invalid characters.</value></data>
+  <data name="ErrorCode_CmdletAlreadyAttached" xml:space="preserve"><value>The specified database is already attached to a service application. Operation cancelled.</value></data>
+  <data name="MossScorecardWebPartProviderDisplayValue" xml:space="preserve"><value>Context</value></data>
+  <data name="DataValidation_Kpi_InvalidOdbcExpression" xml:space="preserve"><value>Error querying ODBC formula for KPI '{0}' ('{1}').</value></data>
+  <data name="ErrorCode_UnrecognizedExportFormat" xml:space="preserve"><value>Unrecognized exportFormat '{0}'.</value></data>
+  <data name="ArgumentNullException_CurrentCulture" xml:space="preserve"><value>CurrentCulture</value></data>
+  <data name="SqlReportView_Site_Name" xml:space="preserve"><value>SharePoint Site</value></data>
+  <data name="ErrorCode_InvalidDefaultMemberName" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="ErrorCode_TransactionsNotSupported" xml:space="preserve"><value>Transactions are not supported by this Data Processing Extension</value></data>
+  <data name="SqlReportView_Section_Name" xml:space="preserve"><value>Section</value></data>
+  <data name="KpiMeasure_OverrideFormatSettings_NoOfDecimals" xml:space="preserve"><value>Number of decimal digits</value></data>
+  <data name="OLAPChartSeries_Visible" xml:space="preserve"><value>OLAP Chart Series visible</value></data>
+  <data name="OLAPChartViewData_BarStyle" xml:space="preserve"><value>OLAP Chart View Data bar style</value></data>
+  <data name="KpiGroup_Hyperlink" xml:space="preserve"><value>overriding URL</value></data>
+  <data name="OLAPChartAxis_LabelFontColor" xml:space="preserve"><value>OLAP Chart Axis label font color</value></data>
+  <data name="DataTableMapping_DateAggregationType" xml:space="preserve"><value>Date Aggregation Type</value></data>
+  <data name="OLAPChartAxis_LabelAutoDecimalPlaces" xml:space="preserve"><value>OLAP Chart Axis label auto decimal places</value></data>
+  <data name="ODCSSOIDMissing_Error_Text" xml:space="preserve"><value>The ODC file does not specify a single sign on id.</value></data>
+  <data name="DataSource" xml:space="preserve"><value>Data Source</value></data>
+  <data name="Actual_FieldChangedFormat" xml:space="preserve"><value>Actual</value></data>
+  <data name="DashBoard_MasterPageDisplayName_Name" xml:space="preserve"><value>Dashboard Master Page Display Text Name</value></data>
+  <data name="OLAPChartMember_ID" xml:space="preserve"><value>OLAP Chart Member id</value></data>
+  <data name="OLAPChartLegend_Font" xml:space="preserve"><value>OLAP Chart Legend font</value></data>
+  <data name="ErrorCode_InvalidCommandConnection" xml:space="preserve"><value>Connection must be valid and open to be able to execute a command.</value></data>
+  <data name="SPItemCreateFailed" xml:space="preserve"><value>Failed to create the item '{0}'. {1}</value></data>
+  <data name="InvalidPermission_CreateReportViewNewVersion" xml:space="preserve"><value>Create ReportView (New Version)</value></data>
+  <data name="SqlReportView_ShowParameters_Name" xml:space="preserve"><value>Show Parameters</value></data>
+  <data name="ErrorCode_MissingActualTarget" xml:space="preserve"><value>A trend analysis chart report cannot be built because the Scorecard view does not include an 'Actual' or 'Target'.</value></data>
+  <data name="CustomData_FieldChangedFormat" xml:space="preserve"><value>Custom Data</value></data>
+  <data name="ErrorCode_NotAParameterizableControl" xml:space="preserve"><value>Error: Could not cast instance of type '{0}' as a ParameterizableControl.</value></data>
+  <data name="ConfiguredView_EmptyRowsFilterMode" xml:space="preserve"><value>Empty rows filter mode</value></data>
+  <data name="ConfiguredView_ToolbarOptions_ShowToolbarItemsLabel" xml:space="preserve"><value>Show Toolbar Items label</value></data>
+  <data name="DashboardItem_UnderlyingElementLocation" xml:space="preserve"><value>Element Location</value></data>
+  <data name="TreeViewControl.TakeAWhileSearch" xml:space="preserve"><value>(This could take a while.)</value></data>
+  <data name="LogInvalidADOMDConnect" xml:space="preserve"><value>Cannot connect to the "{0}" database on the "{1}" server.  Either the "{2}" user does not have access to the database, or the database does not exist, or the server is unavailable.</value></data>
+  <data name="FirstClassElement_ModifiedBy_Name" xml:space="preserve"><value>Modified By</value></data>
+  <data name="OLAPChartSeries_ChartType" xml:space="preserve"><value>OLAP Chart Series chart type</value></data>
+  <data name="ErrorCode_UnableToLoadFCODao" xml:space="preserve"><value>Unable to load first class object Dao provider type: {0}</value></data>
+  <data name="DashboardPageCollection_FieldChangedValue" xml:space="preserve"><value>See Page</value></data>
+  <data name="ConfiguredView_ToolbarOptions_ShowPrintButton" xml:space="preserve"><value>Show Print button</value></data>
+  <data name="TimeIntelligence_RangeOperatorToken" xml:space="preserve"><value>Range Operator</value></data>
+  <data name="MicroCubeColType_Dimension" xml:space="preserve"><value>Dimension</value></data>
+  <data name="VersionFormat" xml:space="preserve"><value>{0}.{1}</value></data>
+  <data name="DataValidation_Kpi_DataSourceTestConnection" xml:space="preserve"><value>Test connection failed on Data Source '{0}' used by KPI '{1}' ('{2}').</value></data>
+  <data name="GridHeaderItem_CustomSetFormula" xml:space="preserve"><value>Custom set formula</value></data>
+  <data name="ValueMustBeConfiguredViewType" xml:space="preserve"><value>Value must be of type ConfiguredView.</value></data>
+  <data name="GridFontInfo_Underline" xml:space="preserve"><value>Underline</value></data>
+  <data name="ValueMustBeTupleType" xml:space="preserve"><value>Value must be of type Tuple.</value></data>
+  <data name="GridHeaderItem_BpmProperties" xml:space="preserve"><value>Bpm properties</value></data>
+  <data name="ErrorCode_InvalidBpmProperty" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="Member_LevelName" xml:space="preserve"><value>Level Name</value></data>
+  <data name="ConfiguredView_HideScorecard" xml:space="preserve"><value>Hide scorecard</value></data>
+  <data name="OLAPChartAxis_FontColor" xml:space="preserve"><value>OLAP Chart Axis font color</value></data>
+  <data name="GridHeaderItem_KpiTargetName" xml:space="preserve"><value>Kpi target name</value></data>
+  <data name="ErrorCode_ParameterDataProviderDoesNotSupportSearch" xml:space="preserve"><value>Custom parameter data provider {0} does not support search.</value></data>
+  <data name="LoginCanNotBeNull" xml:space="preserve"><value>Login cannot be null</value></data>
+  <data name="ErrorCode_InvalidTupleInQuery" xml:space="preserve"><value>The KpiMeasure being queried for does not have sufficient data.</value></data>
+  <data name="GridHeaderItem_UseLinkedElementDisplayText" xml:space="preserve"><value>Use linked element display text</value></data>
+  <data name="ParameterMapping_Id" xml:space="preserve"><value>ID</value></data>
+  <data name="ErrorCode_InvalidItemsInBpmPropertyList" xml:space="preserve"><value>Item not found in '{0}' object</value></data>
+  <data name="ErrorCode_MissingSetting" xml:space="preserve"><value>A required setting for '{0}' was missing. Please contact an administrator.</value></data>
+  <data name="ODCCredentialsMethodNotSupported_Error_Text" xml:space="preserve"><value>The credentials method specified by the ODC file is not supported.</value></data>
+  <data name="Error_SCNotPublished" xml:space="preserve"><value>Publish the scorecard before adding Comments.</value></data>
+  <data name="TargetCollection_FieldOrderFormat" xml:space="preserve"><value>Target Order</value></data>
+  <data name="IndicatorBand_ToolTip" xml:space="preserve"><value>ToolTip</value></data>
+  <data name="ArgumentNullException_Properties" xml:space="preserve"><value>properties</value></data>
+  <data name="RenderClientSide_FieldChangedFormat" xml:space="preserve"><value>Render Client Side Flag</value></data>
+  <data name="EndPoint_Page" xml:space="preserve"><value>Page</value></data>
+  <data name="HideOperationTemplate" xml:space="preserve"><value>Hide "{0}"</value></data>
+  <data name="Server_Query_Timeout" xml:space="preserve"><value>A time out occurred while querying the Data Source.</value></data>
+  <data name="ErrorCode_InvalidCellFormatOptions" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="SqlReportView_RdlFile_Name" xml:space="preserve"><value>Report File</value></data>
+  <data name="Server_Perfmon_persistedParameterTotalQueriesDescription" xml:space="preserve"><value>The number of persisted filter query operations processed.</value></data>
+  <data name="ColumnProperty_ShowBackColor" xml:space="preserve"><value>Show Background Color</value></data>
+  <data name="OLAPChartViewData_GradientEndColor" xml:space="preserve"><value>OLAP Chart View Data gradient end color</value></data>
+  <data name="ErrorCode_InvalidCharacters" xml:space="preserve"><value>The unique name property '{0}' cannot contain the special characters [ ] . \ ~ }} {{ # % &amp; * | ' : " / ? &lt; &gt;</value></data>
+  <data name="InvalidPermission_GetParameterDisplayData" xml:space="preserve"><value>Access '{0}' filter data (Display)</value></data>
+  <data name="GridHeaderItem_IsHierarchyHeader" xml:space="preserve"><value>Is Hierarchy Header</value></data>
+  <data name="ConfiguredViewDimension_AllowDrill" xml:space="preserve"><value>Allow Drill</value></data>
+  <data name="ErrorCode_Connection_NotOpen" xml:space="preserve"><value>The connection is not open. You must create a valid connection to the server.</value></data>
+  <data name="SPFileNotFound" xml:space="preserve"><value>There is no file associated with the item '{0}'.</value></data>
+  <data name="ConfiguredView_ShowStatusFiltersByDefault" xml:space="preserve"><value>Show status filters by default</value></data>
+  <data name="SPRepositoryLocationUrlLength" xml:space="preserve"><value>Maximum URL length was exceeded.</value></data>
+  <data name="KpiMeasure_OverrideHoverText" xml:space="preserve"><value>Hover text</value></data>
+  <data name="OLAPChartLegend_Location" xml:space="preserve"><value>OLAP Chart Legend location</value></data>
+  <data name="ErrorCode_InvalidIndicator" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'  with Id '{2}'.</value></data>
+  <data name="SiteDescription" xml:space="preserve"><value>PerformancePoint lets you monitor and analyze your organizational goals</value></data>
+  <data name="Member_IsAllLevel" xml:space="preserve"><value>Is All Level Flag</value></data>
+  <data name="SPS_AllLists" xml:space="preserve"><value>All Lists</value></data>
+  <data name="GridColor_Color" xml:space="preserve"><value>Color</value></data>
+  <data name="ErrorCode_NotTrustedLocation" xml:space="preserve"><value>The requested item is not in a trusted location.</value></data>
+  <data name="DrillUpOperationTemplate" xml:space="preserve"><value>Drill up on "{0}"</value></data>
+  <data name="ErrorCode_InvalidDateRange" xml:space="preserve"><value>Invalid date range for property '{0}'.</value></data>
+  <data name="GridHeaderItem_Id" xml:space="preserve"><value>Id</value></data>
+  <data name="GridViewDefinition_InvalidCell" xml:space="preserve"><value>Invalid cell</value></data>
+  <data name="TimeIntelligence_WhiteSpaceToken" xml:space="preserve"><value>Whitespace</value></data>
+  <data name="MDX_Missing" xml:space="preserve"><value>There is no query for this report. </value></data>
+  <data name="Element_Owner_Name" xml:space="preserve"><value>Person Responsible</value></data>
+  <data name="Filter_MaxExceededFormatString" xml:space="preserve"><value>Only showing the first {0} items.</value></data>
+  <data name="DataSource_CustomTimeIntelligenceSettings" xml:space="preserve"><value>CustomIntelligenceSettings</value></data>
+  <data name="Scorecard_DefaultFontDisplayName" xml:space="preserve"><value>(default)</value></data>
+  <data name="EndPoint_TIFormula" xml:space="preserve"><value>TI formula</value></data>
+  <data name="ConfiguredViewCollection_FieldChangedValue" xml:space="preserve"><value>See Configured View</value></data>
+  <data name="ColumnProperty_DisplayName" xml:space="preserve"><value>Display Name</value></data>
+  <data name="ReportView_CustomData_Description" xml:space="preserve"><value>See custom data</value></data>
+  <data name="ErrorCode_InvalidScorecardStructure" xml:space="preserve"><value>Invalid structure of KPI for object '{0}' with Id '{1}'.</value></data>
+  <data name="ParameterDefinition_IsDefaultColumn" xml:space="preserve"><value>Is Default Column</value></data>
+  <data name="ReportViewControl_ExpectedError" xml:space="preserve"><value>{0}
+		&lt;br&gt;
+		&lt;br&gt;
+		Contact the administrator for more details.</value></data>
+  <data name="ContentTypePpsDashboard" xml:space="preserve"><value>PerformancePoint Dashboard</value></data>
+  <data name="ConfiguredView_ToolbarOptions_ShowPageFiltersByDefault" xml:space="preserve"><value>Display Page Filters By Default</value></data>
+  <data name="Contact_Administrator" xml:space="preserve"><value>Contact your administrator for more details.</value></data>
+  <data name="Parameter_ReadOnly" xml:space="preserve"><value>Read Only Setting</value></data>
+  <data name="ColumnProperty_IgnoreScoreFilter" xml:space="preserve"><value>Ignore Score Filter</value></data>
+  <data name="ValueType_KPIMeasureValue" xml:space="preserve"><value>Value must be of type KpiMeasureValue.</value></data>
+  <data name="TimeIntelligence_CalculatedMemberCaptionSimpleConstruct_ForDisplay" xml:space="preserve"><value>{0} to Date</value></data>
+  <data name="ErrorCode_InvalidVersionInfo" xml:space="preserve"><value>Invalid field '{0}' for object '{1}' at location '{2}'.</value></data>
+  <data name="ErrorCode_MsmqError" xml:space="preserve"><value>An unexpected error occurred while adding an item to MSMQ.</value></data>
+  <data name="ParameterDefinition_CustomDefinition" xml:space="preserve"><value>Custom Definition</value></data>
+  <data name="SPItemTypeNotMatch" xml:space="preserve"><value>The SharePoint item '{0}' does not have the expected content type '{1}'.</value></data>
+  <data name="AllOperationTemplate" xml:space="preserve"><value>All descendants of "{0}"</value></data>
+  <data name="TreeViewControl.Collapse" xml:space="preserve"><value>Collapse {0}</value></data>
+  <data name="OLAPGrid_FontName" xml:space="preserve"><value>Segoe UI</value></data>
+  <data name="OLAPGrid_FontSize" xml:space="preserve"><value>10</value></data>
+  <data name="ErrorCode_InvalidConnectionStringFormat" xml:space="preserve"><value>Connection String format is invalid.</value></data>
+  <data name="TimeSeriesAlgParams_MinimumSupport_Name" xml:space="preserve"><value>Minimum Support</value></data>
+  <data name="OLAPReportViewData_Caption" xml:space="preserve"><value>OLAP Report View Data caption</value></data>
+  <data name="DashboardPageCollection_FieldChangedFormat" xml:space="preserve"><value>Dashboard '{0}'</value></data>
+  <data name="StatusFilter_Band" xml:space="preserve"><value>Band</value></data>
+  <data name="DefaultDimensionSetting_Members" xml:space="preserve"><value>Members</value></data>
+  <data name="AuthMan_WinCredDlg_MainInstruction" xml:space="preserve"><value>Connecting to {0}.</value></data>
+  <data name="ErrorCode_SettingHasIllegalChars" xml:space="preserve"><value>The proposed value for '{0}' has a disallowed character at position {1}.</value></data>
+  <data name="SQLReport_UniqueName" xml:space="preserve"><value>Unique Name</value></data>
+  <data name="ErrorCode_MissingKPI" xml:space="preserve"><value>Analysis failed because KPI was not selected or published.</value></data>
+  <data name="DataSourceConnectionStringBlank" xml:space="preserve"><value>The data source "Connection String" field is blank.</value></data>
+  <data name="GridTargetSettings_ShowActualAsTarget" xml:space="preserve"><value>Show actual as target</value></data>
+  <data name="OLAPChartAxis_Font" xml:space="preserve"><value>OLAP Chart Axis font</value></data>
+  <data name="OLAPChartAxis_Text" xml:space="preserve"><value>OLAP Chart Axis text</value></data>
+  <data name="ConfiguredView_ToolbarOptions_ShowStatusFilter" xml:space="preserve"><value>Show Status Filter button</value></data>
+  <data name="ReportView_CustomData" xml:space="preserve"><value>ReportView custom data</value></data>
+  <data name="ScorecardReportView_Name" xml:space="preserve"><value>Scorecard</value></data>
+  <data name="GridHeaderItem_NamedSetType" xml:space="preserve"><value>Named set type</value></data>
+  <data name="ParameterMustBeTypeElement" xml:space="preserve"><value>Parameters must be of type Element.</value></data>
+  <data name="OLAPChartSeries_LineWidth" xml:space="preserve"><value>OLAP Chart Series line width</value></data>
+  <data name="Custom_Bands_Not_Supported" xml:space="preserve"><value>Only Custom Bands 3 and 5 are supported.</value></data>
+  <data name="DataSourceDatabaseBlank" xml:space="preserve"><value>The data source name "Database" is blank.</value></data>
+  <data name="NameInfo_Description" xml:space="preserve"><value>Description</value></data>
+  <data name="MDX_CubeNameMismatch" xml:space="preserve"><value>The cubename in the query does not match the cubename of the datasource.</value></data>
+  <data name="Imported_KPI_Weight" xml:space="preserve"><value>Imported KPI weight.</value></data>
+  <data name="KpiMeasure_OverrideDisplayFormat_Name" xml:space="preserve"><value>Override Display Format</value></data>
+  <data name="Dashboard_Designer_Loading_Title" xml:space="preserve"><value>Dashboard Designer</value></data>
+  <data name="ReportViewControl_UnexpectedError" xml:space="preserve"><value>An unexpected error occurred.&lt;br&gt;
+		Error {0}
+		&lt;br&gt;
+		&lt;br&gt;
+		This error has been logged for the administrator.</value></data>
+  <data name="MicroCubeFactAgg_Count" xml:space="preserve"><value>Count</value></data>
+  <data name="TimeIntelligence_CalculatedMemberCaptionSimpleConstruct" xml:space="preserve"><value>{0} to Date</value></data>
+  <data name="QueryState_UnknownHierarchy" xml:space="preserve"><value>The hierarchy name is not found within the query.</value></data>
+  <data name="ContentTypePpsFilter" xml:space="preserve"><value>PerformancePoint Filter</value></data>
+  <data name="MicroCubeFactAgg_Stdev" xml:space="preserve"><value>Statistical Standard Deviation</value></data>
+  <data name="DashboardItem_RenderAsImage" xml:space="preserve"><value>Render as Image</value></data>
+  <data name="ArgumentDestinationCanNotBeNull" xml:space="preserve"><value>Argument 'destination' can not be null</value></data>
+  <data name="TimeIntelligence_OffsetOperatorToken" xml:space="preserve"><value>Offset Operator</value></data>
+  <data name="ContentTypePpsIndicator" xml:space="preserve"><value>PerformancePoint Icon Set</value></data>
+  <data name="Invalid_ScorecardNodeType" xml:space="preserve"><value>Invalid ScorecardNodeType detected</value></data>
+  <data name="TimeIntelligence_InvalidLevel" xml:space="preserve"><value>Time Intelligence level '{0}' is invalid.</value></data>
+  <data name="Indicator_Level_Centered_Under" xml:space="preserve"><value>Level {0} - Under</value></data>
+  <data name="ComplexData" xml:space="preserve"><value>(Complex data)</value></data>
+  <data name="TimeIntelligence_CalculatedMemberCaptionParallelChain" xml:space="preserve"><value>{0} by {1}</value></data>
+  <data name="GridHeaderItem_IsDrillUpDisabled" xml:space="preserve"><value>Is Drill Up operation disabled</value></data>
+  <data name="DataSourceServerNameBlank" xml:space="preserve"><value>The data source name "Server" is blank.</value></data>
+  <data name="Kpi_Actual_Name" xml:space="preserve"><value>Actual</value></data>
+  <data name="GridFontInfo_Italic" xml:space="preserve"><value>Italic</value></data>
+  <data name="ConfiguredView_AllowStatusFilter" xml:space="preserve"><value>Allow filter by status operation</value></data>
+  <data name="SqlReportView_Zoom_Name" xml:space="preserve"><value>Zoom</value></data>
+  <data name="OLAPChartSeries_GridLinesStyle" xml:space="preserve"><value>OLAP Chart Series grid lines style</value></data>
+  <data name="GridVarianceSettings_DisplayType" xml:space="preserve"><value>Variance Display Type</value></data>
+  <data name="ErrorCode_InvalidObject" xml:space="preserve"><value>Invalid object '{0}'.</value></data>
+  <data name="ParameterMustBeTypeDiff" xml:space="preserve"><value>Parameters must be of type Diff.</value></data>
+  <data name="ParameterUIElement_Visualization" xml:space="preserve"><value>Visualization</value></data>
+  <data name="QueryState_NullHierarchy" xml:space="preserve"><value>The hierarchy name is not set.</value></data>
+  <data name="ErrorCode_InvalidQueryDimensionRootMembers" xml:space="preserve"><value>Invalid dimension name when querying for the root members of a dimension.</value></data>
+  <data name="ErrorCode_ValueType_NotElementLink" xml:space="preserve"><value>The value must be of type ElementLink.</value></data>
+  <data name="ObjMustBeEndPointType" xml:space="preserve"><value>Argument must be of type EndPoint.</value></data>
+  <data name="TimeSeriesAlgParams_PeriodicityHint_Name" xml:space="preserve"><value>Periodicity Hint</value></data>
+  <data name="ConfiguredView_AllowSort" xml:space="preserve"><value>Allow sort operation</value></data>
+  <data name="DashBoard_TemplateType_Name" xml:space="preserve"><value>Dashboard Template Type Name</value></data>
+  <data name="ErrorCode_UnableToReadCustomParameterDataProviderConfig" xml:space="preserve"><value>Unable to load custom parameter data provider configuration information. Please check your application's configuration file.</value></data>
+  <data name="SharePointPage.ScorecardLayout" xml:space="preserve"><value>Four quadrant page with auto-hide</value></data>
+  <data name="DataValidation_View_InvalidColumnNamedSet" xml:space="preserve"><value>Error querying for column named set in View '{0}' of Scorecard '{1}'.</value></data>
+  <data name="SPNeedRelativeUrl" xml:space="preserve"><value>The item URL '{0}' is not valid.  A relative URL must be provided.</value></data>
+  <data name="GridVarianceSettings_VarianceType" xml:space="preserve"><value>Variance Type</value></data>
+  <data name="ApplyFiltersButtonText" xml:space="preserve"><value>Apply Filters</value></data>
+  <data name="ConfiguredView_ExpandToFitWidth" xml:space="preserve"><value>Expand scorecard to fit width</value></data>
+  <data name="SPNotList" xml:space="preserve"><value>The requested list is not a valid list.</value></data>
+  <data name="GridViewDefinition_DefaultColumnHeaderFormatInfo" xml:space="preserve"><value>Default column header format info</value></data>
+  <data name="CustomReportView_Name" xml:space="preserve"><value>Custom</value></data>
+  <data name="DataSource_SystemName" xml:space="preserve"><value>System Name</value></data>
+  <data name="ExpectingObject_TypeGridHeaderItem" xml:space="preserve"><value>Expecting object of type GridHeaderItem</value></data>
+  <data name="ParameterMapping_EndPointUniqueName" xml:space="preserve"><value>End Point Unique Name</value></data>
+  <data name="TimeIntelligencePreview_NoResults" xml:space="preserve"><value>No results.</value></data>
+  <data name="ErrorCode_InvalidAlternateGroup" xml:space="preserve"><value>Invalid field '{0}' for object '{1}' with Id '{2}'.</value></data>
+  <data name="LogDataSourceUnavailable" xml:space="preserve"><value>Unable to connect and create data source {0}. Connection Details - Server Name: {1}, Connection String: {2}, Database Name: {3}, Cube Name: {4}.</value></data>
+  <data name="LHS" xml:space="preserve"><value>lhs</value></data>
+  <data name="Top" xml:space="preserve"><value>Top</value></data>
+  <data name="RHS" xml:space="preserve"><value>rhs</value></data>
+  <data name="OLAPChartTitle_Font" xml:space="preserve"><value>OLAP Chart Title font</value></data>
+  <data name="OLAPChartTitle_Text" xml:space="preserve"><value>OLAP Chart Title text</value></data>
+  <data name="ServiceDescription" xml:space="preserve"><value>A performance management service that you can use to monitor and analyze your business. By providing flexible, easy-to-use tools for building dashboards, scorecards, and key performance indicators (KPIs), PerformancePoint Services can help everyone across your organization make informed business decisions that align with company-wide objectives and strategy.</value></data>
+  <data name="Error" xml:space="preserve"><value>Error</value></data>
+  <data name="IndicatorBand_ImageData" xml:space="preserve"><value>Image Data</value></data>
+  <data name="DescendantsOperationTemplate" xml:space="preserve"><value>{0} descendants of "{1}"</value></data>
+  <data name="False" xml:space="preserve"><value>False</value></data>
+  <data name="Moved" xml:space="preserve"><value>Moved</value></data>
+  <data name="Index" xml:space="preserve"><value>Index</value></data>
+  <data name="ErrorCode_InvalidQueryChildMembers" xml:space="preserve"><value>Invalid parameters when querying for the child members of a member or dimension.</value></data>
+  <data name="Value" xml:space="preserve"><value>Value</value></data>
+  <data name="ConditionalVisibility.DefaultCaption" xml:space="preserve"><value>Default</value></data>
+  <data name="Right" xml:space="preserve"><value>Right</value></data>
+  <data name="Element_Owner_Description" xml:space="preserve"><value>Person Responsible Description</value></data>
+  <data name="ParameterMessage_MappingId" xml:space="preserve"><value>Mapping ID</value></data>
+  <data name="OLAPReportViewData_ViewData" xml:space="preserve"><value>OLAP Report View Data view data</value></data>
+  <data name="DefaultDimensionSetting_ForProperty" xml:space="preserve"><value>Dimension '{0}' property '{1}'</value></data>
+  <data name="ServiceProxyTypeName" xml:space="preserve"><value>PerformancePoint Service Proxy</value></data>
+  <data name="OLAPChartAxis_FontSize" xml:space="preserve"><value>10</value></data>
+  <data name="OLAPChartAxis_FontName" xml:space="preserve"><value>Segoe UI</value></data>
+  <data name="GridHeaderItem_IsDrillDownDisabled" xml:space="preserve"><value>Is Drill Down operation Disabled</value></data>
+  <data name="CredentialException_CouldNotAcquireCredentialsMessage" xml:space="preserve"><value>An error occurred acquiring credentials.</value></data>
+  <data name="InvalidPermission_CreateScorecardNew" xml:space="preserve"><value>Create Scorecard (New)</value></data>
+  <data name="Parameter_Font" xml:space="preserve"><value>f</value></data>
+  <data name="Parameter_Null" xml:space="preserve"><value>Parameter Cannot be Null</value></data>
+  <data name="ErrorCode_InvalidTextLength" xml:space="preserve"><value>Invalid '{0}' length for property '{1}'.</value></data>
+  <data name="GridHeaderItem_DisplayText" xml:space="preserve"><value>Display text</value></data>
+  <data name="GridFontInfo_Bold" xml:space="preserve"><value>Bold</value></data>
+  <data name="InvalidPostFormula" xml:space="preserve"><value>The filter connection formula is invalid.</value></data>
+  <data name="TimeIntelligence_CommaOperatorToken" xml:space="preserve"><value>Comma Operator</value></data>
+  <data name="TreeViewControl.OnlyShowingMsgSearch" xml:space="preserve"><value>Only showing first {0} results.</value></data>
+  <data name="Dimension_IsMeasureDimension" xml:space="preserve"><value>IsMeasureDimension</value></data>
+  <data name="OLAPChartAxis_FormatType" xml:space="preserve"><value>OLAP Chart Axis format type</value></data>
+  <data name="TIPostFormulaResultEmpty" xml:space="preserve"><value>The time intelligence connection formula produced no selections.</value></data>
+  <data name="LogInvalidADOMDCube" xml:space="preserve"><value>Cannot connect to the "{0}" cube on the "{1}" database on the "{2}" server.  Either the "{3}" user does not have access to the cube, the cube does not exist, or it has not been processed, or the server is unavailable.</value></data>
+  <data name="TimeIntelligence_IntegerToken" xml:space="preserve"><value>Integer</value></data>
+  <data name="AlternateGroupCollection_FieldChangedFormat" xml:space="preserve"><value>Alternate Group '{0}'</value></data>
+  <data name="ErrorCode_WebPartsConfig" xml:space="preserve"><value>An error occurred while updating web.config for the PerformancePoint Web Parts.  A Farm Administrator must manually update web.config for the PerformancePoint Web Parts to function properly.</value></data>
+  <data name="GridHeaderItem_Parent" xml:space="preserve"><value>Parent</value></data>
+  <data name="Level_IsAllLevel" xml:space="preserve"><value>Is All Level Flag</value></data>
+  <data name="ObjectiveCollection_FieldOrderFormat" xml:space="preserve"><value>Objective Order</value></data>
+  <data name="BeginPoint_ScorecardRowMember" xml:space="preserve"><value>Row Member</value></data>
+  <data name="ErrorCode_InvalidMember" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="Kpi_Name" xml:space="preserve"><value>KPI</value></data>
+  <data name="See_Target_Indicator" xml:space="preserve"><value>See Indicator</value></data>
+  <data name="RepositoryListWorkspaceFormatString" xml:space="preserve"><value>{0} ({1}{2})</value></data>
+  <data name="ReportViewControl_ErrorLogDetails" xml:space="preserve"><value>An exception occurred while running a report.  The following details may help you to diagnose the problem:
+Error Message: {0}
+Detailed Error Message: {1}
+Report Location: {2}
+User: {3}
+Parameters: {4}
+	</value></data>
+  <data name="OLAPChartViewData_PointerType" xml:space="preserve"><value>OLAP Chart View Data pointer type</value></data>
+  <data name="LogMissingDataSource" xml:space="preserve"><value>The data source with ID "{0}" no longer exists. The "{1}" report can not be loaded.</value></data>
+  <data name="ConfiguredView_ToolbarOptions_ShowDefaultRollup" xml:space="preserve"><value>Show Default Rollup button</value></data>
+  <data name="BpmProperty_Value" xml:space="preserve"><value>Value</value></data>
+  <data name="GridHeaderItem_NamedSetExpression" xml:space="preserve"><value>Named set expression</value></data>
+  <data name="KpiMeasure_OverrideFormatProperties_CurrencySymbol" xml:space="preserve"><value>Currency Symbol</value></data>
+  <data name="EndPoint_TICurrentDateTime" xml:space="preserve"><value>Current date-time</value></data>
+  <data name="Parameter_Visualization" xml:space="preserve"><value>Visualization</value></data>
+  <data name="ErrorCode_InvalidKpiMeasure" xml:space="preserve"><value>Invalid field '{0}' for object '{1}' at location '{2}'.</value></data>
+  <data name="ValueMustBeKpiMeasureValueType" xml:space="preserve"><value>value must be of type KpiMeasureValue.</value></data>
+  <data name="ErrorCode_InvalidKpiMeasureValue" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="CalculationNull" xml:space="preserve"><value>Null</value></data>
+  <data name="BeginPoint_Kpi" xml:space="preserve"><value>KPI</value></data>
+  <data name="ConfiguredViewDimension_Dimension" xml:space="preserve"><value>Dimension '{0}'</value></data>
+  <data name="ConfiguredView_ToolbarOptions_ShowWorstChildRollup" xml:space="preserve"><value>Show Worst Child Rollup button</value></data>
+  <data name="Parameter_DefaultValue" xml:space="preserve"><value>Default Value</value></data>
+  <data name="SharePointDocumentLibrary_NotAvailable" xml:space="preserve"><value>There are currently no document libraries for this SharePoint Site. Please select another SharePoint URL, or contact the SharePoint administrator to add a Document Library to the SharePoint Site.</value></data>
+  <data name="GridScoreSettings_RollupType" xml:space="preserve"><value>Rollup Type </value></data>
+  <data name="EndPoint_DisplayName" xml:space="preserve"><value>EndPoint DisplayName</value></data>
+  <data name="Indicator_Level_Centered_Over" xml:space="preserve"><value>Level {0} - Over</value></data>
+  <data name="TimeIntelligence_ParenthesesToken" xml:space="preserve"><value>Parentheses</value></data>
+  <data name="OLAPChartAxis_LabelAngle" xml:space="preserve"><value>OLAP Chart Axis label angle</value></data>
+  <data name="ContentTypeReportView" xml:space="preserve"><value>PerformancePoint Report</value></data>
+  <data name="Invalid_AS_KPI_Null_Value" xml:space="preserve"><value>Invalid KPI - Value is NULL.</value></data>
+  <data name="ReportView_ScorecardId" xml:space="preserve"><value>Scorecard ID</value></data>
+  <data name="Element_EffectiveDateRange_Name" xml:space="preserve"><value>Effective Dates</value></data>
+  <data name="ConfiguredView_ToolbarOptions_ShowToolbar" xml:space="preserve"><value>Show Toolbar</value></data>
+  <data name="GridViewTransformReference_Id" xml:space="preserve"><value>Id</value></data>
+  <data name="ErrorCode_InvalidCommandFormat" xml:space="preserve"><value>Command text is invalid.</value></data>
+  <data name="ValueMustBeLevelType" xml:space="preserve"><value>Value must be of type Level.</value></data>
+  <data name="TimeIntelligence_CalculatedMemberCaptionParallelConstruct_ForDisplay" xml:space="preserve"><value>Parallel Period to Date({0})</value></data>
+  <data name="MicroCubeColType_Key" xml:space="preserve"><value>Key</value></data>
+  <data name="KpiMeasure_ModelCurrent_Name" xml:space="preserve"><value>User-Entered Current</value></data>
+  <data name="InvalidColorParameter" xml:space="preserve"><value>Color parameter is invalid.</value></data>
+  <data name="SeeDataSource" xml:space="preserve"><value>See Data Source</value></data>
+  <data name="OLAPChartViewData_ChartPointersVisible" xml:space="preserve"><value>OLAP Chart Report View Data chart pointers visible</value></data>
+  <data name="KpiGroup_LinkedScorecard" xml:space="preserve"><value>Linked Scorecard ID</value></data>
+  <data name="OLAPChartAxis_AutoScale" xml:space="preserve"><value>OLAP Chart Axis auto scale</value></data>
+  <data name="KpiMeasure_OverrideFormatSettings_LeftSymbols" xml:space="preserve"><value>Symbols on the left</value></data>
+  <data name="StrategyMapReportView_Name" xml:space="preserve"><value>Strategy Map</value></data>
+  <data name="KpiGroup_AppendFilterInfoToHyperlink" xml:space="preserve"><value>add parameters</value></data>
+  <data name="GridTargetSettings_CellElements" xml:space="preserve"><value>Orientation of the elements in the target cell</value></data>
+  <data name="GridHeaderItem_Guid" xml:space="preserve"><value>Globally unique identifier</value></data>
+  <data name="GridHeaderItem_Root" xml:space="preserve"><value>Root</value></data>
+  <data name="OLAPChartViewData_ChartStyle" xml:space="preserve"><value>OLAP Chart View Data chart style</value></data>
+  <data name="ColumnProperty_ShowActualAsTarget" xml:space="preserve"><value>Show Actual as Target</value></data>
+  <data name="UrlReportView_Name" xml:space="preserve"><value>Web Page</value></data>
+  <data name="ExpectingObject_TypeGridColor" xml:space="preserve"><value>Expecting object of type GridColor</value></data>
+  <data name="ColumnProperty_ShowForeColor" xml:space="preserve"><value>Show Foreground Color</value></data>
+  <data name="DataValidation_View_DataSourceTestConnection" xml:space="preserve"><value>Test connection failed on Data Source '{0}' used by View '{1}' in Scorecard '{2}'.</value></data>
+  <data name="ServerRequest_ServerConnectionFailed" xml:space="preserve"><value>Unable to connect to the specified server. Make sure the address is correct.</value></data>
+  <data name="GridTargetSettings_RollupType" xml:space="preserve"><value>Rollup type</value></data>
+  <data name="ObjType_BpmProperty" xml:space="preserve"><value>Argument must be of type BpmProperty.</value></data>
+  <data name="OldValueMissing" xml:space="preserve"><value>(N/A)</value></data>
+  <data name="EmptyValue" xml:space="preserve"><value>(empty)</value></data>
+  <data name="SPCreateFileFailed" xml:space="preserve"><value>An error occurred while creating the file '{0}' on the SharePoint server.  No further information is available.</value></data>
+  <data name="GridTargetSettings_ShowBackColor" xml:space="preserve"><value>Show back color</value></data>
+  <data name="ErrorCode_InvalidDimension" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="InvalidPermission_CreateScorecardNewVersion" xml:space="preserve"><value>Create Scorecard (New Version)</value></data>
+  <data name="ColumnProperty_ForProperty" xml:space="preserve"><value>Column '{0}' for Property '{1}'</value></data>
+  <data name="ParameterDefinition_DisplayValues" xml:space="preserve"><value>Display Values</value></data>
+  <data name="ContentTypePpsKpi" xml:space="preserve"><value>PerformancePoint KPI</value></data>
+  <data name="ObjectiveCollection_FieldChangedFormat" xml:space="preserve"><value>Objective '{0}'</value></data>
+  <data name="Element_Description_Name" xml:space="preserve"><value>Description</value></data>
+  <data name="TimeIntelligence_MemberToken" xml:space="preserve"><value>Member</value></data>
+  <data name="InvalidPermission_CreateDashboardNewVersion" xml:space="preserve"><value>Create Dashboard (New Version)</value></data>
+  <data name="Diff_SubField_Format" xml:space="preserve"><value>{0} - {1}</value></data>
+  <data name="ActualCollection_FieldChangedValue" xml:space="preserve"><value>See Actual</value></data>
+  <data name="TreeViewControl.DropDown" xml:space="preserve"><value>Change Selection</value></data>
+  <data name="ContentTypePpsScorecard" xml:space="preserve"><value>PerformancePoint Scorecard</value></data>
+  <data name="GridTargetSettings_Position" xml:space="preserve"><value>Position of the target value</value></data>
+  <data name="DataSource_ReadOnly" xml:space="preserve"><value>Read Only Flag</value></data>
+  <data name="AS_Cube_Not_Exist" xml:space="preserve"><value>Cube '{0}' does not exist.</value></data>
+  <data name="Member_DimensionName" xml:space="preserve"><value>Dimension Name</value></data>
+  <data name="Server_AccessDeniedExceptionMessage" xml:space="preserve"><value>Access denied. You do not have permissions to connect to the server. Please contact your system administrator.</value></data>
+  <data name="Imported_KPI_Comment" xml:space="preserve"><value>This KPI was autogenerated from server: [{0}], database: [{1}], cube: [{2}].</value></data>
+  <data name="ErrorCode_ControlTypeDoesntSupportFormat" xml:space="preserve"><value>The selected view does not support an export to the selected format.</value></data>
+  <data name="DataSource_FormattingDimensionDisplayName" xml:space="preserve"><value>Formatting Dimension Display Name</value></data>
+  <data name="GridHeaderItem_Weight" xml:space="preserve"><value>Weight</value></data>
+  <data name="ErrorCode_IOfficeExportWebControlReturnedNull" xml:space="preserve"><value>IOfficeExportWebControl returned a null or empty exported document.</value></data>
+  <data name="SPInvalidDSFile" xml:space="preserve"><value>The item '{0}' is not a valid PerformancePoint Data Source. Check to make sure the content type of this item is correct.</value></data>
+  <data name="FirstClassElement_CreatedDate_Name" xml:space="preserve"><value>Created Date</value></data>
+  <data name="MicroCubeFactAgg_Avg" xml:space="preserve"><value>Average</value></data>
+  <data name="MicroCubeFactAgg_Min" xml:space="preserve"><value>Minimum</value></data>
+  <data name="MicroCubeFactAgg_Max" xml:space="preserve"><value>Maximum</value></data>
+  <data name="MicroCubeFactAgg_Sum" xml:space="preserve"><value>Sum</value></data>
+  <data name="MicroCubeFactAgg_Var" xml:space="preserve"><value>Statistical Variance</value></data>
+  <data name="OLAPChartViewData_GradientVisible" xml:space="preserve"><value>OLAP Chart View Data gradient visible</value></data>
+  <data name="OLAPChartSeries_PointerType" xml:space="preserve"><value>OLAP Chart Series pointer type</value></data>
+  <data name="OLAPChartLegend_BackColor" xml:space="preserve"><value>OLAP Chart Legend backcolor</value></data>
+  <data name="ErrorCode_NoParameterSelections" xml:space="preserve"><value>No selections available. Contact your system administrator for assistance.</value></data>
+  <data name="TreeViewControl.SearchText" xml:space="preserve"><value>Search this filter</value></data>
+  <data name="DataSource_SourceName_Name" xml:space="preserve"><value>Source Name</value></data>
+  <data name="ExpectingObject_TypeGridVarianceSettings" xml:space="preserve"><value>Expecting object of type GridVarianceSettings</value></data>
+  <data name="KPIDetails_Name" xml:space="preserve"><value>KPI Details</value></data>
+  <data name="ColorMustBeInitialized" xml:space="preserve"><value>color must be initialized</value></data>
+  <data name="TimeIntelligence_NotSupported" xml:space="preserve"><value>Data source {0} does not support Time Intelligence.</value></data>
+  <data name="ErrorCode_NewSetting" xml:space="preserve"><value>Cannot add new setting.</value></data>
+  <data name="TreeViewControl.OnlyShowingMsg" xml:space="preserve"><value>Only showing first {0} results.</value></data>
+  <data name="GridViewDefinition_PerUserTransforms" xml:space="preserve"><value>Per-user transforms</value></data>
+  <data name="MemberOperationDescendants_LevelDisplayNameMismatch" xml:space="preserve"><value>Levels Display Name does not match</value></data>
+  <data name="IdCanNotBeNullOrEmpty" xml:space="preserve"><value>ID cannot be null or empty</value></data>
+  <data name="Banding_CustomBoundary" xml:space="preserve"><value>Custom Threshold</value></data>
+  <data name="Banding_NumberOfBands" xml:space="preserve"><value>Number Of Bands</value></data>
+  <data name="BpmExceptionMessageEmpty" xml:space="preserve"><value>The BpmException message string is empty.</value></data>
+  <data name="ReportView_RendererClassName" xml:space="preserve"><value>Renderer Class Name</value></data>
+  <data name="ValueMustBeColumnProperty" xml:space="preserve"><value>Value must be of type ColumnProperty.</value></data>
+  <data name="DefaultMemberTemplate" xml:space="preserve"><value>Default Member ({0})</value></data>
+  <data name="SqlReportView_ServerUrl_Name" xml:space="preserve"><value>Server Url</value></data>
+  <data name="Member_MemberOperation" xml:space="preserve"><value>Member Operation</value></data>
+  <data name="ErrorCode_InvalidKpiValue" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="GridTargetSettings_ScoreType" xml:space="preserve"><value>Score type</value></data>
+  <data name="EndPoint_UniqueName" xml:space="preserve"><value>EndPoint UniqueName</value></data>
+  <data name="ErrorCode_ConfiguredView_DoesNot_Exist" xml:space="preserve"><value>No configured view with GUID '{0}' exists on the scorecard.</value></data>
+  <data name="TimeIntelligence_OperandToken" xml:space="preserve"><value>Operand</value></data>
+  <data name="GridTargetSettings_ShowText" xml:space="preserve"><value>Show text</value></data>
+  <data name="SqlReportView_ReportPath_Name" xml:space="preserve"><value>SQL Report Path</value></data>
+  <data name="FirstClassElement_RepositoryVersion_Name" xml:space="preserve"><value>Version</value></data>
+  <data name="PostFormulaResultEmpty" xml:space="preserve"><value>The connection formula produced no selections.</value></data>
+  <data name="ParameterMapping_PostFormula" xml:space="preserve"><value>Post Formula</value></data>
+  <data name="InvalidADOMDConnect" xml:space="preserve"><value>You do not have permissions to see this data or the server is unavailable.</value></data>
+  <data name="PasReportView_ServerUrl_Name" xml:space="preserve"><value>Server URL</value></data>
+  <data name="ConfiguredView_ToolbarOptions" xml:space="preserve"><value>Toolbar Options '{0}'</value></data>
+  <data name="Custom_Indicator_Not_Supported" xml:space="preserve"><value>Custom Indicators are not supported.</value></data>
+  <data name="ConfiguredView_AllowFilter" xml:space="preserve"><value>Allow filter operation</value></data>
+  <data name="Target_IsRollupScore" xml:space="preserve"><value>Is Rollup Score</value></data>
+  <data name="Invalid_AS_KPI_Null_Status" xml:space="preserve"><value>Invalid KPI - Status is NULL.</value></data>
+  <data name="Level_UniqueName" xml:space="preserve"><value>Unique Name</value></data>
+  <data name="ErrorCode_UnableToReadCustomDataSourceConfig" xml:space="preserve"><value>Unable to load custom data source provider configuration information. Please check your application's configuration file.</value></data>
+  <data name="EndPoint_Column" xml:space="preserve"><value>Column</value></data>
+  <data name="ErrorCode_InvalidComment" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="GridHeaderItem_ResolvedHeaderFormatInfo" xml:space="preserve"><value>Resolved header format info</value></data>
+  <data name="DataSource_CubeName" xml:space="preserve"><value>Cube Name</value></data>
+  <data name="TimeIntelligence_FormulaInvalidCharacter" xml:space="preserve"><value>Time Intelligence formula character '{0}' at position {1} is invalid.</value></data>
+  <data name="ParameterUIElement_SubTypeId" xml:space="preserve"><value>Sub-type</value></data>
+  <data name="CalulatedFormulaInfo_Formula" xml:space="preserve"><value>Calculation Formula</value></data>
+  <data name="ParameterDefinition_EmitterType" xml:space="preserve"><value>Emitter Type</value></data>
+  <data name="TimeIntelligence_EofToken" xml:space="preserve"><value>End of Formula</value></data>
+  <data name="IndicatorBandCollection_FieldChangedFormat" xml:space="preserve"><value>Indicator Band '{0}'</value></data>
+  <data name="ErrorCode_KpiActualCanNotBeNull" xml:space="preserve"><value>'Actual' property of KPI with id '{0} can not be set to null.</value></data>
+  <data name="ErrorCode_InvalidAdomdDataSource" xml:space="preserve"><value>Invalid property '{0}' for object '{1}' at location '{2}'.</value></data>
+  <data name="GridViewDefinition_CornerCellFormatInfo" xml:space="preserve"><value>Scorecard Corner Cell Formating Information</value></data>
+  <data name="ErrorCode_InvalidScorecard" xml:space="preserve"><value>Invalid object '{0}' with Id '{1}'.</value></data>
+  <data name="GridHeaderItem_IsHidden" xml:space="preserve"><value>Is hidden</value></data>
+  <data name="Indicator_Not_Specified" xml:space="preserve"><value>Indicator is not specified.</value></data>
+  <data name="GridHeaderItem_AppendFilterInfoToHyperlink" xml:space="preserve"><value>Append filter info to hyperlink</value></data>
+  <data name="DataValidation_Target_InvalidIndicatorReference" xml:space="preserve"><value>KPI '{0}' ({1}) references an indicator that does not exist on the server or to which you do not have Read access.</value></data>
+  <data name="MicroCubeFactAgg_None" xml:space="preserve"><value>None</value></data>
+  <data name="ReportViewCollection_FieldChangedFormat" xml:space="preserve"><value>Report View '{0}'</value></data>
+  <data name="CredentialException_TargetNotDefined" xml:space="preserve"><value>No credential target is defined.</value></data>
+  <data name="OLAPChartViewData_GradientStartColor" xml:space="preserve"><value>OLAP Chart View Data gradient start color</value></data>
+  <data name="KpiMeasure_OverrideFormatProperties_AdditionalTextRight" xml:space="preserve"><value>Symbols on the left</value></data>
+  <data name="ReportViewControl_ErrorLogMessage" xml:space="preserve"><value>{0}
+Exception Message: {1}
+Inner Exception Message: {2}
+Stack Trace: {3}
+	</value></data>
+  <data name="Unsupported_Import_DataSource" xml:space="preserve"><value>Unsupported import datasource.</value></data>
+  <data name="ErrorCode_ParameterDataProviderNotRegistered" xml:space="preserve"><value>Custom parameter data provider {0} is not registered. Please check your application's configuration file.</value></data>
+  <data name="OLAPReportViewData_Description" xml:space="preserve"><value>OLAP Report View Data description</value></data>
+  <data name="GridHeaderItem_IsColumnHeader" xml:space="preserve"><value>Is Column Header</value></data>
+  <data name="IndicatorBandCollection_FieldChangedValue" xml:space="preserve"><value>See Indicator Band</value></data>
+  <data name="Annotation.Create.MaxReachError" xml:space="preserve"><value>Comment creation failed because you have reached the maximum number of comments allowed per scorecard.</value></data>
+  <data name="ContentTypeFolder" xml:space="preserve"><value>Folder</value></data>
+  <data name="Parameter_SelectionMode" xml:space="preserve"><value>Selection Mode</value></data>
+  <data name="DataSource_ApplicationName" xml:space="preserve"><value>Application Name</value></data>
+  <data name="Member_UniqueName" xml:space="preserve"><value>Unique Name</value></data>
+  <data name="ODCNotExist_Error_Text" xml:space="preserve"><value>The ODC file cannot be found.</value></data>
+  <data name="Invalid_SharepointURL" xml:space="preserve"><value>The URL for the SharePoint Site is not valid, or you currently have no access to this SharePoint Site. Please enter a new URL.</value></data>
+  <data name="DefaultDimensionSetting_ShowasSlider" xml:space="preserve"><value>Show as Slider</value></data>
+  <data name="NoDataAvailable" xml:space="preserve"><value>No Data Available</value></data>
+  <data name="ExpectingObject_TypeGridTargetSettings" xml:space="preserve"><value>Expecting object of type GridTargetSettings</value></data>
+  <data name="MemberTransformCustomDataNotSerializable" xml:space="preserve"><value>CustomData must be Serializable</value></data>
+  <data name="ErrorCode_MissingConnectionString" xml:space="preserve"><value>A connection string is missing from the configuration file. Add Bpm.ConnectionString to the web.config file.</value></data>
+  <data name="MicroCubeFactAgg_FirstOccurance" xml:space="preserve"><value>First Occurrence</value></data>
+  <data name="DashboardItem_AutoSizeHeight" xml:space="preserve"><value>Auto Size Height</value></data>
+  <data name="BeginPoint_ScorecardCell" xml:space="preserve"><value>Cell</value></data>
+  <data name="DataTableMapping_CalendarStartMonth" xml:space="preserve"><value>Calendar Start Month</value></data>
+  <data name="TriggeredBy" xml:space="preserve"><value>KPI={0}; KPI measure={1}; Subject={2}; Value={3}; Condition={4}; Threshold={5}</value></data>
+  <data name="ErrorCode_InvalidNamedSetSetting" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="TimeSeriesAlgParams_ComplexityPenalty_Name" xml:space="preserve"><value>Complexity Penalty</value></data>
+  <data name="Dimension_DefaultMemberName" xml:space="preserve"><value>Default Member Name</value></data>
+  <data name="GridViewDefinition_EmptyCell" xml:space="preserve"><value>Empty cell</value></data>
+  <data name="GridTargetSettings_ShowForeColor" xml:space="preserve"><value>Show fore color</value></data>
+  <data name="GridIndicatorSettings_ShowBackColor" xml:space="preserve"><value>Show Background Color</value></data>
+  <data name="GridHeaderItem_HeaderType" xml:space="preserve"><value>Header type</value></data>
+  <data name="Invalid_AS_KPI_Null_Goal" xml:space="preserve"><value>Invalid KPI - Goal is NULL.</value></data>
+  <data name="GridHeaderItem_Hyperlink" xml:space="preserve"><value>Hyperlink</value></data>
+  <data name="EndPoint_ScorecardCell" xml:space="preserve"><value>Cell</value></data>
+  <data name="CredentialException_NoAnonymousAccess" xml:space="preserve"><value>Dashboard Designer does not support anonymous access.</value></data>
+  <data name="DashboardItem_UnderlyingElementType" xml:space="preserve"><value>Element Type</value></data>
+  <data name="ErrorCode_InvalidScorecardObjective" xml:space="preserve"><value>Invalid Objective for object '{0}' with Id '{1}'.</value></data>
+  <data name="ConfiguredView_ToolbarOptions_ShowPageFilters" xml:space="preserve"><value>Show Page Filters button</value></data>
+  <data name="SPListFailedValidation" xml:space="preserve"><value>This item does not meet the list validation requirements.  Additional details have been logged for your administrator.</value></data>
+  <data name="KpiMeasure_DisableScorecardFilters" xml:space="preserve"><value>Disable Scorecard Filters</value></data>
+  <data name="Invalid_DataSource" xml:space="preserve"><value>Invalid DataSource.</value></data>
+  <data name="ConfiguredViewDimension_ForProperty" xml:space="preserve"><value>Dimension '{0}' property '{1}'</value></data>
+  <data name="ValueMustBeTargetValueType" xml:space="preserve"><value>Value must be of type TargetValue.</value></data>
+  <data name="ConfiguredView_AllowDynamicRowCellExpansion" xml:space="preserve"><value>Allow dynamic row cell expansion</value></data>
+  <data name="NameInfo_DisplayName" xml:space="preserve"><value>DisplayName</value></data>
+  <data name="Indicator_Level_Centered_Under_Worst" xml:space="preserve"><value>Level {0} - Under (Worst)</value></data>
+  <data name="ErrorCode_InvalidKpi" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'  with Id '{2}'.</value></data>
+  <data name="ErrorCode_ExportDisabled" xml:space="preserve"><value>The system administrator has disabled the export of the {0} control for the selected format.</value></data>
+  <data name="ValueMustBeKpiValueType" xml:space="preserve"><value>Value must be of type KpiValue.</value></data>
+  <data name="ErrorCode_InvalidEndPoint" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="ConfiguredView_ToolbarOptions_ShowToolTips" xml:space="preserve"><value>Show ToolTips</value></data>
+  <data name="QueryState_DuplicateHierarchy" xml:space="preserve"><value>The hierarchy name already exists in the tuple.</value></data>
+  <data name="DataSource_ConnectionString" xml:space="preserve"><value>Connection String</value></data>
+  <data name="StatusFilter_IndicatorGuid" xml:space="preserve"><value>IndicatorGuid</value></data>
+  <data name="FileName" xml:space="preserve"><value>FileName</value></data>
+  <data name="OLAPChartAxis_LabelSymbol" xml:space="preserve"><value>OLAP Chart Axis label symbol</value></data>
+  <data name="Indicator_Name" xml:space="preserve"><value>Indicator</value></data>
+  <data name="TupleCollectionSet" xml:space="preserve"><value>tupleCollectionSet</value></data>
+  <data name="ODCNotValid_Error_Text" xml:space="preserve"><value>The ODC file specified is invalid.</value></data>
+  <data name="GridHeaderItem_AggregationType" xml:space="preserve"><value>Aggregation type</value></data>
+  <data name="GridViewDefinition_DefaultRollupIndicatorId" xml:space="preserve"><value>Default rollup indicator id</value></data>
+  <data name="TimeIntelligence_CloseParenthesesToken" xml:space="preserve"><value>Close Parentheses</value></data>
+  <data name="KpiMeasure_CurrentFormula_Name" xml:space="preserve"><value>Current Formula</value></data>
+  <data name="InvalidAlias" xml:space="preserve"><value>Alias is invalid</value></data>
+  <data name="ErrorCode_BuiltInIndicatorException" xml:space="preserve"><value>Built-in indicators cannot be modified or deleted.</value></data>
+  <data name="OLAPChartAxis_LabelAutoAngle" xml:space="preserve"><value>OLAP Chart Axis label auto angle</value></data>
+  <data name="TreeViewControl.CloseSearch" xml:space="preserve"><value>Close search</value></data>
+  <data name="GridViewDefinition_ShowMetricHeaders" xml:space="preserve"><value>Show metric headers</value></data>
+  <data name="NamedSetSetting_Name" xml:space="preserve"><value>Named set setting</value></data>
+  <data name="GridTargetSettings_PositionActual" xml:space="preserve"><value>Position of the actual value</value></data>
+  <data name="ErrorCode_EmptyParameterDefinition" xml:space="preserve"><value>Error: Empty parameter definition.</value></data>
+  <data name="TimeIntelligence_IdentifierToken" xml:space="preserve"><value>Identifier</value></data>
+  <data name="GridViewDefinition_CellBorderColor" xml:space="preserve"><value>Cell border color</value></data>
+  <data name="ColumnProperty_ShowText" xml:space="preserve"><value>Show Text</value></data>
+  <data name="GridFormatInfo_HorizontalAlignment" xml:space="preserve"><value>Horizontal alignment</value></data>
+  <data name="TimeIntelligence_OperatorToken" xml:space="preserve"><value>Operator</value></data>
+  <data name="ErrorCode_InvalidDatabaseParameters" xml:space="preserve"><value>DatabaseServer must be defined if DatabaseSQLAuthenticationCredential or DatabaseFailoverServer is defined.</value></data>
+  <data name="KpiMeasure_TimeFilterFormula_Name" xml:space="preserve"><value>Time Filter Formula</value></data>
+  <data name="InvalidPermission_AccessDataSource" xml:space="preserve"><value>Access '{0}' DataSource</value></data>
+  <data name="DateAggregationTypes_Month" xml:space="preserve"><value>Month</value></data>
+  <data name="MissingKpi" xml:space="preserve"><value>*** Missing KPI ***</value></data>
+  <data name="ValueDeleted" xml:space="preserve"><value>Value Deleted</value></data>
+  <data name="ConfiguredView_ToolbarOptions_AnnotationOnByDefault" xml:space="preserve"><value>On by default</value></data>
+  <data name="DashboardElementContainer_Orientation" xml:space="preserve"><value>Orientation</value></data>
+  <data name="See_Item" xml:space="preserve"><value>See Item</value></data>
+  <data name="ParameterControl_ExpectedError" xml:space="preserve"><value>{0}
+		&lt;br&gt;
+		Contact the administrator for more details.</value></data>
+  <data name="ErrorCode_InvalidTargetValue" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'</value></data>
+  <data name="Member_DimensionUniqueName" xml:space="preserve"><value>Dimension Unique Name</value></data>
+  <data name="TimeIntelligence_FormulaNoDescendants" xml:space="preserve"><value>Time Intelligence formula '{0}' has no descendants for {1} '{2}' at position {3} to {4}.</value></data>
+  <data name="GridVarianceSettings_ShowValue" xml:space="preserve"><value>Variance displayed</value></data>
+  <data name="ParameterMapping_SourceElementId" xml:space="preserve"><value>Element ID</value></data>
+  <data name="TIFilterResultEmpty" xml:space="preserve"><value>The time intelligence filter produced no selections.</value></data>
+  <data name="GridScoreSettings_Position" xml:space="preserve"><value>Position</value></data>
+  <data name="ParameterDefinition_DisplayName" xml:space="preserve"><value>Display Name</value></data>
+  <data name="ErrorCode_InvalidDataSourceVariable" xml:space="preserve"><value>Invalid field '{0}' on data source variable.</value></data>
+  <data name="SharePointServer_NotSupported" xml:space="preserve"><value>PerformancePoint Dashboard Designer is not supported on the server you have selected. You must use a server that is running the enterprise version of Microsoft SharePoint Server 2010. Select a supported server or contact your SharePoint administrator for assistance.</value></data>
+  <data name="Member_ChildCount" xml:space="preserve"><value>Child Count</value></data>
+  <data name="ExpectingObject_TypeGridFormatInfo" xml:space="preserve"><value>Expecting object of type GridFormatInfo</value></data>
+  <data name="ParameterDefinition_DisplayColumn" xml:space="preserve"><value>Display Column</value></data>
+  <data name="ValueMustBeDefaultDimensionSettingType" xml:space="preserve"><value>Value must be of type DefaultDimensionSetting.</value></data>
+  <data name="CustomizableFCO_SubTypeIsNotANativeFCO" xml:space="preserve"><value>The sub-type was not recognized as a native FCO: {0}</value></data>
+  <data name="OLAPChartViewData_LineWidth" xml:space="preserve"><value>OLAP Chart View Data line width</value></data>
+  <data name="GridHeaderItem_Children" xml:space="preserve"><value>Children</value></data>
+  <data name="EndPoint_Category_Axis" xml:space="preserve"><value>Axis</value></data>
+  <data name="Dimension_MeasureGroupName" xml:space="preserve"><value>Measure Group Name</value></data>
+  <data name="GridViewDefinition_ShowPlusMinus" xml:space="preserve"><value>Show +/- toggle</value></data>
+  <data name="OLAPChartAxis_MinScale" xml:space="preserve"><value>OLAP Chart Axis minimum scale</value></data>
+  <data name="Scorecard_DefaultFontFamilyName" xml:space="preserve"><value>Segoe UI</value></data>
+  <data name="ErrorCode_InvalidCalculationFormula" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="ColumnProperty_ShowImage" xml:space="preserve"><value>Show Image</value></data>
+  <data name="GridViewDefinition_PreQueryTransforms" xml:space="preserve"><value>Pre-query transforms</value></data>
+  <data name="DataValidation_Scorecard_InvalidKpiReference" xml:space="preserve"><value>Scorecard '{0}' references a KPI that does not exist on the server or to which you do not have Read access.</value></data>
+  <data name="SqlReportView_Name" xml:space="preserve"><value>Reporting Services</value></data>
+  <data name="DashboardElementSize_Measurement" xml:space="preserve"><value>Measurement</value></data>
+  <data name="ColumnProperty_ShowScore" xml:space="preserve"><value>Show Score</value></data>
+  <data name="GridHeaderItem_Banding" xml:space="preserve"><value>Banding</value></data>
+  <data name="ColumnProperty_ShowValue" xml:space="preserve"><value>Show Value</value></data>
+  <data name="Export_RelatedInfo_Label_DashboardPageHyperlink" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="ErrorCode_ControlTypeNotAParameterizableControl" xml:space="preserve"><value>The TargetControlType is not a ParameterizableControl.</value></data>
+  <data name="InvalidPermission_GetParameterMessageData" xml:space="preserve"><value>Access '{0}' filter data (Message)</value></data>
+  <data name="ErrorCode_UnableToLoadCustomParameterDataProvider" xml:space="preserve"><value>Unable to load custom parameter data provider type: {0}</value></data>
+  <data name="OLAPChartAxis_DecimalPlaces" xml:space="preserve"><value>OLAP Chart Axis decimal places</value></data>
+  <data name="ParameterUIElement_ReadOnly" xml:space="preserve"><value>Read Only</value></data>
+  <data name="OlapGridReportView_Name" xml:space="preserve"><value>Analytic Grid</value></data>
+  <data name="ErrorCode_InvalidTuple" xml:space="preserve"><value>Invalid field '{0}' for tuple '{1}'</value></data>
+  <data name="ErrorCode_InvalidLevel" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="Member_LevelDepth" xml:space="preserve"><value>Level Depth</value></data>
+  <data name="NewValueMissing" xml:space="preserve"><value>(Deleted)</value></data>
+  <data name="DataSource_UseConnectionString_Name" xml:space="preserve"><value>Use Connection String</value></data>
+  <data name="KpiMeasure_OverrideFormatProperties_NegativeSymbol" xml:space="preserve"><value>Use negative sign or parenthesis</value></data>
+  <data name="ErrorCode_CannotPublishReadOnlyElement" xml:space="preserve"><value>Cannot publish Read Only element.</value></data>
+  <data name="AlternateGroupCollection_FieldChangedValue" xml:space="preserve"><value>See Alternate Group</value></data>
+  <data name="Success_CmdletAttachDatabase" xml:space="preserve"><value>The PerformancePoint settings database has been successfully re-attached.</value></data>
+  <data name="SPTypeNotSupported" xml:space="preserve"><value>The list does not support that content type.</value></data>
+  <data name="GridHeaderItem_GroupId" xml:space="preserve"><value>Group Id</value></data>
+  <data name="UseCustomData_FieldChangedFormat" xml:space="preserve"><value>Use Custom Data Flag</value></data>
+  <data name="ParameterMapping_IsDefaultVisibility" xml:space="preserve"><value>Is Default Visibility</value></data>
+  <data name="ParameterUIElement_CustomData" xml:space="preserve"><value>Custom Data</value></data>
+  <data name="DashboardItem_AutoSizeWidth" xml:space="preserve"><value>Auto Size Width</value></data>
+  <data name="ElementCanNotBeNull" xml:space="preserve"><value>Element cannot be null</value></data>
+  <data name="EventLog.Initialized" xml:space="preserve"><value>Logger installed and initialized.</value></data>
+  <data name="Dashboard_Exists_On_SharePoint" xml:space="preserve"><value>The Dashboard {0} is already deployed to this Document Library. Do you want to redeploy this Dashboard?</value></data>
+  <data name="InvalidPermission_CreateIndicatorNewVersion" xml:space="preserve"><value>Create Indicator (New Version)</value></data>
+  <data name="TimeIntelligence_Token" xml:space="preserve"><value>Token</value></data>
+  <data name="ErrorCode_InvalidFontOptions" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="ErrorCode_UnableToReadFCODaoConfig" xml:space="preserve"><value>Unable to load first class object Dao provider configuration information. Please check your application's configuration file.</value></data>
+  <data name="ErrorCode_UnableToLoadCustomDataSource" xml:space="preserve"><value>Unable to load custom data source provider type: {0}</value></data>
+  <data name="GridFormatInfo_TextWrap" xml:space="preserve"><value>Text wrap</value></data>
+  <data name="TimeIntelligence_FormulaTooLong" xml:space="preserve"><value>Time Intelligence formula exceeds maximum length of {0}.</value></data>
+  <data name="ErrorCode_InvalidReportViewZone" xml:space="preserve"><value>Invalid field '{0}' for object '{1}' at location '{2}'.</value></data>
+  <data name="BpmPropertyDescriptionChanged" xml:space="preserve"><value>'{0}' Description</value></data>
+  <data name="CalculationAverage" xml:space="preserve"><value>Avg</value></data>
+  <data name="TypeCanNotBeNull" xml:space="preserve"><value>Type cannot be null</value></data>
+  <data name="TimeIntelligence_FunctionOperatorToken" xml:space="preserve"><value>Function Operator</value></data>
+  <data name="ValueMustBeMemberNodeCollectionType" xml:space="preserve"><value>Value must be of type MemberNodeCollection.</value></data>
+  <data name="GridIndicatorSettings_ShowForeColor" xml:space="preserve"><value>Show Foreground Color</value></data>
+  <data name="ErrorFindingWorkspaceFactory" xml:space="preserve"><value>Error finding workspace factory.</value></data>
+  <data name="ErrorCode_UnexpectedException" xml:space="preserve"><value>Unexpected exception in {0}</value></data>
+  <data name="SPListNotExist" xml:space="preserve"><value>The requested SharePoint list does not exist or you do not have access to it.</value></data>
+  <data name="ExpectingObject_TypeGridIndicatorSettings" xml:space="preserve"><value>Expecting object of type GridIndicatorSettings</value></data>
+  <data name="UrlReportView_Url_Name" xml:space="preserve"><value>URL</value></data>
+  <data name="ErrorCode_InvalidIndicatorBand" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="ErrorCode_InvalidNameInfo" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="GridHeaderItem_DimensionMember" xml:space="preserve"><value>Dimension member</value></data>
+  <data name="ErrorCode_InvalidBpmPropertyHyperlink" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="ErrorCode_InvalidNamedSet" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="ParameterDefinition_KeyColumn" xml:space="preserve"><value>Key Column</value></data>
+  <data name="MissingKpiMeasure" xml:space="preserve"><value>*** Missing Actual or Target ***</value></data>
+  <data name="TimeIntelligence_FunctionToken" xml:space="preserve"><value>Function</value></data>
+  <data name="ErrorCode_CancelCommandNotSupported" xml:space="preserve"><value>The option to cancel a command is not supported by this Data Processing Extension.</value></data>
+  <data name="KPI_Status" xml:space="preserve"><value>Status</value></data>
+  <data name="MicroCubeColType_TimeDimension" xml:space="preserve"><value>TimeDimension</value></data>
+  <data name="TreeViewControl.TakeAWhile" xml:space="preserve"><value>(This could take a while.)</value></data>
+  <data name="ErrorCode_WebConnectionFailed" xml:space="preserve"><value>Page deployment failed. Unable to connect to the specified server</value></data>
+  <data name="ErrorCode_InvalidScorecardView_InvalidColumnElts" xml:space="preserve"><value>Invalid scorecard view configuration: invalid column headers!</value></data>
+  <data name="ExpectingObject_TypeGridViewTransformReferenceCollection" xml:space="preserve"><value>Expecting object of type GridViewTransformReferenceCollection</value></data>
+  <data name="NullArgumentType" xml:space="preserve"><value>Argument 'type' was null.</value></data>
+  <data name="ConfiguredView_ToolbarOptions_ShowInlineText" xml:space="preserve"><value>Show Inline Text</value></data>
+  <data name="ColumnProperty_Column" xml:space="preserve"><value>Column '{0}'</value></data>
+  <data name="Annotation.UpdateError" xml:space="preserve"><value>Comment update failed because the copy you have is not the latest in the database. Please try again.</value></data>
+  <data name="GridHeaderItem_DescendantSpan" xml:space="preserve"><value>Descendant span</value></data>
+  <data name="ErrorCode_ControlTypeNotInWebConfig" xml:space="preserve"><value>The TargetControlType does not appear in the Bpm/CustomReportViews section of the web.config.</value></data>
+  <data name="KpiGroup_ShowHyperlinkInNewWindow" xml:space="preserve"><value>open in new window</value></data>
+  <data name="Unpublished Datasource" xml:space="preserve"><value>A connection to a unpublished datasource was requested by {0}.  Connection Details - Server Name: {1}, Connection String: {2}, Database Name: {3}, Cube Name: {4}. </value></data>
+  <data name="SPItemNotExist" xml:space="preserve"><value>The requested SharePoint item does not exist or you do not have access to it.</value></data>
+  <data name="TimeIntelligence_LagOperatorToken" xml:space="preserve"><value>Lag Operator</value></data>
+  <data name="ServiceTypeName" xml:space="preserve"><value>PerformancePoint Service Application</value></data>
+  <data name="ErrorCode_InvalidCategoryName" xml:space="preserve"><value>The characters /  "  :  *  ?  &gt; &lt;  or |  cannot be used in display folder names, and folder names must be at least one character in length. Display folders can have at most 255 characters.  The supplied display folder path exceeds this restriction.</value></data>
+  <data name="Invalid_Band_Number" xml:space="preserve"><value>Invalid number of bands.</value></data>
+  <data name="KpiMeasure_OverrideFormatSettings_Multiplier" xml:space="preserve"><value>Multiplier</value></data>
+  <data name="ErrorCode_InvalidFirstClassElement" xml:space="preserve"><value>Invalid object '{0}' with Id '{1}'.</value></data>
+  <data name="OLAPChartTitle_Alignment" xml:space="preserve"><value>OLAP Chart Title alignment</value></data>
+  <data name="GridHeaderItem_ShowHyperlinkInNewWindow" xml:space="preserve"><value>Show hyperlink in new window</value></data>
+  <data name="SPItemAclReadFailed" xml:space="preserve"><value>Failed to read the acls for an item. {0}</value></data>
+  <data name="IndicatorBand_Color" xml:space="preserve"><value>Color</value></data>
+  <data name="EndPoint_Category_RowHiearchies" xml:space="preserve"><value>Row Hierarchies</value></data>
+  <data name="SPItemLocationInvalid" xml:space="preserve"><value>The URL for the SharePoint item is invalid.</value></data>
+  <data name="TimeIntelligence_NoOrder" xml:space="preserve"><value>Date aggregation level '{0}' is invalid.</value></data>
+  <data name="DataValidation_View_InvalidColumnMember" xml:space="preserve"><value>Error querying for column member '{0}' used in View '{1}' of Scorecard '{2}'.</value></data>
+  <data name="Filter_SearchString" xml:space="preserve"><value>Search this filter</value></data>
+  <data name="BpmPropertyDisplayNameChanged" xml:space="preserve"><value>'{0}' Display Name</value></data>
+  <data name="ValueMustBeTupleNodeType" xml:space="preserve"><value>Value must be of type TupleNode.</value></data>
+  <data name="ErrorCode_InvalidBpmPropertyList" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="Imported_KPI_Description" xml:space="preserve"><value>This KPI is generated from SQL KPI.</value></data>
+  <data name="ErrorCode_InvalidBpmPropertyText" xml:space="preserve"><value>Invalid property '{0}' for object '{1}'.</value></data>
+  <data name="TimeIntelligence_FormulaNoParallelDescendants" xml:space="preserve"><value>Time Intelligence formula '{0}' has no descendants for '{1}' at position {2} to {3}.</value></data>
+  <data name="TimeIntelligence_IncompatibleLevels" xml:space="preserve"><value>Time Intelligence level '{0}' and '{1}' are incompatible.</value></data>
+  <data name="ErrorCode_InvalidKpiGroupHyperlink" xml:space="preserve"><value>Invalid Hyperlink in Objective with id '{0}'.</value></data>
+  <data name="Indicator_Level_Standard_Worst" xml:space="preserve"><value>Level {0} (Worst)</value></data>
+  <data name="InvalidADOMDCube" xml:space="preserve"><value>You do not have permissions to see this data or the server is unavailable.</value></data>
+  <data name="TargetCollection_FieldChangedFormat" xml:space="preserve"><value>Target '{0}'</value></data>
+  <data name="ValueMustBeMemberNodeType" xml:space="preserve"><value>Value must be of type MemberNode.</value></data>
+  <data name="KeyColumnWizardPanel_None" xml:space="preserve"><value>(None)</value></data>
+  <data name="DefaultDimensionSetting_IsVisible" xml:space="preserve"><value>Is Visible</value></data>
+  <data name="BeginPoint_ScorecardColumnMember" xml:space="preserve"><value>Column Member</value></data>
+  <data name="DateAggregationTypes_Day" xml:space="preserve"><value>Day</value></data>
+  <data name="TimeIntelligence_ExceededMaxNumGeneratedMembers" xml:space="preserve"><value>The Time Intelligence formula limit of {0} generated members was reached.</value></data>
+  <data name="KPI_Weight" xml:space="preserve"><value>Weight</value></data>
+  <data name="OLAPChartLegend_FontSize" xml:space="preserve"><value>10</value></data>
+  <data name="OLAPChartLegend_FontName" xml:space="preserve"><value>Segoe UI</value></data>
+  <data name="ValueMustBeDataSourceVariableType" xml:space="preserve"><value>Value must be of type DataSourceVariable.</value></data>
+  <data name="Ellipsis" xml:space="preserve"><value>…</value></data>
+  <data name="CalculationAbsolute" xml:space="preserve"><value>Abs</value></data>
+  <data name="LogMissingReport" xml:space="preserve"><value>The report with ID "{0}" no longer exists.</value></data>
+  <data name="ErrorCode_InvalidAliasName" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="GridHeaderItem_DefinitionGuid" xml:space="preserve"><value>Definition globally unique identifier</value></data>
+  <data name="KpiMeasure_OverrideFormatProperties_UseThousandsSeparator" xml:space="preserve"><value>Use number separator</value></data>
+  <data name="ErrorCode_ControlTypeNotAnIOfficeExportWebControl" xml:space="preserve"><value>The TargetControlType is not an IOfficeExportWebControl.</value></data>
+  <data name="ConfiguredView_ToolbarOptions_ShowIndicatorCount" xml:space="preserve"><value>Show Indicator Count button</value></data>
+  <data name="GridViewDefinition_PreRenderTransforms" xml:space="preserve"><value>Pre-render transforms</value></data>
+  <data name="SqlReportView_ReportMode_Name" xml:space="preserve"><value>SQL Report Mode</value></data>
+  <data name="Element_EffectiveDateRange_Description" xml:space="preserve"><value>Effective Dates Description</value></data>
+  <data name="ParameterType_MustBeComment" xml:space="preserve"><value>Parameters must be of type Comment.</value></data>
+  <data name="GridHeaderItem_CellFormatInfo" xml:space="preserve"><value>Cell format info</value></data>
+  <data name="InvalidInput_NumberOfMonths" xml:space="preserve"><value>Input cannot be more than the number of months in a year.</value></data>
+  <data name="EndPoint_PASParameter" xml:space="preserve"><value>PAS Parameters</value></data>
+  <data name="ArgumentOutOfRangeException_DecimalPlaces" xml:space="preserve"><value>DecimalPlaces</value></data>
+  <data name="Member_DisplayName" xml:space="preserve"><value>Display Name</value></data>
+  <data name="GridHeaderItem_LeafSpan" xml:space="preserve"><value>Leaf span</value></data>
+  <data name="EventLog_Debug_AnalyticQuery" xml:space="preserve"><value>Executing Analytic query: {0}</value></data>
+  <data name="KPI_Trend" xml:space="preserve"><value>Trend</value></data>
+  <data name="ErrorCode_SettingOutOfRangeMaxLength" xml:space="preserve"><value>The proposed value for '{0}' is longer than the maximum allowed length of {1} characters.</value></data>
+  <data name="GridViewDefinition_ColumnHeader_Format" xml:space="preserve"><value>Column headers - {0}</value></data>
+  <data name="KPI_Value" xml:space="preserve"><value>Value</value></data>
+  <data name="KpiMeasure_OverrideFormatProperties_ShowZeroAs" xml:space="preserve"><value>Show zero as</value></data>
+  <data name="KpiMeasure_OverrideDisplayProperties_Name" xml:space="preserve"><value>Override Display Properties</value></data>
+  <data name="ErrorCode_InvalidRowFormatOptions" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'</value></data>
+  <data name="GridHeaderItem_TrendIndicatorLocation" xml:space="preserve"><value>Trend Indicator Location</value></data>
+  <data name="TreeViewControl.GetAllSearch" xml:space="preserve"><value>Get all results</value></data>
+  <data name="OLAPChartLegend_BorderVisible" xml:space="preserve"><value>OLAP Chart Legend border visible</value></data>
+  <data name="DataValidation_Kpi_InvalidDataSourceReference" xml:space="preserve"><value>KPI '{0}' ({1}) references a Data Source that does not exist on the server or to which you do not have Read access.</value></data>
+  <data name="GridFormatInfo_VerticalAlignment" xml:space="preserve"><value>Vertical alignment</value></data>
+  <data name="MemberOperation_TypeMismatch" xml:space="preserve"><value>Type Mismatch</value></data>
+  <data name="DateAggregationTypes_Minute" xml:space="preserve"><value>Minute</value></data>
+  <data name="Banding_Type" xml:space="preserve"><value>Banding Type</value></data>
+  <data name="ContentTypeDataConnection" xml:space="preserve"><value>Data Connection</value></data>
+  <data name="OLAPReportViewData_ParentReportViewLoc" xml:space="preserve"><value>OLAP Report View Data parent location</value></data>
+  <data name="Banding_Spread" xml:space="preserve"><value>Spread</value></data>
+  <data name="Server_ErrorQueryingNamedSet_AdminMessage" xml:space="preserve"><value>An exception occurred while querying the named set with expression '{0}'. The following information may help diagnose this problem:\r\n {1}</value></data>
+  <data name="ParameterMustBeTypeSetting" xml:space="preserve"><value>Parameters must be of type Setting.</value></data>
+  <data name="GlobalStringResources_Enabled" xml:space="preserve"><value>Enabled</value></data>
+  <data name="OLAPChartViewData_CalloutMaxCount" xml:space="preserve"><value>OLAP Chart View Data callout max count</value></data>
+  <data name="FirstClassElement_LastModified_Name" xml:space="preserve"><value>Last Modified</value></data>
+  <data name="Dashboard_Designer_Loading_Message" xml:space="preserve"><value>Loading Dashboard Designer...</value></data>
+  <data name="GridScoreSettings_ScoreType" xml:space="preserve"><value>Score Type</value></data>
+  <data name="BpmProperty_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="MicroCubeColType_Fact" xml:space="preserve"><value>Fact</value></data>
+  <data name="GridIndicatorSettings_Position" xml:space="preserve"><value>Indicator Position</value></data>
+  <data name="SharePointPage.Layout2Col4Row" xml:space="preserve"><value>Header, Footer, 2 Columns, 4 Rows</value></data>
+  <data name="ReportView_RenderClientSide" xml:space="preserve"><value>Render client side</value></data>
+  <data name="ExcelServicesReportView_Name" xml:space="preserve"><value>Excel Services</value></data>
+  <data name="ActualCollection_FieldChangedFormat" xml:space="preserve"><value>Actual '{0}'</value></data>
+  <data name="SqlReportView_ShowToolbar_Name" xml:space="preserve"><value>Show Toolbar</value></data>
+  <data name="DataSource_ServerName" xml:space="preserve"><value>Server Name</value></data>
+  <data name="GridHeaderItem_LinkedKpiLocation" xml:space="preserve"><value>Linked KPI Location</value></data>
+  <data name="GridViewDefinition_DefaultRowHeaderFormatInfo" xml:space="preserve"><value>Default row header format info</value></data>
+  <data name="KpiGroup_Weight" xml:space="preserve"><value>Weight</value></data>
+  <data name="KPI_Goal_Status" xml:space="preserve"><value>Goal and Status</value></data>
+  <data name="InvalidPermission_CreateIndicatorNew" xml:space="preserve"><value>Create Indicator (New)</value></data>
+  <data name="SqlReportView_Format_Name" xml:space="preserve"><value>Format</value></data>
+  <data name="ScorecardReportView_ScorecardId_Name" xml:space="preserve"><value>Scorecard</value></data>
+  <data name="OLAPChartViewData_ChartColorVisible" xml:space="preserve"><value>OLAP Chart View Data chart color visible</value></data>
+  <data name="CredentialException_IdcrlAuthenticationFailed" xml:space="preserve"><value>IDCRL authentication failed.</value></data>
+  <data name="Actual_FieldChangedValue" xml:space="preserve"><value>See Actual</value></data>
+  <data name="OLAPChartTitle_FontColor" xml:space="preserve"><value>OLAP Chart Title font color</value></data>
+  <data name="ErrorCode_InvalidSetting" xml:space="preserve"><value>Invalid field '{0}' for object '{1}'.</value></data>
+  <data name="ObjectiveRefsCollection_FieldChangedFormat" xml:space="preserve"><value>References To Objective</value></data>
+  <data name="SharePointPage.Layout3Col" xml:space="preserve"><value>Header, Footer, 3 Columns</value></data>
+  <data name="DashBoard_PageList_Name" xml:space="preserve"><value>Dashboard Page List Name</value></data>
+  <data name="Filter_Name" xml:space="preserve"><value>Filter</value></data>
+  <data name="Left" xml:space="preserve"><value>Left</value></data>
+  <data name="True" xml:space="preserve"><value>True</value></data>
+  <data name="OLAPChartViewData_ChartType" xml:space="preserve"><value>OLAP Chart View Data chart type</value></data>
+  <data name="PropertyBagNotSupportedType" xml:space="preserve"><value>Not a supported value type</value></data>
+  <data name="DataValidation_Target_StatedScoreLabel" xml:space="preserve"><value>{0} - stated score</value></data>
+  <data name="KpiMeasure_OdbcQuery_Name" xml:space="preserve"><value>ODBC Query</value></data>
+  <data name="ErrorCode_DataSource_ProviderMessage" xml:space="preserve"><value>The data source provider returned the following message: {0}.</value></data>
+  <data name="GridScoreSettings_ShowValue" xml:space="preserve"><value>Show Score</value></data>
+  <data name="TimeIntelligence_FormulaNoAncestors" xml:space="preserve"><value>Time Intelligence formula '{0}' has no ancestors for {1} '{2}' at position {3} to {4}.</value></data>
+  <data name="GridHeaderItem_IsDynamicallyExpandedHeader" xml:space="preserve"><value>Is Dynamically Expanded Header</value></data>
+  <data name="ScorecardReportView_ConfiguredViewId_Name" xml:space="preserve"><value>Configured View</value></data>
+  <data name="ExpectingObject_TypeElementVersion" xml:space="preserve"><value>Expecting object of type ElementVersion</value></data>
+  </root>

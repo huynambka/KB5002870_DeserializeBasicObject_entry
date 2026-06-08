@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="ExportItemCount" xml:space="preserve"><value> items exported</value></data>
+  <data name="ImportStop" xml:space="preserve"><value>Stop</value></data>
+  <data name="ImportImportButtonText" xml:space="preserve"><value>Import</value></data>
+  <data name="ImportPageTitle" xml:space="preserve"><value>Import Content</value></data>
+  <data name="ImportSelectFileInstructions" xml:space="preserve"><value>Enter or click &lt;b&gt;Browse&lt;/b&gt; to specify the file you want to import.</value></data>
+  <data name="ImportMasterPageRowTitle" xml:space="preserve"><value>Master Page</value></data>
+  <data name="ImportCancelButtonText" xml:space="preserve"><value>Cancel</value></data>
+  <data name="ExportCancelButtonText" xml:space="preserve"><value>Cancel</value></data>
+  <data name="ExportItemCountBeingExported" xml:space="preserve"><value> items are being exported.</value></data>
+  <data name="ExportExportButtonText" xml:space="preserve"><value>Export</value></data>
+  <data name="ExportCompleted" xml:space="preserve"><value>The export has completed.</value></data>
+  <data name="ImportBrowseButtonText" xml:space="preserve"><value>Browse</value></data>
+  <data name="ImportPackageUrlTitle" xml:space="preserve"><value>Import Content URL</value></data>
+  <data name="ExportDestinationFileExample" xml:space="preserve"><value>Example: http://www.example.com/yourlibrary/pps-export-1.cmp</value></data>
+  <data name="ImportAnalyzePleaseWait" xml:space="preserve"><value>Please wait while the import file is analyzed</value></data>
+  <data name="ImportDestinationDescription" xml:space="preserve"><value>Map source lists, libraries, and data sources to their destinations.</value></data>
+  <data name="ImportFileExample" xml:space="preserve"><value>Example: http://www.example.com/yourlibrary/PPS-Export-1.cmp</value></data>
+  <data name="ExportDependenciesMissingCredentials" xml:space="preserve"><value>Some dependencies cannot be accessed with your credentials. Those dependencies will not be exported.</value></data>
+  <data name="ImportImporting" xml:space="preserve"><value>Importing... </value></data>
+  <data name="ImportDestinationOverwriteWarning" xml:space="preserve"><value>Destination items with the same name will be overwritten by the source item.</value></data>
+  <data name="ExportPageTitle" xml:space="preserve"><value>Export Content</value></data>
+  <data name="ExportCloseButtonText" xml:space="preserve"><value>Close</value></data>
+  <data name="ImportAnalyzing" xml:space="preserve"><value>Analyzing... </value></data>
+  <data name="ExportContentItems" xml:space="preserve"><value>Items to export:</value></data>
+  <data name="ImportPleaseWait" xml:space="preserve"><value>Please wait while items are imported. This may take a few moments.</value></data>
+  <data name="ImportCompleted" xml:space="preserve"><value>The import has completed.</value></data>
+  <data name="ImportItemsToImport" xml:space="preserve"><value>Items to import:</value></data>
+  <data name="ExportDependenciesMissingCredentialsHelpLinkText" xml:space="preserve"><value>More Information</value></data>
+  <data name="ImportContentRowTitle" xml:space="preserve"><value>Import Content</value></data>
+  <data name="ExportItemsBeingExported" xml:space="preserve"><value>Please wait while items are exported.  This may take a few moments.</value></data>
+  <data name="ExportShowItemsLink" xml:space="preserve"><value>▼ Show items</value></data>
+  <data name="ImportCloseButtonText" xml:space="preserve"><value>Close</value></data>
+  <data name="ExportItemsAddItemsLinkText" xml:space="preserve"><value>Add items...</value></data>
+  <data name="ExportDependenciesMissingHelpLinkText" xml:space="preserve"><value>More Information</value></data>
+  <data name="ImportNextButtonText" xml:space="preserve"><value>Next</value></data>
+  <data name="ExportFile" xml:space="preserve"><value>Export File:</value></data>
+  <data name="ExportSelectFile" xml:space="preserve"><value>Enter the document library and file name for the export file, and then click &lt;b&gt;Export&lt;/b&gt;.</value></data>
+  <data name="ExportDestinationFileNameTitle" xml:space="preserve"><value>Destination URL</value></data>
+  <data name="ExportHideItemsLink" xml:space="preserve"><value>▲ Hide Items</value></data>
+  <data name="ExportDestinationRowTitle" xml:space="preserve"><value>Destination</value></data>
+  <data name="ExportContentItemsRowTitle" xml:space="preserve"><value>Export Content</value></data>
+  <data name="ExportDependenciesMissing" xml:space="preserve"><value>Some items may have dependencies that will not be exported. </value></data>
+  </root>

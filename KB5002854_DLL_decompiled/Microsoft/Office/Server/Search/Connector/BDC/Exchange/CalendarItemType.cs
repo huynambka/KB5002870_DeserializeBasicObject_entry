@@ -1,0 +1,925 @@
+using System;
+using System.CodeDom.Compiler;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Xml.Serialization;
+
+namespace Microsoft.Office.Server.Search.Connector.BDC.Exchange;
+
+[DebuggerStepThrough]
+[DesignerCategory("code")]
+[GeneratedCode("wsdl", "2.0.50727.42")]
+[Serializable]
+[XmlType(Namespace = "http://schemas.microsoft.com/exchange/services/2006/types")]
+public class CalendarItemType : ItemType
+{
+	private string uIDField;
+
+	private DateTime recurrenceIdField;
+
+	private bool recurrenceIdFieldSpecified;
+
+	private DateTime dateTimeStampField;
+
+	private bool dateTimeStampFieldSpecified;
+
+	private DateTime startField;
+
+	private bool startFieldSpecified;
+
+	private DateTime endField;
+
+	private bool endFieldSpecified;
+
+	private DateTime originalStartField;
+
+	private bool originalStartFieldSpecified;
+
+	private bool isAllDayEventField;
+
+	private bool isAllDayEventFieldSpecified;
+
+	private LegacyFreeBusyType legacyFreeBusyStatusField;
+
+	private bool legacyFreeBusyStatusFieldSpecified;
+
+	private string locationField;
+
+	private string whenField;
+
+	private bool isMeetingField;
+
+	private bool isMeetingFieldSpecified;
+
+	private bool isCancelledField;
+
+	private bool isCancelledFieldSpecified;
+
+	private bool isRecurringField;
+
+	private bool isRecurringFieldSpecified;
+
+	private bool meetingRequestWasSentField;
+
+	private bool meetingRequestWasSentFieldSpecified;
+
+	private bool isResponseRequestedField;
+
+	private bool isResponseRequestedFieldSpecified;
+
+	private CalendarItemTypeType calendarItemType1Field;
+
+	private bool calendarItemType1FieldSpecified;
+
+	private ResponseTypeType myResponseTypeField;
+
+	private bool myResponseTypeFieldSpecified;
+
+	private SingleRecipientType organizerField;
+
+	private AttendeeType[] requiredAttendeesField;
+
+	private AttendeeType[] optionalAttendeesField;
+
+	private AttendeeType[] resourcesField;
+
+	private int conflictingMeetingCountField;
+
+	private bool conflictingMeetingCountFieldSpecified;
+
+	private int adjacentMeetingCountField;
+
+	private bool adjacentMeetingCountFieldSpecified;
+
+	private NonEmptyArrayOfAllItemsType conflictingMeetingsField;
+
+	private NonEmptyArrayOfAllItemsType adjacentMeetingsField;
+
+	private string durationField;
+
+	private string timeZoneField;
+
+	private DateTime appointmentReplyTimeField;
+
+	private bool appointmentReplyTimeFieldSpecified;
+
+	private int appointmentSequenceNumberField;
+
+	private bool appointmentSequenceNumberFieldSpecified;
+
+	private int appointmentStateField;
+
+	private bool appointmentStateFieldSpecified;
+
+	private RecurrenceType recurrenceField;
+
+	private OccurrenceInfoType firstOccurrenceField;
+
+	private OccurrenceInfoType lastOccurrenceField;
+
+	private OccurrenceInfoType[] modifiedOccurrencesField;
+
+	private DeletedOccurrenceInfoType[] deletedOccurrencesField;
+
+	private TimeZoneType meetingTimeZoneField;
+
+	private int conferenceTypeField;
+
+	private bool conferenceTypeFieldSpecified;
+
+	private bool allowNewTimeProposalField;
+
+	private bool allowNewTimeProposalFieldSpecified;
+
+	private bool isOnlineMeetingField;
+
+	private bool isOnlineMeetingFieldSpecified;
+
+	private string meetingWorkspaceUrlField;
+
+	private string netShowUrlField;
+
+	public string UID
+	{
+		get
+		{
+			return uIDField;
+		}
+		set
+		{
+			uIDField = value;
+		}
+	}
+
+	public DateTime RecurrenceId
+	{
+		get
+		{
+			return recurrenceIdField;
+		}
+		set
+		{
+			recurrenceIdField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool RecurrenceIdSpecified
+	{
+		get
+		{
+			return recurrenceIdFieldSpecified;
+		}
+		set
+		{
+			recurrenceIdFieldSpecified = value;
+		}
+	}
+
+	public DateTime DateTimeStamp
+	{
+		get
+		{
+			return dateTimeStampField;
+		}
+		set
+		{
+			dateTimeStampField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool DateTimeStampSpecified
+	{
+		get
+		{
+			return dateTimeStampFieldSpecified;
+		}
+		set
+		{
+			dateTimeStampFieldSpecified = value;
+		}
+	}
+
+	public DateTime Start
+	{
+		get
+		{
+			return startField;
+		}
+		set
+		{
+			startField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool StartSpecified
+	{
+		get
+		{
+			return startFieldSpecified;
+		}
+		set
+		{
+			startFieldSpecified = value;
+		}
+	}
+
+	public DateTime End
+	{
+		get
+		{
+			return endField;
+		}
+		set
+		{
+			endField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool EndSpecified
+	{
+		get
+		{
+			return endFieldSpecified;
+		}
+		set
+		{
+			endFieldSpecified = value;
+		}
+	}
+
+	public DateTime OriginalStart
+	{
+		get
+		{
+			return originalStartField;
+		}
+		set
+		{
+			originalStartField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool OriginalStartSpecified
+	{
+		get
+		{
+			return originalStartFieldSpecified;
+		}
+		set
+		{
+			originalStartFieldSpecified = value;
+		}
+	}
+
+	public bool IsAllDayEvent
+	{
+		get
+		{
+			return isAllDayEventField;
+		}
+		set
+		{
+			isAllDayEventField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool IsAllDayEventSpecified
+	{
+		get
+		{
+			return isAllDayEventFieldSpecified;
+		}
+		set
+		{
+			isAllDayEventFieldSpecified = value;
+		}
+	}
+
+	public LegacyFreeBusyType LegacyFreeBusyStatus
+	{
+		get
+		{
+			return legacyFreeBusyStatusField;
+		}
+		set
+		{
+			legacyFreeBusyStatusField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool LegacyFreeBusyStatusSpecified
+	{
+		get
+		{
+			return legacyFreeBusyStatusFieldSpecified;
+		}
+		set
+		{
+			legacyFreeBusyStatusFieldSpecified = value;
+		}
+	}
+
+	public string Location
+	{
+		get
+		{
+			return locationField;
+		}
+		set
+		{
+			locationField = value;
+		}
+	}
+
+	public string When
+	{
+		get
+		{
+			return whenField;
+		}
+		set
+		{
+			whenField = value;
+		}
+	}
+
+	public bool IsMeeting
+	{
+		get
+		{
+			return isMeetingField;
+		}
+		set
+		{
+			isMeetingField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool IsMeetingSpecified
+	{
+		get
+		{
+			return isMeetingFieldSpecified;
+		}
+		set
+		{
+			isMeetingFieldSpecified = value;
+		}
+	}
+
+	public bool IsCancelled
+	{
+		get
+		{
+			return isCancelledField;
+		}
+		set
+		{
+			isCancelledField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool IsCancelledSpecified
+	{
+		get
+		{
+			return isCancelledFieldSpecified;
+		}
+		set
+		{
+			isCancelledFieldSpecified = value;
+		}
+	}
+
+	public bool IsRecurring
+	{
+		get
+		{
+			return isRecurringField;
+		}
+		set
+		{
+			isRecurringField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool IsRecurringSpecified
+	{
+		get
+		{
+			return isRecurringFieldSpecified;
+		}
+		set
+		{
+			isRecurringFieldSpecified = value;
+		}
+	}
+
+	public bool MeetingRequestWasSent
+	{
+		get
+		{
+			return meetingRequestWasSentField;
+		}
+		set
+		{
+			meetingRequestWasSentField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool MeetingRequestWasSentSpecified
+	{
+		get
+		{
+			return meetingRequestWasSentFieldSpecified;
+		}
+		set
+		{
+			meetingRequestWasSentFieldSpecified = value;
+		}
+	}
+
+	public bool IsResponseRequested
+	{
+		get
+		{
+			return isResponseRequestedField;
+		}
+		set
+		{
+			isResponseRequestedField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool IsResponseRequestedSpecified
+	{
+		get
+		{
+			return isResponseRequestedFieldSpecified;
+		}
+		set
+		{
+			isResponseRequestedFieldSpecified = value;
+		}
+	}
+
+	[XmlElement("CalendarItemType")]
+	public CalendarItemTypeType CalendarItemType1
+	{
+		get
+		{
+			return calendarItemType1Field;
+		}
+		set
+		{
+			calendarItemType1Field = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool CalendarItemType1Specified
+	{
+		get
+		{
+			return calendarItemType1FieldSpecified;
+		}
+		set
+		{
+			calendarItemType1FieldSpecified = value;
+		}
+	}
+
+	public ResponseTypeType MyResponseType
+	{
+		get
+		{
+			return myResponseTypeField;
+		}
+		set
+		{
+			myResponseTypeField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool MyResponseTypeSpecified
+	{
+		get
+		{
+			return myResponseTypeFieldSpecified;
+		}
+		set
+		{
+			myResponseTypeFieldSpecified = value;
+		}
+	}
+
+	public SingleRecipientType Organizer
+	{
+		get
+		{
+			return organizerField;
+		}
+		set
+		{
+			organizerField = value;
+		}
+	}
+
+	[XmlArrayItem("Attendee", IsNullable = false)]
+	public AttendeeType[] RequiredAttendees
+	{
+		get
+		{
+			return requiredAttendeesField;
+		}
+		set
+		{
+			requiredAttendeesField = value;
+		}
+	}
+
+	[XmlArrayItem("Attendee", IsNullable = false)]
+	public AttendeeType[] OptionalAttendees
+	{
+		get
+		{
+			return optionalAttendeesField;
+		}
+		set
+		{
+			optionalAttendeesField = value;
+		}
+	}
+
+	[XmlArrayItem("Attendee", IsNullable = false)]
+	public AttendeeType[] Resources
+	{
+		get
+		{
+			return resourcesField;
+		}
+		set
+		{
+			resourcesField = value;
+		}
+	}
+
+	public int ConflictingMeetingCount
+	{
+		get
+		{
+			return conflictingMeetingCountField;
+		}
+		set
+		{
+			conflictingMeetingCountField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool ConflictingMeetingCountSpecified
+	{
+		get
+		{
+			return conflictingMeetingCountFieldSpecified;
+		}
+		set
+		{
+			conflictingMeetingCountFieldSpecified = value;
+		}
+	}
+
+	public int AdjacentMeetingCount
+	{
+		get
+		{
+			return adjacentMeetingCountField;
+		}
+		set
+		{
+			adjacentMeetingCountField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool AdjacentMeetingCountSpecified
+	{
+		get
+		{
+			return adjacentMeetingCountFieldSpecified;
+		}
+		set
+		{
+			adjacentMeetingCountFieldSpecified = value;
+		}
+	}
+
+	public NonEmptyArrayOfAllItemsType ConflictingMeetings
+	{
+		get
+		{
+			return conflictingMeetingsField;
+		}
+		set
+		{
+			conflictingMeetingsField = value;
+		}
+	}
+
+	public NonEmptyArrayOfAllItemsType AdjacentMeetings
+	{
+		get
+		{
+			return adjacentMeetingsField;
+		}
+		set
+		{
+			adjacentMeetingsField = value;
+		}
+	}
+
+	public string Duration
+	{
+		get
+		{
+			return durationField;
+		}
+		set
+		{
+			durationField = value;
+		}
+	}
+
+	public string TimeZone
+	{
+		get
+		{
+			return timeZoneField;
+		}
+		set
+		{
+			timeZoneField = value;
+		}
+	}
+
+	public DateTime AppointmentReplyTime
+	{
+		get
+		{
+			return appointmentReplyTimeField;
+		}
+		set
+		{
+			appointmentReplyTimeField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool AppointmentReplyTimeSpecified
+	{
+		get
+		{
+			return appointmentReplyTimeFieldSpecified;
+		}
+		set
+		{
+			appointmentReplyTimeFieldSpecified = value;
+		}
+	}
+
+	public int AppointmentSequenceNumber
+	{
+		get
+		{
+			return appointmentSequenceNumberField;
+		}
+		set
+		{
+			appointmentSequenceNumberField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool AppointmentSequenceNumberSpecified
+	{
+		get
+		{
+			return appointmentSequenceNumberFieldSpecified;
+		}
+		set
+		{
+			appointmentSequenceNumberFieldSpecified = value;
+		}
+	}
+
+	public int AppointmentState
+	{
+		get
+		{
+			return appointmentStateField;
+		}
+		set
+		{
+			appointmentStateField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool AppointmentStateSpecified
+	{
+		get
+		{
+			return appointmentStateFieldSpecified;
+		}
+		set
+		{
+			appointmentStateFieldSpecified = value;
+		}
+	}
+
+	public RecurrenceType Recurrence
+	{
+		get
+		{
+			return recurrenceField;
+		}
+		set
+		{
+			recurrenceField = value;
+		}
+	}
+
+	public OccurrenceInfoType FirstOccurrence
+	{
+		get
+		{
+			return firstOccurrenceField;
+		}
+		set
+		{
+			firstOccurrenceField = value;
+		}
+	}
+
+	public OccurrenceInfoType LastOccurrence
+	{
+		get
+		{
+			return lastOccurrenceField;
+		}
+		set
+		{
+			lastOccurrenceField = value;
+		}
+	}
+
+	[XmlArrayItem("Occurrence", IsNullable = false)]
+	public OccurrenceInfoType[] ModifiedOccurrences
+	{
+		get
+		{
+			return modifiedOccurrencesField;
+		}
+		set
+		{
+			modifiedOccurrencesField = value;
+		}
+	}
+
+	[XmlArrayItem("DeletedOccurrence", IsNullable = false)]
+	public DeletedOccurrenceInfoType[] DeletedOccurrences
+	{
+		get
+		{
+			return deletedOccurrencesField;
+		}
+		set
+		{
+			deletedOccurrencesField = value;
+		}
+	}
+
+	public TimeZoneType MeetingTimeZone
+	{
+		get
+		{
+			return meetingTimeZoneField;
+		}
+		set
+		{
+			meetingTimeZoneField = value;
+		}
+	}
+
+	public int ConferenceType
+	{
+		get
+		{
+			return conferenceTypeField;
+		}
+		set
+		{
+			conferenceTypeField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool ConferenceTypeSpecified
+	{
+		get
+		{
+			return conferenceTypeFieldSpecified;
+		}
+		set
+		{
+			conferenceTypeFieldSpecified = value;
+		}
+	}
+
+	public bool AllowNewTimeProposal
+	{
+		get
+		{
+			return allowNewTimeProposalField;
+		}
+		set
+		{
+			allowNewTimeProposalField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool AllowNewTimeProposalSpecified
+	{
+		get
+		{
+			return allowNewTimeProposalFieldSpecified;
+		}
+		set
+		{
+			allowNewTimeProposalFieldSpecified = value;
+		}
+	}
+
+	public bool IsOnlineMeeting
+	{
+		get
+		{
+			return isOnlineMeetingField;
+		}
+		set
+		{
+			isOnlineMeetingField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool IsOnlineMeetingSpecified
+	{
+		get
+		{
+			return isOnlineMeetingFieldSpecified;
+		}
+		set
+		{
+			isOnlineMeetingFieldSpecified = value;
+		}
+	}
+
+	public string MeetingWorkspaceUrl
+	{
+		get
+		{
+			return meetingWorkspaceUrlField;
+		}
+		set
+		{
+			meetingWorkspaceUrlField = value;
+		}
+	}
+
+	public string NetShowUrl
+	{
+		get
+		{
+			return netShowUrlField;
+		}
+		set
+		{
+			netShowUrlField = value;
+		}
+	}
+}

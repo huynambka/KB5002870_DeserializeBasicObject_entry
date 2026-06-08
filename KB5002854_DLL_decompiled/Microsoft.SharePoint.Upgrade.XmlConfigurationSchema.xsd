@@ -1,0 +1,157 @@
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+     xmlns="urn:Microsoft.SharePoint.Upgrade"
+     elementFormDefault="qualified"
+     targetNamespace="urn:Microsoft.SharePoint.Upgrade">
+
+    <xsd:element name="Config" type="ConfigType"/>
+
+    <xsd:complexType name="ConfigType">
+        <xsd:sequence>
+            <xsd:element name="Assembly" type="AssemblyType" minOccurs="0" maxOccurs="unbounded" />
+            <xsd:element name="WebTemplate" type="WebTemplateType" minOccurs="0" maxOccurs="unbounded" />
+            <xsd:element name="SequenceProperties" type="SequencePropertiesType" minOccurs="0" maxOccurs="unbounded" />
+            <xsd:element name="FeatureUpgrade" type="FeatureUpgradeType" minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="AssemblyType">
+        <xsd:sequence>
+            <xsd:element name="Order" type="xsd:positiveInteger"/>
+        </xsd:sequence>
+        <xsd:attribute name="Name" type="xsd:string" use="required"/>
+    </xsd:complexType>
+
+    <xsd:complexType name="SourceType">
+        <xsd:sequence>
+            <xsd:element name="Source" minOccurs="0" maxOccurs="1" />
+        </xsd:sequence>
+        <xsd:attribute name="v2List" type="xsd:string"/>
+    </xsd:complexType>
+      
+    <xsd:complexType name="ListType">
+        <xsd:sequence>
+            <xsd:element name="Source" type="SourceType" minOccurs="0" maxOccurs="1" />
+        </xsd:sequence>
+        <xsd:attribute name="FromTemplateId" form="unqualified" type="xsd:string" />
+        <xsd:attribute name="ToFeatureId" form="unqualified" type="xsd:string" />
+        <xsd:attribute name="v3Type" form="unqualified" type="xsd:string" />
+    </xsd:complexType>
+
+    <xsd:complexType name="ListsType">
+        <xsd:sequence>
+            <xsd:element name="List" type="ListType" minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="FileType">
+        <xsd:attribute name="FromPath" form="unqualified" type="xsd:string" use="required" />
+        <xsd:attribute name="ToPath" form="unqualified" type="xsd:string" use="required" />
+    </xsd:complexType>
+    
+    <xsd:complexType name="FilesType">
+        <xsd:sequence>
+            <xsd:element name="File" type="FileType" minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="FeatureType">
+        <xsd:attribute name="ID" form="unqualified" type="xsd:string" use="required" />
+        <xsd:attribute name="Force" form="unqualified" type="xsd:boolean" use="optional" />
+    </xsd:complexType>
+    
+    <xsd:complexType name="AppliedFeaturesType">
+        <xsd:sequence>
+            <xsd:element name="Feature" type="FeatureType" minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="ConfigurationType">
+        <xsd:all>
+            <xsd:element name="Modules" type="xsd:string" minOccurs="0" maxOccurs="1" />
+            <xsd:element name="WebFeatures" type="xsd:string" minOccurs="0" maxOccurs="1" />
+            <xsd:element name="SiteFeatures" type="xsd:string" minOccurs="0" maxOccurs="1" />
+        </xsd:all>
+        <xsd:attribute name="Id" form="unqualified" type="xsd:string" />
+    </xsd:complexType>
+
+    <xsd:complexType name="ConfigurationsType">
+        <xsd:sequence>
+            <xsd:element name="Configuration" type="ConfigurationType" minOccurs="0" maxOccurs="unbounded" />
+        </xsd:sequence>
+    </xsd:complexType>
+
+    <xsd:complexType name="CustomJsUrlType">
+        <xsd:attribute name="FromUrl" form="unqualified" type="xsd:string" />
+        <xsd:attribute name="ToUrl" form="unqualified" type="xsd:string" />
+    </xsd:complexType>
+
+    <xsd:complexType name="AlternateCssUrlType">
+        <xsd:attribute name="FromUrl" form="unqualified" type="xsd:string" />
+        <xsd:attribute name="ToUrl" form="unqualified" type="xsd:string" />
+    </xsd:complexType>
+
+    <xsd:complexType name="AlternateHeaderUrlType">
+        <xsd:attribute name="FromUrl" form="unqualified" type="xsd:string" />
+        <xsd:attribute name="ToUrl" form="unqualified" type="xsd:string" />
+    </xsd:complexType>
+    
+
+    <xsd:complexType name="WebTemplateType">
+        <xsd:all>
+            <xsd:element name="Lists" type="ListsType" minOccurs="0" maxOccurs="1" />
+            <xsd:element name="Files" type="FilesType" minOccurs="0" maxOccurs="1" />
+            <xsd:element name="AppliedWebFeatures" type="AppliedFeaturesType" minOccurs="0" maxOccurs="1" />
+            <xsd:element name="AppliedSiteFeatures" type="AppliedFeaturesType" minOccurs="0" maxOccurs="1" />
+            <xsd:element name="Configurations" type="ConfigurationsType" minOccurs="0" maxOccurs="1" />
+            <xsd:element name="CustomJsUrl" type="CustomJsUrlType" minOccurs="0" maxOccurs="1" />
+            <xsd:element name="AlternateCssUrl" type="AlternateCssUrlType" minOccurs="0" maxOccurs="1" />
+            <xsd:element name="AlternateHeaderUrl" type="AlternateHeaderUrlType" minOccurs="0" maxOccurs="1" />            
+        </xsd:all>
+
+        <xsd:attribute name="RemoveSiteExternalSecurityProvider" form="unqualified" type="xsd:boolean" use="optional" />
+        <xsd:attribute name="ID" form="unqualified" type="xsd:string" />
+        <xsd:attribute name="LocaleId" form="unqualified" type="xsd:string" />
+        <xsd:attribute name="FromSiteDefinitionPath" form="unqualified" type="xsd:string" />
+        <xsd:attribute name="ToSiteDefinitionPath" form="unqualified" type="xsd:string" />
+        <xsd:attribute name="FromProductVersion" form="unqualified" type="xsd:integer" />
+        <xsd:attribute name="BeginFromSchemaVersion" form="unqualified" type="xsd:integer" />
+        <xsd:attribute name="EndFromSchemaVersion" form="unqualified" type="xsd:integer" />
+        <xsd:attribute name="ToSchemaVersion" form="unqualified" type="xsd:integer" />
+    </xsd:complexType>
+
+    <xsd:complexType name="SequencePropertiesType">
+        <xsd:sequence>
+            <xsd:element maxOccurs="unbounded" name="Property">
+                <xsd:complexType>
+                    <xsd:attribute name="Name" type="xsd:string" use="required" />
+                    <xsd:attribute name="Value" type="xsd:string" use="required" />
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:sequence>
+        <xsd:attribute name="Id" type="xsd:string" use="required" />
+    </xsd:complexType>
+
+    <xsd:complexType name="FeatureUpgradeType">
+        <xsd:sequence>
+            <!-- Features to be deprecated by the upgrade infrastructure. -->
+            <xsd:element minOccurs="0" maxOccurs="unbounded" name="DeprecateSimpleFeature">
+                <xsd:complexType>
+                    <xsd:attribute name="Id" type="xsd:string" use="required" />
+                    <xsd:attribute name="Scope" type="xsd:string" use="required" />
+                </xsd:complexType>
+            </xsd:element>
+            <!-- Features that are deprecated by custom upgraders.
+                The upgrade infrastructure will do nothing to deprecate those features.  
+                This declaration is important, because it is the only way for template provisioning 
+                to know that missing dependencies on these features should be ignored. -->
+            <xsd:element minOccurs="0" maxOccurs="unbounded" name="DeprecateComplexFeature">
+                <xsd:complexType>
+                    <xsd:attribute name="Id" type="xsd:string" use="required" />
+                    <xsd:attribute name="Scope" type="xsd:string" use="required" />
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:sequence>
+    </xsd:complexType>
+
+</xsd:schema>
+          

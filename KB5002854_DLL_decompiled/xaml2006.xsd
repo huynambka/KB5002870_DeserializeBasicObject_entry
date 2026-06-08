@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema targetNamespace="http://schemas.microsoft.com/winfx/2009/04/xaml"
+           elementFormDefault="qualified"
+           xmlns="http://schemas.microsoft.com/winfx/2009/04/xaml"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:wbld="http://schemas.microsoft.com/office/word/2004/5/build"
+           wbld:hash="true"
+           wbld:prefix="x"
+           wbld:cname="X"
+           xmlns:odoc="http://schemas.microsoft.com/internal/obd"
+           odoc:orderElements="alpha"
+           odoc:orderAttributes="alpha"
+           odoc:ID="353dc781-0000-0000-0000-000000000000"
+           odoc:book="MS-AXL#FullXsds">
+
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="1.01"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="3.02"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="3.09"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="3.11"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.2"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.8"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.01"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.07"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.12"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.14"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.17"
+                 wbld:val="off" />
+
+  <!-- Attributes for things inside of a resource dictionary  -->
+  <xs:attribute name="Key"
+                type="xs:string"
+                wbld:cname="Key"
+                odoc:ID="28e6b4b9-0000-0000-0000-000000000000"
+                odoc:book="MS-AXL#Structures\XAML\XAML2006\XAML2006ATTRIBUTES" />
+
+  <!-- Attributes on any object tag -->
+  <xs:attribute name="Name"
+                type="xs:string"
+                wbld:cname="Name"
+                odoc:ID="28d06dbe-0000-0000-0000-000000000000"
+                odoc:book="MS-AXL#Structures\XAML\XAML2006\XAML2006ATTRIBUTES" />
+</xs:schema>

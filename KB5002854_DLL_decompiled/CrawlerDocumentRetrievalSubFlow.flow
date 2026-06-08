@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="Microsoft.CrawlerDocumentRetrievalSubFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DocumentRetriever" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>    
+		
+    <Operator name="DocumentRetriever" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.EspConnectors.DocumentRetriever">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="uriField" value="&quot;getpath&quot;" />
+        <Property name="outputField" value="&quot;data&quot;" />
+        <Property name="bucketField" value="&quot;content&quot;" />
+        <Property name="sizeField" value="&quot;size&quot;" />
+        <Property name="headerField" value="&quot;http_header&quot;" />
+        <Property name="retryCount" value="1" />
+        <Property name="retryInterval" value="10" />
+        <Property name="maxContentSize" value="1024000" />
+      </Properties>
+    </Operator>
+	
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WorkflowAssociations>
+  <WorkflowAssociation>
+    <object type="Microsoft.SharePoint.Workflow.SPWorkflowAssociation, Microsoft.SharePoint, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c">
+      <fld name="m_updatedProp" type="System.Collections.Specialized.StringCollection, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+        <sFld type="String">x</sFld>
+      </fld>
+    </object>
+  </WorkflowAssociation>
+</WorkflowAssociations>

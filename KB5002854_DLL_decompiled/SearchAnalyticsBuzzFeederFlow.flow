@@ -1,0 +1,44 @@
+<OperatorGraph name="Microsoft.SearchAnalyticsBuzzFeederFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Parameters />
+  
+  <Operators>
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsBuzzFeederFlow/PUFeeder" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="true" />
+      </Properties>
+      <OutputSchema sortedPrefix="0">
+        <Field name="ItemContentId" type="Int64" canBeNull="false" />
+        <Field name="TenantID" type="String" canBeNull="false" />
+        <Field name="ViewCountLifetime" type="Int64" canBeNull="false" />
+        <Field name="LikeCountLifetime" type="Int64" canBeNull="false" />
+        <Field name="CommentCountLifetime" type="Int64" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="PUFeeder" type="Microsoft.Ceres.SearchAnalytics.Operators.PUFeeder">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsBuzzFeederFlow/SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="SearchAnalyticsMode" value="false" />
+        <Property name="IdFieldName" value="ItemContentId" />
+        <Property name="TenantIdFieldName" value="TenantID" />
+        <Property name="FlowName" value="Microsoft.SearchAnalyticsBuzzOutputFlow" />
+      </Properties>
+    </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput">
+      <OutputSchema sortedPrefix="0">
+        <Field name="ItemContentId" type="Int64" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+    
+  </Operators>
+</OperatorGraph>

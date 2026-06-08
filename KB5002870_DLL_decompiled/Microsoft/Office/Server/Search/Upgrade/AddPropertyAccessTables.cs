@@ -1,0 +1,16 @@
+using System.Globalization;
+using Microsoft.SharePoint.Upgrade;
+
+namespace Microsoft.Office.Server.Search.Upgrade;
+
+[TargetSchemaVersion("16.0.11.0")]
+internal class AddPropertyAccessTables : SearchAdminDatabaseAction
+{
+	public override string Description => "Adds tables for property access in schema database.";
+
+	public override void Upgrade()
+	{
+		((SPAction)this).Log.DebugTag(4498019u, string.Format(CultureInfo.InvariantCulture, "Adds tables for property access in schema database '{0}'.", new object[1] { base.DatabaseSequence.SearchDatabase.FullName }));
+		((SPDatabaseAction)this).ExecuteSql("\r\nIF NOT EXISTS (SELECT * FROM sysobjects WHERE id = object_id(N'dbo.' + N'MSSManagedPropertyAccess') AND OBJECTPROPERTY(id, N'IsUserTable') = 1) CREATE TABLE dbo.MSSManagedPropertyAccess ( \r\n    [PID] [int] NOT NULL,\r\n    [SchemaId] [int] NOT NULL,\r\n) ON [PRIMARY]\r\nGO\r\nALTER TABLE [dbo].[MSSManagedPropertyAccess] ADD \r\n    CONSTRAINT [FK_MSSManagedPropertyAccess_PID] FOREIGN KEY \r\n    (\r\n        [PID]\r\n    ) REFERENCES [dbo].[MSSManagedProperties] (\r\n        [PID]\r\n    ),\r\n    CONSTRAINT [FK_MSSManagedPropertyAccess_SchemaId] FOREIGN KEY\r\n    (\r\n        [SchemaId]\r\n    ) REFERENCES [dbo].[MSSSchemaOwner] (\r\n        [SchemaId]\r\n    )\r\nGO\r\nIF EXISTS (SELECT * FROM sysobjects WHERE id = object_id(N'dbo.' + N'PK_MSSManagedPropertyAccess') AND OBJECTPROPERTY(id, N'IsConstraint') = 1) BEGIN ALTER TABLE dbo.MSSManagedPropertyAccess DROP CONSTRAINT PK_MSSManagedPropertyAccess END ALTER TABLE dbo.MSSManagedPropertyAccess WITH NOCHECK ADD CONSTRAINT PK_MSSManagedPropertyAccess PRIMARY KEY  CLUSTERED \r\n    (\r\n        [PID],\r\n        [SchemaId]\r\n    )  ON [PRIMARY] \r\nGO\r\nIF NOT EXISTS (SELECT * FROM sysobjects WHERE id = object_id(N'dbo.' + N'MSSCrawledPropertyAccess') AND OBJECTPROPERTY(id, N'IsUserTable') = 1) CREATE TABLE dbo.MSSCrawledPropertyAccess ( \r\n    [CrawledPropertyId] [int] NOT NULL,\r\n    [SchemaId] [int] NOT NULL,\r\n) ON [PRIMARY]\r\nGO\r\nALTER TABLE [dbo].[MSSCrawledPropertyAccess] ADD \r\n    CONSTRAINT [FK_MSSCrawledPropertyAccess_CrawledPropertyId] FOREIGN KEY \r\n    (\r\n        [CrawledPropertyId]\r\n    ) REFERENCES [dbo].[MSSCrawledProperties] (\r\n        [CrawledPropertyId]\r\n    ),\r\n    CONSTRAINT [FK_MSSCrawledPropertyAccess_SchemaId] FOREIGN KEY\r\n    (\r\n        [SchemaId]\r\n    ) REFERENCES [dbo].[MSSSchemaOwner] (\r\n        [SchemaId]\r\n    )\r\nGO\r\nIF EXISTS (SELECT * FROM sysobjects WHERE id = object_id(N'dbo.' + N'PK_MSSCrawledPropertyAccess') AND OBJECTPROPERTY(id, N'IsConstraint') = 1) BEGIN ALTER TABLE dbo.MSSCrawledPropertyAccess DROP CONSTRAINT PK_MSSCrawledPropertyAccess END ALTER TABLE dbo.MSSCrawledPropertyAccess WITH NOCHECK ADD CONSTRAINT PK_MSSCrawledPropertyAccess PRIMARY KEY  CLUSTERED \r\n    (\r\n        [CrawledPropertyId],\r\n        [SchemaId]\r\n    )  ON [PRIMARY] \r\nGO\r\n\r\nIF NOT EXISTS (SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = 'MSSManagedProperties' AND COLUMN_NAME = 'IsOOB')\r\n    ALTER TABLE dbo.MSSManagedProperties ADD [IsOOB] bit NOT NULL CONSTRAINT DF_MSSManagedProperties_IsOOB default (0)\r\nGO\r\n\r\nUPDATE dbo.MSSManagedProperties SET IsOOB = 1 WHERE PID <= 1000 OR PID >= 200000000\r\nGO\r\n");
+	}
+}

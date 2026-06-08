@@ -1,0 +1,36 @@
+using System.Globalization;
+
+namespace Microsoft.Office.Server.Search.DelveApi.DataAccess.Exchange;
+
+internal static class EWSMessages
+{
+	internal static string GetSuggestionsSOAPRequest(string queryText, int limit)
+	{
+		return string.Format(CultureInfo.InvariantCulture, "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n               xmlns:m=\"http://schemas.microsoft.com/exchange/services/2006/messages\"\n               xmlns:t=\"http://schemas.microsoft.com/exchange/services/2006/types\"\n               xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n   <soap:Header>\n       <t:RequestServerVersion Version=\"Exchange2015\" />\n   </soap:Header>\n   <soap:Body>\n       <m:GetSearchSuggestions>\n           <m:SearchSessionId>5b3f8db0-7d05-4593-b2d5-0d977fb240d6</m:SearchSessionId>\n           <m:Query>{0}</m:Query>\n           <m:SuggestionTypes>Hashtags</m:SuggestionTypes>\n           <m:MaxSuggestionsCountPerSuggestionType>{1}</m:MaxSuggestionsCountPerSuggestionType>\n       </m:GetSearchSuggestions>\n   </soap:Body>\n</soap:Envelope>", new object[2] { queryText, limit });
+	}
+
+	internal static string GetSearchResultEmailsSOAPRequest(string query, int skip, int count)
+	{
+		return string.Format(CultureInfo.InvariantCulture, "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n               xmlns:m=\"http://schemas.microsoft.com/exchange/services/2006/messages\"\n               xmlns:t=\"http://schemas.microsoft.com/exchange/services/2006/types\"\n               xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n   <soap:Header>\n       <t:RequestServerVersion Version=\"Exchange2015\" />\n   </soap:Header>\n   <soap:Body>\n       <m:ExecuteSearch>\n           <m:SearchSessionId>6e0b40c1-1f6d-41b7-8875-3c57431214d2</m:SearchSessionId>\n           <m:SearchScope>\n              <t:PrimaryMailboxSearchScope>\n               <t:IsDeepTraversal>true</t:IsDeepTraversal>\n              </t:PrimaryMailboxSearchScope>\n           </m:SearchScope>\n           <m:Query>{0}</m:Query>\n           <m:ResultRowOffset>{1}</m:ResultRowOffset>\n           <m:ResultRowCount>{2}</m:ResultRowCount>\n           <m:MaxResultsCountHint>1000</m:MaxResultsCountHint>\n           <m:RetrieveRefiners>false</m:RetrieveRefiners>\n           <m:MaxRefinersCountPerRefinerType>20</m:MaxRefinersCountPerRefinerType>\n           <m:IdFormat>EwsId</m:IdFormat>\n           <m:ItemTypes>MailItems</m:ItemTypes>\n           <m:PropertySetName>Default</m:PropertySetName>\n      </m:ExecuteSearch>\n   </soap:Body>\n</soap:Envelope>", new object[3] { query, skip, count });
+	}
+
+	internal static string GetTagsForEmailSOAPRequest(string itemsToBind)
+	{
+		return string.Format(CultureInfo.InvariantCulture, "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n               xmlns:m=\"http://schemas.microsoft.com/exchange/services/2006/messages\"\n               xmlns:t=\"http://schemas.microsoft.com/exchange/services/2006/types\"\n               xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n   <soap:Header>\n       <t:RequestServerVersion Version=\"Exchange2015\" />\n   </soap:Header>\n   <soap:Body>\n       <m:GetItem>\n           <m:ItemShape>\n               <t:BaseShape>IdOnly</t:BaseShape>\n               <t:AdditionalProperties>\n                   <t:FieldURI FieldURI=\"item:Hashtags\" />\n               </t:AdditionalProperties>\n           </m:ItemShape>\n           <m:ItemIds>\n               {0}           </m:ItemIds>\n       </m:GetItem>\n   </soap:Body>\n</soap:Envelope>", new object[1] { itemsToBind });
+	}
+
+	internal static string AddTagToEmailSOAPRequest(string itemId, string changeKey, string tag, string userEmail, string timestamp)
+	{
+		return string.Format(CultureInfo.InvariantCulture, "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\n xmlns:t=\"http://schemas.microsoft.com/exchange/services/2006/types\">\n<soap:Header>\n<t:RequestServerVersion Version=\"Exchange2016\" />\n</soap:Header>\n<soap:Body>\n<UpdateItem MessageDisposition=\"SaveOnly\" ConflictResolution=\"AutoResolve\"\nxmlns=\"http://schemas.microsoft.com/exchange/services/2006/messages\">\n<ItemChanges>\n<t:ItemChange>\n<t:ItemId Id=\"{0}\" ChangeKey=\"{1}\" />\n<t:Updates>\n<t:AppendToItemField>\n<t:FieldURI FieldURI=\"item:AppliedHashtags\" />\n<t:Message>\n<t:AppliedHashtags>\n<t:HashtagDetail>\n<t:Timestamp>{3}</t:Timestamp>\n<t:Actor>\n<t:EmailAddress>{4}</t:EmailAddress>\n</t:Actor>\n<t:Tag>{2}</t:Tag>\n</t:HashtagDetail>\n</t:AppliedHashtags>\n</t:Message>\n</t:AppendToItemField>\n</t:Updates>\n</t:ItemChange>\n</ItemChanges>\n</UpdateItem>\n</soap:Body>\n</soap:Envelope>", itemId, changeKey, tag, timestamp, userEmail);
+	}
+
+	internal static string GetUserOofSettings(string sendingAsEmailAddress, string recipientEmailAddress)
+	{
+		return string.Format(CultureInfo.InvariantCulture, "<?xml version=\"1.0\" encoding=\"utf-8\"?> \n<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:t=\"http://schemas.microsoft.com/exchange/services/2006/types\"> \n  <soap:Header> \n    <t:RequestServerVersion Version=\"Exchange2013_SP1\" /> \n  </soap:Header> \n  <soap:Body> \n    <GetMailTips xmlns=\"http://schemas.microsoft.com/exchange/services/2006/messages\"> \n      <SendingAs> \n        <t:EmailAddress>{0}</t:EmailAddress> \n      </SendingAs> \n      <Recipients> \n        <t:Mailbox> \n          <t:EmailAddress>{1}</t:EmailAddress> \n        </t:Mailbox> \n      </Recipients> \n      <MailTipsRequested>OutOfOfficeMessage</MailTipsRequested> \n    </GetMailTips> \n  </soap:Body> \n</soap:Envelope>", new object[2] { sendingAsEmailAddress, recipientEmailAddress });
+	}
+
+	internal static string GetCalendarAvailabilitySOAPRequest(string userId, string timeZoneId, string startTime, string endTime)
+	{
+		return string.Format(CultureInfo.InvariantCulture, "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\nxmlns:t=\"http://schemas.microsoft.com/exchange/services/2006/types\"\nxmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\nxmlns:xsd=\"http://www.w3.org/2001/XMLSchema\">\n<soap:Header>\n<t:RequestServerVersion Version=\"Exchange2010\"/>\n<t:TimeZoneContext>\n<t:TimeZoneDefinition Id=\"{0}\"/>\n</t:TimeZoneContext>\n</soap:Header>\n<soap:Body>\n<GetUserAvailabilityRequest xmlns=\"http://schemas.microsoft.com/exchange/services/2006/messages\"\nxmlns:t=\"http://schemas.microsoft.com/exchange/services/2006/types\">\n<MailboxDataArray>\n<t:MailboxData>\n<t:Email>\n<t:Address>{1}</t:Address>\n</t:Email>\n<t:AttendeeType>Required</t:AttendeeType>\n<t:ExcludeConflicts>false</t:ExcludeConflicts>\n</t:MailboxData>\n</MailboxDataArray>\n<t:FreeBusyViewOptions>\n<t:TimeWindow>\n<t:StartTime>{2}</t:StartTime>\n<t:EndTime>{3}</t:EndTime>\n</t:TimeWindow>\n</t:FreeBusyViewOptions>\n</GetUserAvailabilityRequest>\n</soap:Body>\n</soap:Envelope>\n", timeZoneId, userId, startTime, endTime);
+	}
+}

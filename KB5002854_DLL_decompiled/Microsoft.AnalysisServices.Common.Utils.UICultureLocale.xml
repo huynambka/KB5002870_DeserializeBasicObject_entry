@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LCIDs>
+  <LCID value="1025" name="Arabic"/>
+  <LCID value="1026" name="Bulgarian"/>
+  <LCID value="1027" name="Catalan (Spain)"/>
+  <LCID value="1028" name="Chinese (Traditional)"/>
+  <LCID value="1029" name="Czech"/>
+  <LCID value="1030" name="Danish"/>
+  <LCID value="1031" name="German"/>
+  <LCID value="1032" name="Greek"/>
+  <LCID value="1033" name="English"/>
+  <LCID value="1035" name="Finnish"/>
+  <LCID value="1036" name="French"/>
+  <LCID value="1037" name="Hebrew"/>
+  <LCID value="1038" name="Hungarian"/>
+  <LCID value="1040" name="Italian"/>
+  <LCID value="1041" name="Japanese"/>
+  <LCID value="1042" name="Korean"/>
+  <LCID value="1043" name="Dutch"/>
+  <LCID value="1044" name="Norwegian (Bokmal)"/>
+  <LCID value="1045" name="Polish"/>
+  <LCID value="1046" name="Portuguese (Brazil)"/>
+  <LCID value="1048" name="Romanian"/>
+  <LCID value="1049" name="Russian"/>
+  <LCID value="1050" name="Croatian"/>
+  <LCID value="1051" name="Slovak"/>
+  <LCID value="1053" name="Swedish"/>
+  <LCID value="1054" name="Thai"/>
+  <LCID value="1055" name="Turkish"/>
+  <LCID value="1057" name="Indonesian"/>
+  <LCID value="1058" name="Ukrainian"/>
+  <LCID value="1060" name="Slovenian"/>
+  <LCID value="1061" name="Estonian"/>
+  <LCID value="1062" name="Latvian"/>
+  <LCID value="1063" name="Lithuanian"/>
+  <LCID value="1066" name="Vietnamese"/>
+  <LCID value="1069" name="Basque (Spain)"/>
+  <LCID value="1081" name="Hindi"/>
+  <LCID value="1086" name="Malay"/>
+  <LCID value="1087" name="Kazakh"/>
+  <LCID value="1110" name="Galician (Spain)"/>
+  <LCID value="2052" name="Chinese (Simplified)"/>
+  <LCID value="2070" name="Portuguese (Portugal)"/>
+  <LCID value="2074" name="Serbian (Latin)"/>
+  <LCID value="3082" name="Spanish"/>
+  <LCID value="10266" name="Serbian (Cyrillic)"/>
+</LCIDs>

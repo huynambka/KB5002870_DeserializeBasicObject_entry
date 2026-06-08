@@ -1,0 +1,234 @@
+﻿<!--
+Documentation: https://microsoft.sharepoint.com/teams/EPICwiki/Pages/OsiDefintions.aspx
+-->
+<Settings xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.microsoft.com/office/services/Settings.xsd">
+
+  <!-- Watchdog severity settings -->
+  <Setting>
+    <Name>DefaultSeverityForWatchdogFailures</Name>
+    <DataType>System.Int32</DataType>
+    <Description>The default severity to set for escalations caused by watchdog failures</Description>
+    <IsClusterOverride />
+  </Setting>
+  <Setting>
+    <Name>MinimumPercentageMachinesOnline</Name>
+    <DataType>System.Double</DataType>
+    <Description>The minimum percentage of machines that should be online, otherwise an escalation will be raised.</Description>
+    <IsClusterOverride />
+  </Setting>
+  <Setting>
+    <Name>DefaultSeverityForLowCapacityAlert</Name>
+    <DataType>System.Int32</DataType>
+    <Description>The default severity to set for escalations caused by low capacity alert</Description>
+    <IsClusterOverride />
+  </Setting>
+  <Setting>
+    <Name>RuntimeGlobalListRefreshInterval</Name>
+    <DataType>System.TimeSpan</DataType>
+    <Description>How often the global service list is refreshed from the ServiceInstanceFinder. Consequently, the maximum time before a reported failed instance would be retried.</Description>
+    <IsClusterOverride />
+  </Setting>
+  <Setting>
+    <Name>OsiDeploymentId</Name>
+    <DataType>System.String</DataType>
+    <Description>The OSI deployment id GUID for the current deployment</Description>
+    <IsClusterOverride />
+    <NoBrs />
+  </Setting>
+
+  <!-- ULS -->
+  <Setting>
+    <Name>UlsTraceLogfilePath</Name>
+    <DataType>System.String</DataType>
+    <Description>Where the ULS files should go</Description>
+    <Value>%datadir%\Logs\ULS</Value>
+  </Setting>
+  <Setting>
+    <Name>UlsDownloadErrorReportingUpdates</Name>
+    <DataType>System.Boolean</DataType>
+    <Description>Whether or not to download Error reporting updates</Description>
+    <Value>true</Value>
+  </Setting>
+  <Setting>
+    <Name>UlsWatsonEnabled</Name>
+    <DataType>System.Boolean</DataType>
+    <Description>Whether or not Watson is enabled</Description>
+    <Value>true</Value>
+  </Setting>
+  <Setting>
+    <Name>UlsSessionExtractionCacheRetentionInMinutes</Name>
+    <DataType>System.Int32</DataType>
+    <Description>The number of minutes to keep session identifiers in memory; 0 to turn off the feature or -1 to default to the registry key setting. This feature, when enabled, listens to xmnv log statements for UserSessionId columns and prepends the value to the Correlation id of all subsequent traces within the correlation.</Description>
+    <Value>-1</Value>
+  </Setting>
+  <Setting>
+    <Name>UlsTraceThresholdOverride</Name>
+    <DataType>System.String</DataType>
+    <Description>The generic trace threshold override for ULS categories</Description>
+    <IsClusterOverride />
+  </Setting>
+  <Setting>
+    <Name>UlsEventThresholdOverride</Name>
+    <DataType>System.String</DataType>
+    <Description>The generic event threshold override for ULS categories</Description>
+    <IsClusterOverride />
+  </Setting>
+  <Setting>
+    <Name>UlsTagsToPromoteOrDemote</Name>
+    <DataType>System.Collections.Generic.Dictionary`2[System.String,System.String]</DataType>
+    <Description>Tags that should be promoted or demoted regardless of their category level threshold.</Description>
+    <Value>
+      <![CDATA[<List>
+      </List>]]>
+    </Value>
+  </Setting>
+  <Setting>
+    <Name>UlsVersionRegistryKey</Name>
+    <DataType>System.String</DataType>
+    <Description>Registry key name that points to ULS version info</Description>
+    <Value>SOFTWARE\Microsoft\OSI</Value>
+  </Setting>
+  <Setting>
+    <Name>UlsVersionRegistryValue</Name>
+    <DataType>System.String</DataType>
+    <Description>Registry value name that points to ULS version info</Description>
+    <Value>Version</Value>
+  </Setting>
+  <Setting>
+    <Name>UlsControlGUID</Name>
+    <DataType>System.String</DataType>
+    <Description>ETW provider ULS communicates as</Description>
+    <Value>{E7752D29-8FAF-4449-8773-CDCB3F8C8E5F}</Value>
+  </Setting>
+  <Setting>
+    <Name>UlsSqmApp</Name>
+    <DataType>System.Int32</DataType>
+    <Description>SQM reporting AppId</Description>
+    <Value>93</Value>
+  </Setting>
+  <Setting>
+    <Name>UlsStorageLocation</Name>
+    <DataType>System.String</DataType>
+    <Description>General storage location for ULS (not logs)</Description>
+    <Value>%DATADIR%\logs\SQM</Value>
+  </Setting>
+  <Setting>
+    <!-- Dark Deployment setting for new ULS EventSource Configuration - Default is true (enabled) -->
+    <!-- This setting is read & used at Deployment time; changing it for a running service will have no effect. -->
+    <Name>UlsEventSourceConfigurationEnabled</Name>
+    <DataType>System.Boolean</DataType>
+    <Description>Determines if the environment should use the new EventSource ULS configuration. Remove when everyone can use EventSource uls.</Description>
+    <IsClusterOverride />
+  </Setting>
+
+  <!-- Runtime -->
+  <Setting>
+    <Name>CommonEnvironmentName</Name>
+    <DataType>System.String</DataType>
+    <Description>The common environment name.</Description>
+    <IsClusterOverride />
+  </Setting>
+  <Setting>
+    <Name>CertificateManagerExpiringCertTolerance</Name>
+    <DataType>System.TimeSpan</DataType>
+    <Description>Timespan before valid partner certificate's expiration, after which a warning will be logged.</Description>
+    <Value>10:0:0:0</Value> <!-- 10 days -->
+  </Setting>
+  <Setting>
+    <Name>UseRemoteServiceCallExecutorLegacy</Name>
+    <DataType>System.Boolean</DataType>
+    <Description>Used to revert to the old (legacy) implementation of the RemoteServiceAdapterBase WCF client that is used to access services such as the ImagingService, the MetricsService, the OneNoteMergeService, and the ProofingService (requires iisreset).</Description>
+    <Value>False</Value>
+  </Setting>
+  <Setting>
+    <Name>WatchdogPersistentErrorTime</Name>
+    <DataType>System.TimeSpan</DataType>
+    <Description>The amount of time it takes for a watchdog error to be promoted to a repair action.</Description>
+    <Value>0:20:0</Value>
+  </Setting>
+  <Setting>
+    <Name>WatchdogHealthTimeSpan</Name>
+    <DataType>System.TimeSpan</DataType>
+    <Description>The amount of time of the event log that should be scanned when calculating the service health status.</Description>
+    <Value>0:45:0</Value>
+  </Setting>
+  <Setting>
+    <Name>TimerThresholdLoggerThreshold</Name>
+    <DataType>System.TimeSpan</DataType>
+    <Description>Time beyond which TimerThresholdLogger should log a message</Description>
+    <Value>0:0:1</Value>
+  </Setting>
+
+  <Setting>
+    <Name>CrlHelperSoftExpiry</Name>
+    <DataType>System.TimeSpan</DataType>
+    <Description>How long before a CRL should be downloaded again.</Description>
+    <Value>12:0:0</Value>
+  </Setting>
+  <Setting>
+    <Name>CrlHelperHardExpiry</Name>
+    <DataType>System.TimeSpan</DataType>
+    <Description>How long before a CRL is declared invalid because it has been too long since it was updated.</Description>
+    <Value>1:0:0:0</Value> <!-- 1 day -->
+  </Setting>
+  <Setting>
+    <Name>CrlHelperUrlFetchTimeout</Name>
+    <DataType>System.TimeSpan</DataType>
+    <Description>How long CRL operations are allowed to take before failing.</Description>
+    <Value>0:0:10</Value>
+  </Setting>
+  <Setting>
+    <Name>IsDevFabric</Name>
+    <DataType>System.Boolean</DataType>
+    <Description>Are we running in DevFabric/OneBox or the cloud?</Description>
+    <IsClusterOverride />
+    <NoBrs />
+  </Setting>
+  <Setting>
+    <Name>IsProduction</Name>
+    <DataType>System.Boolean</DataType>
+    <Description>Are we running in a Production environment?</Description>
+    <IsClusterOverride />
+    <NoBrs />
+  </Setting>
+  <Setting>
+    <Name>OsiServicePoolHostName</Name>
+    <DataType>System.String</DataType>
+    <Description>The FQDN of this slice</Description>
+    <IsClusterOverride />
+    <NoBrs />
+  </Setting>
+  <Setting>
+    <Name>ServiceToServiceAuthShouldTrustPrssCerts</Name>
+    <DataType>System.Boolean</DataType>
+    <Description>Should service-to-service auth trust PRSS certificates?</Description>
+    <IsClusterOverride />
+    <NoBrs />
+  </Setting>
+
+  <!-- Health Reporting -->
+  <Setting>
+    <Name>HealthReportingHealthAnnotationsEnabled</Name>
+    <DataType>System.Boolean</DataType>
+    <Description>Whether or not health annotations are sent to the Geneva health system.</Description>
+    <Value>true</Value>
+  </Setting>
+    <Setting>
+    <Name>HealthReportingSendObserverReportEnabled</Name>
+    <DataType>System.Boolean</DataType>
+    <Description>Whether or not observer health reports are sent to the Geneva health system.</Description>
+    <Value>true</Value>
+  </Setting>
+  <Setting>
+    <Name>HealthReportingSendWatchdogReportsEnabled</Name>
+    <DataType>System.Boolean</DataType>
+    <Description>Whether or not health reports are sent to the Geneva health system.</Description>
+    <Value>true</Value>
+  </Setting>
+  <Setting>
+    <Name>MonitoringAgentTenant</Name>
+    <DataType>System.String</DataType>
+    <Description>Monitoring Tenant name for Geneva resources.</Description>
+    <IsClusterOverride />
+  </Setting>
+</Settings>

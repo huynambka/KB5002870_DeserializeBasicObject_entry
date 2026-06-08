@@ -1,0 +1,38 @@
+namespace Microsoft.SharePoint;
+
+internal enum SPEventReceiverField
+{
+	Id,
+	Name,
+	SiteId,
+	WebId,
+	HostId,
+	HostType,
+	ContextItemId,
+	ContextDirName,
+	ContextLeafName,
+	Synchronization,
+	Type,
+	SequenceNumber,
+	Url,
+	Assembly,
+	Class,
+	SolutionIdInWsp,
+	Data,
+	Filter,
+	SourceId,
+	SourceType,
+	Credential,
+	ContextType,
+	ContextEventType,
+	ContextId,
+	ContextObjectId,
+	ContextCollectionId,
+	UrlUse,
+	SolutionHash,
+	SolutionValidatorsHash,
+	SolutionValidationErrorUrl,
+	SolutionValidationErrorMessage,
+	SolutionId,
+	Max
+}

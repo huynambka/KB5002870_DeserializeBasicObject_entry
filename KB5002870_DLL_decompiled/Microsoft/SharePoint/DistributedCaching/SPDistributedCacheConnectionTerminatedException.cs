@@ -1,0 +1,32 @@
+using System;
+using System.Runtime.Serialization;
+using System.Security.Permissions;
+using Microsoft.SharePoint.Security;
+
+namespace Microsoft.SharePoint.DistributedCaching;
+
+[Serializable]
+[SharePointPermission(SecurityAction.Demand, ObjectModel = true)]
+[SharePointPermission(SecurityAction.InheritanceDemand, ObjectModel = true)]
+public class SPDistributedCacheConnectionTerminatedException : SPDistributedCacheException
+{
+	public SPDistributedCacheConnectionTerminatedException()
+		: this("Exception is thrown from SPDistributedCache internal execution!")
+	{
+	}
+
+	public SPDistributedCacheConnectionTerminatedException(string msg)
+		: base(msg)
+	{
+	}
+
+	public SPDistributedCacheConnectionTerminatedException(string msg, Exception e)
+		: base(msg, e)
+	{
+	}
+
+	protected SPDistributedCacheConnectionTerminatedException(SerializationInfo serializationInfo, StreamingContext streamingContext)
+		: base(serializationInfo, streamingContext)
+	{
+	}
+}

@@ -1,0 +1,41 @@
+<OperatorGraph name="Microsoft.SearchAnalyticsExternalContentPushFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Parameters />
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsExternalContentPushFlow/ExternalContentPush" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema sortedPrefix="0">
+        <Field name="OperationCode" type="String" canBeNull="false" />
+        <Field name="Tenant" type="String" canBeNull="false" />
+        <Field name="Url" type="String" canBeNull="false" />
+        <Field name="Title" type="String" canBeNull="false" />
+        <Field name="Description" type="String" canBeNull="false" />
+        <Field name="ImageUrl" type="String" canBeNull="true" />
+        <Field name="ImageWidth" type="Int64" canBeNull="true" />
+        <Field name="ImageHeight" type="Int64" canBeNull="true" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="ExternalContentPush" type="Microsoft.Ceres.SearchAnalytics.Operators.ExternalContentPush">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsExternalContentPushFlow/SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties/>
+      <OutputSchema sortedPrefix="0">
+        <Field name="ID" type="Int64" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput">
+    </Operator>
+  </Operators>
+</OperatorGraph>

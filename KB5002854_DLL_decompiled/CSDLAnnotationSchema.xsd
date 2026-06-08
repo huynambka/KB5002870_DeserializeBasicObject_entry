@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<xs:schema id="AnnotationSchema"
+           targetNamespace="http://schemas.microsoft.com/ado/2009/02/edm/annotation"
+           elementFormDefault="unqualified"
+           xmlns:wbld="http://schemas.microsoft.com/office/word/2004/5/build"
+           xmlns="http://schemas.microsoft.com/ado/2009/02/edm/annotation"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           wbld:cname="CSDLA"
+           wbld:prefix="annotation"
+           wbld:hash="true">
+  
+  <!-- copied from axl.xsd -->
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="1.01"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="3.02"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="3.09"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="3.11"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.2"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.8"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.01"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.07"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.12"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.14"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.17"
+                 wbld:val="off" />
+  
+  <xs:attribute name="StoreGeneratedPattern"
+                wbld:cname="StoreGeneratedPattern"
+                type="TStoreGeneratedPattern" />
+  <xs:simpleType name="TStoreGeneratedPattern"
+                 wbld:cname="TStoreGeneratedPattern">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="None"
+                      wbld:cname="None" />
+      <xs:enumeration value="Identity"
+                      wbld:cname="Identity" />
+      <xs:enumeration value="Computed"
+                      wbld:cname="Computed" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:attribute name="LazyLoadingEnabled"
+                wbld:cname="LazyLoadingEnabled"
+                type="xs:boolean" />
+
+</xs:schema>

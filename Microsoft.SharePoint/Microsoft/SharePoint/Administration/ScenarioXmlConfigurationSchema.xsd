@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" 
+  xmlns="urn:Microsoft.SharePoint.Administration" 
+  elementFormDefault="qualified" 
+  targetNamespace="urn:Microsoft.SharePoint.Administration">
+  
+  <xsd:element name="Scenario" type="ScenarioType" />
+  
+  <xsd:complexType name="ScenarioType">
+    <xsd:sequence>
+      <xsd:element name="Section" type="SectionType" minOccurs="1" maxOccurs="unbounded" />
+    </xsd:sequence>
+    <xsd:attribute name="Priority" type="xsd:integer" default ="0"/>
+    <xsd:attribute name="Title" type="xsd:string" use="required" />
+    <xsd:attribute name="Description" type="xsd:string" use="required" />
+    <xsd:attribute name="Stateless" type="xsd:boolean" default="false" />
+  </xsd:complexType>
+  
+  <xsd:complexType name="SectionType">
+    <xsd:sequence>
+      <xsd:element name="Page" type="PageType" minOccurs="1" maxOccurs="unbounded" />
+    </xsd:sequence>
+    <xsd:attribute name="Title" type="xsd:string" use="required" />
+  </xsd:complexType>
+  
+  <xsd:complexType name="PageType">
+    <xsd:sequence>
+    </xsd:sequence>
+    <xsd:attribute name="NextPageUrl" type="PageUrlType" />
+    <xsd:attribute name="NextPageCallback" type="xsd:string" />
+    <xsd:attribute name="CurrentPageUrl" type="PageUrlType" use="required" />
+    <xsd:attribute name="RedirectOnCancelUrl" type ="RedirectPageUrlType" use="required" />
+    <xsd:attribute name="RedirectOnCompletionUrl" type ="RedirectPageUrlType"/>
+  </xsd:complexType>
+
+  <xsd:simpleType name ="PageUrlType">
+    <xsd:restriction base ="xsd:string">
+      <xsd:minLength value ="7" /> <!-- "/?.aspx".Length -->
+      <xsd:maxLength value ="141" /> <!-- "/_admin/".Length + 128 == leafName.MaxLength + ".aspx".Length -->
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name ="RedirectPageUrlType ">
+    <xsd:restriction base ="xsd:string">
+      <xsd:minLength value ="1" />
+      <!-- "/".Length -->
+      <xsd:maxLength value ="141" />
+      <!-- "/_admin/".Length + 128 == leafName.MaxLength + ".aspx".Length -->
+    </xsd:restriction>
+  </xsd:simpleType>
+
+</xsd:schema>

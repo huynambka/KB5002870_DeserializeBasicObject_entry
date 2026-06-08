@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="Microsoft.CrawlerPropertyReportingSubFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

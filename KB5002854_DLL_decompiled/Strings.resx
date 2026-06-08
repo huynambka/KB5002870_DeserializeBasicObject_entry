@@ -1,0 +1,395 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="ManagementUI_MemoryUtilization_Description" xml:space="preserve"><value>Allocation of memory on {9:AccessDataServer}.</value></data>
+  <data name="MacroCompilationException_MacroAssociationFailed" xml:space="preserve"><value>Failed to associate macro '{0}' with list '{1}'. Re-publish or re-compile the macro.</value></data>
+  <data name="QueryException_InvalidParameterType" xml:space="preserve"><value>Invalid parameter type.</value></data>
+  <data name="QueryException_InvalidParameterName" xml:space="preserve"><value>Invalid parameter name.</value></data>
+  <data name="ManagementUI_SessionManagementGroup_MaxSessionsPerUser_ExampleText" xml:space="preserve"><value>Valid values: -1 (no limit), from 1 to any positive integer.</value></data>
+  <data name="DataMacroActionName_ExitForEachRecord" xml:space="preserve"><value>ExitForEachRecord</value></data>
+  <data name="DataException_DataOperationFailed" xml:space="preserve"><value>{0}</value></data>
+  <data name="MacroExecutionException_CannotUpdateReadOnlyItem" xml:space="preserve"><value>'{0}': item is read only.</value></data>
+  <data name="Administration_Services_ApplicationProxy_TypeName" xml:space="preserve"><value>{9:AccessServices} Web Service Application Proxy</value></data>
+  <data name="MacroExecutionException_OperationMustBeInEditRecordBlock" xml:space="preserve"><value>Operation '{0}' must be inside an EditRecord block.</value></data>
+  <data name="QueryException_InvalidJoinLeftPropertyName" xml:space="preserve"><value>Invalid join expression in query. LEFT JOIN property is invalid.</value></data>
+  <data name="ManagementUI_Templates_Description" xml:space="preserve"><value>Settings related to template management.</value></data>
+  <data name="UnauthorizedWriteAccessException" xml:space="preserve"><value>You do not have permission to edit the records. To obtain permission, contact your site administrator.</value></data>
+  <data name="ObjectCompilation_ObjectCompilationFailed" xml:space="preserve"><value>Compilation of '{0}' failed.</value></data>
+  <data name="ManagementUI_TemplatesGroup_MaxTemplateSize_Description" xml:space="preserve"><value>The maximum size (in MB) allowed for {9:Access} Templates (ACCDT).</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxColumns_LabelText" xml:space="preserve"><value>Maximum Columns Per Query</value></data>
+  <data name="QueryException_InvalidLikeArgumentsExpression" xml:space="preserve"><value>Invalid expression in query. LIKE expression is invalid or not supported.</value></data>
+  <data name="MSysASO_ItemUpdatingFailed" xml:space="preserve"><value>Failed to update item because of error: {0}.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxRows_ExampleText" xml:space="preserve"><value>Valid values: from 1 to 200000</value></data>
+  <data name="MacroExecutionException_FailedToEnumerateList" xml:space="preserve"><value>Failed to iterate over table '{0}'.</value></data>
+  <data name="MacroExecutionException_FailedToSetReturnVar" xml:space="preserve"><value>Failed to set return variable '{0}' to result of expression '{1}'. {2}</value></data>
+  <data name="FilterException_InvalidFilterExpression" xml:space="preserve"><value>Filter expression is not valid.</value></data>
+  <data name="UnauthorizedReadAccessException" xml:space="preserve"><value>You do not have permission to view the records. To obtain permission, contact your site administrator.</value></data>
+  <data name="DataMacroActionName_SetReturnVar" xml:space="preserve"><value>SetReturnVar</value></data>
+  <data name="TemplateInstantiation_DataLocaleFailure" xml:space="preserve"><value>This site could not be created using the {0} locale; it has been created using the {1} locale.</value></data>
+  <data name="QueryException_InvalidResultPropertySource" xml:space="preserve"><value>Invalid property definition. Source is invalid: {0}</value></data>
+  <data name="ManagementUI_SessionManagementGroup_MaxSessionsPerUser_LabelText" xml:space="preserve"><value>Maximum Sessions Per User</value></data>
+  <data name="ManagementUI_SessionManagementGroup_MaxSessionMemory_ExampleText" xml:space="preserve"><value>Valid values: 0 (disable) through 4095</value></data>
+  <data name="QueryException_InvalidReferenceInExpression_OutsideOfQuery" xml:space="preserve"><value>Invalid reference '{0}' in expression. You may have attempted to use an undeclared parameter or a field that is not bound to a control on the form or report.</value></data>
+  <data name="QueryException_ServerUpgraded" xml:space="preserve"><value>Access Services encountered an error while loading an object. Visit the main Access Services site to which this object belongs to determine the current state of the site.</value></data>
+  <data name="SuiItemSelector" xml:space="preserve"><value>Record {0} of {1}</value></data>
+  <data name="SessionException_NewWorkbookSessionTimeoutDirective" xml:space="preserve"><value>Refresh your browser.</value></data>
+  <data name="CompilationFailed" xml:space="preserve"><value>Operation cannot be completed. The site is in an invalid state. Contact a site owner.</value></data>
+  <data name="TemplatePickerCategory" xml:space="preserve"><value>Web Databases</value></data>
+  <data name="ManagementUI_SessionManagement_Description" xml:space="preserve"><value>Behavior of {0} sessions.</value></data>
+  <data name="Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="SuiPageSelector" xml:space="preserve"><value>Page {0} of {1}</value></data>
+  <data name="SettingException_ServiceApplicationId_NotFound" xml:space="preserve"><value>Unable to find the {9:AccessServices} Application that has id {0}.</value></data>
+  <data name="DataException_CacheOperationInvalid" xml:space="preserve"><value>ExecuteSelect must be called before you try this operation.</value></data>
+  <data name="ManagementUI_SessionManagementGroup_MaxSessionMemory_Description" xml:space="preserve"><value>The maximum amount of memory (in MB) that a single session can use.</value></data>
+  <data name="QueryException_Caption" xml:space="preserve"><value>Query Error</value></data>
+  <data name="MacroExecutionException_FailedMoveToNextItem" xml:space="preserve"><value>Failed to move to the next row in the result set.</value></data>
+  <data name="FormCompilationFailure" xml:space="preserve"><value>Form compilation failed.</value></data>
+  <data name="QueryException_BulkUpdatesNotSupported" xml:space="preserve"><value>Bulk updates are not supported.</value></data>
+  <data name="MacroExecutionException_InvalidReturnVarName" xml:space="preserve"><value>The return variable name is invalid. Return variable names must be less than or equal to 64 characters in length, may not start with an equal sign or a space, and may not contain any of the following characters, including CR, LF or TAB: .![]/\:*?"&lt;&gt;|#{}%&amp;.</value></data>
+  <data name="DataException_FieldValidationMessage" xml:space="preserve"><value>{0} - {1}</value></data>
+  <data name="ReportProviderMissingFailure" xml:space="preserve"><value>{9:AccessServices} reports are not enabled. To view the report, open the report in the {9:Access} client.</value></data>
+  <data name="MSysASO_ServerObjectPropertyNull" xml:space="preserve"><value>Server object properties must be empty on insert.</value></data>
+  <data name="QueryThrottleMaxOrderByColumnsExceeded_Directive" xml:space="preserve"><value>The query has too many Order By columns.</value></data>
+  <data name="MacroExecutionException_ComplexFieldInUpdatedFunc" xml:space="preserve"><value>The Updated function is not supported for multi-value fields and attachment fields.</value></data>
+  <data name="BrandString_Moss_Access" xml:space="preserve"><value>Access</value></data>
+  <data name="MacroExecutionException_FailedToExecuteEditRecord" xml:space="preserve"><value>'{0}': failed to execute EditRecord operation.</value></data>
+  <data name="MacroCompilationException_MacroParameterLimitExceeded" xml:space="preserve"><value>Data macro parameter limit exceeded.</value></data>
+  <data name="QueryThrottleMaxRowsExceeded_Directive" xml:space="preserve"><value>Too many returnable rows. Rewrite the query to return fewer rows.</value></data>
+  <data name="QueryException_InvalidExecutionState" xml:space="preserve"><value>Invalid execution state.</value></data>
+  <data name="QueryException_InvalidOrderSourceName" xml:space="preserve"><value>Invalid order in query. Source name is invalid.</value></data>
+  <data name="QueryThrottleOuterJoinsDisabled_Directive" xml:space="preserve"><value>Outer joins are disabled.</value></data>
+  <data name="MacroExecutionException_KnownExpressionEvaluationErrorCode" xml:space="preserve"><value>Failed to evaluate expression '{0}': error value '{1}'.</value></data>
+  <data name="QueryThrottleMaxOrderByColumnsExceeded" xml:space="preserve"><value>The query has too many Order By columns. The maximum number of Order By columns is {0}.</value></data>
+  <data name="QueryThrottleMaxOutputsExceeded" xml:space="preserve"><value>The query has too many output columns. The maximum number of output columns is {0}.</value></data>
+  <data name="ManagementUI_SessionManagementGroup_CacheTimeout_LabelText" xml:space="preserve"><value>Cache Timeout</value></data>
+  <data name="ThrottlingException_SessionMemoryQuotaExceeded_Caption" xml:space="preserve"><value>Session Exceeded Allowed Memory</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxOutputCalculatedColumns_Description" xml:space="preserve"><value>The maximum number of inline calculated columns that can be included in a query, either in the query itself or in any sub-query on which it is based. Calculated columns in the underlying {9:Wss} list are not included.</value></data>
+  <data name="MacroExecutionException_CannotQueryIDInCreateRecord" xml:space="preserve"><value>The field '{0}' could not be read because it is the primary key of the record being created. This field's value will be available in the LastCreateRecordIdentity variable after the CreateRecord block has completed.</value></data>
+  <data name="DeleteConflict" xml:space="preserve"><value>Your changes could not be saved because the record no longer exists. Refresh to continue.</value></data>
+  <data name="QueryException_AmbiguousReferenceInExpression" xml:space="preserve"><value>Ambiguous reference in expression.</value></data>
+  <data name="MacroExecutionException_CannotResolveIdentifier" xml:space="preserve"><value>The identifier '{0}' could not be found.</value></data>
+  <data name="FormRenderFailure" xml:space="preserve"><value>Unable to display this form.</value></data>
+  <data name="Administration_ApplicationRetrieval_AccessWebServiceApplicationNotOnline" xml:space="preserve"><value>The {9:AccessServices} Application {0} is not online.</value></data>
+  <data name="MacroExecutionException_VariableNotFound" xml:space="preserve"><value>Could not resolve variable {0}.</value></data>
+  <data name="QueryException_InvalidLikeFieldTypeInExpression" xml:space="preserve"><value>Invalid field in query expression. LIKE expression is invalid or not supported.</value></data>
+  <data name="Administration_Services_ApplicationProxy_Description" xml:space="preserve"><value>Connects to the {9:AccessServices}</value></data>
+  <data name="QueryExceptionWithExpression_Directive" xml:space="preserve"><value>Error in query expression. Revise the query and try again.</value></data>
+  <data name="QueryException_InvalidExpression" xml:space="preserve"><value>Invalid expression.</value></data>
+  <data name="MacroCompilationException_InvalidActionArgumentCount" xml:space="preserve"><value>Action '{0}' does not take {1} arguments.</value></data>
+  <data name="MacroExecutionException_FailedToLogEvent" xml:space="preserve"><value>Failed to log event with description '{0}'.</value></data>
+  <data name="BrandString_Moss_Copyright" xml:space="preserve"><value>Copyright © Microsoft Corporation. All rights reserved.</value></data>
+  <data name="InvalidTemplateVersion" xml:space="preserve"><value>This template is not compatible with the version of {9:AccessServices} installed on this server. The template must be recreated in a compatible version of {9:AccessFull} and re-uploaded before it can be used on the server.</value></data>
+  <data name="QueryException_CannotUpdateNonUpdatableColumn" xml:space="preserve"><value>Cannot update non-updatable column.</value></data>
+  <data name="DataMacroActionName_StopMacro" xml:space="preserve"><value>StopMacro</value></data>
+  <data name="QueryThrottleOuterJoinsDisabled" xml:space="preserve"><value>Outer joins are disabled.</value></data>
+  <data name="InvalidAccessVersion" xml:space="preserve"><value>{0} is not a supported {9:Access} version.</value></data>
+  <data name="MacroExecutionException_InvalidObject" xml:space="preserve"><value>Invalid object '{0}'.</value></data>
+  <data name="DataMacroActionName_RaiseError" xml:space="preserve"><value>RaiseError</value></data>
+  <data name="QueryException_InvalidCompiledQueryFormat" xml:space="preserve"><value>Invalid compiled query format.</value></data>
+  <data name="DataMacroActionName_StopAllMacros" xml:space="preserve"><value>StopAllMacros</value></data>
+  <data name="MacroCompilationException_UnexpectedAxlElement" xml:space="preserve"><value>AXL element '{0}' is unexpected.</value></data>
+  <data name="SessionException_RetryError" xml:space="preserve"><value>{9:AccessServices} is unable to process the request.</value></data>
+  <data name="MSysASO_NameTypeConflict" xml:space="preserve"><value>This object cannot be published because an object of the same name already exists. Rename your object, or delete the existing object on the server.</value></data>
+  <data name="TemplateSampleDataError" xml:space="preserve"><value>There was an error adding sample data to the table. {0} record(s) failed.</value></data>
+  <data name="MacroExecutionException_TooManyReturnVars" xml:space="preserve"><value>The maximum number of return variables is 255.</value></data>
+  <data name="ManagementUI_MacrosAndQueries_Title" xml:space="preserve"><value>Lists and Queries</value></data>
+  <data name="NewItem" xml:space="preserve"><value>New record</value></data>
+  <data name="GenericException_Caption" xml:space="preserve"><value>Request Not Completed</value></data>
+  <data name="AttachmentUploadFail" xml:space="preserve"><value>There was an error uploading your attachment to the server.</value></data>
+  <data name="QueryException_InvalidResultExpression" xml:space="preserve"><value>Invalid property definition. Expression is invalid: {0}</value></data>
+  <data name="DataMacroActionName_ForEachRecord" xml:space="preserve"><value>ForEachRecord</value></data>
+  <data name="InvalidLookUpField" xml:space="preserve"><value>Invalid lookup field value.</value></data>
+  <data name="MaxRecordsInTableExceeded" xml:space="preserve"><value>Your request has been denied because the list '{0}' would exceed the maximum number of items.</value></data>
+  <data name="ManagementUI_SessionManagementGroup_MaxSessionMemory_LabelText" xml:space="preserve"><value>Maximum Session Memory</value></data>
+  <data name="ThrottlingException_SessionMemoryQuotaExceeded" xml:space="preserve"><value>The operation did not succeed. Your session exceeded the allowed memory.</value></data>
+  <data name="Administration_ApplicationRetrieval_FailedToRetrieveAccessServiceApplication" xml:space="preserve"><value>Failed to retrieve {9:AccessServices} Application.</value></data>
+  <data name="SessionException_NewWorkbookSessionTimeout" xml:space="preserve"><value>Your session timed out. Refresh your browser to continue.</value></data>
+  <data name="SessionException_ProductExpired" xml:space="preserve"><value>The trial period for {0} has expired.</value></data>
+  <data name="ManagementUI_Templates_Title" xml:space="preserve"><value>Templates</value></data>
+  <data name="QueryException_InvalidReferenceSourceName" xml:space="preserve"><value>Failed to find source name '{0}'.</value></data>
+  <data name="QueryException_InvalidReferenceSourceType" xml:space="preserve"><value>Invalid source type '{0}'.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxRecordsInTable_ExampleText" xml:space="preserve"><value>Valid values: -1 (indicates no limit), any positive integer.</value></data>
+  <data name="SettingException_ServiceApplicationProxyName_NotFound" xml:space="preserve"><value>Unable to find the {9:AccessServices} Application Proxy for Access Services Application named {0}.</value></data>
+  <data name="ManagementUI_SessionManagementGroup_MaxSessionsPerUser_Description" xml:space="preserve"><value>The maximum number of sessions allowed per user. If a user has this many sessions and starts a new session, the user's oldest session is deleted.</value></data>
+  <data name="ManagementUI_ApplicationObjectsGroup_ApplicationLogMaxSize_Description" xml:space="preserve"><value>The maximum number of records for an {9:AccessServices} Application Log list.</value></data>
+  <data name="FieldSchemaChange_UpdateConflict" xml:space="preserve"><value>Please refresh the current web page and resubmit your table schema changes.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxRows_LabelText" xml:space="preserve"><value>Maximum Rows Per Query</value></data>
+  <data name="QueryException_MultiTableUpdatesNotSupported" xml:space="preserve"><value>Multi-table updates not supported.</value></data>
+  <data name="Administration_CreateApplication_ApplicationName_AlreadyUsed" xml:space="preserve"><value>The specified application name is already in use: {0}.</value></data>
+  <data name="QueryException_Directive" xml:space="preserve"><value>Error in query design. Revise the query and try again.</value></data>
+  <data name="Administration_Services_Application_TypeName" xml:space="preserve"><value>{9:AccessServices} Web Service Application</value></data>
+  <data name="DataMacroActionName_InsertRecord" xml:space="preserve"><value>CreateRecord</value></data>
+  <data name="MacroExecutionException_FailedToStopMacro" xml:space="preserve"><value>StopMacro action failed. {0}</value></data>
+  <data name="ManagementUI_TemplatesGroup_MaxTemplateSize_LabelText" xml:space="preserve"><value>Maximum Template Size</value></data>
+  <data name="ManagementUI_MemoryUtilizationGroup_MaxPrivateBytes_Description" xml:space="preserve"><value>The maximum number of private bytes (in MB) allocated by the {9:AccessDataServer} process.</value></data>
+  <data name="MacroExecutionException_MissingParameterToDataMacro" xml:space="preserve"><value>Missing parameter '{0}' when attempting to run a named data macro.</value></data>
+  <data name="ManagementUI_SessionManagementGroup_MaxSessionsPerAnonymousUser_Description" xml:space="preserve"><value>The maximum number of sessions allowed per anonymous user. If this maximum is hit the oldest session will be deleted when a new session is started.</value></data>
+  <data name="QueryException_InvalidInArgumentsExpression" xml:space="preserve"><value>Incorrect parameter count of '{0}' for SQL.IN.</value></data>
+  <data name="VersionNotSupported" xml:space="preserve"><value>This application was designed in a version of {9:AccessFull} that is not compatible with the version of {9:AccessServices} installed on this server. The application must be opened in a compatible version of {9:AccessFull} and upgraded manually in order to be used on this server. Click Open in Access to open the file in {9:AccessFull}.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxRecordsInTable_Description" xml:space="preserve"><value>The maximum number of records that a table in an application can contain.</value></data>
+  <data name="QueryException_InvalidResultPropertyName" xml:space="preserve"><value>Invalid property definition. Name is invalid: {0}</value></data>
+  <data name="FieldSchemaChange_ListNotFoundInMSysASO" xml:space="preserve"><value>Your schema changes may not function correctly because a list was not found in your application: {0}.</value></data>
+  <data name="MacroExecutionException_ChangeConflict" xml:space="preserve"><value>Could not update the record due to change conflict. Number of attempts to resolve the conflict exceeded maximum of 5.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_AllowNonRemotableQueries_Description" xml:space="preserve"><value>Allow queries that cannot be remoted to the database tier to run.</value></data>
+  <data name="QueryException_InvalidOrderPropertyName" xml:space="preserve"><value>Invalid order in query. Name is invalid.</value></data>
+  <data name="QueryException_InvalidCompiledQueryVersion" xml:space="preserve"><value>Invalid version of compiled query object detected. Cannot parse.</value></data>
+  <data name="MSysASO_CancelObjectTypeUpdate" xml:space="preserve"><value>An object's type cannot be altered.</value></data>
+  <data name="MacroExecutionException_MacroLimitExceeded" xml:space="preserve"><value>The server was too busy to complete your operation. The data change you were attempting to make was not completed, in its entirety. Please try again.</value></data>
+  <data name="QueryException_FailedSortOrFilterOperation" xml:space="preserve"><value>Exception thrown while performing sort/filter operation: {0}</value></data>
+  <data name="Administration_Services_ApplicationProxy_Name" xml:space="preserve"><value>{9:AccessServices} Proxy</value></data>
+  <data name="Description_RequestUsageProvider" xml:space="preserve"><value>Tracks the requests and operations for {9:AccessServices} subsystems</value></data>
+  <data name="QueryException_FailedFilterEvaluation_DivZero" xml:space="preserve"><value>Failed to filter result because of a divide by zero error.</value></data>
+  <data name="SessionException_MaxRequestDurationExceeded_Caption" xml:space="preserve"><value>The request exceeded the amount of time allowed and has been canceled.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxSources_ExampleText" xml:space="preserve"><value>Valid values: from 1 to 20</value></data>
+  <data name="SettingException_ValidationFailed_Caption" xml:space="preserve"><value>Invalid Data</value></data>
+  <data name="MacroExecutionException_MacroRecursionLimitExceeded" xml:space="preserve"><value>The data macro recursion limit was hit. This may be caused by a data macro recursively calling itself more than 20 times.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxColumns_Description" xml:space="preserve"><value>The maximum number of columns that can be referenced in a query. Note that some columns may automatically be referenced by the query engine and will be included in this limit.</value></data>
+  <data name="MacroExecutionException_TypeMismatch" xml:space="preserve"><value>The field '{0}' cannot accept the data type supplied by SetField.</value></data>
+  <data name="OrderingException_InvalidSpecification" xml:space="preserve"><value>Invalid sort expression.</value></data>
+  <data name="DataMacroActionName_OnError" xml:space="preserve"><value>OnError</value></data>
+  <data name="MacroExecutionException_OutboundEmailNotConfigured" xml:space="preserve"><value>The e-mail message cannot be sent. Make sure the outgoing e-mail settings for the server are configured correctly.</value></data>
+  <data name="MacroCompilationException_InvalidEventName" xml:space="preserve"><value>'{0}' is not a recognized event.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxRows_Description" xml:space="preserve"><value>The maximum number of rows that a list used in a query can have, or that the output of the query can have.</value></data>
+  <data name="QueryException_QueryNotCompiled" xml:space="preserve"><value>Requested query '{0}' is not compiled.</value></data>
+  <data name="CmdLet_ApplicationPool_NotFound" xml:space="preserve"><value>The specified application pool could not be found.</value></data>
+  <data name="QueryThrottleMaxSourcesExceeded_Directive" xml:space="preserve"><value>Too many input sources for the query. Reduce the number of sources and run the query again.</value></data>
+  <data name="Administration_ApplicationRetrieval_UnableToObtainAccessWebServiceInstance" xml:space="preserve"><value>Unable to obtain AccessWebServiceInstance.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_AllowNonRemotableQueries_ExampleText" xml:space="preserve"><value>Non Remotable Queries Allowed</value></data>
+  <data name="UnauthorizedEditValueListException" xml:space="preserve"><value>You do not have permission to edit the value list. To obtain permission, contact your site administrator.</value></data>
+  <data name="MacroExecutionException_FailedToFindItemWithID" xml:space="preserve"><value>Failed to retrieve item with ID {0} from the list '{1}'.</value></data>
+  <data name="MacroExecutionException_IntegerExpressionExpected" xml:space="preserve"><value>Expression is expected to evaluate to a number: '{0}'.</value></data>
+  <data name="QueryException_InvalidJoinType" xml:space="preserve"><value>Invalid join expression in query. The join type is invalid.</value></data>
+  <data name="SessionException_MaxRequestDurationExceeded" xml:space="preserve"><value>The request exceeded the amount of time allowed. It has been canceled.</value></data>
+  <data name="MSysASO_CancelNonEntityNameUpdate" xml:space="preserve"><value>Only user defined lists can be renamed.</value></data>
+  <data name="ManagementUI_ApplicationObjectsGroup_ApplicationLogMaxSize_ExampleText" xml:space="preserve"><value>Valid values: -1 (no limit), from 1 to any positive integer.</value></data>
+  <data name="ReportProviderMissingFailure_Here" xml:space="preserve"><value>here</value></data>
+  <data name="QueryThrottleMaxOutputCalculatedColumnsExceeded" xml:space="preserve"><value>The query has too many calculated output columns. The maximum number of calculated output columns is {0}.</value></data>
+  <data name="ManagementUI_ApplicationObjects_Title" xml:space="preserve"><value>Application Objects</value></data>
+  <data name="MacroExecutionException_CannotReferenceMVOrAttachmentFields" xml:space="preserve"><value>'{0}' is a multi-valued or an attachment field and cannot be set or used in expressions in data macros.</value></data>
+  <data name="ManagementUI_SettingsPage_Page_TitleInTitle" xml:space="preserve"><value>Manage {0}</value></data>
+  <data name="MacroExecutionException_ListItemNotFound" xml:space="preserve"><value>You tried to reference or change a list item that could not be found.</value></data>
+  <data name="Current" xml:space="preserve"><value>Current page/record</value></data>
+  <data name="DataException_InvalidPageNumber" xml:space="preserve"><value>The page number is not valid.</value></data>
+  <data name="QueryThrottleMaxSourcesExceeded" xml:space="preserve"><value>The query contains too many input tables. The maximum number of input tables is {0}.</value></data>
+  <data name="DataMacroActionName_EditRecord" xml:space="preserve"><value>EditRecord</value></data>
+  <data name="ManagementUI_SessionManagementGroup_MaxRequestDuration_LabelText" xml:space="preserve"><value>Maximum Request Duration</value></data>
+  <data name="MacroExecutionException_InvalidUpdatedFunction" xml:space="preserve"><value>Invalid use of 'Updated' function in macro {0}. Please make sure that it has only 1 argument in form '[Column Name]' or  '[{0}].[Column Name]'</value></data>
+  <data name="Administration_ApplicationRetrieval_UnableToObtainSPServiceOrInstances" xml:space="preserve"><value>Unable to obtain configuration information.</value></data>
+  <data name="ManagementUI_SessionManagementGroup_MaxSessionsPerAnonymousUser_ExampleText" xml:space="preserve"><value>Valid values: -1 (no limit), 1 to any positive integer.</value></data>
+  <data name="ManagementUI_SettingsPage_Page_Title" xml:space="preserve"><value>Manage {0}</value></data>
+  <data name="QueryThrottleMaxRowsPerSourceExceeded" xml:space="preserve"><value>The query cannot return more than {0} rows from source table {1}.</value></data>
+  <data name="QueryException_AmbiguousValuesProvided" xml:space="preserve"><value>Could not insert or update record. Multiple values provided for a field {0}. Value1: {1}. Value2: {2}.</value></data>
+  <data name="MacroCompilationException_InvalidControlName" xml:space="preserve"><value>Invalid control name '{0}'.</value></data>
+  <data name="ManagementUI_MacrosAndQueries_Description" xml:space="preserve"><value>Settings for queries used against {9:Wss} lists.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxOrderBy_LabelText" xml:space="preserve"><value>Maximum Order By Clauses Per Query</value></data>
+  <data name="ThrottlingException_SiteCollectionMemoryQuotaExceeded" xml:space="preserve"><value>This site has exceeded its allowed memory. Interactions with your application will be limited until the site's memory usage is reduced.</value></data>
+  <data name="MacroExecutionException_FieldCannotBeUpdated" xml:space="preserve"><value>Field cannot be updated.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_AllowOuterJoins_Description" xml:space="preserve"><value>Allow left and right outer joins in a query. Inner Joins are always allowed.</value></data>
+  <data name="MacroCompilationException_InvalidAxl" xml:space="preserve"><value>Compilation failed because macro AXL is not valid.</value></data>
+  <data name="MacroExecutionException_FailedToSetLocalVar" xml:space="preserve"><value>Failed to set local variable '{0}' to result of expression '{1}'. {2}</value></data>
+  <data name="QueryThrottleRemotableQueriesDisabled_Directive" xml:space="preserve"><value>This query contains an expression that cannot be remoted. Non-remotable expressions are disabled.</value></data>
+  <data name="MacroExecutionException_FailedToAddItem" xml:space="preserve"><value>Failed to add a new item to the list: '{0}'. </value></data>
+  <data name="SessionException_MaxSessionsPerUserExceeded_Directive" xml:space="preserve"><value>Close one or more of your open sessions.</value></data>
+  <data name="BrandString_Moss_AccessFull" xml:space="preserve"><value>Microsoft Access</value></data>
+  <data name="MacroExecutionException_FailedToStartMacro" xml:space="preserve"><value>Failed to start macro '{0}'.</value></data>
+  <data name="QueryException_InvalidSourceUsageWithoutJoin" xml:space="preserve"><value>Invalid join in query. All tables must participate in a JOIN.</value></data>
+  <data name="InternalError" xml:space="preserve"><value>An error has occurred.</value></data>
+  <data name="MacroExecutionException_FailedToDeleteListItem" xml:space="preserve"><value>Failed to delete an item with ID {0} from the list '{1}'. </value></data>
+  <data name="Administration_CreateApplication_Failed" xml:space="preserve"><value>Failed to create {9:AccessServices} Application</value></data>
+  <data name="First" xml:space="preserve"><value>First</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_AllowNonRemotableQueries_LabelText" xml:space="preserve"><value>Allow Non Remotable Queries</value></data>
+  <data name="QueryException_LicenseExpired" xml:space="preserve"><value>The trial period for the product has expired.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_AllowOuterJoins_ExampleText" xml:space="preserve"><value>Outer Joins Allowed</value></data>
+  <data name="QueryException_QueryCompilationFailure" xml:space="preserve"><value>Cannot execute query '{0}' because it failed to compile.</value></data>
+  <data name="Administration_Services_IBackupRestore_Description" xml:space="preserve"><value>{0} enables viewing and interactivity with {1} applications in a browser.</value></data>
+  <data name="MSysASO_ItemAddingFailed" xml:space="preserve"><value>Failed to update item because of error: {0}.</value></data>
+  <data name="QueryError_CouldNotFindDependencies" xml:space="preserve"><value>An unexpected error occurred while determining dependencies for field '{0}'.</value></data>
+  <data name="QueryThrottleRemotableQueriesDisabled" xml:space="preserve"><value>This query contains an expression that cannot be remoted.</value></data>
+  <data name="QueryThrottleMaxOutputCalculatedColumnsExceeded_Directive" xml:space="preserve"><value>The query has too many calculated output columns.</value></data>
+  <data name="MacroExecutionException_FailedToSetFieldToValue" xml:space="preserve"><value>Failed to set field '{0}' to the value '{1}'. </value></data>
+  <data name="ValidationException_ValidationFailedCaption" xml:space="preserve"><value>Record Not Saved</value></data>
+  <data name="TemplateNotWebCompatible" xml:space="preserve"><value>{0} is not an {9:Access} web compatible template.</value></data>
+  <data name="AuthorizationException_NotMemberOfRole" xml:space="preserve"><value>You do not have permission to perform this action or access this resource.</value></data>
+  <data name="MacroExecutionException_InsertRecordFailed" xml:space="preserve"><value>Unexpected failure tyring to insert a new record into the list '{0}'.</value></data>
+  <data name="TemplateMaxSizeExceeded" xml:space="preserve"><value>This {9:Access} template file is larger than the {0} MB limit.</value></data>
+  <data name="MacroExecutionException_FailedToStopAllMacros" xml:space="preserve"><value>StopAllMacros action failed. {0}</value></data>
+  <data name="QueryException_InvalidPropertyElement" xml:space="preserve"><value>Invalid property element.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxOutputCalculatedColumns_ExampleText" xml:space="preserve"><value>Valid values: from 0 to 32</value></data>
+  <data name="FieldSchemaChange_CompilationFailed" xml:space="preserve"><value>Your schema changes may not function correctly because a list failed to compile: {0}.</value></data>
+  <data name="MacroExecutionException_FailedToCancelRecordChange" xml:space="preserve"><value>Unexpected failure in CancelRecordChange action.</value></data>
+  <data name="NoScript" xml:space="preserve"><value>{0} is unable to load because JavaScript is disabled.  Enable JavaScript and try again.</value></data>
+  <data name="DataMacroActionName_DeleteRecord" xml:space="preserve"><value>DeleteRecord</value></data>
+  <data name="UpdateConflict" xml:space="preserve"><value>Your changes could not be saved because they conflict with changes that were made by another user. Refresh the current web page to discard your changes and obtain the new data. You can then edit the data and save your changes.</value></data>
+  <data name="QueryException_MissingKeyColumn" xml:space="preserve"><value>Missing key column information.</value></data>
+  <data name="MacroCompilationException_MacroActionsLimitExceeded" xml:space="preserve"><value>This data macro, in combination with any data macros it may call with the RunDataMacro action, has exceeded the maximum number of actions supported. Reduce the complexity of this data macro.</value></data>
+  <data name="BrandString_Moss_OfficeServerSharedServicesDatabase" xml:space="preserve"><value>Shared Services Database;</value></data>
+  <data name="QueryException_InvalidListOrQueryReference" xml:space="preserve"><value>Invalid list or query reference '{0}'.</value></data>
+  <data name="ThrottlingException_SessionMemoryQuotaExceeded_Directive" xml:space="preserve"><value>Reduce the number of fields or records in your query.</value></data>
+  <data name="ConstantValue_BooleanTrue" xml:space="preserve"><value>TRUE</value></data>
+  <data name="MacroExecutionException_FailedToExecuteQuery" xml:space="preserve"><value>Failed to execute the query '{0}'.</value></data>
+  <data name="BrandString_Moss_AccessDataServer" xml:space="preserve"><value>Access Database Service 2010</value></data>
+  <data name="QueryException_InvalidReferenceInExpression" xml:space="preserve"><value>Invalid reference '{0}' in expression.</value></data>
+  <data name="MacroCompilationException_InvalidAction" xml:space="preserve"><value>{0} is not a recognized macro action.</value></data>
+  <data name="QueryException_RequiredFieldNotSupplied" xml:space="preserve"><value>Required field not supplied.</value></data>
+  <data name="MacroExecutionException_FailedToEvaluateExpression" xml:space="preserve"><value>Failed to evaluate expression '{0}'.</value></data>
+  <data name="SessionException_MaxSessionsPerUserExceeded" xml:space="preserve"><value>The operation cannot be completed because you have exceeded the maximum number of sessions allowed.</value></data>
+  <data name="InternalError_Directive" xml:space="preserve"><value>If this problem persists, contact your system administrator.</value></data>
+  <data name="DataException_DataMacroNotFound" xml:space="preserve"><value>The data macro '{0}.{1}' could not be found.</value></data>
+  <data name="QueryException_QueryCompiling" xml:space="preserve"><value>Cannot execute query '{0}' because it had not yet compiled.</value></data>
+  <data name="MacroExecutionException_CannotStartEventMacro" xml:space="preserve"><value>Invalid use of RunDataMacro action. It should not be used to start event macros.</value></data>
+  <data name="QueryException_InvalidResultPropertyAlias" xml:space="preserve"><value>Invalid property definition. Alias is invalid: {0}</value></data>
+  <data name="ManagementUI_MemoryUtilizationGroup_MaxPrivateBytes_ExampleText" xml:space="preserve"><value>Valid values: -1 (the limit is set to 50% of physical memory on the machine), any positive integer.</value></data>
+  <data name="SessionException_NewWorkbookSessionTimeoutCaption" xml:space="preserve"><value>Session Timeout</value></data>
+  <data name="MacroExecutionException_InvalidOperationOnItem" xml:space="preserve"><value>Operation is not allowed on this item: {0}.</value></data>
+  <data name="ValidationException_ValidationMacroError" xml:space="preserve"><value>Error executing validation macro: {0}.</value></data>
+  <data name="DataMacroActionName_CancelRecordChange" xml:space="preserve"><value>UndoRecord</value></data>
+  <data name="QueryThrottleMaxRowsPerSourceExceeded_Directive" xml:space="preserve"><value>Too many returnable rows. Rewrite the query to return fewer rows.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxSources_LabelText" xml:space="preserve"><value>Maximum Sources Per Query</value></data>
+  <data name="SettingException_ServiceApplicationName_NotFound" xml:space="preserve"><value>Unable to find the {9:AccessServices} Application named {0}.</value></data>
+  <data name="AccessArgumentException_NullArgument" xml:space="preserve"><value>Parameter cannot be null: {0}.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_AllowOuterJoins_LabelText" xml:space="preserve"><value>Allow Outer Joins</value></data>
+  <data name="TemplateInstantiation_CollationFailure" xml:space="preserve"><value>This site could not be created using the {0} collation; it has been created using the {1} collation.</value></data>
+  <data name="Administration_ApplicationRetrieval_NoAccessWebServiceApplicationInProxy" xml:space="preserve"><value>There is no application associated with proxy {0}.</value></data>
+  <data name="ManagementUI_InvalidValue_ErrorMessage" xml:space="preserve"><value>Value provided for {0} is not valid.</value></data>
+  <data name="ManagementUI_SessionManagementGroup_CacheTimeout_Description" xml:space="preserve"><value>The maximum time (in seconds) that a data cache can remain available, as measured from the end of each request for data in that cache.</value></data>
+  <data name="MacroCompilationException_InvalidParameter" xml:space="preserve"><value>Invalid parameter '{0}' in macro '{1}'.</value></data>
+  <data name="ManagementUI_ServiceAdmin_Page_Description" xml:space="preserve"><value>Use this page to change settings for {0}</value></data>
+  <data name="MacroType_EmbeddedMacro" xml:space="preserve"><value>Embedded Macro</value></data>
+  <data name="AccessArgumentException_InvalidArgument" xml:space="preserve"><value>Invalid argument for {0}.</value></data>
+  <data name="ManagementUI_TemplatesGroup_MaxTemplateSize_ExampleText" xml:space="preserve"><value>Valid values: -1 (no limit), from 1 to any positive integer.</value></data>
+  <data name="ConstantValue_BooleanFalse" xml:space="preserve"><value>FALSE</value></data>
+  <data name="MacroExecutionException_WrongExpressionVariableFormat" xml:space="preserve"><value>Variable {0} is expected to be either in form 'alias.field' or 'field'.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxOutputCalculatedColumns_LabelText" xml:space="preserve"><value>Maximum Calculated Columns Per Query</value></data>
+  <data name="ThrottlingException_SiteCollectionMemoryQuotaExceeded_Caption" xml:space="preserve"><value>Site Exceeded Allowed Memory</value></data>
+  <data name="MacroExecutionException_FailedToSetField" xml:space="preserve"><value>Failed to set field '{0}' to result of expression '{1}'.</value></data>
+  <data name="SessionException_RetryError_Directive" xml:space="preserve"><value>Wait several minutes and try again.</value></data>
+  <data name="DataMacroActionName_If" xml:space="preserve"><value>If</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxColumns_ExampleText" xml:space="preserve"><value>Valid values: from 1 to 255</value></data>
+  <data name="MacroExecutionException_CannotFindField" xml:space="preserve"><value>Cannot find field '{0}'.</value></data>
+  <data name="ManagementUI_SessionManagementGroup_MaxRequestDuration_Description" xml:space="preserve"><value>The maximum duration (in seconds) allowed for a request from an application.</value></data>
+  <data name="DataMacroActionName_SetField" xml:space="preserve"><value>SetField</value></data>
+  <data name="ManagementUI_ApplicationObjectsGroup_ApplicationLogMaxSize_LabelText" xml:space="preserve"><value>Maximum Application Log Size</value></data>
+  <data name="QueryException_InvalidCircularExpressionReference" xml:space="preserve"><value>Invalid circular expression reference.</value></data>
+  <data name="BrandString_Moss_AccessDataSourceControl" xml:space="preserve"><value>Access Services 2010 Data Source Control</value></data>
+  <data name="MacroExecutionException_FailedToUpdateListItem" xml:space="preserve"><value>Failed to insert or update item in list '{0}'. </value></data>
+  <data name="QueryException_InvalidAxlEncoding" xml:space="preserve"><value>Invalid AXL encoding in query '{0}'.</value></data>
+  <data name="MacroCompilationException_MacroSaveFailed" xml:space="preserve"><value>Failed to save macro {0}. Please re-publish or re-compile the macro.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_AllowOuterJoins_Enabled" xml:space="preserve"><value>Outer Joins Allowed</value></data>
+  <data name="UpgradeCompilationTriggered" xml:space="preserve"><value>Site was marked for recompilation due to a sever upgrade or modification.</value></data>
+  <data name="MacroCompilationException_InvalidActionArgument" xml:space="preserve"><value>Invalid argument '{0}' in action '{1}'.</value></data>
+  <data name="HelpText_Generic" xml:space="preserve"><value>More information about this error.</value></data>
+  <data name="DataMacroActionName_SetLocalVar" xml:space="preserve"><value>SetLocalVar</value></data>
+  <data name="MacroExecutionException_FailedToRaiseError" xml:space="preserve"><value>Failed to raise error with number '{0}' and description '{1}'. {2}</value></data>
+  <data name="Validation_DefaultValidationMessage" xml:space="preserve"><value>Validation failed for this change. Modify one or more of your fields and try again.</value></data>
+  <data name="AuthorizationError_NotMemberOfRole" xml:space="preserve"><value>You do not have permission to perform this action or access this resource.</value></data>
+  <data name="BrandString_Moss_WssFull" xml:space="preserve"><value>Microsoft® SharePoint® Foundation</value></data>
+  <data name="ManagementUI_SessionManagementGroup_MaxRequestDuration_ExampleText" xml:space="preserve"><value>Valid values: -1 (indicates no limit); 1 through 2073600 (24 days).</value></data>
+  <data name="MacroExecutionException_FailedToStartEditRecord" xml:space="preserve"><value>'{0}': failed to initiate EditRecord operation.</value></data>
+  <data name="ReportSessionStateOff" xml:space="preserve"><value>This report failed to load because session state is not turned on. Contact your SharePoint farm administrator.</value></data>
+  <data name="MacroExecutionException_FailedToSaveItem" xml:space="preserve"><value>'{0}': failed to save item. {1}</value></data>
+  <data name="MacroExecutionException_FailedToConfigureSendEmail" xml:space="preserve"><value>Failed to configure a SendEmail action.</value></data>
+  <data name="ManagementUI_ApplicationObjects_Description" xml:space="preserve"><value>Limitations on the types of objects a {0} application can contain.</value></data>
+  <data name="QueryException_DuplicateResultAliases" xml:space="preserve"><value>Duplicate alias '{0}' in result set.</value></data>
+  <data name="DataMacroActionName_LogEvent" xml:space="preserve"><value>LogEvent</value></data>
+  <data name="MacroExecutionException_NoDataContext" xml:space="preserve"><value>There is no data context in which to perform the action. This error can be caused by using the RunDataMacro action to run a data macro that calls DeleteRecord or EditRecord with no alias specified.</value></data>
+  <data name="MacroCompilationException_Recursion" xml:space="preserve"><value>Compilation failed due to recursion of named data macro '{0}'.</value></data>
+  <data name="CompilationInProgress" xml:space="preserve"><value>Operation cannot be completed. This application is locked while it is being updated. Try again later, or contact a site owner.</value></data>
+  <data name="MacroCompilationException_ArgumentValueNotSpecified" xml:space="preserve"><value>Argument '{0}' in action '{1}' must have a value.</value></data>
+  <data name="ReportCompilationFailure" xml:space="preserve"><value>Report compilation failed.</value></data>
+  <data name="MacroExecutionException_OperationNotAllowedInEditRecordBlock" xml:space="preserve"><value>Operation '{0}' is not allowed inside an EditRecord block.</value></data>
+  <data name="QueryException_RequiredParameterNotSupplied" xml:space="preserve"><value> Required parameter not supplied.</value></data>
+  <data name="QueryException_FailedFetchListData" xml:space="preserve"><value>Failed to retrieve list data.</value></data>
+  <data name="QueryException_InvalidJoinPropertyType" xml:space="preserve"><value>Invalid join expression in query. LEFT JOIN or RIGHT JOIN properties are not a joinable type, or cannot be joined together.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxRecordsInTable_LabelText" xml:space="preserve"><value>Maximum Records Per Table</value></data>
+  <data name="QueryException_CannotSetKeyColumn" xml:space="preserve"><value>Cannot set key column.</value></data>
+  <data name="Administration_ApplicationRetrieval_NoServiceContext" xml:space="preserve"><value>There is no {9:Wss} service context.</value></data>
+  <data name="DataSourceControl_SPContextRequired" xml:space="preserve"><value>The {0} must be used with {1}.</value></data>
+  <data name="OrderingException_InvalidColumnName" xml:space="preserve"><value>Sort expression contains invalid column name: '{0}'</value></data>
+  <data name="DataMacroActionName_RunDataMacro" xml:space="preserve"><value>RunDataMacro</value></data>
+  <data name="Administration_ApplicationRetrieval_NoDefaultAccessWebServiceApplicationProxy" xml:space="preserve"><value>There is no default {9:AccessServices} Application Proxy.</value></data>
+  <data name="QueryThrottleMaxOutputsExceeded_Directive" xml:space="preserve"><value>Too many output columns in the query. Reduce the number of output columns and try again.</value></data>
+  <data name="MSysASO_InvalidItemName" xml:space="preserve"><value>{0} is not a valid name for the object.  Object names may not contain invalid characters, or be longer than 64 characters.</value></data>
+  <data name="MSysASO_ListNotFound" xml:space="preserve"><value>List '{0}' does not exist.</value></data>
+  <data name="QueryException_InvalidJoinLeftSourceName" xml:space="preserve"><value>Invalid join expression in query. LEFT JOIN source name is invalid.</value></data>
+  <data name="DataMacroActionName_LookupRecord" xml:space="preserve"><value>LookupRecord</value></data>
+  <data name="WebServiceUpdateIdConflict" xml:space="preserve"><value>UpdateList request cannot contain multiple update commands containing the same ID property value.</value></data>
+  <data name="BrandString_Moss_OfficeServerFull" xml:space="preserve"><value>Microsoft® SharePoint® Server 2019</value></data>
+  <data name="MacroExecutionException_InvalidCalcColumnReference" xml:space="preserve"><value>The column '{0}' could not be read because it is a calculated column in an item that was retrieved from ForEachRecord or LookupRecord and has been modified by EditRecord.</value></data>
+  <data name="Administration_Services_IBackupRestore_Application_Description" xml:space="preserve"><value>Configuration data for this {9:AccessServices} Web Service Application.</value></data>
+  <data name="DataMacroActionName_SendEmail" xml:space="preserve"><value>SendEmail</value></data>
+  <data name="QueryException_InvalidRestrictionExpression" xml:space="preserve"><value>Invalid restriction expression '{0}'.</value></data>
+  <data name="BooleanTrueValue" xml:space="preserve"><value>True</value></data>
+  <data name="MacroExecutionException_CannotFindVariableOrParam" xml:space="preserve"><value>Cannot find variable or parameter '{0}'.</value></data>
+  <data name="ThrottlingException_SiteCollectionCpuQuotaExceeded_Caption" xml:space="preserve"><value>Site Too Busy</value></data>
+  <data name="QueryException_FailedFilterEvaluation_CalcLibGeneral" xml:space="preserve"><value>Failed to filter result because of an expression evaluation error.</value></data>
+  <data name="InvalidMetroFile" xml:space="preserve"><value>{0} is not a valid template.</value></data>
+  <data name="MacroExecutionException_InvalidEditInForEachRecord" xml:space="preserve"><value>Within a ForEachRecord only the records of the outermost ForEachRecord may be edited or deleted.</value></data>
+  <data name="ManagementUI_MemoryUtilization_Title" xml:space="preserve"><value>Memory Utilization</value></data>
+  <data name="Administration_Services_Description" xml:space="preserve"><value>Allows viewing, editing, and interacting with {9:AccessServices} databases in a browser.</value></data>
+  <data name="MacroExecutionError_FailedToSetOnErrorBehavior" xml:space="preserve"><value>Unexpected failure trying to set OnError behavior.</value></data>
+  <data name="BrandString_Moss_OfficeServer" xml:space="preserve"><value>SharePoint Server</value></data>
+  <data name="MacroCompilationException_MacroCallStackDepthExceeded" xml:space="preserve"><value>Maximum data macro call depth has been exceeded.</value></data>
+  <data name="QueryException_FailedFilterOperation" xml:space="preserve"><value>Failed to filter result.</value></data>
+  <data name="BrandString_Moss_Wss" xml:space="preserve"><value>Microsoft SharePoint Foundation</value></data>
+  <data name="SettingException_ValidationFailed" xml:space="preserve"><value>Value ({0}) is not within allowed range.</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_AllowNonRemotableQueries_Enabled" xml:space="preserve"><value>Remotable Queries Allowed</value></data>
+  <data name="MacroCompilationException_RequiredArgumentMissing" xml:space="preserve"><value>Argument '{0}' is required in action '{1}'.</value></data>
+  <data name="ManagementUI_SessionManagementGroup_CacheTimeout_ExampleText" xml:space="preserve"><value>Valid values: -1 (indicates no limit); 1 through 2073600 (24 days).</value></data>
+  <data name="MacroExecutionError_InvalidParameterName" xml:space="preserve"><value>Parameter '{0}' is invalid in this named data macro.</value></data>
+  <data name="MSysASO_ListSizeThrottleExceeded" xml:space="preserve"><value>Application size limit has been reached. Remove one or more existing objects before attempting to add new objects.</value></data>
+  <data name="BooleanFalseValue" xml:space="preserve"><value>False</value></data>
+  <data name="MacroItemAlias_AliasNotSpecified" xml:space="preserve"><value>&lt;alias not specified&gt;</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxOrderBy_ExampleText" xml:space="preserve"><value>Valid values: from 0 to 8</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxOrderBy_Description" xml:space="preserve"><value>The maximum number of Order By clauses in the query.</value></data>
+  <data name="ManagementUI_MemoryUtilizationGroup_MaxPrivateBytes_LabelText" xml:space="preserve"><value>Maximum Private Bytes</value></data>
+  <data name="MSysASO_CancelSystemObjectDelete" xml:space="preserve"><value>This item cannot be deleted.</value></data>
+  <data name="ManagementUI_SessionManagementGroup_MaxSessionsPerAnonymousUser_LabelText" xml:space="preserve"><value>Maximum Sessions Per Anonymous User</value></data>
+  <data name="AggregateException_InvalidAggregateExpression" xml:space="preserve"><value>Aggregate expression is not valid.</value></data>
+  <data name="QueryException_InvalidJoinRightSourceName" xml:space="preserve"><value>Invalid join expression in query. RIGHT JOIN source name is invalid.</value></data>
+  <data name="MSysASO_CancelWithUnknownError" xml:space="preserve"><value>Unknown error: {0}</value></data>
+  <data name="QueryException_InvalidJoinUsage" xml:space="preserve"><value>Failed to generate join order.</value></data>
+  <data name="ThrottlingException_SiteCollectionCpuQuotaExceeded" xml:space="preserve"><value>Your last request has failed because the site is too busy. You may try the request again.</value></data>
+  <data name="MacroExecutionException_ReturnVarTooLong" xml:space="preserve"><value>The return variable '{0}' is too long. The return variable string cannot exceed {1} characters.</value></data>
+  <data name="QueryThrottleMaxRowsExceeded" xml:space="preserve"><value>The query returned too many rows. The maximum number of returned rows is {0}.</value></data>
+  <data name="Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Last" xml:space="preserve"><value>Last</value></data>
+  <data name="Save" xml:space="preserve"><value>Save Record</value></data>
+  <data name="ManagementUI_MacrosAndQueriesGroup_MaxSources_Description" xml:space="preserve"><value>The maximum number of lists that may be used as input to one query.</value></data>
+  <data name="ManagementUI_SessionManagement_Title" xml:space="preserve"><value>Session Management</value></data>
+  <data name="MacroExecutionException_InvalidCreateRecordInForEachRecord" xml:space="preserve"><value>CreateRecord cannot be used inside of a ForEachRecord.</value></data>
+  <data name="QueryException_FailedCalculatedFieldEvaluation" xml:space="preserve"><value>Calculated field evaluation failed.</value></data>
+  <data name="MacroExecutionException_CannotFindItemWithAlias" xml:space="preserve"><value>'{0}': cannot find item.</value></data>
+  <data name="MacroExecutionException_FailedToDeleteRecord" xml:space="preserve"><value>Unexpected failure in DeleteRecord action.</value></data>
+  <data name="MacroExecutionException_ExecutionFailed" xml:space="preserve"><value>Unexpected error occurred while running macro.</value></data>
+  <data name="MacroExecutionException_FailedToResolveExpression" xml:space="preserve"><value>Failed to resolve expression '{0}'.</value></data>
+  <data name="MacroExecutionError_CannotTriggerBeforeEvent" xml:space="preserve"><value>Cannot trigger before event data macro outside of a data change operation.</value></data>
+  <data name="BrandString_Moss_AccessServices" xml:space="preserve"><value>Access Services 2010</value></data>
+  <data name="DropdownImageAltText" xml:space="preserve"><value>Dropdown</value></data>
+  <data name="QueryException_InvalidJoinRightPropertyName" xml:space="preserve"><value>Invalid join expression in query. RIGHT JOIN property is invalid.</value></data>
+  </root>

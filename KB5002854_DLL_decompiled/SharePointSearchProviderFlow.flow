@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+    <Operator name="FlowInput" type="Microsoft.Ceres.Evaluation.Operators.Core.Input">
+        <Targets>
+            <Target breakpointEnabled="false">
+                <operatorMoniker name="//TenantIndexSystemMapper" />
+            </Target>
+        </Targets>
+        <Properties>
+            <Property name="usePushAsOutputMode" value="True" />   
+            <Property name="inputName" value="&quot;Input&quot;" />
+            <Property name="useDisk" value="False" />
+            <Property name="sortedPrefix" value="0" />
+        </Properties>
+        <OutputSchema>
+            <Field name="Query" type="String" />
+            <Field name="TenantId" type="Guid" canBeNull="false" />
+            <Field name="TrimHits" type="Int32" />
+            <Field name="TrimOffset" type="Int32" />
+            <Field name="ClaimsIdentities" type="ClaimsIdentity" />
+            <Field name="docacl" type="String" expression="&quot;&quot;" />
+            <Field name="PluggableSecurityTrim" type="List&lt;Boolean&gt;" />
+            <Field name="UseFql" type="Boolean" />
+            <Field name="language" type="String" />
+            <Field name="QueryProperties" type="String" canBeNull="false" />
+            <Field name="SearchApplicationId" type="Guid" canBeNull="false" />
+            <Field name="HitHighlightedProperties" type="List&lt;String&gt;" canBeNull="false" />
+            <Field name="UrlZone" type="Int32" canBeNull="false" />
+            <Field name="AuthenticationType" type="Int32" canBeNull="false" />
+            <Field name="QueryText" type="String" canBeNull="false"/>
+            <Field name="OriginalQueryText" type="String" canBeNull="false"/>
+            <Field name="EnableStemming" type="Boolean" canBeNull="false" />
+            <Field name="EnablePhonetic" type="Boolean" canBeNull="false" />
+            <Field name="EnableNicknames" type="Boolean" canBeNull="false" />
+            <Field name="EnableSpellcheck" type="Int32" canBeNull="false" />
+            <Field name="IgnoreAllNoiseQuery" type="Boolean" canBeNull="false" />
+            <Field name="TrimDuplicates" type="Boolean" canBeNull="false" />
+            <Field name="DuplicatesQuery" type="Boolean" canBeNull="false" />
+            <Field name="TrimDuplicatesIncludeId" type="Int64" canBeNull="false" />
+            <Field name="TrimDuplicatesKeepCount" type="Int32" canBeNull="false" />
+            <Field name="TrimDuplicatesOnProperty" type="String" canBeNull="false" />
+            <Field name="StartRow" type="Int32" canBeNull="false" />
+            <Field name="RowLimit" type="Int32" canBeNull="false" />
+            <Field name="RowsPerPage" type="Int32" canBeNull="false" />
+            <Field name="TotalRowsExactMinimum" type="Int32" canBeNull="false" />
+            <Field name="SummaryLength" type="Int32" canBeNull="false" />
+            <Field name="MaxSnippetLength" type="Int32" canBeNull="false" />
+            <Field name="DesiredSnippetLength" type="Int32" canBeNull="false" />
+            <Field name="Timeout" type="Int32" canBeNull="false" />
+            <Field name="KeywordInclusion" type="Int32" canBeNull="false" />
+            <Field name="Culture" type="String" canBeNull="false" />
+            <Field name="RankingModelId" type="String" canBeNull="false" />
+            <Field name="ResultTypes" type="Int32" canBeNull="false" />
+            <Field name="Hint" type="Int32" canBeNull="true" />
+            <Field name="SiteId" type="Guid" canBeNull="false" />
+            <Field name="Sid" type="String" canBeNull="false" />
+            <Field name="ParentCorrelationId" type="Guid" canBeNull="true" />
+            <Field name="CorrelationId" type="Guid" canBeNull="false" />
+            <Field name="PersonalizationData" type="String" canBeNull="false" />
+            <Field name="PartitionId" type="Guid" canBeNull="false" />
+            <Field name="MergeWithDefaultPartition" type="Boolean" canBeNull="false" />
+            <Field name="Id" type="String" canBeNull="false" />
+            <Field name="SourceId" type="Guid" canBeNull="false" />
+            <Field name="TimeZoneID" type="Int32" canBeNull="false" />
+            <Field name="Locale" type="Int32" canBeNull="false" />
+            <Field name="QueryTextMaxLength" type="Int32" canBeNull="false" />
+            <Field name="SelectProperties" type="List&lt;String&gt;" canBeNull="false" />
+            <Field name="SortList" type="List&lt;String&gt;" canBeNull="false" />
+            <Field name="HiddenConstraints" type="String" canBeNull="false" />
+            <Field name="EnableUrlSmashing" type="Boolean" canBeNull="false" />
+            <Field name="RefinementFilters" type="List&lt;String&gt;" canBeNull="true" />
+            <Field name="CollapseSpecification" type="String" canBeNull="false" />
+            <Field name="HiddenConstraintInterpreted" type="Boolean" canBeNull="false" />
+            <Field name="QueryTree" type="TreeNode" canBeNull="false" />
+            <Field name="TextualQueryText" type="Textual"/>
+            <Field name="RefinersFromSharePoint" type="String" canBeNull="true"/>
+            <Field name="PropertyBag" type="Bucket" canBeNull="true"/>
+            <Field name="CustomRefinementIntervals" type="List&lt;CustomRefiner&gt;" canBeNull="true" />
+            <Field name="GenerationId" type="Int64" canBeNull="false" />
+            <Field name="IsCachable" type="Boolean" canBeNull="false" />
+            <Field name="AsAnonymous" type="Boolean" canBeNull="true" />
+            <Field name="AnchortextCompleteQueryProperty" type="String" canBeNull="true" />
+            <Field name="BypassResultTypes" type="Boolean" canBeNull="true" />
+            <Field name="RecommendedforQueryProperty" type="String" canBeNull="true" />
+            <Field name="IndexScope" type="String" canBeNull="true" />
+            <Field name="EnableOrderingHitHighlightedProperty" type="Boolean" canBeNull="true" />
+            <Field name="HitHighlightedMultivaluePropertyLimit" type="Int32" canBeNull="true" />
+            <Field name="SecondLevelColleaguesQueryProperty" type="String" canBeNull="true" />
+            <Field name="CacheWarmup" type="Int32" canBeNull="false" />
+            <Field name="IsEDiscovery" type="Boolean" canBeNull="false" />
+        </OutputSchema>
+    </Operator>
+
+    <Operator name="TenantIndexSystemMapper" type="Microsoft.Office.Server.Search.Query.Pipeline.Operators.TenantIndexSystemQueryMapper">
+        <Targets>
+          <Target>
+            <operatorMoniker name="//ParserExecutor" />
+          </Target>
+        </Targets>
+        <Properties>
+          <Property name="tenantIdField" value="TenantId" />
+          <Property name="indexSystemField" value="IndexSystem" />
+        </Properties>
+    </Operator>
+
+    <Operator name="ParserExecutor" type="ParserExecutor">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//QueryLanguageDetection" />
+        </Target>
+      </Targets>
+    </Operator>
+
+    <!-- QueryLanguageDetectionOperator -->
+    <Operator name="QueryLanguageDetection" type="Microsoft.Office.Server.Search.Query.Pipeline.Operators.QueryLanguageDetection">
+        <Targets>
+          <Target>
+            <operatorMoniker name="//StringToToken" />
+          </Target>
+        </Targets>
+        <Properties>
+          <Property name="languageField" value="&quot;language&quot;" />
+          <Property name="queryTextField" value="&quot;QueryText&quot;"/>
+          <Property name="propertyBagField" value="&quot;PropertyBag&quot;"/>
+          <Property name="originalQueryTextField" value="&quot;OriginalQueryText&quot;"/>
+        </Properties>
+    </Operator>
+    
+    <!-- NLP -->
+	<!-- Schema-aware query expansion (QueryWordbreaker) -->
+    
+    <Operator name="StringToToken" type="Microsoft.Ceres.ContentEngine.NlpOperators.StringToToken">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//WordBreaker" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+        <Property name="scopesProvider" value="&quot;Schema&quot;" />
+        <Property name="schemaProviderArguments" value="{&quot;ScopeFilter&quot;=&quot;NoWordBreaker OR Name == \&quot;AuthorOWSUSER\&quot; OR Name == \&quot;EditorOWSUSER\&quot;&quot;,&quot;SiteCollectionIdFieldName&quot;=&quot;SiteId&quot;,&quot;TenantIdFieldName&quot;=&quot;TenantId&quot;,&quot;IndexSystemFieldName&quot;=&quot;IndexSystem&quot;}" />
+        <Property name="scopeFunctions" value="{&quot;AuthorOWSUSER&quot;=&quot;SetAndMode&quot;,&quot;EditorOWSUSER&quot;=&quot;SetAndMode&quot;}" />
+      </Properties>
+    </Operator>
+    <Operator name="WordBreaker" type="Microsoft.Ceres.ContentEngine.NlpOperators.WordBreaker">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//Linguistics" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="languageField" value="&quot;language&quot;" />
+        <Property name="inputField" value="&quot;QueryTree&quot;" />
+        <Property name="annotateTokenSegments" value="False" />
+        <Property name="annotateNGramsForTokenSegments" value="False" />
+        <Property name="outputMode" value="Annotate" />
+        <Property name="queryTokenWeight" value="0.2" />
+	<Property name="isEDiscoveryFieldName" value="IsEDiscovery" />
+      </Properties>
+    </Operator>
+    
+    <Operator name="Linguistics" type="LinguisticQueryProcessing">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//RecommendationSecurityTrimmer" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="languageField" value="&quot;language&quot;" />
+        <!-- Note: The following two properties must be kept in sync with those for the
+             ContentAlignmentFilter operator in ContentAlignmentFlow -->
+        <Property name="querySpellingCorrectionSuggestionThreshold" value="180" />
+        <Property name="querySpellingCorrectionDictionaryCoefficient" value="4.0" />
+        <Property name="querySpellingCorrectionTokenLimit" value="10" />
+        <Property name="stemWeight" value="0.2" />
+        <Property name="synonymWeight" value="0.2" />
+      </Properties>
+    </Operator>
+
+    <Operator name="RecommendationSecurityTrimmer" type="Microsoft.Office.Server.Search.Query.Pipeline.Operators.RecommendationSecurityTrimmer">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//IndexLookupExecutor" />
+        </Target>
+      </Targets>
+      <Properties/>
+    </Operator>
+
+    <Operator name="IndexLookupExecutor" type="IndexLookupExecutor">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//PostProcessorExecutor" />
+        </Target>
+      </Targets>
+    </Operator>
+
+    <Operator name="PostProcessorExecutor" type="PostProcessorExecutor">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//FlowOutput" />
+        </Target>
+      </Targets>
+    </Operator>
+    
+    <Operator name="FlowOutput" type="Microsoft.Ceres.Evaluation.Operators.Core.Output">
+      <Properties>
+        <Property name="outputName" value="&quot;Primary&quot;" />
+        <Property name="useDisk" value="True" />
+      </Properties>
+    </Operator>
+
+  </Operators>
+  <Parameters>
+    <Parameter name="CorrelationIdField" value="CorrelationId" />
+    <Parameter name="TenantIdField" value="TenantId" />
+  </Parameters>
+</OperatorGraph>

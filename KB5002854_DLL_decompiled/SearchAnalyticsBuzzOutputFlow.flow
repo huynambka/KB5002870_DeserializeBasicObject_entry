@@ -1,0 +1,79 @@
+<OperatorGraph name="Microsoft.SearchAnalyticsBuzzOutputFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Parameters />
+  <Operators>
+
+<Operator name="FlowInput" type="Microsoft.Ceres.Evaluation.Operators.Core.Input">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsBuzzOutputFlow/Mapper" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputName" value="&quot;CSS&quot;" />
+        <Property name="maxMemoryInBytes" value="2097152L" />
+        <Property name="sortedPrefix" value="0" />
+        <Property name="useDisk" value="False" />
+      </Properties>
+      <OutputSchema sortedPrefix="0">
+        <Field name="ItemContentId" type="Int64" canBeNull="false" />
+        <Field name="TenantID" type="String" canBeNull="false" />
+        <Field name="ViewCountLifetime" type="Int64" canBeNull="false" />
+        <Field name="LikeCountLifetime" type="Int64" canBeNull="false" />
+        <Field name="CommentCountLifetime" type="Int64" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="Mapper" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsBuzzOutputFlow/TenantIndexSystemMapper" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="False" />
+      </Properties>
+      <OutputSchema sortedPrefix="0">
+        <Field name="externalId" type="Int64" canBeNull="false" expression="ItemContentId" />
+        <Field name="tenantId" type="Guid" canBeNull="false" expression="ToGuid(TenantID)" />
+        <Field name="ViewCountLifetime" type="Int64" canBeNull="false" expression="ViewCountLifetime"/>
+        <Field name="LikeCountLifetime" type="Int64" canBeNull="false" expression="LikeCountLifetime"/>
+        <Field name="CommentCountLifetime" type="Int64" canBeNull="false" expression="CommentCountLifetime" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="TenantIndexSystemMapper" type="Microsoft.Office.Server.Search.TenantMapping.CTS.TenantIndexSystemFeedMapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsBuzzOutputFlow/MarsDocumentConverter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="tenantIdField" value="tenantId" />
+        <Property name="indexSystemField" value="indexSystem" />
+        <Property name="scratchIndexSystemField" value="scratchIndexSystem" />
+      </Properties>
+    </Operator>
+    
+    <Operator name="MarsDocumentConverter" type="Microsoft.Ceres.ContentEngine.Operators.Mars.MarsDocumentConverter">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsBuzzOutputFlow/IndexingSubFlow" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="idField" value="externalId" />
+        <Property name="tenantIdField" value="tenantId" />
+        <Property name="indexSystemField" value="indexSystem" />
+        <Property name="documentDataField" value="documentData" />
+        <Property name="schemaServiceEnabled" value="True" />
+        <Property name="clearOnTruncationFields" value="[&quot;docacl&quot;,&quot;policyacl&quot;,&quot;policyacl2&quot;]" />
+      </Properties>
+    </Operator>
+    
+    <Operator name="IndexingSubFlow" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlow">
+      <Properties>
+        <Property name="subFlowName" value="Microsoft.IndexingSubFlow" />
+      </Properties>
+    </Operator>
+  </Operators>
+</OperatorGraph>

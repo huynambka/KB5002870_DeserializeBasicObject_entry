@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//LanguageDetectorSub" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>	
+    <Operator name="LanguageDetectorSub" type="Microsoft.Ceres.ContentEngine.NlpOperators.CrawlerLanguageDetector">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputFields" value="[&quot;body&quot;,&quot;Contents&quot;]" />
+        <Property name="languageHintField" value="&quot;languageHint&quot;" />
+		<Property name="secondaryLanguageHintField" value="&quot;secondaryLanguageHint&quot;" />
+        <Property name="fileExtensionField" value="&quot;FileExtension&quot;" />
+        <Property name="titleField" value="&quot;Title&quot;" />
+        <Property name="maximumCharactersToRead" value="5000" />
+        <Property name="processingOutputField" value="&quot;language&quot;" />
+        <Property name="languagesOutputField" value="&quot;languages&quot;" />
+        <Property name="rankingOutputField" value="&quot;DetectedLanguageRanking&quot;" />
+		<Property name="debugFilterField" value="&quot;OriginalPath&quot;" />
+		<Property name="debugRegistryPath" value="&quot;SOFTWARE\\Microsoft\\Office Server\\16.0\\Search\\Setup\\LanguageAutoDetect&quot;" />
+		<Property name="messageId" value="&quot;Path&quot;" />
+      </Properties>      
+    </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

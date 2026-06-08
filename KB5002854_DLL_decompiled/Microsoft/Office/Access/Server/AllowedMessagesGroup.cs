@@ -1,0 +1,86 @@
+using System;
+
+namespace Microsoft.Office.Access.Server;
+
+[CLSCompliant(false)]
+internal enum AllowedMessagesGroup
+{
+	Empty,
+	[AllowedAccessServerMessages(new AccessServerMessageId[]
+	{
+		AccessServerMessageId.InternalError,
+		AccessServerMessageId.NotMemberOfRole,
+		AccessServerMessageId.MaxSessionsPerUserExceeded,
+		AccessServerMessageId.SiteCollectionCpuQuotaExceeded,
+		AccessServerMessageId.SessionMemoryQuotaExceeded,
+		AccessServerMessageId.SiteCollectionMemoryQuotaExceeded,
+		AccessServerMessageId.RetryError,
+		AccessServerMessageId.MaxRequestDurationExceeded,
+		AccessServerMessageId.ProductExpired,
+		AccessServerMessageId.NewWorkbookSessionTimeout
+	})]
+	Default,
+	[AllowedAccessServerMessages(new AccessServerMessageId[]
+	{
+		AccessServerMessageId.QueryException_AmbiguousValuesProvided,
+		AccessServerMessageId.QueryException_InvalidCompiledQueryVersion,
+		AccessServerMessageId.QueryException_InvalidSourceUsageWithoutJoin,
+		AccessServerMessageId.QueryException_InvalidExpression,
+		AccessServerMessageId.QueryException_InvalidLikeArgumentsExpression,
+		AccessServerMessageId.QueryException_InvalidLikeFieldTypeInExpression,
+		AccessServerMessageId.QueryException_InvalidInArgumentsExpression,
+		AccessServerMessageId.QueryException_InvalidAxlEncoding,
+		AccessServerMessageId.QueryException_InvalidOrderPropertyName,
+		AccessServerMessageId.QueryException_InvalidOrderSourceName,
+		AccessServerMessageId.QueryException_InvalidJoinLeftSourceName,
+		AccessServerMessageId.QueryException_InvalidJoinRightSourceName,
+		AccessServerMessageId.QueryException_InvalidJoinLeftPropertyName,
+		AccessServerMessageId.QueryException_InvalidJoinRightPropertyName,
+		AccessServerMessageId.QueryException_InvalidJoinType,
+		AccessServerMessageId.QueryException_InvalidJoinPropertyType,
+		AccessServerMessageId.QueryException_InvalidPropertyElement,
+		AccessServerMessageId.QueryException_InvalidResultPropertySource,
+		AccessServerMessageId.QueryException_InvalidResultPropertyName,
+		AccessServerMessageId.QueryException_InvalidResultPropertyAlias,
+		AccessServerMessageId.QueryException_InvalidResultExpression,
+		AccessServerMessageId.QueryException_DuplicateResultAliases,
+		AccessServerMessageId.QueryException_InvalidParameterName,
+		AccessServerMessageId.QueryException_InvalidParameterType,
+		AccessServerMessageId.QueryException_InvalidReferenceSourceName,
+		AccessServerMessageId.QueryException_InvalidReferenceSourceType,
+		AccessServerMessageId.QueryException_InvalidRestrictionExpression,
+		AccessServerMessageId.QueryException_InvalidReferenceInExpression,
+		AccessServerMessageId.QueryException_InvalidReferenceInExpression_OutsideOfQuery,
+		AccessServerMessageId.QueryException_AmbiguousReferenceInExpression,
+		AccessServerMessageId.QueryException_FailedFilterOperation,
+		AccessServerMessageId.QueryException_FailedFilterEvaluation_CalcLibGeneral,
+		AccessServerMessageId.QueryException_FailedFilterEvaluation_DivZero,
+		AccessServerMessageId.QueryException_FailedSortOrFilterOperation,
+		AccessServerMessageId.QueryException_QueryNotCompiled,
+		AccessServerMessageId.QueryException_InvalidCompiledQueryFormat,
+		AccessServerMessageId.QueryException_InvalidJoinUsage,
+		AccessServerMessageId.QueryException_InvalidExecutionState,
+		AccessServerMessageId.QueryException_FailedFetchListData,
+		AccessServerMessageId.QueryException_FailedCalculatedFieldEvaluation,
+		AccessServerMessageId.QueryException_RequiredParameterNotSupplied,
+		AccessServerMessageId.QueryException_InvalidListOrQueryReference,
+		AccessServerMessageId.QueryException_BulkUpdatesNotSupported,
+		AccessServerMessageId.QueryException_MissingKeyColumn,
+		AccessServerMessageId.QueryException_CannotSetKeyColumn,
+		AccessServerMessageId.QueryException_CannotUpdateNonUpdatableColumn,
+		AccessServerMessageId.QueryException_MultiTableUpdatesNotSupported,
+		AccessServerMessageId.QueryException_RequiredFieldNotSupplied,
+		AccessServerMessageId.QueryException_QueryCompiling,
+		AccessServerMessageId.QueryException_QueryCompilationFailure,
+		AccessServerMessageId.QueryException_ServerUpgraded,
+		AccessServerMessageId.QueryThrottleMaxSourcesExceeded,
+		AccessServerMessageId.QueryThrottleMaxOutputsExceeded,
+		AccessServerMessageId.QueryThrottleMaxRowsExceeded,
+		AccessServerMessageId.QueryThrottleMaxRowsPerSourceExceeded,
+		AccessServerMessageId.QueryThrottleMaxOutputCalculatedColumnsExceeded,
+		AccessServerMessageId.QueryThrottleMaxOrderByColumnsExceeded,
+		AccessServerMessageId.QueryThrottleOuterJoinsDisabled,
+		AccessServerMessageId.QueryThrottleRemotableQueriesDisabled
+	})]
+	QueryProcessor
+}

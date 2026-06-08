@@ -1,0 +1,7 @@
+SET NOCOUNT ON;
+
+GO
+
+DROP DATABASE {0};
+GO
+

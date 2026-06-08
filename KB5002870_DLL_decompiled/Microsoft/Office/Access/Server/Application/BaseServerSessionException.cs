@@ -1,0 +1,11 @@
+using System;
+
+namespace Microsoft.Office.Access.Server.Application;
+
+internal abstract class BaseServerSessionException : Exception
+{
+	internal BaseServerSessionException(string message, Exception innerException)
+		: base(message, innerException)
+	{
+	}
+}

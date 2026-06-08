@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="Image.Filter" mimetype="application/x-microsoft.net.object.binary.base64"><value>AAEAAAD/////AQAAAAAAAAAMAgAAAFFTeXN0ZW0uRHJhd2luZywgVmVyc2lvbj00LjAuMC4wLCBD
+dWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABVTeXN0
+ZW0uRHJhd2luZy5CaXRtYXABAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAPwIAAAJHSUY4OWEQABAA
+hlAAxcXF0NDQGBgYz9DQuLi4v7+/7e3t1dbW0dHRWVla+/v7KioqnZ2e////bnBvfX5/Q0NDvb6+
+j4+Q6urqnZ2dR0dHm5ubxMTEmZmZ9fX1W1tb/f39x8fHwMDAWlpan5+hd3d3XFxdVVVVU1NT5OXl
+t7e4+fr6r6+w5ufnrq6ugICBYGBhaWlqGhoaQkJDQkJCmpqbk5SUjo6O0tLS0tPTu7u7aWprZGRk
+wsLD5OTkcnJyBgYG29zcvb29GxsbBAQEYmJjpKWmJycn+vr609PTSUlJVFRVzs7PGRkZVldXqKmp
+7e/ugICCY2Nl7e3uk5OT////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIf8LTkVUU0NBUEUy
+LjADAQEAACH5BAEAAFAALAAAAAAQABAAAAiJAKEIHEiwoMGDBUtcIHKkQ40TQT7AkAGiSRGBDwY4
+UTAkgwESAwpguCECiUAETGYY2NDABIoDBJ6MEABgYAAHOCYoWHKghwUPNAsGsEEgB48IMTS0qGkw
+QBIKNFLo8MH0IIIEBRhA4IBwYAIlKip0HRhCwooFYwUCYfHiR1ooRlwI2fG2rt27AQEAOws=</value></data><data name="Image.Blank" mimetype="application/x-microsoft.net.object.binary.base64"><value>AAEAAAD/////AQAAAAAAAAAMAgAAAFFTeXN0ZW0uRHJhd2luZywgVmVyc2lvbj00LjAuMC4wLCBD
+dWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWIwM2Y1ZjdmMTFkNTBhM2EFAQAAABVTeXN0
+ZW0uRHJhd2luZy5CaXRtYXABAAAABERhdGEHAgIAAAAJAwAAAA8DAAAAOgMAAAJHSUY4OWEBAAEA
+hwAAAAAAgAAAAIAAgIAAAACAgACAAICAwMDAwNzA1NDIQCAAYCAAgCAAoCAAwCAA4CAAAEAAIEAA
+QEAAYEAAgEAAoEAAwEAA4EAAAGAAIGAAQGAAYGAAgGAAoGAAwGAA4GAAAIAAIIAAQIAAYIAAgIAA
+oIAAwIAA4IAAAKAAIKAAQKAAYKAAgKAAoKAAwKAA4KAAAMAAIMAAQMAAYMAAgMAAoMAAwMAA4MAA
+AOAAIOAAQOAAYOAAgOAAoOAAwOAA4OAAAABAIABAQABAYABAgABAoABAwABA4ABAACBAICBAQCBA
+YCBAgCBAoCBAwCBA4CBAAEBAIEBAQEBAYEBAgEBAoEBAwEBA4EBAAGBAIGBAQGBAYGBAgGBAoGBA
+wGBA4GBAAIBAIIBAQIBAYIBAgIBAoIBAwIBA4IBAAKBAIKBAQKBAYKBAgKBAoKBAwKBA4KBAAMBA
+IMBAQMBAYMBAgMBAoMBAwMBA4MBAAOBAIOBAQOBAYOBAgOBAoOBAwOBA4OBAAACAIACAQACAYACA
+gACAoACAwACA4ACAACCAICCAQCCAYCCAgCCAoCCAwCCA4CCAAECAIECAQECAYECAgECAoECAwECA
+4ECAAGCAIGCAQGCAYGCAgGCAoGCAwGCA4GCAAICAIICAQICAYICAgICAoICAwICA4ICAAKCAIKCA
+QKCAYKCAgKCAoKCAwKCA4KCAAMCAIMCAQMCAYMCAgMCAoMCAwMCA4MCAAOCAIOCAQOCAYOCAgOCA
+oOCAwOCA4OCAAADAIADAQADAYADAgADAoADAwADA4ADAACDAICDAQCDAYCDAgCDAoCDAwCDA4CDA
+AEDAIEDAQEDAYEDAgEDAoEDAwEDA4EDAAGDAIGDAQGDAYGDAgGDAoGDAwGDA4GDAAIDAIIDAQIDA
+YIDAgIDAoIDAwIDA4IDAAKDAIKDAQKDAYKDAgKDAoKDAwKDA4KDAAMDAIMDAQMDAYMDAgMDAoMDA
+//vwOm6lgICA/wAAAP8A//8AAAD//wD/AP//////If8LTkVUU0NBUEUyLjADAQEAACH5BAEAAP0A
+LAAAAAABAAEAAAgEAPsFBAA7Cw==</value></data></root>

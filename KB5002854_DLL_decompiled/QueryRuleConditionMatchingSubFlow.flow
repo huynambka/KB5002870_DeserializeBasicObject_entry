@@ -1,0 +1,161 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//QueryTextForClassification" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="QueryTextForClassification" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//Router" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="fieldsToRemove" />
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="QueryTextForClassification" type="String" expression="IfThenElse(UseFql, Null, QueryPipelineFunctions.TryGetNoSyntaxQueryText(QueryText))" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="Router" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+        <Targets>
+            <Target>
+                <operatorMoniker name="//ToTextual" />
+            </Target>
+            <Target>
+                <operatorMoniker name="//NoClassification" />
+            </Target>
+        </Targets>
+        <Properties>
+            <Property name="routerGroups" value="[(0,&quot;default&quot;,&quot;&quot;,&quot;ToTextual&quot;),(2,&quot;bypass&quot;,&quot;StartRow > 1 OR IsNullOrEmpty(QueryTextForClassification) &quot;,&quot;NoClassification&quot;)]" />
+        </Properties>
+    </Operator>
+
+    <Operator name="ToTextual" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//WordBreaker" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="fieldsToRemove" />
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="TextualQueryText" type="Textual" expression="ToTextual(QueryTextForClassification)" />
+        <Field name="lang" type="String" expression="IfThenElse(IsNull(Culture), &quot;&quot;, IfThenElse(StartsWith(Culture, &quot;zh-HK&quot;), &quot;zh-TW&quot;, IfThenElse(StartsWith(Culture, &quot;zh-MO&quot;), &quot;zh-TW&quot;, IfThenElse(StartsWith(Culture, &quot;zh-SG&quot;), &quot;zh-CN&quot;, IfThenElse(StartsWith(Culture, &quot;zh-CN&quot;), &quot;zh-CN&quot;, IfThenElse(StartsWith(Culture, &quot;zh-TW&quot;), &quot;zh-TW&quot;, ReplaceRegex(Culture, &quot;^(?&lt;language&gt;[^-]+)-.*&quot;, &quot;${language}&quot;)))))))" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="WordBreaker" type="Microsoft.Ceres.ContentEngine.NlpOperators.WordBreaker">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//ContextConditionCalculator" />
+        </Target>
+      </Targets>
+      <Properties>
+        <!--uncomment when bug#368737 is fixed Property name="annotateTokenSegments" value="False" /-->
+        <Property name="tokenAnnotationName" value="token" />
+        <Property name="altTokenAnnotationName" value="token" />
+        <Property name="languageField" value="&quot;lang&quot;" />
+        <Property name="outputMode" value="Annotate" />
+        <Property name="inputField" value="&quot;TextualQueryText&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="NoClassification" type="Microsoft.Ceres.Evaluation.Operators.Core.NoOp">
+        <Targets>
+            <Target breakpointEnabled="false">
+                <operatorMoniker name="//Union" />
+            </Target>
+        </Targets>
+    </Operator>
+
+    <Operator name="ContextConditionCalculator" type="Microsoft.Office.Server.Search.Query.Pipeline.Operators.ContextConditionCalculator">
+        <Targets>
+            <Target breakpointEnabled="false">
+                <operatorMoniker name="//CCAPeopleIntentNameSearch" />
+            </Target>
+        </Targets>
+        <Properties>
+        </Properties>
+    </Operator>
+    
+    <!-- People Intent Name Search -->
+    <Operator name="CCAPeopleIntentNameSearch" type="Microsoft.Ceres.ContentEngine.NlpOperators.CCAPeopleIntentNameSearch">
+      <Targets>
+      <Target breakpointEnabled="false">
+        <operatorMoniker name="//EntityExtraction" />
+      </Target>
+      </Targets>
+      <Properties>
+      <Property name="inputField" value="&quot;TextualQueryText&quot;" />
+      <Property name="entityName" value="&quot;entity&quot;" />
+      <Property name="attributeRuleName" value="&quot;DID&quot;" />
+      <Property name="attributeRuleValue" value="&quot;b8fd3c4e-7360-4db1-85a7-02f774dc1e58&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="EntityExtraction" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//QLogStatsReader" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="dictionaryPackage" value="&quot;QueryClassificationDictionary&quot;" />
+        <Property name="anchoring" value="Anywhere"/>       
+        <Property name="outputAnnotationName" value="&quot;entity&quot;" />        
+        <Property name="matchingInput" value="Tokens" />        
+        <Property name="matchPolicy" value="AllMatches" />
+        <Property name="inputField" value="&quot;TextualQueryText&quot;" />        
+      </Properties>
+    </Operator>
+
+    <Operator name="QLogStatsReader" type="Microsoft.Office.Server.Search.Query.Pipeline.Operators.QLogStatsReader">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//QueryClassifier" />
+        </Target>
+      </Targets>
+      <Properties>
+      </Properties>
+    </Operator>
+
+    <Operator name="QueryClassifier" type="Microsoft.Office.Server.Search.Query.Pipeline.Operators.QueryClassifier">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//Union" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="languageFieldName" value="&quot;lang&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="Union" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Union">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="unionType" value="&quot;All&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

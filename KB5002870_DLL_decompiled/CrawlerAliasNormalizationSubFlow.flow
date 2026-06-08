@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//AliasNormalization" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="AliasNormalization" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.AliasNormalization">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="fieldForAliasNormalization" value="&quot;FieldForAliasNormalization&quot;" />
+        <Property name="originalFieldName" value="&quot;OriginalFieldName&quot;" />
+        <Property name="tenantIdFieldName" value="&quot;tenantId&quot;" />
+
+		<!-- The iterable part -->
+		<Property name="fieldListProvider" value="Schema" />
+		<Property name="fieldListProviderPredicate" value="NameNormalized" />
+		<Property name="fieldListProviderArguments" value="{&quot;TenantId&quot;=&quot;${tenantId}&quot;,&quot;SiteCollectionId&quot;=&quot;${sitecollectionid}&quot;,&quot;IndexSystem&quot;=&quot;${indexSystem}&quot;}" />
+		<!-- All of the other mechanics to get the iteration done is derived from other settings -->   
+
+		<!-- The optional processing part -->
+		<Property name="optionalProcessingPredicate" value="NameNormalizationEnabled = 1" />
+   
+	  </Properties>
+    </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

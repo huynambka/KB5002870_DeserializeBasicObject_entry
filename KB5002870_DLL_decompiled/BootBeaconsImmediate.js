@@ -1,0 +1,1 @@
+_bB.init();_bB.sendBeacon("SessionStarted","SessionBoundary");window.addEventListener?window.addEventListener("beforeunload",_bB.sendSessionExited,!1):window.attachEvent&&window.attachEvent("onbeforeunload",_bB.sendSessionExited);

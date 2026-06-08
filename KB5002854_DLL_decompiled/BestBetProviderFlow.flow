@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+    <Operator name="FlowInput" type="Microsoft.Ceres.Evaluation.Operators.Core.Input">
+        <Targets>
+            <Target breakpointEnabled="false">
+                <operatorMoniker name="//ParserRouter" />
+            </Target>
+        </Targets>
+        <Properties>
+            <Property name="usePushAsOutputMode" value="True" />   
+            <Property name="inputName" value="&quot;Input&quot;" />
+            <Property name="useDisk" value="False" />
+            <Property name="sortedPrefix" value="0" />
+        </Properties>
+        <OutputSchema>
+            <Field name="Query" type="String" />
+            <Field name="FarmId" type="Guid" />
+            <Field name="PartitionId" type="Guid" />
+            <Field name="SiteId" type="Guid" canBeNull="false" />
+            <Field name="WebId" type="Guid" canBeNull="false" />
+            <Field name="SearchApplicationId" type="Guid" canBeNull="false" />
+            <Field name="UseFql" type="Boolean" />
+            <Field name="language" type="String" />
+            <Field name="QueryProperties" type="String" canBeNull="false" />
+            <Field name="QueryText" type="String" canBeNull="false"/>
+            <Field name="EnableStemming" type="Boolean" canBeNull="false" />
+            <Field name="EnablePhonetic" type="Boolean" canBeNull="false" />
+            <Field name="EnableNicknames" type="Boolean" canBeNull="false" />
+            <Field name="IgnoreAllNoiseQuery" type="Boolean" canBeNull="false" />
+            <Field name="Timeout" type="Int32" canBeNull="false" />
+            <Field name="KeywordInclusion" type="Int32" canBeNull="false" />
+            <Field name="Culture" type="String" canBeNull="false" />
+            <Field name="RankingModelId" type="String" canBeNull="false" />
+            <Field name="ResultTypes" type="Int32" canBeNull="false" />
+            <Field name="CorrelationId" type="Guid" canBeNull="false" />
+            <Field name="ParentCorrelationId" type="Guid" canBeNull="true" />
+            <Field name="MergeWithDefaultPartition" type="Boolean" canBeNull="false" />
+            <Field name="Id" type="String" canBeNull="false" />
+            <Field name="TimeZoneID" type="Int32" canBeNull="false" />
+            <Field name="Locale" type="Int32" canBeNull="false" />
+            <Field name="QueryTextMaxLength" type="Int32" canBeNull="false" />
+            <Field name="SelectProperties" type="List&lt;String&gt;" canBeNull="false" />
+            <Field name="SortList" type="List&lt;String&gt;" canBeNull="false" />
+            <Field name="HiddenConstraints" type="String" canBeNull="false" />
+            <Field name="HiddenConstraintInterpretted" type="Boolean" canBeNull="false" />
+            <Field name="TextualQueryText" type="Textual"/>
+            <Field name="QueryRules" type="List&lt;Guid&gt;"/>
+        </OutputSchema>
+    </Operator>
+       <Operator name="ParserRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+          <Targets>
+              <Target>
+                  <operatorMoniker name="//ParseFql" />
+              </Target>
+              <Target>
+                  <operatorMoniker name="//ParseKql" />
+              </Target>
+          </Targets>
+          <Properties>
+              <Property name="routerGroups" value="[(0,&quot;fql&quot;,&quot;UseFql=True&quot;,&quot;ParseFql&quot;),(1,&quot;DEFAULT&quot;,&quot;&quot;,&quot;ParseKql&quot;)]" />
+          </Properties>
+      </Operator>
+      <Operator name="ParseFql" type="Mapper">
+          <Targets>
+              <Target>
+                  <operatorMoniker name="//ParserMerger" />
+              </Target>
+          </Targets>
+          <Properties>
+              <Property name="adaptableType" value="true" />
+          </Properties>
+          <OutputSchema>
+              <Field name="RankingModelId" type="String" />
+              <Field name="QueryTree" type="TreeNode" expression="ParseFql(Query)" />
+              <Field name="SelectProperties" type="List&lt;String&gt;" />
+			  <Field name="SearchTerms" type="String" expression="&quot;&quot;"/>
+          </OutputSchema>
+      </Operator>
+      <Operator name="ParseKql" type="Microsoft.Office.Server.Search.Query.Pipeline.Operators.KeywordQueryParser">
+          <Targets>
+              <Target>
+                  <operatorMoniker name="//ParserMerger" />
+              </Target>
+          </Targets>
+          <Properties>
+              <Property name="adaptableType" value="true" />
+              <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+              <Property name="queryTextFieldName" value="&quot;Query&quot;" />
+              <Property name="searchApplicationIdFieldName" value="&quot;SearchApplicationId&quot;" />
+          </Properties>
+      </Operator>
+      <Operator name="ParserMerger" type="Microsoft.Ceres.Evaluation.Operators.BuiltIn.Search.Or">
+          <Targets>
+              <Target>
+                  <operatorMoniker name="//ParseHiddenConstraints" />
+              </Target>
+          </Targets>
+      </Operator>
+      <Operator name="ParseHiddenConstraints" type="Microsoft.Office.Server.Search.Query.Pipeline.Operators.KeywordQueryParser">
+          <Targets>
+              <Target>
+                  <operatorMoniker name="//BestbetsReader" />
+              </Target>
+          </Targets>
+          <Properties>
+              <Property name="adaptableType" value="true" />
+              <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+              <Property name="queryTextFieldName" value="&quot;HiddenConstraints&quot;" />
+              <Property name="searchApplicationIdFieldName" value="&quot;SearchApplicationId&quot;" />
+              <Property name="parseKqlStringNodes" value="true" />              
+          </Properties>
+      </Operator>
+    <Operator name="BestbetsReader" type="Microsoft.Office.Server.Search.Query.Pipeline.Operators.BestbetsReader">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//FlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="true" />
+        <Property name="resultCollectionFieldName" value="&quot;result&quot;" />
+        <Property name="searchApplicationIdFieldName" value="&quot;SearchApplicationId&quot;" />
+        <Property name="queryTextFieldName" value="&quot;TextualQueryText&quot;" />
+        <Property name="farmIdFieldName" value="&quot;FarmId&quot;" />
+        <Property name="partitionIdFieldName" value="&quot;PartitionId&quot;" />
+        <Property name="siteIdFieldName" value="&quot;SiteId&quot;" />
+        <Property name="webIdFieldName" value="&quot;WebId&quot;" />
+        <Property name="timeZoneIDFieldName" value="&quot;TimeZoneID&quot;" />
+        <Property name="queryRulesFieldName" value="&quot;QueryRules&quot;" />
+        <Property name="resultTypesFieldName" value="&quot;ResultTypes&quot;" />
+        <Property name="parentCorrelationIdFieldName" value="&quot;ParentCorrelationId&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="FlowOutput" type="Microsoft.Ceres.Evaluation.Operators.Core.Output">
+      <Properties>
+        <Property name="outputName" value="&quot;Primary&quot;" />
+        <Property name="useDisk" value="True" />
+      </Properties>
+    </Operator>
+  </Operators>
+</OperatorGraph>

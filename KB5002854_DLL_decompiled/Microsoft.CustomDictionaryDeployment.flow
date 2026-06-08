@@ -1,0 +1,132 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+    <Operator name="CreateInputRecord" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//GetTermSets" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="fieldsToRemove" />
+        <Property name="adaptableType" value="False" />
+        <Property name="expressions" value="{&quot;SSA&quot;=&quot;ToGuid(GetFlowProperty(\&quot;SearchServiceApplicationId\&quot;))&quot;,&quot;Tenant&quot;=&quot;Null&quot;,&quot;TermSet&quot;=&quot;ToGuid(GetFlowProperty(\&quot;TermSetId\&quot;))&quot;,&quot;ParentTerm&quot;=&quot;Null&quot;,&quot;LogicalDictionary&quot;=&quot;Null&quot;}" />
+      </Properties>
+      <OutputSchema>
+        <Field name="SSA" type="Guid" canBeNull="true" expression="ToGuid(&quot;${SearchServiceApplicationId}&quot;)" />
+        <Field name="Tenant" type="Guid" canBeNull="true" expression="Null" />
+        <Field name="TermSet" type="Guid" canBeNull="true" expression="ToGuid(&quot;${TermSetId}&quot;)" />
+        <Field name="ParentTerm" type="Guid" canBeNull="true" expression="Null" />
+        <Field name="LogicalDictionary" type="Int32" expression="Null" />
+      </OutputSchema>
+    </Operator>
+    <Operator name="PrepForDco" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DictionaryCompiler" />
+        </Target>
+      </Targets>
+      <Properties>
+		<Property name="expressions" value="{&quot;Key&quot;=&quot;Trim(Label)&quot;,&quot;TenantId&quot;=&quot;Tenant&quot;}" />
+        <Property name="fieldsToRemove" />
+        <Property name="adaptableType" value="False" />
+      </Properties>
+      <OutputSchema>
+        <Field name="Key" type="String" canBeNull="false" expression="Trim(Label)" />
+        <Field name="TenantId" type="Guid" canBeNull="false" expression="Tenant" />
+        <Field name="CanonicalForm" type="String" />
+      </OutputSchema>
+    </Operator>
+    <Operator name="DictionaryCompiler" type="Microsoft.Ceres.ContentEngine.NlpOperators.CompileDictionary">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//RepoWriter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="keyField" value="&quot;Key&quot;" />
+        <Property name="secondaryKeyFields" value="[&quot;TenantId&quot;]" />
+        <Property name="transformation" value="None" />
+        <Property name="outputField" value="&quot;Dictionary&quot;" />
+        <Property name="filename" value="&quot;&quot;" />
+        <Property name="makeFastTraversable" value="False" />
+        <Property name="dictionaryOutputFormat" value="Xml" />
+        <Property name="assemblyMajorVersion" value="0" />
+        <Property name="assemblyMinorVersion" value="0" />
+        <Property name="signingKeyFile" value="&quot;&quot;" />
+        <Property name="correlationId" value="&quot;${Correlation}&quot;" />
+        <Property name="dictionarySizeLimit" value="1073741824" />
+		<Property name="transformationType" value="&quot;${TransformationType}&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="RepoWriter" type="Microsoft.Ceres.ContentEngine.NlpOperators.Dictionary.Deployment.DictionaryRepositoryWriter">
+      <Properties>
+        <Property name="assemblyName" value="&quot;${DictionaryName}&quot;" />
+        <Property name="assemblyMajorVersion" value="15" />
+        <Property name="assemblyMinorVersion" value="0" />
+        <Property name="signingKeyFile" value="&quot;C:\\FunctionsKey.snk&quot;" />
+        <Property name="provideCallbacks" value="False" />
+        <Property name="callbackType" value="Completed" />
+        <Property name="correlationId" value="&quot;${Correlation}&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="FlowStarter" type="Microsoft.Ceres.Evaluation.Operators.BuiltIn.Utility.RangeGenerator" description="Kicks off the flow by generating one record.">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//CreateInputRecord" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="start" value="1" />
+        <Property name="count" value="1" />
+        <Property name="increment" value="1" />
+        <Property name="fieldName" value="&quot;DummyCounter&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="GetTermSets" type="Microsoft.Office.Server.Search.TermStore.Operators.TermStoreLookup">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//CreateCustomFields" />
+        </Target>
+      </Targets>
+	    <Properties>
+        <Property name="correlationId" value="&quot;${Correlation}&quot;" />
+        <Property name="dictionaryName" value="&quot;${DictionaryName}&quot;" />
+        <Property name="sizeLimit" value="5000" />
+      </Properties>
+    </Operator>
+    <Operator name="SelectAvailable" type="Microsoft.Ceres.Evaluation.Operators.BuiltIn.Basic.Select">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//PrepForDco" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="filter" value="&quot;IsAvailableForDictionaries&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="CreateCustomFields" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper" description="Extracts &quot;AvailableForDictionaries&quot; and &quot;CanonicalForm&quot;">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SelectAvailable" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="expressions" value="{&quot;IsAvailableForDictionaries&quot;=&quot;GetStringFromBucket(CustomProperties, \&quot;AvailableForDictionaries\&quot;) != \&quot;false\&quot;&quot;,&quot;CanonicalForm&quot;=&quot;GetStringFromBucket(CustomProperties, \&quot;CanonicalForm\&quot;)&quot;}" />
+        <Property name="fieldsToRemove" />
+        <Property name="adaptableType" value="False" />
+      </Properties>
+      <OutputSchema>
+        <Field name="Label" type="String" canBeNull="false" />
+        <Field name="Tenant" type="Guid" canBeNull="false" />
+        <Field name="IsAvailableForDictionaries" type="Boolean" canBeNull="false" expression="GetStringFromBucket(CustomProperties, &quot;AvailableForDictionaries&quot;) != &quot;false&quot;" />
+        <Field name="CanonicalForm" type="String" expression="GetStringFromBucket(CustomProperties, &quot;CanonicalForm&quot;)" />
+      </OutputSchema>
+    </Operator>
+  </Operators>
+  <Notes>
+    <Note Id="446bc2d8-79e7-43ff-99b7-064eab7749ac" text="Required flow parameters:&#xD;&#xA;&#xD;&#xA;- SearchServiceApplicationId&#xD;&#xA;- TermSetId&#xD;&#xA;- DictionaryName" />
+  </Notes>
+  <Parameters>
+  </Parameters>
+</OperatorGraph>

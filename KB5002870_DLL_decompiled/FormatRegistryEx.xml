@@ -1,0 +1,244 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- This file contains the Format Registry used in Exchange.
+     Consider adding changes done here to the other versions of this file:
+     search\foundation\Resources\ResourceBundles\Definitions\Microsoft.DocParsing\FormatRegistry.xml for on-prem SharePoint and non-SCS scenarios
+     search\foundation\DocParsing\External\Core\Resources\FormatRegistry.xml for SCS-scenarios (SPO) -->
+<FormatRegistry>
+  <Formats>    
+      <Format id="gzip" mime="application/x-gzip" name="GZIP" docclass="Others" extension=".gz" />
+      <Format id="tar" mime="application/x-tar" name="TAR" docclass="Others" extension=".tar" />
+      <Format id="bz2" mime="application/x-bzip2" name="BZ2 Archive" docclass="Others" extension=".bz2" />
+      <Format id="zip" mime="application/zip" name="ZIP Archive" docclass="Others" extension=".zip" />
+      <Format id="avi" mime="video/x-msvideo" name="AVI" docclass="Others" extension=".avi" />
+      <Format id="bmp" mime="image/bmp" name="Bitmap" docclass="Others" extension=".bmp" />
+      <Format id="gif" mime="image/gif" name="Graphics Interchange Format" docclass="Others" extension=".gif" />
+      <Format id="jpeg" mime="image/jpeg" name="JPEG" docclass="Others" extension=".jpg" />
+      <Format id="mp3" mime="audio/mpeg" name="MP3" docclass="Others" extension=".mp3" />
+      <Format id="mpeg" mime="video/mpeg" name="MPEG" docclass="Others" extension=".mpg" />
+      <Format id="mp4" mime="video/mp4" name="MP4" docclass="Others" extension=".mp4" />
+      <Format id="odc" mime="application/vnd.oasis.opendocument.chart" name="OpenDocument Chart" docclass="Others" extension=".odc" />
+      <Format id="odg" mime="application/vnd.oasis.opendocument.graphics" name="OpenDocument Graphics" docclass="Others" extension=".odg" />
+      <Format id="odi" mime="application/vnd.oasis.opendocument.image" name="OpenDocument Image" docclass="Others" extension=".odi" />
+      <Format id="otc" mime="application/vnd.oasis.opendocument.chart-template" name="OpenDocument Chart" docclass="Others" extension=".otc" />
+      <Format id="otg" mime="application/vnd.oasis.opendocument.graphics-template" name="OpenDocument Graphics" docclass="Others" extension=".otg" />
+      <Format id="oti" mime="application/vnd.oasis.opendocument.image-template" name="OpenDocument Image" docclass="Others" extension=".oti" />
+      <Format id="png" mime="image/png" name="PNG" docclass="Others" extension=".png" />
+      <Format id="tiff" mime="image/tiff" name="TIFF" docclass="Others" extension=".tiff" />
+      <Format id="wav" mime="Audio/x-wav" name="Microsoft Windows Wave Audio" docclass="Others" extension=".wav" />
+      <Format id="html" mime="text/html" name="Web Page" docclass="HTML" extension=".html" />
+      <Format id="mhtml" mime="multipart/related" name="Web Archive" docclass="HTML" extension=".mht" />
+      <Format id="eml" mime="message/rfc822" name="Email Message" docclass="Others" extension=".eml" />
+      <Format id="msg" mime="application/vnd.ms-outlook" name="Outlook Item" docclass="Others" extension=".msg" />
+      <Format id="nws" mime="message/rfc822" name="Email Message" docclass="Others" extension=".nws" />
+      <Format id="dwg" mime="application/acad" name="AutoCad" docclass="Others" extension=".dwg" />
+      <Format id="mpp" mime="application/vnd.ms-project" name="Microsoft Project" docclass="Others" extension=".mpp" />
+	  <Format id="obd" mime="application/vnd.ms-binder" name="Microsoft Office Binder" docclass="Others" extension=".obd" />
+	  <Format id="obt" mime="application/vnd.ms-binder" name="Microsoft Office Binder" docclass="Others" extension=".obt" />
+	  <Format id="odf" mime="application/vnd.oasis.opendocument.formula" name="OpenDocument Formula" docclass="Others" extension=".odf" />
+      <Format id="otf" mime="application/vnd.oasis.opendocument.formula-template" name="OpenDocument Formula" docclass="Others" extension=".otf" />
+	  <Format id="vdw" mime="application/vnd.visio" name="Visio" docclass="Others" extension=".vdw" />
+	  <Format id="vdx" mime="application/vnd.visio" name="Visio" docclass="Others" extension=".vdx" />
+      <Format id="vsd" mime="application/vnd.visio" name="Visio" docclass="Others" extension=".vsd" />
+      <Format id="vss" mime="application/vnd.visio" name="Visio" docclass="Others" extension=".vss" />
+      <Format id="vst" mime="application/vnd.visio" name="Visio" docclass="Others" extension=".vst" />
+      <Format id="vsx" mime="application/vnd.visio" name="Visio" docclass="Others" extension=".vsx" />
+      <Format id="vtx" mime="application/vnd.visio" name="Visio" docclass="Others" extension=".vtx" />
+      <Format id="vsdx" mime="application/vnd.ms-visio.drawing" name="Visio" docclass="Others" extension=".vsdx" />
+	  <Format id="vssx" mime="application/vnd.ms-visio.stencil" name="Visio" docclass="Others" extension=".vssx" />
+	  <Format id="vssm" mime="application/vnd.ms-visio.stencil.macroEnabled" name="Visio" docclass="Others" extension=".vssm" />
+	  <Format id="vsdm" mime="application/vnd.ms-visio.drawing.macroEnabled" name="Visio" docclass="Others" extension=".vsdm" />
+	  <Format id="vstx" mime="application/vnd.ms-visio.template" name="Visio" docclass="Others" extension=".vstx" />
+	  <Format id="vstm" mime="application/vnd.ms-visio.template.macroEnabled" name="Visio" docclass="Others" extension=".vstm" />	  	 
+      <Format id="txt" mime="text/plain" name="Text" docclass="Text" extension=".txt" />
+      <Format id="pdf" mime="application/pdf" name="PDF" docclass="PortableDocument" extension=".pdf" />
+      <Format id="ps" mime="Application/postscript" name="PostScript" docclass="Others" extension=".ps" />
+      <Format id="xps" mime="application/vnd.ms-xpsdocument" name="Microsoft XML Paper Specification" docclass="Others" extension=".xps" />
+      <Format id="odp" mime="application/vnd.oasis.opendocument.presentation" name="OpenDocument Presentation" docclass="Others" extension=".odp" />
+      <Format id="otp" mime="application/vnd.oasis.opendocument.presentation-template" name="OpenDocument Presentation" docclass="Others" extension=".otp" />
+	  <Format id="pot" mime="application/vnd.ms-powerpoint" name="Microsoft PowerPoint" docclass="FilterBased" extension=".pot" />
+      <Format id="potm" mime="application/vnd.ms-powerpoint.template.macroEnabled.12" name="Microsoft PowerPoint" docclass="PowerPointMetro" extension=".potm" />
+      <Format id="potx" mime="application/vnd.openxmlformats-officedocument.presentationml.template" name="Microsoft PowerPoint" docclass="PowerPointMetro" extension=".potx" />
+      <Format id="ppam" mime="application/vnd.ms-powerpoint.addin.macroEnabled.12" name="Microsoft PowerPoint" docclass="PowerPointMetro" extension=".ppam" />
+      <Format id="pps" mime="application/vnd.ms-powerpoint" name="Microsoft PowerPoint" docclass="FilterBased" extension=".pps" />
+	  <Format id="ppsm" mime="application/vnd.ms-powerpoint.slideshow.macroEnabled.12" name="Microsoft PowerPoint" docclass="PowerPointMetro" extension=".ppsm" />
+      <Format id="ppsx" mime="application/vnd.openxmlformats-officedocument.presentation.slideshow" name="Microsoft PowerPoint" docclass="PowerPointMetro" extension=".ppsx" />
+      <Format id="ppt" mime="application/vnd.ms-powerpoint" name="Microsoft PowerPoint" docclass="FilterBased" extension=".ppt" />
+      <Format id="pptm" mime="application/vnd.ms-powerpoint.presentation.macroEnabled.12" name="Microsoft PowerPoint" docclass="PowerPointMetro" extension=".pptm" />
+      <Format id="pptx" mime="application/vnd.openxmlformats-officedocument.presentationml.presentation" name="Microsoft PowerPoint" docclass="PowerPointMetro" extension=".pptx" />
+      <Format id="ods" mime="application/vnd.oasis.opendocument.spreadsheet" name="OpenDocument Spreadsheet" docclass="Others" extension=".ods" />
+      <Format id="ots" mime="application/vnd.oasis.opendocument.spreadsheet-template" name="OpenDocument Spreadsheet" docclass="Others" extension=".ots" />
+      <Format id="xlam" mime="application/vnd.ms-excel.addin.macroEnabled.12" name="Microsoft Excel" docclass="ExcelMetro" extension=".xlam" />
+      <Format id="xlb" mime="application/vnd.ms-excel" name="Microsoft Excel" docclass="FilterBased" extension=".xlb" />
+	  <Format id="xlc" mime="application/vnd.ms-excel" name="Microsoft Excel" docclass="FilterBased" extension=".xlc" />
+      <Format id="xls" mime="application/vnd.ms-excel" name="Microsoft Excel" docclass="FilterBased" extension=".xls" />
+      <Format id="xlsb" mime="application/vnd.ms-excel.sheet.binary.macroEnabled.12" name="Microsoft Excel" docclass="ExcelMetro" extension=".xlsb" />
+      <Format id="xlsm" mime="application/vnd.ms-excel.sheet.macroEnabled.12" name="Microsoft Excel" docclass="ExcelMetro" extension=".xlsm" />
+      <Format id="xlsx" mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" name="Microsoft Excel" docclass="ExcelMetro" extension=".xlsx" />
+      <Format id="xlt" mime="application/vnd.ms-excel" name="Microsoft Excel" docclass="FilterBased" extension=".xlt" />
+      <Format id="xltm" mime="application/vnd.ms-excel.template.macroEnabled.12" name="Microsoft Excel" docclass="ExcelMetro" extension=".xltm" />
+      <Format id="xltx" mime="application/vnd.openxmlformats-officedocument.spreadsheetml.template" name="Microsoft Excel" docclass="ExcelMetro" extension=".xltx" />
+      <Format id="doc" mime="application/msword" name="Microsoft Word" docclass="FilterBased" extension=".doc" />
+      <Format id="docm" mime="application/vnd.ms-word.document.macroEnabled.12" name="Microsoft Word" docclass="WordMetro" extension=".docm" />
+      <Format id="docx" mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document" name="Microsoft Word" docclass="WordMetro" extension=".docx" />
+      <Format id="dot" mime="application/msword" name="Microsoft Word" docclass="FilterBased" extension=".dot" />
+      <Format id="dotm" mime="application/vnd.ms-word.template.macroEnabledTemplate.12" name="Microsoft Word" docclass="WordMetro" extension=".dotm" />
+      <Format id="dotx" mime="application/vnd.openxmlformats-officedocument.wordprocessingml.template" name="Microsoft Word" docclass="WordMetro" extension=".dotx" />	  
+      <Format id="odm" mime="application/vnd.oasis.opendocument.text-master" name="OpenDocument Text" docclass="Others" extension=".odm" />
+      <Format id="odt" mime="application/vnd.oasis.opendocument.text" name="OpenDocument Text" docclass="Others" extension=".odt" />
+      <Format id="one" mime="application/msonenote" name="OneNote" docclass="Others" extension=".one" />
+      <Format id="oth" mime="application/vnd.oasis.opendocument.text-web" name="OpenDocument Text" docclass="Others" extension=".oth" />
+      <Format id="ott" mime="application/vnd.oasis.opendocument.text-template" name="OpenDocument Text" docclass="Others" extension=".ott" />
+      <Format id="pub" mime="application/x-mspublisher" name="Microsoft Publisher" docclass="Others" extension=".pub" />
+      <Format id="rtf" mime="text/rtf" name="Rich Text" docclass="Others" extension=".rtf" />
+      <Format id="xml" mime="text/xml" name="XML Document" docclass="XML" extension=".xml" />
+      <Format id="swf" mime="application/x-shockwave-flash" name="Macromedia Flash" docclass="Others" extension=".swf" />
+      <Format id="vcs" mime="text/x-vCalendar" name="vCalendar" docclass="Text" extension=".vcs" />
+      <Format id="vcf" mime="text/x-vcard" name="vCard" docclass="Text" extension=".vcf" />
+      <Format id="wordml" mime="text/xml" name="Microsoft Word" docclass="Others" extension=".docml" />
+      <Format id="excelml" mime="text/xml" name="Microsoft Excel" docclass="Others" extension=".xlsml" />
+      <Format id="powerpointml" mime="text/xml" name="Microsoft PowerPoint" docclass="Others" extension=".pptml" />
+      <Format id="infopathml" mime="text/xml" name="Microsoft InfoPath" docclass="Others" extension=".infopathml" />
+      <Format id="word2" mime="application/msword" name="Microsoft Word" docclass="Others" extension="" />
+      <Format id="odbcexcel" mime="odbcexcel" name="Excel File" docclass="Others" extension=".odbcexcel" />
+      <Format id="encoffmetro" mime="unknown" name="Encrypted Microsoft Office" docclass="Others" extension="" />
+  </Formats>  
+  <FormatHandlers>
+   <FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.Docx, Version=16.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+					className="Microsoft.Ceres.DocParsing.FormatHandlers.Docx.DocxFormatHandler"
+					sandboxed="false">
+	  <Format id="docx"/>
+	  <Format id="docm"/>
+	  <Format id="dotx"/>
+	  <Format id="dotm"/>
+  </FormatHandler>
+   <FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.Pptx, Version=16.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+					className="Microsoft.Ceres.DocParsing.FormatHandlers.Pptx.PptxFormatHandler"
+					sandboxed="false">
+	  <Format id="pptm"/>
+	  <Format id="pptx"/>
+	  <Format id="potm"/>
+	  <Format id="potx"/>
+	  <Format id="ppam"/>
+	  <Format id="ppsm"/>
+	  <Format id="ppsx"/>
+  </FormatHandler>
+    <FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.Html, Version=16.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+					className="Microsoft.Ceres.DocParsing.FormatHandlers.Html.HtmlFormatHandler" 
+					sandboxed="false">
+      <Format id="html"/>
+    </FormatHandler>
+	<FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.Pdf, Version=16.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" 
+					className="Microsoft.Ceres.DocParsing.FormatHandlers.Pdf.PdfFormatHandler" 
+					sandboxed="true">
+					<Format id="pdf"/>
+    </FormatHandler>
+	<FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.Plaintext, Version=16.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" 
+					className="Microsoft.Ceres.DocParsing.FormatHandlers.Plaintext.PlaintextFormatHandler"
+					sandboxed="false">
+      <Format id="txt"/>
+      <Format id="vcs"/>
+      <Format id="vcf"/>
+    </FormatHandler>
+    <FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.ExcelOdbc, Version=16.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+        className="Microsoft.Ceres.DocParsing.FormatHandlers.ExcelOdbc.ExcelOdbcFormatHandler"
+        sandboxed="true">
+      <Format id="odbcexcel"/>
+    </FormatHandler>
+	<FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.SimpleXml, Version=16.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" 
+					className="Microsoft.Ceres.DocParsing.FormatHandlers.SimpleXml.SimpleXmlFormatHandler" 
+					sandboxed="true">
+      <Format id="xml"/>
+      <Format id="infopathml"/>
+    </FormatHandler>
+	<FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.Jpeg, Version=16.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" 
+					className="Microsoft.Ceres.DocParsing.FormatHandlers.Jpeg.JpegFormatHandler" 
+					sandboxed="true">
+      <Format id="jpeg"/>
+    </FormatHandler>
+	<FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.Gif, Version=16.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" 
+					className="Microsoft.Ceres.DocParsing.FormatHandlers.Gif.GifFormatHandler" 
+					sandboxed="true">
+      <Format id="gif"/>
+    </FormatHandler>
+	<FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.Filter, Version=16.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" 
+					className="Microsoft.Ceres.DocParsing.FormatHandlers.Filter.OfficeLegacyFormatHandler" 
+					sandboxed="true">
+	  <Format id="doc"/>
+	  <Format id="dot"/>
+	  <Format id="obd"/>
+	  <Format id="obt"/>
+	  <Format id="pot"/>
+	  <Format id="pps"/>
+	  <Format id="ppt"/>	  
+    </FormatHandler>
+	<FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.Filter, Version=16.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" 
+					className="Microsoft.Ceres.DocParsing.FormatHandlers.Filter.XlsFormatHandler" 
+					sandboxed="true">
+	  <Format id="xlb"/>
+	  <Format id="xlc"/>
+	  <Format id="xls">
+	    <Feature expFeatureId="DocumentParsing_ExcelLegacyParsing" secondaryFormatHandlerClassName="Microsoft.Ceres.DocParsing.FormatHandlers.ExcelLegacy.ExcelLegacyFormatHandler" />
+	  </Format>
+	  <Format id="xlt"/>
+    </FormatHandler>
+    <FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.ExcelLegacy, Version=16.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+        className="Microsoft.Ceres.DocParsing.FormatHandlers.ExcelLegacy.ExcelLegacyFormatHandler"
+        sandboxed="true">
+    </FormatHandler>
+	<FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.Filter, Version=16.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" 
+					className="Microsoft.Ceres.DocParsing.FormatHandlers.Filter.XlsxFormatHandler" 
+					sandboxed="true">
+	  <Format id="xlsb">
+	    <Feature expFeatureId="DocumentParsing_ExcelGenericXlsbParsingV2" secondaryFormatHandlerClassName="Microsoft.Ceres.DocParsing.FormatHandlers.ExcelGeneric.V2.ExcelGenericFormatHandler"/>
+	    <Feature expFeatureId="DocumentParsing_ExcelGenericXlsbParsing" secondaryFormatHandlerClassName="Microsoft.Ceres.DocParsing.FormatHandlers.ExcelGeneric.ExcelGenericFormatHandler"/>
+	  </Format>
+	  <Format id="xlsm">
+	    <Feature expFeatureId="DocumentParsing_ExcelGenericParsingV2" secondaryFormatHandlerClassName="Microsoft.Ceres.DocParsing.FormatHandlers.ExcelGeneric.V2.ExcelGenericFormatHandler"/>
+	  </Format>
+	  <Format id="xlsx">
+	    <Feature expFeatureId="DocumentParsing_ExcelGenericParsingV2" secondaryFormatHandlerClassName="Microsoft.Ceres.DocParsing.FormatHandlers.ExcelGeneric.V2.ExcelGenericFormatHandler"/>
+	  </Format>
+    </FormatHandler>
+    <FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.ExcelGeneric, Version=16.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+            className="Microsoft.Ceres.DocParsing.FormatHandlers.ExcelGeneric.ExcelGenericFormatHandler"
+            sandboxed="false">
+    </FormatHandler>
+    <FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.ExcelGeneric, Version=16.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+            className="Microsoft.Ceres.DocParsing.FormatHandlers.ExcelGeneric.V2.ExcelGenericFormatHandler"
+            sandboxed="false">
+    </FormatHandler>
+	<FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.Filter, Version=16.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35" 
+					className="Microsoft.Ceres.DocParsing.FormatHandlers.Filter.FilterFormatHandler" 
+					sandboxed="true">
+	  <Format id="msg"/>
+	  <Format id="odp"/>
+	  <Format id="ods"/>
+	  <Format id="odt"/>
+      <Format id="one"/>
+	  <Format id="zip"/>
+	  <Format id="pub"/>
+	  <Format id="vdw"/>
+	  <Format id="vdx"/>
+	  <Format id="vsd"/>
+	  <Format id="vss"/>
+	  <Format id="vst"/>
+	  <Format id="vsx"/>
+	  <Format id="vtx"/>
+	  <Format id="vsdx"/>
+	  <Format id="vssx"/>
+	  <Format id="vssm"/>
+	  <Format id="vsdm"/>
+	  <Format id="vstx"/>
+	  <Format id="vstm"/>
+	  <Format id="mhtml" constraintClass="Microsoft.Ceres.DocParsing.FormatHandlers.Filter.MimeBindActivationConstraint"/>
+	  <Format id="eml"   constraintClass="Microsoft.Ceres.DocParsing.FormatHandlers.Filter.MimeBindActivationConstraint"/>
+	  <Format id="rtf"/>
+	  <Format id="xps"/>
+    </FormatHandler>
+    <FormatHandler assemblyName="Microsoft.Ceres.DocParsing.FormatHandlers.EncOffMetro, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c"
+            className="Microsoft.Ceres.DocParsing.FormatHandlers.EncOffMetro.EncOffMetroFormatHandler"
+            sandboxed="true">
+      <Format id="encoffmetro"/>
+    </FormatHandler>
+  </FormatHandlers>
+</FormatRegistry>

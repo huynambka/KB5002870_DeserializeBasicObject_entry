@@ -1,0 +1,37 @@
+namespace Microsoft.Office.Audit.Schema.SharePoint;
+
+public enum ProjectEntity
+{
+	CustomField,
+	Driver,
+	DriverPrioritization,
+	Engagement,
+	EnterpriseCalendar,
+	EnterpriseProjectType,
+	FiscalPeriod,
+	GanttChartFormat,
+	GroupingFormat,
+	LineClassification,
+	LookupTable,
+	PermissionTemplate,
+	PortfolioAnalysis,
+	Project,
+	QueueJob,
+	QuickLaunch,
+	Reporting,
+	Resource,
+	ResourcePlan,
+	SecurityCategory,
+	SecurityGroup,
+	Setting,
+	Statusing,
+	StatusReport,
+	TimeReportingPeriod,
+	Timesheet,
+	TimesheetAuditLog,
+	TimesheetManager,
+	UserDelegate,
+	View,
+	WorkflowPhase,
+	WorkflowStage
+}

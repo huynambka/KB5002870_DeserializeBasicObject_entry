@@ -1,0 +1,3 @@
+namespace Microsoft.Office.Server.UserProfiles.ManagementAgent;
+
+public delegate void InitializeProfileImportExportProcessCompletedEventHandler(object sender, InitializeProfileImportExportProcessCompletedEventArgs e);

@@ -1,0 +1,10 @@
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+
+[NativeCppClass]
+[StructLayout(LayoutKind.Sequential, Size = 136)]
+[UnsafeValueType]
+internal struct VstackString
+{
+	private long _003Calignment_0020member_003E;
+}

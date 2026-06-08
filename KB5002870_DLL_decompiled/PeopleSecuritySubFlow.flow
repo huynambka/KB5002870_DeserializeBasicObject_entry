@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//ClaimsConverter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="ClaimsConverter" type="Microsoft.Ceres.ContentEngine.Operators.Security.ClaimsConverter">
+          <Targets>
+              <Target breakpointEnabled="false">
+                  <operatorMoniker name="//ClaimsHashing" />
+              </Target>
+          </Targets>
+          <Properties>
+              <Property name="inputFieldName" value="ClaimsIdentities" />
+              <Property name="outputFieldName" value="&quot;docacl&quot;" />
+              <Property name="domainId" value="&quot;win&quot;" />
+              <Property name="fallbackAcl" value="True" />
+              <Property name="adaptableType" value="True" />
+          </Properties>
+    </Operator>
+
+      <Operator name="ClaimsHashing" type="Microsoft.Ceres.ContentEngine.Operators.Security.ClaimsHashing">
+        <Targets>
+          <Target>
+            <operatorMoniker name="//SecurityPreFilter" />
+          </Target>
+        </Targets>
+        <Properties>
+          <Property name="processedFieldName" value="docacl" />
+          <Property name="outputFieldName" value="docaclhash" />
+        </Properties>
+      </Operator>
+
+      <Operator name="SecurityPreFilter" type="Microsoft.Ceres.InteractionEngine.Operators.BuiltIn.SecurityPreFilter">
+          <Targets>
+              <Target breakpointEnabled="false">
+                  <operatorMoniker name="//SubFlowOutput" />
+              </Target>
+          </Targets>
+          <Properties>
+              <Property name="enabled" value="True" />
+              <!-- Disable security trimming? Set this to "False" -->
+              <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+              <Property name="securityFieldName" value="&quot;docacl&quot;" />
+              <Property name="adaptableType" value="True" />
+          </Properties>
+      </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

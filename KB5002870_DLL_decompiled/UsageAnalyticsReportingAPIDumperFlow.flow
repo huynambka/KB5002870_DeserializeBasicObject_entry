@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph name="Microsoft.dbflow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+<Operators>
+    <Operator name="RecsReportingDbDumper" type="Microsoft.Ceres.UsageAnalytics.Operators.RecsReportingDbDumper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//RecsItemDataSplitter" />
+        </Target>
+      </Targets>
+    </Operator>
+    <Operator name="RecsItemDataSplitter" type="Microsoft.Ceres.UsageAnalytics.Operators.RecsItemDataSplitter">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//relationshipsDump" />
+        </Target>
+        <Target>
+          <operatorMoniker name="//eventRatesDump" />
+        </Target>
+      </Targets>
+    </Operator>
+    <Operator name="StatisticsReportingDbDumper" type="Microsoft.Ceres.UsageAnalytics.Operators.StatisticsReportingDbDumper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//statisticsDump" />
+        </Target>
+    </Targets>
+    </Operator>
+    <Operator name="relationshipsDump" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    <Operator name="eventRatesDump" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    <Operator name="statisticsDump" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+</Operators>
+</OperatorGraph>

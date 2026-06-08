@@ -1,0 +1,76 @@
+using System;
+using System.Globalization;
+
+namespace Microsoft.SharePoint.Diagnostics;
+
+internal sealed class LatchSuspendBegin : SqlExtendedEvent
+{
+	public long Address { get; set; }
+
+	public SqlserverLatchMode Mode { get; set; }
+
+	public SqlserverLatchClass Class { get; set; }
+
+	public uint KeepCount { get; set; }
+
+	public uint SharedCount { get; set; }
+
+	public uint UpdateCount { get; set; }
+
+	public uint ExclusiveCount { get; set; }
+
+	public uint DestroyCount { get; set; }
+
+	public bool HasWaiters { get; set; }
+
+	public bool IsSuperlatch { get; set; }
+
+	public bool IsPoisoned { get; set; }
+
+	public uint Timeout { get; set; }
+
+	public override string EventName => "sqlserver.latch_suspend_begin";
+
+	public override void SetData(int id, string value)
+	{
+		switch (id)
+		{
+		case 0:
+			Address = Convert.ToInt64(value, CultureInfo.InvariantCulture);
+			break;
+		case 1:
+			Mode = (SqlserverLatchMode)Convert.ToInt32(value, CultureInfo.InvariantCulture);
+			break;
+		case 2:
+			Class = (SqlserverLatchClass)Convert.ToInt32(value, CultureInfo.InvariantCulture);
+			break;
+		case 3:
+			KeepCount = Convert.ToUInt32(value, CultureInfo.InvariantCulture);
+			break;
+		case 4:
+			SharedCount = Convert.ToUInt32(value, CultureInfo.InvariantCulture);
+			break;
+		case 5:
+			UpdateCount = Convert.ToUInt32(value, CultureInfo.InvariantCulture);
+			break;
+		case 6:
+			ExclusiveCount = Convert.ToUInt32(value, CultureInfo.InvariantCulture);
+			break;
+		case 7:
+			DestroyCount = Convert.ToUInt32(value, CultureInfo.InvariantCulture);
+			break;
+		case 8:
+			HasWaiters = Convert.ToBoolean(value, CultureInfo.InvariantCulture);
+			break;
+		case 9:
+			IsSuperlatch = Convert.ToBoolean(value, CultureInfo.InvariantCulture);
+			break;
+		case 10:
+			IsPoisoned = Convert.ToBoolean(value, CultureInfo.InvariantCulture);
+			break;
+		case 11:
+			Timeout = Convert.ToUInt32(value, CultureInfo.InvariantCulture);
+			break;
+		}
+	}
+}

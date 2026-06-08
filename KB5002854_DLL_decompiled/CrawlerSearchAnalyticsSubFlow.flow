@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//AnalyticsRouter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="AnalyticsRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//ExtractLinks" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//ExtractSocialInfo" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//ExtractExternalContent" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="routerGroups" value="[
+            (0,
+                &quot;default&quot;,
+                &quot;&quot;,
+                &quot;ExtractLinks&quot;
+            ),
+            (1,
+                &quot;MySites&quot;,
+                &quot;NOT IsNull(AccountName)&quot;,
+                &quot;ExtractSocialInfo&quot;
+            ),
+            (2,
+                &quot;ExtContent&quot;,
+                &quot;contentclass == \&quot;ExternalLink\&quot;&quot;,
+                &quot;ExtractExternalContent&quot;
+            )]" />
+      </Properties>
+    </Operator>
+
+    <Operator name="ExtractLinks" type="Microsoft.Ceres.SearchAnalytics.Operators.LinkAnnotationExtractor">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//LinkBlobMaker" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputBodyField" value="body" />
+        <Property name="inputFromUrlField" value="OriginalPath" />
+        <Property name="inputLanguageField" value="language" />
+        <Property name="inputContentBucketField" value="content" />
+        <Property name="inputLinkField" value="link" />
+        <Property name="inputRedirectsField" value="redirectedurl" />
+        <Property name="outputFromUrlField" value="fromUrl" />
+        <Property name="outputPidField" value="pid" />
+        <Property name="outputRedirectsField" value="redirects" />
+        <Property name="outputToAnchorField" value="toAnchor" />
+        <Property name="outputSocialDistanceField" value="socialDistance" />
+        <Property name="outputSocialTagField" value="socialTag" />
+        <Property name="isLinkAnnotationsAvailable" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="LinkBlobMaker" type="Microsoft.Ceres.SearchAnalytics.Operators.SearchAnalyticsBlobMaker">
+      <Targets>
+         <Target breakpointEnabled="false">
+          <operatorMoniker name="//SearchAnalyticsUnion" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="OutputPayloadField" value="payload" />
+        <Property name="InputAnchorField" value="toAnchor" />
+        <Property name="InputSocialDistanceField" value="socialDistance" />
+        <Property name="InputSocialTagField" value="socialTag" />
+        <Property name="InputNoIndexField" value="noindex" />
+        <Property name="InputRedirectsField" value="redirects" />
+        <Property name="InputSiteIdField" value="SiteID" />
+        <Property name="InputUsageAnalyticsIDField" value="UsageAnalyticsId" />
+        <Property name="InputUsageEventItemIDField" value="UsageEventItemId" />
+        <Property name="InputIsSiteField" value="isSite" />
+        <Property name="InputUserAccountField" value="userAccount" />
+        <Property name="InputUserFullNameField" value="userFullName" />
+        <Property name="InputUserEmailField" value="userEmail" />
+        <Property name="InputManagerAccountEmailField" value="managerAccount" />
+        <Property name="InputMembershipsField" value="memberships" />
+        <Property name="InputJobTitleField" value="jobTitle" />
+        <Property name="InputDepartmentField" value="department" />
+        <Property name="CompressPayload" value="true" />
+        <Property name="InputPeopleExpertiseNameFieldName" value="peopleName" />
+        <Property name="InputPeopleExpertiseExpertiseFieldName" value="expertise" />	
+        <Property name="InputPeopleExpertiseFeatureFieldName" value="expertiseFeature" />	
+        <Property name="PidMode" value="1" />
+      </Properties>
+    </Operator>
+
+    <Operator name="ExtractSocialInfo" type="Microsoft.Ceres.SearchAnalytics.Operators.SocialInfoExtractor">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SocialBlobMaker" />
+        </Target>
+      </Targets>
+      <Properties>
+      </Properties>
+    </Operator>
+
+    <Operator name="ExtractExternalContent" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//ExternalContentBlobMaker" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="fromUrl" type="String" expression="Path"/>
+        <Field name="pid" type="Int32" expression="6" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="SocialBlobMaker" type="Microsoft.Ceres.SearchAnalytics.Operators.SearchAnalyticsBlobMaker">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SearchAnalyticsUnion" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="OutputPayloadField" value="payload" />
+        <Property name="InputAnchorField" value="toAnchor" />
+        <Property name="InputSocialDistanceField" value="socialDistance" />
+        <Property name="InputSocialTagField" value="socialTag" />
+        <Property name="InputNoIndexField" value="noindex" />
+        <Property name="InputRedirectsField" value="redirects" />
+        <Property name="InputSiteIdField" value="SiteID" />
+        <Property name="InputUsageAnalyticsIDField" value="UsageAnalyticsId" />
+        <Property name="InputUsageEventItemIDField" value="UsageEventItemId" />
+        <Property name="CompressPayload" value="true" />
+        <Property name="PidMode" value="3" />
+      </Properties>
+    </Operator>
+    
+    <Operator name="ExternalContentBlobMaker" type="Microsoft.Ceres.SearchAnalytics.Operators.SearchAnalyticsBlobMaker">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SearchAnalyticsUnion" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="OutputPayloadField" value="payload" />
+        <Property name="CompressPayload" value="true" />
+        <Property name="PidMode" value="6" />
+      </Properties>
+    </Operator>
+
+    <Operator name="SearchAnalyticsUnion" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Union">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SubFlowOutput" />
+        </Target>
+      </Targets>
+    </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

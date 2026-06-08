@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="Microsoft.IndexingSubFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SplitToScratchIndexSystem" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+    
+    <Operator name="SplitToScratchIndexSystem" type="Copy">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//MainIndexWriter" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//NullIndexSystemRouter" />
+        </Target>
+      </Targets>
+    </Operator>
+
+    <Operator name="NullIndexSystemRouter" type="Router">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//ScratchIndexWriter" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//NullIndexSystemWriter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="routerGroups" value="[
+         (0,
+            &quot;default&quot;,
+            &quot;&quot;,
+            &quot;ScratchIndexWriter&quot;
+          ),
+          (1,
+            &quot;NullIndexSystem&quot;,
+            &quot;IsNull(scratchIndexSystem)&quot;,
+            &quot;NullIndexSystemWriter&quot;
+          )]" />
+      </Properties>
+    </Operator>
+
+    <Operator name="MainIndexWriter" type="Microsoft.Ceres.ContentEngine.Operators.Mars.IndexWriter">
+      <Properties>
+        <Property name="commitInterval" value="1" />
+        <Property name="provideCallbacks" value="True" />
+        <Property name="idField" value="externalId" />
+        <Property name="tenantIdField" value="tenantId" />
+        <Property name="indexSystemField" value="indexSystem" />
+	<Property name="documentDataField" value="documentData" />
+      </Properties>
+    </Operator>
+    
+    <Operator name="ScratchIndexWriter" type="Microsoft.Ceres.ContentEngine.Operators.Mars.IndexWriter">
+      <Properties>
+        <Property name="commitInterval" value="1" />
+        <Property name="provideCallbacks" value="True" />
+        <Property name="idField" value="externalId" />
+        <Property name="tenantIdField" value="tenantId" />
+        <Property name="indexSystemField" value="scratchIndexSystem" />
+	<Property name="documentDataField" value="documentData" />
+      </Properties>
+    </Operator>
+    
+    <Operator name="NullIndexSystemWriter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.NullWriter">
+      <Properties>
+        <Property name="provideCallbacks" value="True" />
+      </Properties>
+    </Operator>
+  </Operators>
+</OperatorGraph>

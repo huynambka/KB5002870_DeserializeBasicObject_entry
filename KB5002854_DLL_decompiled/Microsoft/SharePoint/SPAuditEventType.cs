@@ -1,0 +1,36 @@
+namespace Microsoft.SharePoint;
+
+public enum SPAuditEventType
+{
+	CheckOut = 1,
+	CheckIn = 2,
+	View = 3,
+	Delete = 4,
+	Update = 5,
+	ProfileChange = 6,
+	ChildDelete = 7,
+	SchemaChange = 8,
+	Undelete = 10,
+	Workflow = 11,
+	Copy = 12,
+	Move = 13,
+	AuditMaskChange = 14,
+	Search = 15,
+	ChildMove = 16,
+	FileFragmentWrite = 17,
+	SecGroupCreate = 30,
+	SecGroupDelete = 31,
+	SecGroupMemberAdd = 32,
+	SecGroupMemberDel = 33,
+	SecRoleDefCreate = 34,
+	SecRoleDefDelete = 35,
+	SecRoleDefModify = 36,
+	SecRoleDefBreakInherit = 37,
+	SecRoleBindUpdate = 38,
+	SecRoleBindInherit = 39,
+	SecRoleBindBreakInherit = 40,
+	EventsDeleted = 50,
+	AppPermissionGrant = 51,
+	AppPermissionDelete = 52,
+	Custom = 100
+}

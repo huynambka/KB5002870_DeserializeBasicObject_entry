@@ -1,0 +1,19 @@
+using System;
+using System.Globalization;
+
+namespace Microsoft.SharePoint.Diagnostics;
+
+internal sealed class SchedulerDestroyed : SqlExtendedEvent
+{
+	public uint Id { get; set; }
+
+	public override string EventName => "sqlos.scheduler_destroyed";
+
+	public override void SetData(int id, string value)
+	{
+		if (id == 0)
+		{
+			Id = Convert.ToUInt32(value, CultureInfo.InvariantCulture);
+		}
+	}
+}

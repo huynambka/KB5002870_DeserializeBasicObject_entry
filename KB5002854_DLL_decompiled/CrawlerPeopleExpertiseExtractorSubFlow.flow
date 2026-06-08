@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//PeopleExpertiseExtractorPreProcess" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="PeopleExpertiseExtractorPreProcess" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.PeopleExpertiseExtractorPreProcess">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//PeopleDictionaryLookup" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputField" value="&quot;body&quot;" />
+        <Property name="peopleNameCandidatesField" value="&quot;peopleNameCandidates&quot;" />
+        <Property name="TenantIdField" value="&quot;TenantId&quot;" />
+      </Properties>
+     </Operator>
+    <Operator name="PeopleDictionaryLookup" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//PeopleExpertiseExtractorPostProcess" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputField" value="&quot;peopleNameCandidates&quot;" />
+        <Property name="dictionaryPackage" value="&quot;Microsoft.PeopleExpertiseExtraction.People&quot;" />
+        <Property name="anchoring" value="Anywhere" />
+        <Property name="outputAnnotationName" value="&quot;PeopleResults&quot;" />
+        <Property name="matchingInput" value="SurfaceString" />
+      </Properties>
+    </Operator>
+ <Operator name="PeopleExpertiseExtractorPostProcess" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.PeopleExpertiseExtractorPostProcess">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputField" value="&quot;body&quot;" />
+        <Property name="inputPeopleNameCandidatesField" value="&quot;peopleNameCandidates&quot;" />
+        <Property name="peopleNameField" value="&quot;peopleName&quot;" />
+        <Property name="expertiseField" value="&quot;expertise&quot;" />
+        <Property name="expertiseFeatureField" value="&quot;expertiseFeature&quot;" />
+      </Properties>
+     </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

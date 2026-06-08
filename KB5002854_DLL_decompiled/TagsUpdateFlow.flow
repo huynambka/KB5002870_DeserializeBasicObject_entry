@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//Init" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="Init" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//RemoveLiftedFieldsAfterInit" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="expressions" />
+        <Property name="fieldsToRemove" />
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="docaclgrantaccesstoall" type="Boolean" canBeNull="true" expression="NullValue(ToBoolean(GetFieldFromBucket(content, &quot;docaclgrantaccesstoall&quot;)), false)" />
+        <Field name="docaclms" type="Blob" canBeNull="true" expression="GetFieldFromBucket(content, &quot;docaclms&quot;)" />
+        <Field name="docaclsp" type="Blob" canBeNull="true" expression="GetFieldFromBucket(content, &quot;docaclsp&quot;)" />
+        <Field name="docaclmeta" type="String" canBeNull="true" expression="GetStringFromBucket(content, &quot;docaclmeta&quot;)" />
+        <Field name="Path" type="String" expression="GetStringFromBucket(content, &quot;Path&quot;)"/>
+        <Field name="internalId" type="Int64" expression="ToInt64(GetFieldFromBucket(content, &quot;internalId&quot;))"/>
+        <Field name="contentclass" type="String" canBeNull="false" expression="IfThenElse(BucketHasField(content, &quot;contentclass&quot;), GetStringFromBucket(content, &quot;contentclass&quot;), &quot;ExternalLink&quot;)" />
+        <Field name="sprestricteddomains" type="String" canBeNull="true" expression="GetFieldFromBucket(content, &quot;sprestricteddomains&quot;)" />
+        <Field name="accesspolicy" type="String" canBeNull="true" expression="GetFieldFromBucket(content, &quot;00130329-0000-0130-C000-000000131346:ows_AccessPolicy&quot;)" />
+        <Field name="docacl" type="String" canBeNull="true" expression="&quot;&quot;" />
+        <Field name="policyacl" type="List&lt;String&gt;" canBeNull="true" expression="CreateEmptyList(&quot;String&quot;)" />
+        <Field name="policyacl2" type="List&lt;String&gt;" canBeNull="true" expression="CreateEmptyList(&quot;String&quot;)" />
+        <Field name="fallbackLanguage" type="String" expression="&quot;en&quot;" />
+        <Field name="hideFromAnalytics" type="Boolean" canBeNull="true" expression="false" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="RemoveLiftedFieldsAfterInit" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//OperationRouter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="expressions" />
+        <Property name="fieldsToRemove" value="[&quot;title&quot;]" />
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="content" type="Bucket" expression="RemoveFieldsFromBucket(content, ToList(&quot;internalId,Path,contentclass,docaclgrantaccesstoall,docaclsp,docaclms,docaclmeta,sprestricteddomains,accesspolicy&quot;,&quot;,&quot;))" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="OperationRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//Insert" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//Delete" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="routerGroups" value="[
+          (0,
+            &quot;default&quot;,
+            &quot;&quot;,
+            &quot;Insert&quot;
+          ),
+          (1,
+            &quot;insert&quot;,
+            &quot;operationCode == \&quot;Insert\&quot;&quot;,
+            &quot;Insert&quot;
+          ),
+          (2,
+            &quot;delete&quot;,
+            &quot;operationCode == \&quot;Delete\&quot;&quot;,
+            &quot;Delete&quot;
+          )]" />
+      </Properties>
+    </Operator>
+
+    <!-- Delete branch -->
+
+    <Operator name="Delete" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.OperationCode">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//LinkDelete" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="expression" value="&quot;Delete&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="LinkDelete" type="Microsoft.Ceres.SearchAnalytics.Operators.LinkDBDelete">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DeleteDocumentConverter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputIdField" value="externalId" />
+        <Property name="hideFromAnalyticsField" value="hideFromAnalytics" />
+      </Properties>
+    </Operator>
+
+    <Operator name="DeleteDocumentConverter" type="Microsoft.Ceres.ContentEngine.Operators.Mars.MarsDocumentConverter">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DeleteIndexWriter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="idField" value="externalId" />
+        <Property name="tenantIdField" value="tenantId" />
+        <Property name="managedPropertyBuckets" value="[content]" />
+        <Property name="documentDataField" value="indexblob" />
+        <Property name="indexSystemField" value="indexSystem" />
+        <Property name="schemaServiceEnabled" value="True" />
+        <Property name="clearOnTruncationFields" value="[]" /> <!-- Delete documents regardless of truncation -->
+      </Properties>
+    </Operator>
+
+    <Operator name="DeleteIndexWriter" type="Microsoft.Ceres.ContentEngine.Operators.Mars.IndexWriter">
+      <Properties>
+        <Property name="idField" value="externalId" />
+        <Property name="tenantIdField" value="tenantId" />
+        <!-- Property name="marsCallbackInfoProperty" value="[]" /-->
+        <Property name="provideCallbacks" value="True" />
+        <Property name="documentDataField" value="indexblob" />
+        <Property name="indexSystemField" value="indexSystem" />
+        <Property name="commitInterval" value="1" />
+      </Properties>
+    </Operator>
+
+    <!-- Insert branch -->
+
+    <Operator name="Insert" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.OperationCode">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//Mapper" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="expression" value="&quot;Insert&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="Mapper" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//RemoveRedundantBucketFields" />
+        </Target>
+       </Targets>
+      <Properties>
+        <Property name="expressions" />
+        <Property name="fieldsToRemove" />
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="IndexDocId" type="Int64" canBeNull="false" expression="externalId" />
+        <Field name="OriginalPath" type="String" expression="Path" />
+        <Field name="TokenizedPath" type="String" expression="Path" />
+        <Field name="HostingPartition" type="String" canBeNull="false" expression="IfThenElse(BucketHasField(content, &quot;HostingPartition&quot;), GetStringFromBucket(content, &quot;HostingPartition&quot;), &quot;0C37852B-34D0-418E-91C6-2AC25AF4BE5B&quot;)" />
+        <Field name="Path" type="String" canBeNull="true" expression="NormalizeUrlWithAppendix(Path)" />
+        <Field name="Title" type="String" expression="GetStringFromBucket(content, &quot;Title&quot;)"/>
+        <Field name="FileType" type="String" expression="GetStringFromBucket(content, &quot;FileType&quot;)"/>
+        <Field name="Description" type="String" expression="GetStringFromBucket(content, &quot;Description&quot;)"/>
+        <Field name="Contents" type="String" expression="GetStringFromBucket(content, &quot;Contents&quot;)"/>
+        <!-- 
+          body is required for textual analysis in NLP operators such as language detection. Use Description as 
+          fallback mapping to this field, as it is the only available content initially for external links.
+        -->
+        <Field name="body" type="String" canBeNull="true" expression="IfThenElse(BucketHasField(content, &quot;body&quot;) OR NOT BucketHasField(content, &quot;Description&quot;), GetFieldFromBucket(content, &quot;body&quot;), GetFieldFromBucket(content, &quot;Description&quot;))" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="RemoveRedundantBucketFields" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//MsPermission" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="expressions" />
+        <Property name="fieldsToRemove" />
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="content" type="Bucket" expression="RemoveFieldsFromBucket(content, ToList(&quot;IndexDocId,Title,Description,body,Contents,HostingPartition&quot;, &quot;,&quot;))" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="MsPermission" type="Microsoft.Ceres.ContentEngine.Operators.Security.MsPermission">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//ClaimsConverter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputFieldName" value="&quot;docaclms&quot;" />
+        <Property name="outputFieldName" value="&quot;docacl&quot;" />
+        <Property name="allowEmptyAcl" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="ClaimsConverter" type="Microsoft.Ceres.ContentEngine.Operators.Security.ClaimsConverter">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DomainPolicyConverter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputFieldName" value="&quot;docaclsp&quot;" />
+        <Property name="outputFieldName" value="&quot;docacl&quot;" />
+        <!-- In case there is no acl provided, add default access to all -->
+        <Property name="fallbackAcl" value="true" />
+      </Properties>
+    </Operator>
+
+    <Operator name="DomainPolicyConverter" type="Microsoft.Ceres.ContentEngine.Operators.Security.DomainPolicyConverter">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//GuestPolicyConverter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputFieldName" value="&quot;sprestricteddomains&quot;" />
+        <Property name="outputFieldName" value="&quot;policyacl&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="GuestPolicyConverter" type="Microsoft.Ceres.ContentEngine.Operators.Security.GuestPolicyConverter">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//AllToTextual" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputFieldName" value="&quot;accesspolicy&quot;" />
+        <Property name="outputFieldName" value="&quot;policyacl2&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="AllToTextual" type="TextToTextual">
+      <Targets>
+       <Target>
+          <operatorMoniker name="//DetectLanguage" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="fieldsToIgnore" value="
+            [
+                &quot;language&quot;,
+                &quot;DetectedLanguage&quot;,
+                &quot;DocId&quot;,
+                &quot;EntityName&quot;,
+                &quot;EntityNamespace&quot;,
+                &quot;ows_taxId_SPLocationInfo&quot;,
+                &quot;ows_taxId_SPLocationList&quot;,
+                &quot;ows_taxId_SPLocationSite&quot;,
+                &quot;SecondaryFileExtension&quot;,
+                &quot;SipAddress&quot;,
+                &quot;SocialTagId&quot;,
+                &quot;Path&quot;,
+                &quot;OriginalPath&quot;,
+                &quot;SitePath&quot;,
+                &quot;getpath&quot;,
+                &quot;id&quot;,
+                &quot;encoding&quot;,
+                &quot;contentclass&quot;,
+                &quot;UserProfile_GUID&quot;,
+                &quot;00110329-0000-0110-C000-000000111146:urn:schemas-microsoft-com:sharepoint:portal:profile:Colleagues:4127:394:267272&quot;,
+                &quot;00110329-0000-0110-C000-000000111146:urn:schemas-microsoft-com:sharepoint:portal:profile:socialdata:SocialTagTextUrl:4127:393:266247&quot;,
+                &quot;HostingPartition&quot;,
+                &quot;CombinedUserProfileNames&quot;,
+                &quot;companies&quot;,
+                &quot;WordCustomRefiner1&quot;,
+                &quot;WordCustomRefiner2&quot;,
+                &quot;WordCustomRefiner3&quot;,
+                &quot;WordCustomRefiner4&quot;,
+                &quot;WordCustomRefiner5&quot;,
+                &quot;WordExactCustomRefiner&quot;,
+                &quot;WordPartCustomRefiner1&quot;,
+                &quot;WordPartCustomRefiner2&quot;,
+                &quot;WordPartCustomRefiner3&quot;,
+                &quot;WordPartCustomRefiner4&quot;,
+                &quot;WordPartCustomRefiner5&quot;,
+                &quot;WordPartExactCustomRefiner&quot;,
+                &quot;UnmappedFields&quot;,
+                &quot;UsageAnalyticsId&quot;,
+                &quot;UsageEventItemId&quot;,
+                &quot;indexSystem&quot;,
+                &quot;scratchIndexSystem&quot;
+        ]" />
+      </Properties>
+    </Operator>
+
+    <Operator name="DetectLanguage" type="Microsoft.Ceres.ContentEngine.NlpOperators.LanguageDetector">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DetectParagraphs" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputField" value="&quot;body&quot;" />
+        <Property name="documentLanguageOutputField" value="&quot;DetectedLanguage&quot;" />
+        <Property name="languagesOutputField" value="&quot;languages&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="DetectParagraphs" type="Microsoft.Ceres.ContentEngine.NlpOperators.ParagraphDetector">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//WordBreaker" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputField" value="&quot;body&quot;" />
+        <Property name="sentenceAnnotationName" value="sentence" />
+      </Properties>
+    </Operator>
+
+    <!-- Schema-aware tokenisation -->
+    <Operator name="WordBreaker" type="Microsoft.Ceres.ContentEngine.NlpOperators.WordBreaker">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//NonSchemaWordBreaker" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="languageField" value="&quot;DetectedLanguage&quot;" />
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="tokenAnnotationName" value="token" />
+        <Property name="altTokenAnnotationName" value="alttoken" />
+        <Property name="annotateTokenSegments" value="True" />
+        <Property name="annotateNGramsForTokenSegments" value="True" />
+        <Property name="enablePartialProcessing" value="false" />
+        <Property name="maxInput" value="1000000" />
+        <Property name="fieldListProvider" value="Schema" />
+        <Property name="fieldListProviderPredicate" value="NOT NoWordBreaker" />
+        <Property name="fieldListProviderArguments" value="{&quot;TenantId&quot;=&quot;${tenantId}&quot;,&quot;IndexSystem&quot;=&quot;${indexSystem}&quot;}" />
+      </Properties>
+    </Operator>
+
+    <!-- Tokenize fields not covered by the schema -->
+    <Operator name="NonSchemaWordBreaker" type="Microsoft.Ceres.ContentEngine.NlpOperators.WordBreaker">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//DocumentSummary" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="languageField" value="&quot;DetectedLanguage&quot;" />
+        <Property name="outputMode" value="Annotate" />
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="tokenAnnotationName" value="token" />
+        <Property name="altTokenAnnotationName" value="alttoken" />
+        <Property name="annotateTokenSegments" value="True" />
+        <Property name="annotateNGramsForTokenSegments" value="True" />
+        <Property name="enablePartialProcessing" value="false" />
+        <Property name="fieldList" value="[&quot;TokenizedPath&quot;]" />
+      </Properties>
+    </Operator>
+
+    <Operator name="DocumentSummary" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.DocumentSummaryOperator">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//InsertWriterFork" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="bodyField" value="body" />
+        <Property name="contentsField" value="Contents" />
+        <Property name="titleField" value="Title" />
+        <Property name="descriptionField" value="Description" />
+      </Properties>
+    </Operator>
+
+    <Operator name="InsertWriterFork" type="Copy">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//IndexConverter" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SearchAnalytics" />
+        </Target>
+      </Targets>
+    </Operator>
+
+    <Operator name="IndexConverter" type="Microsoft.Ceres.ContentEngine.Operators.Mars.MarsDocumentConverter">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//IndexWriter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="idField" value="externalId" />
+        <Property name="tenantIdField" value="tenantId" />
+        <Property name="managedPropertyBuckets" value="[content]" />
+        <Property name="documentDataField" value="indexblob" />
+        <Property name="indexSystemField" value="indexSystem" />
+        <Property name="schemaServiceEnabled" value="True" />
+        <Property name="clearOnTruncationFields" value="[&quot;docacl&quot;,&quot;policyacl&quot;,&quot;policyacl2&quot;]" />
+      </Properties>
+    </Operator>
+
+    <Operator name="IndexWriter" type="Microsoft.Ceres.ContentEngine.Operators.Mars.IndexWriter">
+      <Properties>
+        <Property name="idField" value="externalId" />
+        <Property name="tenantIdField" value="tenantId" />
+        <Property name="marsCallbackInfoProperty" value="[linkDbHandler]" />
+        <Property name="provideCallbacks" value="True" />
+        <Property name="documentDataField" value="indexblob" />
+        <Property name="indexSystemField" value="indexSystem" />
+        <Property name="commitInterval" value="1" />
+      </Properties>
+    </Operator>
+
+    <!-- Analytics -->
+
+    <Operator name="SearchAnalytics" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//ExternalContentBlobMaker" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="fromUrl" type="String" expression="NormalizeUrl(OriginalPath)"/>
+        <Field name="pid" type="Int32" expression="6" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="ExternalContentBlobMaker" type="Microsoft.Ceres.SearchAnalytics.Operators.SearchAnalyticsBlobMaker">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SearchAnalyticsFieldRemoval" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="InputClientHashField" value="clientId" />
+        <Property name="InputIsHybridContentField" value="IsExternalContent" />
+        <Property name="OutputPayloadField" value="payload" />
+        <Property name="CompressPayload" value="true" />
+        <Property name="PidMode" value="6" />
+      </Properties>
+    </Operator>
+
+    <Operator name="SearchAnalyticsFieldRemoval" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SearchAnalyticsDBWriter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="fieldsToRemove" />
+        <Property name="adaptableType" value="False" />
+      </Properties>
+      <OutputSchema>
+        <Field name="fromUrl" type="String" />
+        <Field name="tenantId" type="Guid" />
+        <Field name="externalId" type="Int64" />
+        <Field name="payload" type="Blob" />
+        <Field name="pid" type="Int32" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="SearchAnalyticsDBWriter" type="Microsoft.Ceres.SearchAnalytics.Operators.LinkDBAdd">
+      <Properties>
+        <Property name="inputFromUrlField" value="fromUrl" />
+        <Property name="inputTenantIdField" value="tenantId" />
+        <Property name="inputIdField" value="externalId" />
+        <Property name="inputPayloadField" value="payload" />
+        <Property name="inputPidField" value="pid" />
+        <Property name="provideCallbacks" value="True" />
+        <Property name="marsCallbackInfoProperty" value="linkDbHandler" />
+      </Properties>
+    </Operator>
+
+    <!-- End Analytics -->
+
+  </Operators>
+  <!-- Parameters>
+    <Parameter name="MaxOperatorTime" value="20" />
+    <Parameter name="FieldsToLogOnError" value="externalId" />
+    <Parameter name="TenantIdField" value="tenantId" />
+    <Parameter name="DefaultTenantId" value="0C37852B-34D0-418E-91C6-2AC25AF4BE5B" />
+    <Parameter name="CaptureTimings" value="true" />
+  </Parameters -->
+</OperatorGraph>

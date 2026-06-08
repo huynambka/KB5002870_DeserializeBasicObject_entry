@@ -1,0 +1,36 @@
+namespace Microsoft.Office.InfoPath.Server.Converter;
+
+internal enum XslInstructionType
+{
+	ApplyTemplates,
+	CallTemplate,
+	ApplyImports,
+	ForEach,
+	Sort,
+	ValueOf,
+	CopyOf,
+	Number,
+	Choose,
+	If,
+	Text,
+	Copy,
+	Variable,
+	Message,
+	FallBack,
+	ProcessingInstruction,
+	Comment,
+	Element,
+	Attribute,
+	Import,
+	Include,
+	StripSpace,
+	PreserveSpace,
+	Output,
+	Key,
+	DecimalFormat,
+	NamespaceAlias,
+	AttributeSet,
+	WithParam,
+	When,
+	Otherwise
+}

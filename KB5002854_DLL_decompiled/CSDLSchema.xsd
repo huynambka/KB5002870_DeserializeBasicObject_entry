@@ -1,0 +1,1247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema elementFormDefault="qualified"
+           attributeFormDefault="unqualified"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:wbld="http://schemas.microsoft.com/office/word/2004/5/build"
+           xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation"
+           xmlns:cg="http://schemas.microsoft.com/ado/2006/04/codegeneration"
+           targetNamespace="http://schemas.microsoft.com/ado/2008/09/edm"
+           xmlns="http://schemas.microsoft.com/ado/2008/09/edm"
+           wbld:cname="CSDL"
+           wbld:prefix="csdl"
+           wbld:hash="true">
+  <xs:annotation>
+    <xs:documentation xml:lang="en">
+      Common Data Model Schema Definition Language.
+      Copyright (c) Microsoft Corp. All rights reserved.
+    </xs:documentation>
+  </xs:annotation>
+
+  <!-- copied from axl.xsd -->
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="1.01"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="3.02"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="3.09"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="3.11"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.2"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.8"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.01"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.07"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.12"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.14"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.17"
+                 wbld:val="off" />
+
+  <!-- Might want to fix these instead of suppressing them -->
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.13"
+                 wbld:val="off" />
+
+  <xs:element name="Schema"
+              wbld:cname="Schema"
+              type="TSchema" />
+  <xs:complexType name="TSchema"
+                  wbld:cname="TSchema">
+    <xs:sequence>
+      <xs:group ref="GSchemaBodyElements"
+                minOccurs="0"
+                maxOccurs="unbounded" />
+      <xs:any namespace="##other"
+              processContents="lax"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:attribute name="Namespace"
+                  wbld:cname="Namespace"
+                  type="TNamespaceName"
+                  use="required" />
+    <xs:attribute name="Alias"
+                  wbld:cname="Alias"
+                  type="TSimpleIdentifier"
+                  use="optional" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:group name="GSchemaBodyElements"
+            wbld:cname="GSchemaBodyElements">
+    <xs:choice>
+      <xs:element name="Using"
+                  wbld:cname="Using"
+                  type="TUsing"
+                  minOccurs="0"
+                  maxOccurs="unbounded" />
+      <xs:element name="Association"
+                  wbld:cname="Association"
+                  type="TAssociation"
+                  minOccurs="0"
+                  maxOccurs="unbounded" />
+      <xs:element name="ComplexType"
+                  wbld:cname="ComplexType"
+                  type="TComplexType"
+                  minOccurs="0"
+                  maxOccurs="unbounded" />
+      <xs:element name="EntityType"
+                  wbld:cname="EntityType"
+                  type="TEntityType"
+                  minOccurs="0"
+                  maxOccurs="unbounded" />
+      <xs:element name="Function"
+                  wbld:cname="Function"
+                  type="TFunction"
+                  minOccurs="0"
+                  maxOccurs="unbounded" />
+      <xs:element ref="EntityContainer"
+                  minOccurs="1"
+                  maxOccurs="1" />
+    </xs:choice>
+  </xs:group>
+  <!-- EDM SimpleType instances for use by EDM Instance documents-->
+  <xs:simpleType name="EDMSimpleType"
+                 wbld:cname="EDMSimpleType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Binary"
+                      wbld:cname="Binary" />
+      <xs:enumeration value="Boolean"
+                      wbld:cname="Boolean" />
+      <xs:enumeration value="Byte"
+                      wbld:cname="Byte" />
+      <xs:enumeration value="DateTime"
+                      wbld:cname="DateTime" />
+      <xs:enumeration value="DateTimeOffset"
+                      wbld:cname="DateTimeOffset" />
+      <xs:enumeration value="Time"
+                      wbld:cname="Time" />
+      <xs:enumeration value="Decimal"
+                      wbld:cname="Decimal" />
+      <xs:enumeration value="Double"
+                      wbld:cname="Double" />
+      <xs:enumeration value="Single"
+                      wbld:cname="Single" />
+      <xs:enumeration value="Guid"
+                      wbld:cname="Guid" />
+      <xs:enumeration value="Int16"
+                      wbld:cname="Int16" />
+      <xs:enumeration value="Int32"
+                      wbld:cname="Int32" />
+      <xs:enumeration value="Int64"
+                      wbld:cname="Int64" />
+      <xs:enumeration value="String"
+                      wbld:cname="String" />
+      <xs:enumeration value="SByte"
+                      wbld:cname="SByte" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TMax"
+                 wbld:cname="TMax">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Max"
+                      wbld:cname="TMax" />
+    </xs:restriction>
+  </xs:simpleType>
+  <!-- Facets for Primitive types -->
+  <xs:simpleType name="TMaxLengthFacet"
+                 wbld:cname="TMaxLengthFacet">
+    <xs:union memberTypes="TMax xs:nonNegativeInteger  " />
+  </xs:simpleType>
+  <xs:simpleType name="TIsFixedLengthFacet"
+                 wbld:cname="TIsFixedLengthFacet">
+    <xs:restriction base="xs:boolean" />
+  </xs:simpleType>
+  <xs:simpleType name="TPrecisionFacet"
+                 wbld:cname="TPrecisionFacet">
+    <xs:restriction base="xs:nonNegativeInteger" />
+  </xs:simpleType>
+  <xs:simpleType name="TScaleFacet"
+                 wbld:cname="TScaleFacet">
+    <xs:restriction base="xs:nonNegativeInteger" />
+  </xs:simpleType>
+  <xs:simpleType name="TIsUnicodeFacet"
+                 wbld:cname="TIsUnicodeFacet">
+    <xs:restriction base="xs:boolean" />
+  </xs:simpleType>
+  <xs:simpleType name="TCollationFacet"
+                 wbld:cname="TCollationFacet">
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <!--
+        types at all levels
+    -->
+  <xs:complexType name="TDocumentation"
+                  wbld:cname="TDocumentation">
+    <xs:annotation>
+      <xs:documentation>The Documentation element is used to provide documentation of comments on the contents of the XML file.  It is valid under Schema, Type, Index and Relationship elements.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="Summary"
+                  wbld:cname="Summary"
+                  type="TText"
+                  minOccurs="0"
+                  maxOccurs="1" />
+      <xs:element name="LongDescription"
+                  wbld:cname="LongDescription"
+                  type="TText"
+                  minOccurs="0"
+                  maxOccurs="1" />
+    </xs:sequence>
+    <xs:anyAttribute processContents="lax"
+                     namespace="##other" />
+  </xs:complexType>
+  <xs:complexType name="TText"
+                  wbld:cname="TText"
+                  mixed="true">
+    <xs:sequence>
+      <xs:any namespace="##other"
+              processContents="lax"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:anyAttribute processContents="lax"
+                     namespace="##other" />
+  </xs:complexType>
+  <xs:complexType name="TXmlOrText"
+                  wbld:cname="TXmlOrText"
+                  mixed="true">
+    <xs:annotation>
+      <xs:documentation>This type allows pretty much any content</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:any namespace="##any"
+              processContents="skip"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:anyAttribute processContents="skip"
+                     namespace="##any" />
+  </xs:complexType>
+  <!-- 
+        types of the top level elements 
+    -->
+  <xs:complexType name="TUsing"
+                  wbld:cname="TUsing">
+    <xs:sequence>
+      <xs:group ref="GEmptyElementExtensibility"
+                minOccurs="0"
+                maxOccurs="1" />
+    </xs:sequence>
+    <xs:attribute name="Namespace"
+                  wbld:cname="Namespace"
+                  type="TNamespaceName"
+                  use="required" />
+    <xs:attribute name="Alias"
+                  wbld:cname="Alias"
+                  type="TSimpleIdentifier"
+                  use="required" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:complexType name="TAssociation"
+                  wbld:cname="TAssociation">
+    <xs:sequence>
+      <xs:element name="Documentation"
+                  wbld:cname="Documentation"
+                  type="TDocumentation"
+                  minOccurs="0"
+                  maxOccurs="1" />
+      <xs:element name="End"
+                  wbld:cname="End"
+                  type="TAssociationEnd"
+                  minOccurs="2"
+                  maxOccurs="2" />
+      <xs:element name="ReferentialConstraint"
+                  wbld:cname="ReferentialConstraint"
+                  type="TConstraint"
+                  minOccurs="0"
+                  maxOccurs="1" />
+      <xs:any namespace="##other"
+              processContents="lax"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:attribute name="Name"
+                  wbld:cname="Name"
+                  type="TSimpleIdentifier"
+                  use="required" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:complexType name="TComplexType"
+                  wbld:cname="TComplexType">
+    <xs:sequence>
+      <xs:element name="Documentation"
+                  wbld:cname="Documentation"
+                  type="TDocumentation"
+                  minOccurs="0"
+                  maxOccurs="1" />
+      <xs:element name="Property"
+                  wbld:cname="Property"
+                  type="TComplexTypeProperty"
+                  minOccurs="0"
+                  maxOccurs="unbounded" />
+      <xs:any namespace="##other"
+              processContents="lax"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:attributeGroup ref="TTypeAttributes" />
+    <xs:attribute ref="cg:TypeAccess"
+                  use="optional" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:complexType name="TConstraint"
+                  wbld:cname="TConstraint">
+    <xs:sequence>
+      <xs:element name="Documentation"
+                  wbld:cname="Documentation"
+                  type="TDocumentation"
+                  minOccurs="0"
+                  maxOccurs="1" />
+      <xs:element name="Principal"
+                  wbld:cname="Principal"
+                  type="TReferentialConstraintRoleElement"
+                  minOccurs="1"
+                  maxOccurs="1" />
+      <xs:element name="Dependent"
+                  wbld:cname="Dependent"
+                  type="TReferentialConstraintRoleElement"
+                  minOccurs="1"
+                  maxOccurs="1" />
+      <xs:any namespace="##other"
+              processContents="lax"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:complexType name="TReferentialConstraintRoleElement"
+                  wbld:cname="TReferentialConstraintRoleElement">
+    <xs:sequence>
+      <xs:element name="PropertyRef"
+                  wbld:cname="PropertyRef"
+                  type="TPropertyRef"
+                  minOccurs="1"
+                  maxOccurs="unbounded" />
+      <xs:any namespace="##other"
+              processContents="lax"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:attribute name="Role"
+                  wbld:cname="Role"
+                  type="TSimpleIdentifier"
+                  use="required" />
+  </xs:complexType>
+  <xs:complexType name="TNavigationProperty"
+                  wbld:cname="TNavigationProperty">
+    <xs:sequence>
+      <xs:group ref="GEmptyElementExtensibility"
+                minOccurs="0"
+                maxOccurs="1" />
+    </xs:sequence>
+    <xs:attribute name="Name"
+                  wbld:cname="Name"
+                  type="TSimpleIdentifier"
+                  use="required" />
+    <xs:attribute name="Relationship"
+                  wbld:cname="Relationship"
+                  type="TQualifiedName"
+                  use="required" />
+    <xs:attribute name="ToRole"
+                  wbld:cname="ToRole"
+                  type="TSimpleIdentifier"
+                  use="required" />
+    <xs:attribute name="FromRole"
+                  wbld:cname="FromRole"
+                  type="TSimpleIdentifier"
+                  use="required" />
+    <xs:attribute ref="cg:GetterAccess"
+                  use="optional" />
+    <xs:attribute ref="cg:SetterAccess"
+                  use="optional" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:complexType name="TEntityType"
+                  wbld:cname="TEntityType">
+    <xs:sequence>
+      <xs:element name="Documentation"
+                  wbld:cname="Documentation"
+                  type="TDocumentation"
+                  minOccurs="0"
+                  maxOccurs="1" />
+      <xs:element name="Key"
+                  wbld:cname="Key"
+                  type="TEntityKeyElement"
+                  minOccurs="0"
+                  maxOccurs="1" />
+      <xs:choice minOccurs="0"
+                 maxOccurs="unbounded">
+        <xs:element name="Property"
+                    wbld:cname="Property"
+                    type="TEntityProperty"
+                    minOccurs="0"
+                    maxOccurs="unbounded" />
+        <xs:element name="NavigationProperty"
+                    wbld:cname="NavigationProperty"
+                    type="TNavigationProperty"
+                    minOccurs="0"
+                    maxOccurs="unbounded" />
+      </xs:choice>
+      <xs:any namespace="##other"
+              processContents="lax"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:attributeGroup ref="TDerivableTypeAttributes" />
+    <xs:attribute ref="cg:TypeAccess"
+                  use="optional" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <xs:complexType name="TFunction"
+                  wbld:cname="TFunction">
+    <xs:sequence>
+      <xs:element name="Documentation"
+                  wbld:cname="Documentation"
+                  type="TDocumentation"
+                  minOccurs="0"
+                  maxOccurs="1" />
+      <xs:choice minOccurs="0"
+                 maxOccurs="unbounded">
+        <xs:element name="Parameter"
+                    wbld:cname="Parameter"
+                    type="TFunctionParameter"
+                    minOccurs="0"
+                    maxOccurs="unbounded" />
+        <xs:element name="DefiningExpression"
+                    wbld:cname="DefiningExpression"
+                    type="TCommandText"
+                    minOccurs="0"
+                    maxOccurs="1" />
+        <xs:element name="ReturnType"
+                    wbld:cname="ReturnType"
+                    type="TFunctionReturnType"
+                    minOccurs="0"
+                    maxOccurs="1" />
+        <xs:any namespace="##other"
+                processContents="lax"
+                minOccurs="0"
+                maxOccurs="unbounded" />
+      </xs:choice>
+    </xs:sequence>
+    <xs:attribute name="Name"
+                  wbld:cname="Name"
+                  type="TSimpleIdentifier"
+                  use="required" />
+    <xs:attribute name="ReturnType"
+                  wbld:cname="ReturnType"
+                  type="TWrappedFunctionType"
+                  use="optional" />
+    <xs:attributeGroup ref="TFacetAttributes" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:complexType name="TFunctionParameter"
+                  wbld:cname="TFunctionParameter">
+    <xs:sequence>
+      <xs:choice minOccurs="0"
+                 maxOccurs="1">
+        <xs:element name="CollectionType"
+                    wbld:cname="CollectionType"
+                    type="TCollectionType"
+                    minOccurs="0"
+                    maxOccurs="1" />
+        <xs:element name="ReferenceType"
+                    wbld:cname="ReferenceType"
+                    type="TReferenceType"
+                    minOccurs="0"
+                    maxOccurs="1" />
+        <xs:element name="RowType"
+                    wbld:cname="RowType"
+                    type="TRowType"
+                    minOccurs="0"
+                    maxOccurs="1" />
+      </xs:choice>
+      <xs:any namespace="##other"
+              processContents="lax"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:attribute name="Name"
+                  wbld:cname="Name"
+                  type="TSimpleIdentifier"
+                  use="required" />
+    <xs:attribute name="Type"
+                  wbld:cname="Type"
+                  type="TWrappedFunctionType"
+                  use="optional" />
+    <xs:attributeGroup ref="TFacetAttributes" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:complexType name="TCollectionType"
+                  wbld:cname="TCollectionType">
+    <xs:sequence minOccurs ="1"
+                 maxOccurs="1">
+      <xs:choice minOccurs="0"
+                 maxOccurs="1">
+        <xs:element name="CollectionType"
+                    wbld:cname="CollectionType"
+                    type="TCollectionType"
+                    minOccurs="0"
+                    maxOccurs="1" />
+        <xs:element name="ReferenceType"
+                    wbld:cname="ReferenceType"
+                    type="TReferenceType"
+                    minOccurs="0"
+                    maxOccurs="1" />
+        <xs:element name="RowType"
+                    wbld:cname="RowType"
+                    type="TRowType"
+                    minOccurs="0"
+                    maxOccurs="1" />
+        <xs:element name="TypeRef"
+                    wbld:cname="TypeRef"
+                    type="TTypeRef"
+                    minOccurs="0"
+                    maxOccurs="1" />
+      </xs:choice>
+      <xs:any namespace="##other"
+              processContents="lax"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:attribute name="ElementType"
+                  wbld:cname="ElementType"
+                  type="TUnwrappedFunctionType"
+                  use="optional" />
+    <xs:attributeGroup ref="TFacetAttributes" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:complexType name="TTypeRef"
+                  wbld:cname="TTypeRef">
+    <xs:sequence>
+      <xs:group ref="GEmptyElementExtensibility"
+                minOccurs="0"
+                maxOccurs="1" />
+    </xs:sequence>
+    <xs:attribute name="Type"
+                  wbld:cname="Type"
+                  type="TUnwrappedFunctionType"
+                  use="required" />
+    <xs:attributeGroup ref="TFacetAttributes" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:complexType name="TReferenceType"
+                  wbld:cname="TReferenceType">
+    <xs:sequence>
+      <xs:group ref="GEmptyElementExtensibility"
+                minOccurs="0"
+                maxOccurs="1" />
+    </xs:sequence>
+    <xs:attribute name="Type"
+                  wbld:cname="Type"
+                  type="TUnwrappedFunctionType"
+                  use="required" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:complexType name="TRowType"
+                  wbld:cname="TRowType">
+    <xs:choice minOccurs="1"
+               maxOccurs="unbounded">
+      <xs:element name="Property"
+                  wbld:cname="Property"
+                  type="TProperty"
+                  minOccurs="0"
+                  maxOccurs="1" />
+      <xs:any namespace="##other"
+              processContents="lax"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:choice>
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:complexType name="TProperty"
+                  wbld:cname="TProperty">
+    <xs:sequence>
+      <xs:choice minOccurs="0"
+                 maxOccurs="1">
+        <xs:element name="CollectionType"
+                    wbld:cname="CollectionType"
+                    type="TCollectionType"
+                    minOccurs="0"
+                    maxOccurs="1" />
+        <xs:element name="ReferenceType"
+                    wbld:cname="ReferenceType"
+                    type="TReferenceType"
+                    minOccurs="0"
+                    maxOccurs="1" />
+        <xs:element name="RowType"
+                    wbld:cname="RowType"
+                    type="TRowType"
+                    minOccurs="0"
+                    maxOccurs="1" />
+      </xs:choice>
+      <xs:any namespace="##other"
+              processContents="lax"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:attribute name="Name"
+                  wbld:cname="Name"
+                  type="TSimpleIdentifier"
+                  use="required" />
+    <xs:attribute name="Type"
+                  wbld:cname="Type"
+                  type="TWrappedFunctionType"
+                  use="optional" />
+    <xs:attributeGroup ref="TFacetAttributes" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:complexType name="TFunctionReturnType"
+                  wbld:cname="TFunctionReturnType">
+    <xs:sequence>
+      <xs:choice minOccurs="0"
+                 maxOccurs="1">
+        <xs:element name="CollectionType"
+                    wbld:cname="CollectionType"
+                    type="TCollectionType"
+                    minOccurs="0"
+                    maxOccurs="1" />
+        <xs:element name="ReferenceType"
+                    wbld:cname="ReferenceType"
+                    type="TReferenceType"
+                    minOccurs="0"
+                    maxOccurs="1" />
+        <xs:element name="RowType"
+                    wbld:cname="RowType"
+                    type="TRowType"
+                    minOccurs="0"
+                    maxOccurs="1" />
+      </xs:choice>
+      <xs:any namespace="##other"
+              processContents="lax"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:attribute name="Type"
+                  wbld:cname="Type"
+                  type="TWrappedFunctionType"
+                  use="optional" />
+    <xs:attributeGroup ref="TFacetAttributes" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <xs:complexType name="TEntityKeyElement"
+                  wbld:cname="TEntityKeyElement">
+    <xs:sequence>
+      <xs:element name="PropertyRef"
+                  wbld:cname="PropertyRef"
+                  type="TPropertyRef"
+                  minOccurs="1"
+                  maxOccurs="unbounded" />
+      <xs:any namespace="##other"
+              processContents="lax"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="TPropertyRef"
+                  wbld:cname="TPropertyRef">
+    <xs:sequence>
+      <xs:any namespace="##other"
+              processContents="lax"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:attribute name="Name"
+                  wbld:cname="Name"
+                  type="TSimpleIdentifier"
+                  use="required" />
+  </xs:complexType>
+  <xs:group name="GEmptyElementExtensibility"
+            wbld:cname="GEmptyElementExtensibility">
+    <xs:sequence>
+      <xs:element name="Documentation"
+                  wbld:cname="Documentation"
+                  type="TDocumentation"
+                  minOccurs="0"
+                  maxOccurs="1" />
+      <xs:any namespace="##other"
+              processContents="lax"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:group>
+  <!-- 
+        base types  
+    -->
+  <xs:complexType name="TAssociationEnd"
+                  wbld:cname="TAssociationEnd">
+    <xs:sequence>
+      <xs:element name="Documentation"
+                  wbld:cname="Documentation"
+                  type="TDocumentation"
+                  minOccurs="0"
+                  maxOccurs="1" />
+      <xs:group ref="TOperations"
+                minOccurs="0"
+                maxOccurs="unbounded" />
+      <xs:any namespace="##other"
+              processContents="lax"
+              minOccurs="0"
+              maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:attribute name="Type"
+                  wbld:cname="Type"
+                  type="TQualifiedName"
+                  use="required" />
+    <xs:attribute name="Role"
+                  wbld:cname="Role"
+                  type="TSimpleIdentifier"
+                  use="optional" />
+    <xs:attribute name="Multiplicity"
+                  wbld:cname="Multiplicity"
+                  type="TMultiplicity"
+                  use="optional" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:group name="TOperations"
+            wbld:cname="TOperations">
+    <xs:choice>
+      <xs:element name="OnDelete"
+                  wbld:cname="OnDelete"
+                  type="TOnAction"
+                  maxOccurs="1"
+                  minOccurs="0" />
+    </xs:choice>
+  </xs:group>
+  <xs:complexType name="TOnAction"
+                  wbld:cname="TOnAction">
+    <xs:sequence>
+      <xs:group ref="GEmptyElementExtensibility"
+                minOccurs="0"
+                maxOccurs="1" />
+    </xs:sequence>
+    <xs:attribute name="Action"
+                  wbld:cname="Action"
+                  type="TAction"
+                  use="required" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:complexType name="TEntityProperty"
+                  wbld:cname="TEntityProperty">
+    <xs:sequence>
+      <xs:group ref="GEmptyElementExtensibility"
+                minOccurs="0"
+                maxOccurs="1" />
+    </xs:sequence>
+    <xs:attributeGroup ref="TCommonPropertyAttributes" />
+    <xs:attribute ref="annotation:StoreGeneratedPattern"
+                  use="optional" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:complexType name="TComplexTypeProperty"
+                  wbld:cname="TComplexTypeProperty">
+    <xs:sequence>
+      <xs:group ref="GEmptyElementExtensibility"
+                minOccurs="0"
+                maxOccurs="1" />
+    </xs:sequence>
+    <xs:attributeGroup ref="TCommonPropertyAttributes" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+  <xs:complexType name="TFunctionImportParameter"
+                  wbld:cname="TFunctionImportParameter">
+    <xs:sequence>
+      <xs:group ref="GEmptyElementExtensibility"
+                minOccurs="0"
+                maxOccurs="1" />
+    </xs:sequence>
+    <xs:attributeGroup ref="TFunctionImportParameterAttributes" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:complexType>
+
+  <xs:attributeGroup name="TFacetAttributes"
+                     wbld:cname="TFacetAttributes">
+    <xs:attribute name="Nullable"
+                  wbld:cname="Nullable"
+                  type="xs:boolean"
+                  use="optional" />
+    <xs:attribute name="DefaultValue"
+                  wbld:cname="DefaultValue"
+                  type="xs:string"
+                  use="optional" />
+    <xs:attribute name="MaxLength"
+                  wbld:cname="MaxLength"
+                  type="TMaxLengthFacet"
+                  use="optional" />
+    <xs:attribute name="FixedLength"
+                  wbld:cname="FixedLength"
+                  type="TIsFixedLengthFacet"
+                  use="optional" />
+    <xs:attribute name="Precision"
+                  wbld:cname="Precision"
+                  type="TPrecisionFacet"
+                  use="optional" />
+    <xs:attribute name="Scale"
+                  wbld:cname="Scale"
+                  type="TScaleFacet"
+                  use="optional" />
+    <xs:attribute name="Unicode"
+                  wbld:cname="Unicode"
+                  type="TIsUnicodeFacet"
+                  use="optional" />
+    <xs:attribute name="Collation"
+                  wbld:cname="Collation"
+                  type="TCollationFacet"
+                  use="optional" />
+  </xs:attributeGroup>
+
+  <xs:attributeGroup name="TCommonPropertyAttributes"
+                     wbld:cname="TCommonPropertyAttributes">
+    <xs:attribute name="Name"
+                  wbld:cname="Name"
+                  type="TSimpleIdentifier"
+                  use="required" />
+    <xs:attribute name="Type"
+                  wbld:cname="Type"
+                  type="TPropertyType"
+                  use="required" />
+    <xs:attribute name="Nullable"
+                  wbld:cname="Nullable"
+                  type="xs:boolean"
+                  default="true"
+                  use="optional" />
+    <xs:attribute name="DefaultValue"
+                  wbld:cname="DefaultValue"
+                  type="xs:string"
+                  use="optional" />
+    <!-- Start Facets -->
+    <xs:attribute name="MaxLength"
+                  wbld:cname="MaxLength"
+                  type="TMaxLengthFacet"
+                  use="optional" />
+    <xs:attribute name="FixedLength"
+                  wbld:cname="FixedLength"
+                  type="TIsFixedLengthFacet"
+                  use="optional" />
+    <xs:attribute name="Precision"
+                  wbld:cname="Precision"
+                  type="TPrecisionFacet"
+                  use="optional" />
+    <xs:attribute name="Scale"
+                  wbld:cname="Scale"
+                  type="TScaleFacet"
+                  use="optional" />
+    <xs:attribute name="Unicode"
+                  wbld:cname="Unicode"
+                  type="TIsUnicodeFacet"
+                  use="optional" />
+    <xs:attribute name="Collation"
+                  wbld:cname="Collation"
+                  type="TCollationFacet"
+                  use="optional" />
+    <!--End Facets -->
+    <xs:attribute name="ConcurrencyMode"
+                  wbld:cname="ConcurrencyMode"
+                  type="TConcurrencyMode"
+                  use="optional" />
+    <xs:attribute ref="cg:SetterAccess"
+                  use="optional" />
+    <xs:attribute ref="cg:GetterAccess"
+                  use="optional" />
+  </xs:attributeGroup>
+  <xs:attributeGroup name="TFunctionImportParameterAttributes"
+                     wbld:cname="TFunctionImportParameterAttributes">
+    <xs:attribute name="Name"
+                  wbld:cname="Name"
+                  type="TSimpleIdentifier"
+                  use="required" />
+    <xs:attribute name="Type"
+                  wbld:cname="Type"
+                  type="TPropertyType"
+                  use="required" />
+    <xs:attribute name="Mode"
+                  wbld:cname="Mode"
+                  type="TParameterMode"
+                  use="optional" />
+    <xs:attribute name="MaxLength"
+                  wbld:cname="MaxLength"
+                  type="TMaxLengthFacet"
+                  use="optional" />
+    <xs:attribute name="Precision"
+                  wbld:cname="Precision"
+                  type="TPrecisionFacet"
+                  use="optional" />
+    <xs:attribute name="Scale"
+                  wbld:cname="Scale"
+                  type="TScaleFacet"
+                  use="optional" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:attributeGroup>
+  <xs:attributeGroup name="TFunctionImportAttributes"
+                     wbld:cname="TFunctionImportAttributes">
+    <xs:attribute name="Name"
+                  wbld:cname="Name"
+                  type="TSimpleIdentifier"
+                  use="required" />
+    <xs:attribute name="ReturnType"
+                  wbld:cname="ReturnType"
+                  type="TFunctionType"
+                  use="optional" />
+    <xs:attribute name="EntitySet"
+                  wbld:cname="EntitySet"
+                  type="TSimpleIdentifier"
+                  use="optional" />
+    <xs:attribute ref="cg:MethodAccess"
+                  use="optional" />
+    <xs:anyAttribute namespace="##other"
+                     processContents="lax" />
+  </xs:attributeGroup>
+  <xs:attributeGroup name="TTypeAttributes"
+                     wbld:cname="TTypeAttributes">
+    <xs:attribute name="Name"
+                  wbld:cname="Name"
+                  type="TSimpleIdentifier"
+                  use="required" />
+  </xs:attributeGroup>
+  <xs:attributeGroup name="TDerivableTypeAttributes"
+                     wbld:cname="TDerivableTypeAttributes">
+    <xs:attributeGroup ref="TTypeAttributes" />
+    <xs:attribute name="BaseType"
+                  wbld:cname="BaseType"
+                  type="TQualifiedName"
+                  use="optional" />
+    <xs:attribute name="Abstract"
+                  wbld:cname="Abstract"
+                  type="xs:boolean"
+                  use="optional"
+                  default="false" />
+  </xs:attributeGroup>
+  <xs:attributeGroup name="TEntitySetAttributes"
+                     wbld:cname="TEntitySetAttributes">
+    <xs:attribute name="Name"
+                  wbld:cname="Name"
+                  type="TSimpleIdentifier"
+                  use="required" />
+    <xs:attribute name="EntityType"
+                  wbld:cname="EntityType"
+                  type="TQualifiedName"
+                  use="required" />
+    <xs:attribute ref="cg:GetterAccess"
+                  use="optional" />
+  </xs:attributeGroup>
+  <xs:element name="EntityContainer"
+              wbld:cname="EntityContainer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Documentation"
+                    wbld:cname="Documentation"
+                    type="TDocumentation"
+                    minOccurs="0"
+                    maxOccurs="1" />
+        <xs:choice minOccurs="0"
+                   maxOccurs="unbounded">
+          <xs:element name="FunctionImport"
+                      wbld:cname="FunctionImport">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="Documentation"
+                            wbld:cname="Documentation"
+                            type="TDocumentation"
+                            minOccurs="0"
+                            maxOccurs="1" />
+                <xs:element name="Parameter"
+                            wbld:cname="Parameter"
+                            type="TFunctionImportParameter"
+                            minOccurs="0"
+                            maxOccurs="unbounded" />
+                <xs:any namespace="##other"
+                        processContents="lax"
+                        minOccurs="0"
+                        maxOccurs="unbounded" />
+              </xs:sequence>
+              <xs:attributeGroup ref="TFunctionImportAttributes" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="EntitySet"
+                      wbld:cname="EntitySet">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:group ref="GEmptyElementExtensibility"
+                          minOccurs="0"
+                          maxOccurs="1" />
+              </xs:sequence>
+              <xs:attributeGroup ref="TEntitySetAttributes" />
+              <xs:anyAttribute processContents="lax"
+                               namespace="##other" />
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="AssociationSet"
+                      wbld:cname="AssociationSet">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="Documentation"
+                            wbld:cname="Documentation"
+                            type="TDocumentation"
+                            minOccurs="0"
+                            maxOccurs="1" />
+                <xs:element name="End"
+                            wbld:cname="End"
+                            minOccurs="0"
+                            maxOccurs="2">
+                  <!-- 
+                       1. The number of Ends has to match with ones defined in AssociationType 
+                       2. Value for attribute Name should match the defined ones and EntitySet should be of the 
+                          defined Entity Type in AssociationType 
+                    -->
+                  <xs:complexType>
+                    <xs:sequence>
+                      <xs:group ref="GEmptyElementExtensibility"
+                                minOccurs="0"
+                                maxOccurs="1" />
+                    </xs:sequence>
+                    <xs:attribute name="Role"
+                                  wbld:cname="Role"
+                                  type="TSimpleIdentifier"
+                                  use="optional" />
+                    <xs:attribute name="EntitySet"
+                                  wbld:cname="EntitySet"
+                                  type="TSimpleIdentifier"
+                                  use="required" />
+                  </xs:complexType>
+                </xs:element>
+                <xs:any namespace="##other"
+                        processContents="lax"
+                        minOccurs="0"
+                        maxOccurs="unbounded" />
+              </xs:sequence>
+              <xs:attribute name="Name"
+                            wbld:cname="Name"
+                            type="TSimpleIdentifier"
+                            use="required" />
+              <xs:attribute name="Association"
+                            wbld:cname="Association"
+                            type="TQualifiedName"
+                            use="required" />
+              <xs:anyAttribute namespace="##other"
+                               processContents="lax" />
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+        <xs:any namespace="##other"
+                processContents="lax"
+                minOccurs="0"
+                maxOccurs="unbounded" />
+      </xs:sequence>
+      <xs:attribute name="Name"
+                    wbld:cname="Name"
+                    type="TSimpleIdentifier"
+                    use="required" />
+      <xs:attribute name="Extends"
+                    wbld:cname="Extends"
+                    type ="TSimpleIdentifier"
+                    use="optional" />
+      <xs:attribute ref="cg:TypeAccess"
+                    use="optional" />
+      <xs:attribute ref="annotation:LazyLoadingEnabled"
+                    use="optional" />
+      <xs:anyAttribute namespace="##other"
+                       processContents="lax" />
+    </xs:complexType>
+  </xs:element>
+  <!-- 
+    general  (more or less) purpose simple types 
+    -->
+  <xs:simpleType name="TParameterMode"
+                 wbld:cname="TParameterMode">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="In"
+                      wbld:cname="In" />
+      <xs:enumeration value="Out"
+                      wbld:cname="Out" />
+      <xs:enumeration value="InOut"
+                      wbld:cname="InOut" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TNamespaceName"
+                 wbld:cname="TNamespaceName">
+    <xs:restriction base="TQualifiedName">
+      <xs:maxLength value="512" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TQualifiedName"
+                 wbld:cname="TQualifiedName">
+    <xs:restriction base="xs:string">
+      <!-- The below pattern represents the allowed identifiers in ECMA specification plus the '.' for namespace qualification  -->
+      <xs:pattern value="[\p{L}\p{Nl}][\p{L}\p{Nl}\p{Nd}\p{Mn}\p{Mc}\p{Pc}\p{Cf}]{0,}(\.[\p{L}\p{Nl}][\p{L}\p{Nl}\p{Nd}\p{Mn}\p{Mc}\p{Pc}\p{Cf}]{0,}){0,}" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TSimpleIdentifier"
+                 wbld:cname="TSimpleIdentifier">
+    <xs:restriction base="xs:string">
+      <xs:maxLength value="480" />
+      <!-- The below pattern represents the allowed identifiers in ECMA specification -->
+      <xs:pattern value="[\p{L}\p{Nl}][\p{L}\p{Nl}\p{Nd}\p{Mn}\p{Mc}\p{Pc}\p{Cf}]{0,}" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TPropertyType"
+                 wbld:cname="TPropertyType">
+    <xs:union memberTypes="EDMSimpleType TQualifiedName  ">
+      <xs:simpleType>
+        <xs:restriction base="xs:token">
+          <!-- The below pattern represents the allowed identifiers in ECMA specification plus the '.' for namespace qualification  -->
+          <xs:pattern value="[\p{L}\p{Nl}][\p{L}\p{Nl}\p{Nd}\p{Mn}\p{Mc}\p{Pc}\p{Cf}]{0,}(\.[\p{L}\p{Nl}][\p{L}\p{Nl}\p{Nd}\p{Mn}\p{Mc}\p{Pc}\p{Cf}]{0,}){0,}" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+  <xs:simpleType name="TCommandText"
+                 wbld:cname="TCommandText">
+    <xs:restriction base="xs:string">
+      <xs:whiteSpace value="preserve" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TFunctionType"
+                 wbld:cname="TFunctionType">
+    <xs:union memberTypes="TQualifiedName    ">
+      <xs:simpleType>
+        <xs:restriction base="xs:token">
+          <xs:pattern value="Collection\([^ \t]{1,}(\.[^ \t]{1,}){0,}\)" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+  <xs:simpleType name="TWrappedFunctionType"
+                 wbld:cname="TWrappedFunctionType">
+    <xs:union memberTypes="TQualifiedName    ">
+      <xs:simpleType>
+        <xs:restriction base="xs:token">
+          <xs:pattern value="(Collection|Ref)\([^ \t]{1,}(\.[^ \t]{1,}){0,}\)" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+  <xs:simpleType name="TUnwrappedFunctionType"
+                 wbld:cname="TUnwrappedFunctionType">
+    <xs:union memberTypes="TQualifiedName    ">
+      <xs:simpleType>
+        <xs:restriction base="xs:token">
+          <xs:pattern value="[^ \t]{1,}(\.[^ \t]{1,}){0,}" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+  <xs:simpleType name="TAction"
+                 wbld:cname="TAction">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="Cascade"
+                      wbld:cname="Cascade" />
+      <xs:enumeration value="None"
+                      wbld:cname="None" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TMultiplicity"
+                 wbld:cname="TMultiplicity">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="0..1"
+                      wbld:cname="0To1" />
+      <xs:enumeration value="1"
+                      wbld:cname="1" />
+      <xs:enumeration value="*"
+                      wbld:cname="Star" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TConcurrencyMode"
+                 wbld:cname="TConcurrencyMode">
+    <xs:restriction base="xs:token">
+      <xs:enumeration value="None"
+                      wbld:cname="None" />
+      <xs:enumeration value="Fixed"
+                      wbld:cname="Fixed" />
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

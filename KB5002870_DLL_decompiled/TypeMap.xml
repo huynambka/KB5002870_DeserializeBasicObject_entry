@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<!-- 
+	Used to define type mappings between database types and Mercury. 
+	There is a generic section where generic mappings are specified. Then there
+	is a section for each database (if needed) that maps database specific types
+	to Mercury types (and vice versa). 
+-->
+
+<!-- IMPORTANT NOTE
+     When mapping types, database type names are case INSENSITIVE. Evaluation type names
+     are CASE SENSITIVE.
+-->
+<Mappings>
+  <FromDbMappings>
+    <FromDbMapping type="Generic">
+      <!--Generic mappings used if no database specific mappings are specified -->
+      <Mapping from="varchar($1)" to="Varchar($1)"/>
+      <Mapping from="char($1)" to="Varchar($1)"/>
+      <Mapping from="longvarchar" to="String"/>
+
+      <Mapping from="nchar($1)" to="Varchar($1)"/>
+      <Mapping from="nvarchar($1)" to="Varchar($1)"/>
+      <Mapping from="ntext" to="String"/>
+      <Mapping from="clob" to="String"/>
+
+      <Mapping from="bit" to="Int32"/>
+      <Mapping from="tinyint" to="Int32"/>
+      <Mapping from="smallint" to="Int32"/>
+      <Mapping from="int" to="Int32"/>
+      <Mapping from="integer" to="Int32"/>
+      <Mapping from="bigint" to="Int64"/>
+
+      <Mapping from="real" to="Double"/>
+      <Mapping from="double" to="Double"/>
+      <Mapping from="float" to="Double"/>
+      <Mapping from="decimal" to="Decimal"/>
+
+
+      <Mapping from="binary" to="Blob"/>
+      <Mapping from="varbinary" to="Blob"/>
+      <Mapping from="longvarbinary" to="Blob"/>
+      <Mapping from="blob" to="Blob"/>
+      <Mapping from="image" to="Blob"/>
+
+      <Mapping from="timestamp" to="DateTime"/>
+      <Mapping from="datetime" to="DateTime"/>
+      <Mapping from="date" to="DateTime"/>
+    </FromDbMapping>
+
+    <FromDbMapping type="Microsoft SQL Server">
+      <!-- Put SQL Server specifis here -->
+	  <Mapping from="smalldatetime" to="DateTime"/>
+	  <Mapping from="money" to="Decimal"/>
+      <Mapping from="guid" to="String"/>
+      <Mapping from="timestamp" to="Blob"/>
+    </FromDbMapping>
+
+    <FromDbMapping type="Oracle">
+      <!-- Put Oracle specifis here -->
+    </FromDbMapping>
+  </FromDbMappings>
+
+  <ToDbMappings>
+    <ToDbMapping type="Generic">
+      <Mapping from="Boolean" to="INTEGER"/>
+      <Mapping from="Varchar($1)" to="VARCHAR($1)"/>
+      <Mapping from="String" to="VARCHAR(2048)"/>
+      <Mapping from="Int32" to="INTEGER"/>
+      <Mapping from="Int64" to="BIGINT"/>
+      <Mapping from="Double" to="DOUBLE PRECISION"/>
+      <Mapping from="Decimal" to="DECIMAL"/>
+      <Mapping from="Blob" to="LONGVARBINARY"/>
+      <Mapping from="DateTime" to="DATETIME"/>
+      <Mapping from="SafeString" to="VARCHAR(2048)"/>
+      <Mapping from="Exception" to="VARCHAR(1024)"/>
+      <Mapping from="Xml" to="LONGVARBINARY"/>
+    </ToDbMapping>
+
+    <ToDbMapping type="Microsoft SQL Server">
+      <Mapping from="Blob" to="IMAGE"/>
+      <Mapping from="Textual" to="TEXT"/>
+      <Mapping from="Decimal" to="DECIMAL(32,16)"/>
+      <Mapping from="Xml" to="XML"/>
+    </ToDbMapping>
+
+  </ToDbMappings>
+</Mappings>

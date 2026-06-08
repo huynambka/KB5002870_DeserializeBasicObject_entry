@@ -1,0 +1,35 @@
+namespace Microsoft.SharePoint;
+
+internal enum RecycleBinColumn
+{
+	Title,
+	DirName,
+	LeafName,
+	Author,
+	AuthorName,
+	AuthorEmail,
+	DeletedDate,
+	Size,
+	DeletedBy,
+	DeletedByName,
+	DeletedByEmail,
+	Id,
+	ItemType,
+	OriginalItemType,
+	BinId,
+	ImageUrl,
+	ProgId,
+	WebId,
+	Acl,
+	Level,
+	SiteId,
+	ListId,
+	ListFields,
+	ListFlags,
+	ListReadSecurity,
+	ListWriteSecurity,
+	Restricted,
+	Editor,
+	AccessControlFlags,
+	Max
+}

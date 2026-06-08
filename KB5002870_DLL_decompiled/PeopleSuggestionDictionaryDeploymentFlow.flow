@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//AdjustFields" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema sortedPrefix="0">
+        <Field name="Key" type="String" canBeNull="false" />
+        <Field name="TenantId" type="String" canBeNull="false" />
+        <Field name="UserId" type="String" canBeNull="false" />
+        <!-- Note: The following field name needs to be kept in sync with the
+             DisplayFormAttributeName member in NlpBase.Dictionaries.MatchResult -->
+        <Field name="PreferredName" type="String" canBeNull="false" />
+        <Field name="UserName" type="String" canBeNull="false" />
+        <Field name="JobTitle" type="String" canBeNull="false" />
+        <Field name="Department" type="String" canBeNull="false" />
+        <Field name="DocId" type="String" canBeNull="false" />
+        <Field name="Value" type="Int64" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+    <Operator name="AdjustFields" type="Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//MultiWordOperator" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+         <Field name="Language" type="String" expression="&quot;en&quot;" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+    <Operator name="MultiWordOperator" type="Microsoft.Ceres.ContentEngine.NlpOperators.QueryCompletionProducerOperator">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//DictionaryCompiler" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputField" value="&quot;Key&quot;" />
+        <Property name="languageField" value="&quot;Language&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="DictionaryCompiler" type="Microsoft.Ceres.ContentEngine.NlpOperators.CompileDictionary">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DictionaryRepositoryWriter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="keyField" value="&quot;Key&quot;" />
+        <Property name="secondaryKeyFields" value="[&quot;TenantId&quot;,&quot;UserId&quot;]" />
+        <Property name="transformation" value="UnicodeTransformationsAndLowercase" />
+        <Property name="outputField" value="&quot;Dictionary&quot;" />
+        <Property name="filename" />
+        <Property name="correlationId" value="&quot;${Correlation}&quot;" />
+        <Property name="dictionarySizeLimit" value="1073741824" />
+      </Properties>
+    </Operator>
+    <Operator name="DictionaryRepositoryWriter" type="Microsoft.Ceres.ContentEngine.NlpOperators.Dictionary.Deployment.DictionaryRepositoryWriter">
+      <Properties>
+        <Property name="assemblyName" value="&quot;${DictionaryName}&quot;" />
+        <Property name="assemblyMajorVersion" value="16" />
+        <Property name="assemblyMinorVersion" value="0" />
+        <Property name="provideCallbacks" value="False" />
+        <Property name="correlationId" value="&quot;${Correlation}&quot;" />
+      </Properties>
+    </Operator>
+  </Operators>
+  <Parameters>
+  </Parameters>
+</OperatorGraph>

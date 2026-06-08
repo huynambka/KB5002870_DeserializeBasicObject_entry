@@ -1,0 +1,233 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="TransformerHeaderDescription" xml:space="preserve"><value>Create and modify filter connections between Web Parts.</value></data>
+  <data name="ScorecardInputsWebPartParametersConnectionName" xml:space="preserve"><value>Parameter Values</value></data>
+  <data name="Connections.ProvidesViewDataTo" xml:space="preserve"><value>Provides view data to</value></data>
+  <data name="TransformerInformationTabPanel.WebPartInformationGetFromFormatString" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="TransformerGridViewSourceValueColumnHeader" xml:space="preserve"><value>Source Value</value></data>
+  <data name="ScorecardWebPart.ContentType" xml:space="preserve"><value>PerformancePoint Scorecard</value></data>
+  <data name="FilterWebPart.NotConfigured" xml:space="preserve"><value>This filter is not configured.</value></data>
+  <data name="ClientEditorPart_Location" xml:space="preserve"><value>Location:&lt;br /&gt;</value></data>
+  <data name="Ajax_ProviderWebPartNotApplyable" xml:space="preserve"><value>"Render web-service received provider webpart has no user customizable filters {0}."</value></data>
+  <data name="WebPart_UnknownTransformProviderParameter" xml:space="preserve"><value>"The transformer configured {0} provider parameter no-longer exists in the provider webpart."</value></data>
+  <data name="Connections.ProvideScorecardTo" xml:space="preserve"><value>Provides a scorecard to</value></data>
+  <data name="RedirectPage_EditorNotFound" xml:space="preserve"><value>An editor for this custom content is not defined.  Check with your system administrator for more information.</value></data>
+  <data name="ScorecardCtrl.AnalyzeInDecompMenu.Text" xml:space="preserve"><value>Decomposition Tree</value></data>
+  <data name="WebPageReport" xml:space="preserve"><value>4117355C-BAC2-4709-B295-7782B65F6EC7.htm</value></data>
+  <data name="WebPart.Exception.FailedToPreRender" xml:space="preserve"><value>There was a problem preparing the WebPart for display.</value></data>
+  <data name="WebPart.Exception.FailedToGetParameterValuesFrom" xml:space="preserve"><value>Unable to get filter values from "{0}".You do not have permission to view this data.</value></data>
+  <data name="ScorecardCtrl.DescriptionTag" xml:space="preserve"><value>Description:</value></data>
+  <data name="TransformerGridViewEncodeAsSetColumnHeader" xml:space="preserve"><value>Encode As Set</value></data>
+  <data name="Ajax_ConsumerWebPartNotClientConnectable" xml:space="preserve"><value>"Render web-service received consumer webpart is not client-connectable {0}."</value></data>
+  <data name="ReportViewInputsWebPartParametersConnectionName" xml:space="preserve"><value>Parameter Values</value></data>
+  <data name="Migrate.NoItemsToExport" xml:space="preserve"><value>No items selected for export</value></data>
+  <data name="SelectDashboard" xml:space="preserve"><value>Dashboard:</value></data>
+  <data name="TransformerInformationTabPanel.FilterInformationHeader" xml:space="preserve"><value>Filter Information</value></data>
+  <data name="ReportViewWebPart.DesignMode.HelpText" xml:space="preserve"><value>This area might be empty in View mode depending on the KPI selection and report view configuration in the scorecard to which this Web Part is attached.</value></data>
+  <data name="TransformerIncompleteConnections" xml:space="preserve"><value>One or more connections are incomplete. To edit the connection and correct the problem, press OK.</value></data>
+  <data name="WebPart_NoProviderParametersDefined" xml:space="preserve"><value>"The {0} WebPart does not support any provider parameters."</value></data>
+  <data name="EventLog_Warn_InvalidParameter" xml:space="preserve"><value>An invalid parameter was given to the web page {0}. {1}</value></data>
+  <data name="RedirectPage_EditorUrlNotAllowed" xml:space="preserve"><value>The editor URL is malformed or not allowed.  Check with your system administrator for more information.</value></data>
+  <data name="ScorecardInputsFilterValuesConnectionName" xml:space="preserve"><value>Filter Values</value></data>
+  <data name="Ajax_InvalidClientConsumerRecord" xml:space="preserve"><value>"Render web-service received an invalid client consumer record."</value></data>
+  <data name="StrategyMap_InvalidProperty" xml:space="preserve"><value>Cannot find one or more properties of the KPI {0}</value></data>
+  <data name="Connections.ProvideScorecard" xml:space="preserve"><value>Provides a scorecard</value></data>
+  <data name="AnalyticChartReport" xml:space="preserve"><value>7D8CA7AF-EB28-46FE-B002-C9981E9E6E81.htm</value></data>
+  <data name="TransformerInformationTabPanel.SelectBeginPointInstruction" xml:space="preserve"><value>Select the begin-point that will supply a source value.</value></data>
+  <data name="ReportViewWebPart.DesignMode.Legend" xml:space="preserve"><value>Legend</value></data>
+  <data name="WebPart_InvalidTransformConsumerParameter" xml:space="preserve"><value>"The transformer configured {0} consumer parameter no-longer exists in the consumer webpart."</value></data>
+  <data name="ReportViewInputsBIDataProviderConnectionName" xml:space="preserve"><value>PerformancePoint Values</value></data>
+  <data name="Ajax_InvalidClientConnectionRecord" xml:space="preserve"><value>"Render web-service received an invalid client connection record."</value></data>
+  <data name="Migrate.ImportContentPageTitle" xml:space="preserve"><value>Import Content</value></data>
+  <data name="Ajax_InvalidAjaxRenderRequestRecord" xml:space="preserve"><value>"Render web-service received an invalid ajax render request record."</value></data>
+  <data name="Ajax_ProviderWebPartNotClientConnectable" xml:space="preserve"><value>"Render web-service received provider webpart is not client-connectable {0}."</value></data>
+  <data name="ScorecardOutputsConnectionName" xml:space="preserve"><value>Filter Values</value></data>
+  <data name="WebPart.Exception.FailedToRetrieveIWebPartParameters" xml:space="preserve"><value>Failed to retrieve IWebPartParameters</value></data>
+  <data name="Connections.ConsumesScorecardFrom" xml:space="preserve"><value>Consumes a scorecard from</value></data>
+  <data name="WebPart_UnknownProviderException" xml:space="preserve"><value>"The provider object does not support the a IBIDataProvider interface."</value></data>
+  <data name="WebPart_InvalidTransformProviderParameterType" xml:space="preserve"><value>"The transformer configured {0} parameter type {1} no-longer matches the provider parameter type."</value></data>
+  <data name="ReportViewWebPart.NotConfigured" xml:space="preserve"><value>This report is not configured.</value></data>
+  <data name="Migrate.ImportBrowseDialogDescription" xml:space="preserve"><value>Select the dashboard migration package to import</value></data>
+  <data name="ScorecardCtrl.Expanded" xml:space="preserve"><value>Collapse</value></data>
+  <data name="Migration.ImportSuccessItems" xml:space="preserve"><value>{0} items imported</value></data>
+  <data name="DeleteConnectionButtonText" xml:space="preserve"><value>Delete Connection</value></data>
+  <data name="DashboardItemWebPart.OpenToolPane" xml:space="preserve"><value>Click here to open the tool pane.</value></data>
+  <data name="WebPart.Exception.FailedToSetLocation" xml:space="preserve"><value>There was a problem setting the item location URL.</value></data>
+  <data name="AnalyticPreview.QueryTimeout" xml:space="preserve"><value>The query for this report took too long to complete.
+Contact the administrator for more details.</value></data>
+  <data name="Ajax_MissingConsumerConnectionPoint" xml:space="preserve"><value>"Control {0} is missing a consumer connection-point declaration."</value></data>
+  <data name="TransformerProviderFormulaTabCaption" xml:space="preserve"><value>Connection Formula</value></data>
+  <data name="WebPart_BadClientParameterSelectionsSerialization" xml:space="preserve"><value>"The parameter records are improperly serialized at the client."</value></data>
+  <data name="TransformerInformationTabPanel.WebPartInformationHeader" xml:space="preserve"><value>Web Part Information</value></data>
+  <data name="EventLog_Warn_QueryTimeout" xml:space="preserve"><value>{0} Report details: {1}</value></data>
+  <data name="Migrate.ImportBrowseDialogTitle" xml:space="preserve"><value>Select Import File</value></data>
+  <data name="FilterValuesDisplayName" xml:space="preserve"><value>PerformancePoint Values</value></data>
+  <data name="ReportViewWebPart_Description" xml:space="preserve"><value>This web part displays PerformancePoint reports. Reports may be linked to other web parts to create an interactive dashboard experience. Report types include: Analytic charts &amp; grids, Strategy Maps, Excel Services, Reporting Services, and web pages.</value></data>
+  <data name="WebPart_MissingClientConnectableTransformer" xml:space="preserve"><value>"The connection transformer between {0} and {1} is not a Client Connectable Transformer."</value></data>
+  <data name="WebPart_InvalidTransformConsumerParameterType" xml:space="preserve"><value>"The {0} transformer configured parameter type {1} no-longer matches the consumer parameter type."</value></data>
+  <data name="Ajax_InvalidProviderWebPartAssemblyName" xml:space="preserve"><value>"Render web-service received an invalid provider webpart assembly name {0}."</value></data>
+  <data name="WebPart_MissingVisibilityConnectionTransformer" xml:space="preserve"><value>"The conditional visibility connection's transformer is missing, with {0} provider and {1} parameter name."</value></data>
+  <data name="ReportViewWebPart.DesignMode.Legend.Kpi" xml:space="preserve"><value>= Available KPI report views</value></data>
+  <data name="TransformerInformationTabPanel.SelectEndPointInstruction" xml:space="preserve"><value>Select the end-point you want to connect to.</value></data>
+  <data name="AddConnectionButtonText" xml:space="preserve"><value>Add Connection</value></data>
+  <data name="WebPart.Exception.FailedToInit" xml:space="preserve"><value>There was a problem initializing the WebPart.</value></data>
+  <data name="WebPart.Exception.FailedToLoad" xml:space="preserve"><value>There was a problem loading the WebPart.</value></data>
+  <data name="ScorecardWebPart_Title" xml:space="preserve"><value>PerformancePoint Scorecard</value></data>
+  <data name="TransformerCancelButtonText" xml:space="preserve"><value>Cancel</value></data>
+  <data name="FilterOutputsConnectionName" xml:space="preserve"><value>PerformancePoint Values</value></data>
+  <data name="WebPart.Exception.FailedUIVersionMoreInfo" xml:space="preserve"><value>More information</value></data>
+  <data name="FilterWebPart_Description" xml:space="preserve"><value>This web part displays PerformancePoint filters. Filters may be linked to other web parts to provide an interactive dashboard experience. Filter types include lists and trees based on a variety of data sources.</value></data>
+  <data name="ExcelServicesHelpFile" xml:space="preserve"><value>52cc9724-75a6-4576-808a-56a6bf468d58.htm</value></data>
+  <data name="ScorecardInputsBIDataProviderConnectionName" xml:space="preserve"><value>PerformancePoint Values</value></data>
+  <data name="Connections.ConsumesData" xml:space="preserve"><value>Consumes view data</value></data>
+  <data name="Connections.ConsumesFrom" xml:space="preserve"><value>Consumes view data from</value></data>
+  <data name="ScorecardCtrl.AnnotationMode.Disable" xml:space="preserve"><value>Disable Comments</value></data>
+  <data name="TransformerInformationTabPanel.InstructionsHeader" xml:space="preserve"><value>Instructions</value></data>
+  <data name="WebPart_UnknownTransformerMessageId" xml:space="preserve"><value>"The {0} mapping-id is not defined by the transformer."</value></data>
+  <data name="ReportViewWebPart.ContentType" xml:space="preserve"><value>PerformancePoint Report</value></data>
+  <data name="TransformerNoConnectionsDefined" xml:space="preserve"><value>No connections are defined. To edit the connection and correct the problem, press OK.</value></data>
+  <data name="WebPart.Verb.ExportPowerPoint" xml:space="preserve"><value>Export to PowerPoint</value></data>
+  <data name="InvalidParameter" xml:space="preserve"><value>A parameter is incorrect.</value></data>
+  <data name="WebPart_InvalidTransformerConfigurationRecord" xml:space="preserve"><value>"The transform configuration definition."</value></data>
+  <data name="WebPart.Exception.FailedToGetUnspecifiedParameterValues" xml:space="preserve"><value>Unable to get filter values.</value></data>
+  <data name="TransformerUnknownError" xml:space="preserve"><value>Unknown error has occurred.</value></data>
+  <data name="DashboardItemWebPart.DisplayWebPart" xml:space="preserve"><value>To display a dashboard item in this Web Part, you must first select a dashboard item. &lt;br&gt; &lt;br&gt;To select a dashboard item, open the tool pane, and then edit the web part property.&lt;br/&gt;&lt;br/&gt;</value></data>
+  <data name="Ajax_MissingProviderConnectionPoint" xml:space="preserve"><value>"Control {0} is missing a provider connection-point declaration."</value></data>
+  <data name="Ajax_InvalidConsumerWebPartAssemblyName" xml:space="preserve"><value>"Render web-service received an invalid consumer webpart assembly name {0}."</value></data>
+  <data name="TransformerInformationTabPanel.AddConnectionInstruction" xml:space="preserve"><value>Press "Add Connection" to create a connection between selected Web Parts.</value></data>
+  <data name="WebPart_UnknownTransformerConfigurationException" xml:space="preserve"><value>"The loaded transformer configuration is an unknown type"</value></data>
+  <data name="WebPart.Exception.FailedUIVersion" xml:space="preserve"><value>Cannot display Web Part.  PerformancePoint Web Parts are only supported on sites set to the new SharePoint user experience (v4).</value></data>
+  <data name="WebPart.Exception.UnexpectedError" xml:space="preserve"><value>An unexpected error occurred.{1}Error {0}{1}{1}Additional details have been logged for the administrator.</value></data>
+  <data name="WebPart.Exception.FailedToLoadScorecard" xml:space="preserve"><value>The scorecard no longer exists or you do not have permission to view it.</value></data>
+  <data name="TransformerLoading" xml:space="preserve"><value>Loading...</value></data>
+  <data name="ReportViewWebPart_Title" xml:space="preserve"><value>PerformancePoint Report</value></data>
+  <data name="Ajax_InvalidClientProviderRecord" xml:space="preserve"><value>"Render web-service received an invalid client provider record."</value></data>
+  <data name="ConditionalVisibility.SelectAll" xml:space="preserve"><value>Select All</value></data>
+  <data name="ClientWebPart.EditWebPartPropertiesHelp" xml:space="preserve"><value>How do I edit the web part properties?</value></data>
+  <data name="Ajax_InvalidConsumerConnectionPointSignature" xml:space="preserve"><value>"The method {0} on control {1} is an improper consumer connection-point signature."</value></data>
+  <data name="WebPart.Exception.FailedToPrepare" xml:space="preserve"><value>There was a problem preparing the WebPart.</value></data>
+  <data name="TransformerVisibilityIncompleteConnections" xml:space="preserve"><value>No visibility value have been selected. To edit the connection and correct the problem, press OK.</value></data>
+  <data name="SqlReport" xml:space="preserve"><value>61F79FBE-6CEA-4310-B629-D173B012B3F0.htm</value></data>
+  <data name="Space" xml:space="preserve"><value>&amp;nbsp;</value></data>
+  <data name="TransformerApplyButtonText" xml:space="preserve"><value>OK</value></data>
+  <data name="WebPart.Exception.FailedToDisplay" xml:space="preserve"><value>There was a problem displaying the WebPart.</value></data>
+  <data name="Migrate.DefaultExportFileName" xml:space="preserve"><value>PPS-Export-1</value></data>
+  <data name="WebPart.Exception.FailedToLoadFilter" xml:space="preserve"><value>The filter no longer exists or you do not have permission to view it.</value></data>
+  <data name="Migrate.ImportKeepMasterPage" xml:space="preserve"><value>(no change)</value></data>
+  <data name="DashboardItemWebPart.SelectDashboardItem" xml:space="preserve"><value>Select a Dashboard Item</value></data>
+  <data name="AnalyticGridReport" xml:space="preserve"><value>8F480D55-139E-4662-A8B1-150546E43171.htm</value></data>
+  <data name="Ajax_GenericWebPartChildControlIsNull" xml:space="preserve"><value>"Invalid Generic WebPart, the child control does not exist."</value></data>
+  <data name="DesignerUnsupported" xml:space="preserve"><value>Dashboard Designer is not available on this type of device</value></data>
+  <data name="RedirectPage_SubTypeNotFound" xml:space="preserve"><value>The selected content is not recognized.  Check with your system administrator for more information.</value></data>
+  <data name="ClientWebPart.SelectContentType" xml:space="preserve"><value>Select a {0}</value></data>
+  <data name="WebPart.Exception.FailedUIVersionErrorAltText" xml:space="preserve"><value>Error</value></data>
+  <data name="TransformerGridViewConnectToColumnHeader" xml:space="preserve"><value>Connect To</value></data>
+  <data name="Migration.MappingSelectDestinationList" xml:space="preserve"><value>(select)</value></data>
+  <data name="WebPart.Verb.ExportExcel.Hover" xml:space="preserve"><value>Export the view to Excel</value></data>
+  <data name="ReportViewWebPart.DesignMode.TableTitle" xml:space="preserve"><value>Report view groups:</value></data>
+  <data name="Migration.MappingDatastoreNoChange" xml:space="preserve"><value>(no change, use source)</value></data>
+  <data name="ScorecardCtrl.ShowDetailsMenu.Text" xml:space="preserve"><value>Show Details</value></data>
+  <data name="RedirectPage_FCONotFound" xml:space="preserve"><value>The combination of site collection and item location do not point to a valid FCO.</value></data>
+  <data name="StrategyMapReport" xml:space="preserve"><value>9619936B-40B0-4C7E-A3D2-B5C50A3B1D2B.htm</value></data>
+  <data name="ScorecardCtrl.ValueTag" xml:space="preserve"><value>Value:</value></data>
+  <data name="ClientWebPart.SelectContentTypeDescription2" xml:space="preserve"><value>To select a {0}, open the tool pane and edit the web part properties.</value></data>
+  <data name="ClientWebPart.SelectContentTypeDescription1" xml:space="preserve"><value>To display a {0} in the Web Part, you must first select a {0} from a SharePoint list.</value></data>
+  <data name="Ajax_InvalidClientTransformerRecord" xml:space="preserve"><value>"Render web-service received an invalid client transformer record."</value></data>
+  <data name="WebPart.Verb.ResetView.Hover" xml:space="preserve"><value>Reset the view to its original state</value></data>
+  <data name="ScorecardWebPart.NotConfigured" xml:space="preserve"><value>This scorecard is not configured.</value></data>
+  <data name="Ajax_InvalidTransformerControlAssemblyName" xml:space="preserve"><value>"Render web-service received an invalid transformer control assembly name {0}."</value></data>
+  <data name="Ajax_InvalidProviderUserSelectionsUpdateRecord" xml:space="preserve"><value>"Render web-service received an invalid user parameter selections update record."</value></data>
+  <data name="ConditionalVisibility.InvertSelection" xml:space="preserve"><value>Invert Selection</value></data>
+  <data name="FilterWebPart_Title" xml:space="preserve"><value>PerformancePoint Filter</value></data>
+  <data name="Ajax_TransformerControlNotClientConnectable" xml:space="preserve"><value>"Render web-service received transformer control is not client-connectable {0}."</value></data>
+  <data name="ScorecardCtrl.AnnotationMode.Enable" xml:space="preserve"><value>Enable Comments</value></data>
+  <data name="StrategyMap_InvalidRowMember" xml:space="preserve"><value>Row TI formula {0} at index {1} didn't resolve to a valid member</value></data>
+  <data name="ClientWebPart.OpenToolPane" xml:space="preserve"><value>Click here to open the tool pane.</value></data>
+  <data name="UsingScorecardReport" xml:space="preserve"><value>7B8A3064-C937-446A-8FA5-626840701BEE.htm</value></data>
+  <data name="ExcelServicesReport" xml:space="preserve"><value>A9151EE4-0604-4400-A875-6E1DA2B07747.htm</value></data>
+  <data name="Connections.ProvidesViewData" xml:space="preserve"><value>Provides view data</value></data>
+  <data name="DashboardSelectorEditorPart_Title" xml:space="preserve"><value>PerformancePoint View Display</value></data>
+  <data name="WebPart.Verb.ExportExcel" xml:space="preserve"><value>Export to Excel</value></data>
+  <data name="Migrate.ExportFailed" xml:space="preserve"><value>Export failed:
+{0}</value></data>
+  <data name="ScorecardCtrl.Collapsed" xml:space="preserve"><value>Expand</value></data>
+  <data name="Ajax_InvalidProviderConnectionPointSignature" xml:space="preserve"><value>"The method {0} on control {1} is an improper provider connection-point signature."</value></data>
+  <data name="TransformerConditionalVisibilityTabCaption" xml:space="preserve"><value>Display Conditions</value></data>
+  <data name="StackWebPart.ErrorNoZone" xml:space="preserve"><value>The stack selector is not in a Web Part zone. Please place in a zone that contains PerformancePoint content.</value></data>
+  <data name="WebPart.Verb.OpenNewWindow" xml:space="preserve"><value>Open in New Window</value></data>
+  <data name="WebPart.Verb.ExportPowerPoint.Hover" xml:space="preserve"><value>Export the view to PowerPoint</value></data>
+  <data name="InvalidFcoID" xml:space="preserve"><value>The FCO ID is not valid.</value></data>
+  <data name="ScorecardCtrl.AnnotationMenu.Open" xml:space="preserve"><value>Open Menu</value></data>
+  <data name="ScorecardCtrl.AnnotationMenu.Text" xml:space="preserve"><value>Comments...</value></data>
+  <data name="StrategyMap_InvalidKPI" xml:space="preserve"><value>Cannot find the KPI</value></data>
+  <data name="WebPart.Verb.OpenNewWindow.Hover" xml:space="preserve"><value>Open the view in a new browser window</value></data>
+  <data name="WebControlExceptionUserMessage" xml:space="preserve"><value>There is a problem rendering this control. Please contact a system administrator.</value></data>
+  <data name="TransformerNoSchemaError" xml:space="preserve"><value>The consumer Web Part did not provide schema information. A filter connection can't be created.</value></data>
+  <data name="Migrate.MappingSourceLocationHeader" xml:space="preserve"><value>Source Location</value></data>
+  <data name="ScorecardWebPart_Description" xml:space="preserve"><value>This web part displays a PerformancePoint scorecard. Scorecards may be linked to other web parts, such as filters and reports, to create an interactive dashboard experience.</value></data>
+  <data name="ClientEditorPart_InvalidLocation" xml:space="preserve"><value>The selection is not a valid {0}.</value></data>
+  <data name="TransformerInformationTabPanel.WebPartInformationSendToFormatString" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="TransformerInformationTabPanel.FilterInformationSourceValue" xml:space="preserve"><value>Source Value</value></data>
+  <data name="Migrate.ExportContentFailed" xml:space="preserve"><value>The content failed to export.  Please confirm that the path ('{0}') refers to a valid location.</value></data>
+  <data name="WebPart.Exception.FailedToGetParameterValues" xml:space="preserve"><value>Unable to get values for "{0}".</value></data>
+  <data name="Migrate.MappingDestinationLocationHeader" xml:space="preserve"><value>Destination Location</value></data>
+  <data name="SortAndFilterTableCtrl.ToolBar.ShowText" xml:space="preserve"><value>Enable inline text</value></data>
+  <data name="Migrate.ExportRemovelinkText" xml:space="preserve"><value>Remove</value></data>
+  <data name="FilterWebPart.ContentType" xml:space="preserve"><value>PerformancePoint Filter</value></data>
+  <data name="EventLog.Initialized" xml:space="preserve"><value>Logger installed and initialized.</value></data>
+  <data name="TransformerInformationTabPanel.FilterInformationConnectTo" xml:space="preserve"><value>Connect To</value></data>
+  <data name="DashboardItemWebPart.ConnectWebPart" xml:space="preserve"><value>How do I connect this Web Part to a dashboard item?</value></data>
+  <data name="WebControlExceptionAdminMessage" xml:space="preserve"><value>An exception occurred while rendering a Web control. The following diagnostic information might help to determine the cause of this problem:</value></data>
+  <data name="Connections.ConsumesScorecard" xml:space="preserve"><value>Consumes a scorecard</value></data>
+  <data name="FilterInputsBIDataProviderConnectionName" xml:space="preserve"><value>Conditional Display Values</value></data>
+  <data name="StrategyMap_InvalidColumnMember" xml:space="preserve"><value>Column TI formula {0} at index {1} didn't resolve to a valid member</value></data>
+  <data name="ReportViewInputsFilterValuesConnectionName" xml:space="preserve"><value>Filter Values</value></data>
+  <data name="ConditionalVisibility.SelectNone" xml:space="preserve"><value>Select None</value></data>
+  <data name="TransformerInformationTabCaption" xml:space="preserve"><value>Information</value></data>
+  <data name="WebPart.Verb.ResetView" xml:space="preserve"><value>Reset View</value></data>
+  <data name="TransformerHeaderTitle" xml:space="preserve"><value>Edit Connections</value></data>
+  <data name="WebPart.Exception.FailedToLoadReportView" xml:space="preserve"><value>The report no longer exists or you do not have permission to view it.</value></data>
+  <data name="AutogenerateTitle" xml:space="preserve"><value>Autogenerate Web Part Title</value></data>
+  <data name="SelectDashboardItem" xml:space="preserve"><value>Dashboard Item:</value></data>
+  <data name="Ellipsis" xml:space="preserve"><value>…</value></data>
+  <data name="Migration.ImportFailedItems" xml:space="preserve"><value>{0} failed</value></data>
+  <data name="SortAndFilterTableCtrl.ToolBar.DisableText" xml:space="preserve"><value>Disable inline text</value></data>
+  <data name="StackWebPart.ContentType" xml:space="preserve"><value>PerformancePoint Stack Selector</value></data>
+  <data name="Migrate.ExportItemNotFound" xml:space="preserve"><value>Unable to load items for export</value></data>
+  <data name="ReportViewWebPart.DesignMode.Legend.Scorecard" xml:space="preserve"><value>= Available scorecard report views</value></data>
+  <data name="AnalyticPreview.GeneralError" xml:space="preserve"><value>The preview for this report cannot be displayed. {0}</value></data>
+  <data name="RedirectPage_ParameterMissing" xml:space="preserve"><value>Necessary parameters to complete this request are missing.</value></data>
+  <data name="Migrate.ExportFolderItemCount" xml:space="preserve"><value>{0} items</value></data>
+  <data name="WebPart_MissingProviderParameter" xml:space="preserve"><value>"The {0} provider's parameter {1} is missing."</value></data>
+  <data name="CustomReport" xml:space="preserve"><value>7B935DEA-2334-41DE-AEE8-2685FF25B06C.htm</value></data>
+  <data name="Dash" xml:space="preserve"><value>-</value></data>
+  <data name="WebPart_BadClientViewStateSerialization" xml:space="preserve"><value>"The view-state information was improperly serialized at the client."</value></data>
+  <data name="DashboardItemWebPart.UsesFilters" xml:space="preserve"><value>This Dashboard item can use Filters: &lt;B&gt; {0} &lt;/B&gt;</value></data>
+  </root>

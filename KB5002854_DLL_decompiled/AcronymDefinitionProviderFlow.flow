@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+    <Operator name="FlowInput" type="Microsoft.Ceres.Evaluation.Operators.Core.Input">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//AcronymDefinitionQueryModifier" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="usePushAsOutputMode" value="True" />       
+        <Property name="inputName" value="&quot;Input&quot;" />
+        <Property name="useDisk" value="False" />
+        <Property name="sortedPrefix" value="0" />
+      </Properties>
+      <OutputSchema>
+        <Field name="Query" type="String" />
+        <Field name="TenantId" type="Guid" canBeNull="false" />
+        <Field name="TrimHits" type="Int32" />
+        <Field name="TrimOffset" type="Int32" />
+        <Field name="ClaimsIdentities" type="ClaimsIdentity" />
+        <Field name="docacl" type="String" expression="&quot;&quot;" />
+        <Field name="PluggableSecurityTrim" type="List&lt;Boolean&gt;" />
+        <Field name="UseFql" type="Boolean" />
+        <Field name="language" type="String" />
+        <Field name="QueryProperties" type="String" canBeNull="false" />
+        <Field name="SearchApplicationId" type="Guid" canBeNull="false" />
+        <Field name="HitHighlightedProperties" type="List&lt;String&gt;" canBeNull="false" />
+        <Field name="UrlZone" type="Int32" canBeNull="false" />
+        <Field name="AuthenticationType" type="Int32" canBeNull="false" />
+        <Field name="QueryText" type="String" canBeNull="false"/>
+        <Field name="EnableStemming" type="Boolean" canBeNull="false" />
+        <Field name="EnablePhonetic" type="Boolean" canBeNull="false" />
+        <Field name="EnableNicknames" type="Boolean" canBeNull="false" />
+        <Field name="EnableSpellcheck" type="Int32" canBeNull="false" />
+        <Field name="IgnoreAllNoiseQuery" type="Boolean" canBeNull="false" />
+        <Field name="TrimDuplicates" type="Boolean" canBeNull="false" />
+        <Field name="DuplicatesQuery" type="Boolean" canBeNull="false" />
+        <Field name="TrimDuplicatesIncludeId" type="Int64" canBeNull="false" />
+        <Field name="TrimDuplicatesKeepCount" type="Int32" canBeNull="false" />
+        <Field name="TrimDuplicatesOnProperty" type="String" canBeNull="false" />
+        <Field name="StartRow" type="Int32" canBeNull="false" />
+        <Field name="RowLimit" type="Int32" canBeNull="false" />
+        <Field name="RowsPerPage" type="Int32" canBeNull="false" />
+        <Field name="TotalRowsExactMinimum" type="Int32" canBeNull="false" />
+        <Field name="SummaryLength" type="Int32" canBeNull="false" />
+        <Field name="MaxSnippetLength" type="Int32" canBeNull="false" />
+        <Field name="DesiredSnippetLength" type="Int32" canBeNull="false" />
+        <Field name="Timeout" type="Int32" canBeNull="false" />
+        <Field name="KeywordInclusion" type="Int32" canBeNull="false" />
+        <Field name="Culture" type="String" canBeNull="false" />
+        <Field name="RankingModelId" type="String" canBeNull="false" />
+        <Field name="ResultTypes" type="Int32" canBeNull="false" />
+        <Field name="Hint" type="Int32" canBeNull="true" />
+        <Field name="SiteId" type="Guid" canBeNull="false" />
+        <Field name="Sid" type="String" canBeNull="false" />
+        <Field name="CorrelationId" type="Guid" canBeNull="false" />
+        <Field name="ParentCorrelationId" type="Guid" canBeNull="true" />
+        <Field name="PersonalizationData" type="String" canBeNull="false" />
+        <Field name="PartitionId" type="Guid" canBeNull="false" />
+        <Field name="MergeWithDefaultPartition" type="Boolean" canBeNull="false" />
+        <Field name="Id" type="String" canBeNull="false" />
+        <Field name="SourceId" type="Guid" canBeNull="false" />
+        <Field name="TimeZoneID" type="Int32" canBeNull="false" />
+        <Field name="Locale" type="Int32" canBeNull="false" />
+        <Field name="QueryTextMaxLength" type="Int32" canBeNull="false" />
+        <Field name="SelectProperties" type="List&lt;String&gt;" canBeNull="false" />
+        <Field name="SortList" type="List&lt;String&gt;" canBeNull="false" />
+        <Field name="HiddenConstraints" type="String" canBeNull="false" />
+        <Field name="EnableUrlSmashing" type="Boolean" canBeNull="false" />
+        <Field name="RefinementFilters" type="List&lt;String&gt;" canBeNull="true" />
+        <Field name="CollapseSpecification" type="String" canBeNull="false" />
+        <Field name="HiddenConstraintInterpreted" type="Boolean" canBeNull="false" />
+        <Field name="QueryTree" type="TreeNode" canBeNull="false" />
+        <Field name="TextualQueryText" type="Textual"/>
+        <Field name="RefinersFromSharePoint" type="String" canBeNull="true"/>
+        <Field name="PropertyBag" type="Bucket" canBeNull="true"/>
+        <Field name="CustomRefinementIntervals" type="List&lt;CustomRefiner&gt;" canBeNull="true" />
+        <Field name="GenerationId" type="Int64" canBeNull="false" />
+        <Field name="BypassResultTypes" type="Boolean" canBeNull="true" />
+        <Field name="IndexScope" type="String" canBeNull="true" />
+      </OutputSchema>
+    </Operator>
+    <Operator name="AcronymDefinitionQueryModifier" type="Microsoft.Office.Server.Search.Query.Pipeline.Operators.AcronymDefinitionQueryModifierOperator">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//InputAdapter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="queryFieldName" value="&quot;Query&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="InputAdapter" type="Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//LanguageCodeMapper" />
+        </Target>
+      </Targets>
+      <OutputSchema>
+        <Field name="TenantId" type="Guid"/>
+        <Field name="Query" type="String" />
+        <Field name="TrimHits" type="Int32" />
+        <Field name="TrimOffset" type="Int32" />
+        <Field name="RankingModelId" type="String" />
+        <Field name="ClaimsIdentities" type="ClaimsIdentity" />
+        <Field name="docacl" type="String" expression="&quot;&quot;" />
+        <Field name="UseFql" type="Boolean" />
+        <Field name="language" type="String" />
+      </OutputSchema>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+        <Property name="fieldsToRemove" value="[&quot;QueryTree&quot;]" />
+      </Properties>
+    </Operator>
+    <!-- Map the culture string to ISO language codes used in the NLP part -->
+    <Operator name="LanguageCodeMapper" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//ParseKql" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="expressions" value="{&quot;language&quot;=&quot;IfThenElse(IsNull(Culture), \&quot;\&quot;, IfThenElse(StartsWith(Culture, \&quot;zh-hk\&quot;), \&quot;zh-tw\&quot;, IfThenElse(StartsWith(Culture, \&quot;zh-mo\&quot;), \&quot;zh-tw\&quot;, IfThenElse(StartsWith(Culture, \&quot;zh-sg\&quot;), \&quot;zh-cn\&quot;, IfThenElse(StartsWith(Culture, \&quot;zh-cn\&quot;), \&quot;zh-cn\&quot;, IfThenElse(StartsWith(Culture, \&quot;zh-simplified\&quot;), \&quot;zh-simplified\&quot;, IfThenElse(StartsWith(Culture, \&quot;zh-tw\&quot;), \&quot;zh-tw\&quot;, IfThenElse(StartsWith(Culture, \&quot;zh-traditional\&quot;), \&quot;zh-traditional\&quot;, ReplaceRegex(Culture, \&quot;^(?&lt;language&gt;[^-]+)-.*\&quot;, \&quot;${language}\&quot;)))))))))&quot;}" />
+        <Property name="fieldsToRemove" />
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="Culture" type="String" />
+        <Field name="language" type="String" expression="IfThenElse(IsNull(Culture), &quot;&quot;, IfThenElse(StartsWith(Culture, &quot;zh-hk&quot;), &quot;zh-tw&quot;, IfThenElse(StartsWith(Culture, &quot;zh-mo&quot;), &quot;zh-tw&quot;, IfThenElse(StartsWith(Culture, &quot;zh-sg&quot;), &quot;zh-cn&quot;, IfThenElse(StartsWith(Culture, &quot;zh-cn&quot;), &quot;zh-cn&quot;, IfThenElse(StartsWith(Culture, &quot;zh-simplified&quot;), &quot;zh-simplified&quot;, IfThenElse(StartsWith(Culture, &quot;zh-tw&quot;), &quot;zh-tw&quot;, IfThenElse(StartsWith(Culture, &quot;zh-traditional&quot;), &quot;zh-traditional&quot;, ReplaceRegex(Culture, &quot;^(?&lt;language&gt;[^-]+)-.*&quot;, &quot;${language}&quot;)))))))))" />
+      </OutputSchema>
+    </Operator>
+    
+    <Operator name="ParseKql" type="Microsoft.Office.Server.Search.Query.Pipeline.Operators.KeywordQueryParser">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//DrillDown" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="true" />
+        <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+        <Property name="queryTextFieldName" value="&quot;Query&quot;" />
+        <Property name="searchApplicationIdFieldName" value="&quot;SearchApplicationId&quot;" />
+        <property name="hiddenConstraintsFieldName" value="&quot;HiddenConstraints&quot;" />
+        <Property name="duplicatesQueryFieldName" value="&quot;DuplicatesQuery&quot;" />
+        <property name="searchTermsFieldName" value="&quot;SearchTerms&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="DrillDown" type="Microsoft.Ceres.InteractionEngine.Operators.BuiltIn.DrillDown" >
+      <Targets>
+        <Target>
+          <operatorMoniker name="//FixRefinerFieldName" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="true" />
+        <Property name="queryTreeField" value="&quot;QueryTree&quot;" />
+        <Property name="refinementFiltersField" value="&quot;RefinementFilters&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="FixRefinerFieldName" type="Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//RefinementIntervalSplit" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="RefinersList" type="List&lt;String&gt;" expression="Split(RefinersFromSharePoint,&quot;,&quot;,StringSplitOptions.RemoveEmptyEntries) "/>
+      </OutputSchema>
+    </Operator>
+    <Operator name="RefinementIntervalSplit" type="Microsoft.Ceres.InteractionEngine.Operators.BuiltIn.RefinementIntervalSplit">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//StringToToken" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="true" />
+        <Property name="customRefinersFieldName" value="&quot;CustomRefinementIntervals&quot;" />
+        <Property name="refinersFieldName" value="&quot;RefinersList&quot;" />
+      </Properties>
+    </Operator>
+
+
+    <!-- NLP -->
+    <!-- Schema-aware query expansion (QueryWordbreaker) -->
+	<Operator name="StringToToken" type="Microsoft.Ceres.ContentEngine.NlpOperators.StringToToken">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//WordBreaker" />
+        </Target>
+      </Targets>
+      <Properties>
+	    <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+        <Property name="scopesProvider" value="&quot;Schema&quot;" />
+        <Property name="schemaProviderArguments" value="{&quot;ScopeFilter&quot;=&quot;NoWordBreaker OR Name == \&quot;AuthorOWSUSER\&quot; OR Name == \&quot;EditorOWSUSER\&quot;&quot;,&quot;TenantIdFieldName&quot;=&quot;TenantId&quot;,&quot;IndexSystemFieldName&quot;=&quot;IndexSystem&quot;}" />
+        <Property name="scopeFunctions" value="{&quot;AuthorOWSUSER&quot;=&quot;SetAndMode&quot;,&quot;EditorOWSUSER&quot;=&quot;SetAndMode&quot;}" />
+      </Properties>
+    </Operator>
+    <Operator name="WordBreaker" type="Microsoft.Ceres.ContentEngine.NlpOperators.WordBreaker">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//Linguistics" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="languageField" value="&quot;language&quot;" />
+        <Property name="inputField" value="&quot;QueryTree&quot;" />
+        <Property name="annotateTokenSegments" value="False" />
+        <Property name="annotateNGramsForTokenSegments" value="False" />
+        <Property name="outputMode" value="Annotate" />
+      </Properties>
+    </Operator>
+    <Operator name="Linguistics" type="LinguisticQueryProcessing">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//IndexLookupExecutor" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="querySpellingCorrectionSuggestionThreshold" value="180" />
+        <Property name="querySpellingCorrectionTokenLimit" value="100" />
+        <Property name="querySpellingCorrectionDictionaryCoefficient" value="6.0" />
+      </Properties>
+    </Operator>
+    <!-- Schema-aware normalisation (QueryIndexTokenizer) -->
+	    <Operator name="QueryIndexTokenizerScopes" type="Microsoft.Ceres.ContentEngine.NlpOperators.QueryIndexTokenizer">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//QueryIndexTokenizer" />
+        </Target>
+      </Targets>
+      <Properties>       
+        <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+        <Property name="scopesProvider" value="&quot;Schema&quot;" />
+        <Property name="schemaProviderArguments" value="{&quot;ScopeFilter&quot;=&quot;TokenNormalization&quot;,&quot;TenantIdFieldName&quot;=&quot;TenantId&quot;}" />   
+        <Property name="languageField" value="&quot;language&quot;" />
+        <Property name="processScopes" value="True" />
+      </Properties>
+    </Operator>
+    <Operator name="QueryIndexTokenizer" type="Microsoft.Ceres.ContentEngine.NlpOperators.QueryIndexTokenizer">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//QueryParameterNormalizer" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="operatorMode" value="&quot;Standalone&quot;" />
+        <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+        <Property name="languageField" value="&quot;language&quot;" />
+		<Property name="processScopes" value="False" />
+      </Properties>
+    </Operator>
+	
+    <Operator name="QueryParameterNormalizer" type="Microsoft.Ceres.InteractionEngine.Operators.BuiltIn.QueryParameterNormalizer">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//QueryScopeNormalizer" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="operatorMode" value="&quot;Standalone&quot;" />
+        <Property name="refinersSpecFieldName" value="&quot;RefinersList&quot;" />
+        <Property name="sortSpecFieldName" value="&quot;SortList&quot;" />
+        <Property name="tenantIdFieldName" value="&quot;PartitionId&quot;" />
+        <Property name="bucketFieldName" value="&quot;PropertyBag&quot;" />
+        <Property name="collapseSpecificationFieldName" value="&quot;CollapseSpecification&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="QueryScopeNormalizer" type="Microsoft.Ceres.InteractionEngine.Operators.BuiltIn.QueryScopeNormalizer">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//QueryScopeMapper" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+        <Property name="tenantIdFieldName" value="&quot;PartitionId&quot;" />
+        <Property name="scopeNodeProcessMode" value="&quot;ScopeNode&quot;" />        
+      </Properties>
+    </Operator>
+
+    <!-- NLP Done -->
+    <!-- Alternate Access Mapping - Query Rewrite -->
+	<Operator name="QueryScopeMapper" type="Microsoft.Office.Server.Search.Query.SS14ImsLookup.AlternateAccessMapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//SecurityTrimmerPre" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+        <Property name="scopesProvider" value="&quot;Schema&quot;" />
+        <Property name="schemaProviderArguments" value="{&quot;ScopeFilter&quot;=&quot;UseAAMapping&quot;,&quot;TenantIdFieldName&quot;=&quot;TenantId&quot;}" />
+        <Property name="urlZoneFieldName" value="&quot;UrlZone&quot;" />
+      </Properties>
+    </Operator>  
+	
+    <!-- Query Rewrite Done -->
+
+    <!-- Security Pre-Query Operators Begins -->
+    <Operator name="SecurityTrimmerPre" type="Microsoft.Office.Server.Search.Query.Ims.Security.SecurityTrimmerPre">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//ClaimsConverter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="outputFieldName" value="&quot;docacl&quot;" />
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+    <Operator name="ClaimsConverter" type="Microsoft.Ceres.ContentEngine.Operators.Security.ClaimsConverter">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//ClaimsHashing" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputFieldName" value="ClaimsIdentities" />
+        <Property name="outputFieldName" value="&quot;docacl&quot;" />
+        <Property name="fallbackAcl" value="True" />
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="ClaimsHashing" type="Microsoft.Ceres.ContentEngine.Operators.Security.ClaimsHashing">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SecurityPreFilter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="processedFieldName" value="docacl" />
+        <Property name="outputFieldName" value="docaclhash" />
+      </Properties>
+    </Operator>
+
+    <Operator name="SecurityPreFilter" type="Microsoft.Ceres.InteractionEngine.Operators.BuiltIn.SecurityPreFilter">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//AddScope" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+        <Property name="securityFieldName" value="&quot;docacl&quot;" />
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+    <!-- Security Pre-Query Operators Ends -->
+
+    <Operator name="AddScope" type="Microsoft.Office.Server.Search.Query.SS14ImsLookup.ScopeFilterAdder">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//FieldAdder" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+        <Property name="hiddenConstraintsFieldName" value="&quot;HiddenConstraints&quot;" />
+        <Property name="siteIdFieldName" value="&quot;SiteId&quot;" />
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+    <Operator name="FieldAdder" type="ResultTypeFields">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//IndexLookup" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="extraFieldsFieldName"      value="&quot;ExtraFields&quot;" />
+        <Property name="correlationIdFieldName"    value="&quot;CorrelationId&quot;" />
+        <Property name="sourceIdFieldName"         value="&quot;SourceId&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="IndexLookup" type="MarsLookup">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//MetadataCopier" />
+        </Target>
+        <Target>
+          <operatorMoniker name="//HitsOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+        <Property name="tenantIdFieldName" value="&quot;PartitionId&quot;" />
+        <Property name="trimHitsFieldName" value="&quot;TrimHits&quot;" />
+        <Property name="trimOffsetFieldName" value="&quot;TrimOffset&quot;" />
+        <Property name="rankingModelIdFieldName" value="&quot;RankingModelId&quot;" />
+        <Property name="metadataOutputFieldName" value="&quot;Metadata&quot;" />
+        <Property name="queryRecordOutputLabel" value="&quot;MetadataCopier&quot;" />
+        <Property name="resultOutputLabel" value="&quot;HitsOutput&quot;" />
+        <Property name="fields" value="[&quot;DocumentSummarySize&quot;,&quot;DocumentSummary&quot;]" />
+        <Property name="extraFieldsFieldName" value="&quot;SelectProperties&quot;" />
+        <Property name="sortFieldName" value="&quot;SortList&quot;" />
+        <Property name="correlationIdFieldName" value="&quot;CorrelationId&quot;" />
+        <Property name="collapseSpecificationFieldName" value="&quot;CollapseSpecification&quot;" />
+        <Property name="collapseEstimateTotalFieldName" value="&quot;CollapseEstimateTotal&quot;" />
+        <Property name="forwardToResultsFields" value="[&quot;TenantId&quot;,&quot;UrlZone&quot;]" />
+        <Property name="claimSetFieldName" value="&quot;docacl&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="MetadataCopier" type="Copy">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//GetMetadataOutput" />
+        </Target>
+        <Target>
+          <operatorMoniker name="//HitsResultTypeCalculator" />
+        </Target>
+      </Targets>
+    </Operator>
+    <Operator name="HitsOutput" type="Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//HitsResultTypeCalculator" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+    <Operator name="HitsResultTypeCalculator" type="ResultTypeCalculator">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//HitsMappingIterator" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="correlationIdFieldName"    value="&quot;CorrelationId&quot;" />
+        <Property name="sourceIdFieldName"         value="&quot;SourceId&quot;" />
+        <Property name="metadataInputFieldName"    value="&quot;MetadataCopier&quot;" />
+        <Property name="searchApplicationIdFieldName" value="&quot;SearchApplicationId&quot;" />
+      </Properties>
+    </Operator>
+    
+    <Operator name="GetMetadataOutput" type="Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//DataMerger" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="Metadata" type="Bucket" />
+        <Field name="docacl" type="String" />
+      </OutputSchema>
+    </Operator>
+
+    <!-- Alternate Access Mapping - Results Translation - Hits -->
+    <Operator name="HitsMappingIterator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.FieldIterator">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//RemoveUnsupportedHitsFields" />
+        </Target>
+        <Target>
+          <operatorMoniker name="//HitsMapper" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="fieldTypeName" value="&quot;String&quot;" />
+        <Property name="fieldName" value="&quot;CurrentField&quot;" />
+        <Property name="nameFieldName" value="&quot;ActualField&quot;" />
+        <Property name="iteratorEdge" value="&quot;HitsMapper&quot;" />
+        <Property name="additionalFields" value="[&quot;UrlZone&quot;,&quot;TenantId&quot;]" />
+        <Property name="inputFieldList" value="" />
+        <Property name="inspectBuckets" value="True" />
+      </Properties>
+    </Operator>
+    <Operator name="HitsMapper" type="Microsoft.Office.Server.Search.Query.SS14ImsLookup.AlternateAccessMapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//HitsMappingIteratorTerminator" />
+        </Target>
+      </Targets>
+      <Properties>
+	    <Property name="operatorMode" value="&quot;Standalone&quot;" />
+        <Property name="mappingFieldName" value="&quot;CurrentField&quot;" />
+        <Property name="urlZoneFieldName" value="&quot;UrlZone&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="HitsMappingIteratorTerminator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator">
+      <Targets/>
+    </Operator>
+    <Operator name="RemoveUnsupportedHitsFields" type="Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DataMerger" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+        <Property name="fieldsToRemove" value="[]" />
+      </Properties>
+    </Operator>
+    <Operator name="DataMerger" type="Microsoft.Office.Server.Search.Query.SS14ImsLookup.ResultTableCollectionGenerator">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//SecurityTrimmerPost" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="metadataInputName" value="&quot;GetMetadataOutput&quot;" />
+        <Property name="resultTableCollectionFieldName" value="&quot;result&quot;" />
+        <Property name="inputToTableTypeMap" value="{&quot;RemoveUnsupportedHitsFields&quot;=&quot;RelevantResults&quot;}" />
+        <property name="searchTermsFieldName" value="&quot;SearchTerms&quot;" />
+      </Properties>
+    </Operator>   
+
+    <!-- Security Post-Query Operators Begins -->
+    <Operator name="SecurityTrimmerPost" type="Microsoft.Office.Server.Search.Query.Ims.Security.SecurityTrimmerPost">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SecurityTrimmerReduce" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="outputFieldName" value="&quot;PluggableSecurityTrim&quot;" />
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+    <Operator name="SecurityTrimmerReduce" type="Microsoft.Office.Server.Search.Query.Ims.Security.SecurityTrimmerReduce">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//RefinerObfuscator" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputFieldName" value="&quot;PluggableSecurityTrim&quot;" />
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+    <Operator name="RefinerObfuscator" type="Microsoft.Office.Server.Search.Query.Ims.Security.RefinerObfuscator">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//AcronymDefinitionDedup" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+    <!-- Security Post-Query Operators Ends -->
+
+    <Operator name="AcronymDefinitionDedup" type="Microsoft.Office.Server.Search.Query.Pipeline.Operators.AcronymDefinitionDedupOperator">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//FlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="resultCollectionFieldName" value="&quot;result&quot;" />
+      </Properties>
+    </Operator>
+    
+    <Operator name="FlowOutput" type="Microsoft.Ceres.Evaluation.Operators.Core.Output">
+      <Properties>
+        <Property name="outputName" value="&quot;Primary&quot;" />
+        <Property name="useDisk" value="True" />
+      </Properties>
+    </Operator>
+  </Operators>
+</OperatorGraph>

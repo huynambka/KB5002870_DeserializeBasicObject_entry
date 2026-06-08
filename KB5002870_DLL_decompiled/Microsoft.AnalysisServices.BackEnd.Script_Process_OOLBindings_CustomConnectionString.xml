@@ -1,0 +1,94 @@
+﻿<Refresh xmlns="http://schemas.microsoft.com/analysisservices/2014/engine">
+  <DatabaseID>{{DatabaseID}}</DatabaseID>
+  <Partitions>
+    <!-- Begin Refresh Partition schema -->
+    <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:sql="urn:schemas-microsoft-com:xml-sql">
+      <xs:element>
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element type="row" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:complexType name="row">
+        <xs:sequence>
+          <xs:element name="ID" type="xs:unsignedLong" sql:field="ID" minOccurs="0" />
+          <xs:element name="ID.Table" type="xs:string" sql:field="ID.Table" minOccurs="0" />
+          <xs:element name="ID.Partition" type="xs:string" sql:field="ID.Partition" minOccurs="0" />
+          <xs:element name="RefreshType" type="xs:long" sql:field="RefreshType" minOccurs="0" />
+        </xs:sequence>
+      </xs:complexType>
+    </xs:schema>
+    <!-- End Refresh Partition schema -->
+    <row xmlns="urn:schemas-microsoft-com:xml-analysis:rowset">
+      <ID.Table>{{TableName}}</ID.Table>
+      <ID.Partition>{{PartitionName}}</ID.Partition>
+      <RefreshType>{{RefreshType}}</RefreshType>
+    </row>
+  </Partitions>
+  <Bindings>
+    <Binding>
+      <TableName>{{TableName}}</TableName>
+      <PartitionName>{{PartitionName}}</PartitionName>
+      <DataSources>
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:sql="urn:schemas-microsoft-com:xml-sql">
+          <xs:element>
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element type="row"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:complexType name="row">
+            <xs:sequence>
+              <xs:element name="ID" type="xs:unsignedLong" sql:field="ID" minOccurs="0"/>
+              <xs:element name="ID.DataSource" type="xs:string" sql:field="ID.DataSource" minOccurs="0"/>
+              <xs:element name="ConnectionString" type="xs:string" sql:field="ConnectionString" minOccurs="0"/>
+              <xs:element name="ImpersonationMode" type="xs:long" sql:field="ImpersonationMode" minOccurs="0"/>
+              <xs:element name="Account" type="xs:string" sql:field="Account" minOccurs="0"/>
+              <xs:element name="Password" type="xs:string" sql:field="Password" minOccurs="0"/>
+              <xs:element name="MaxConnections" type="xs:int" sql:field="MaxConnections" minOccurs="0"/>
+              <xs:element name="Isolation" type="xs:long" sql:field="Isolation" minOccurs="0"/>
+              <xs:element name="Timeout" type="xs:int" sql:field="Timeout" minOccurs="0"/>
+              <xs:element name="Provider" type="xs:string" sql:field="Provider" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:schema>
+
+        <row xmlns="urn:schemas-microsoft-com:xml-analysis:rowset">
+          <ID.DataSource>{{DataSourceName}}</ID.DataSource>
+          <ConnectionString>{{ConnectionString}}</ConnectionString>
+        </row>
+      </DataSources>
+      <Partitions>
+
+        <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:sql="urn:schemas-microsoft-com:xml-sql">
+          <xs:element>
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element type="row"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:complexType name="row">
+            <xs:sequence>
+              <xs:element name="ID" type="xs:unsignedLong" sql:field="ID" minOccurs="0"/>
+              <xs:element name="ID.Table" type="xs:string" sql:field="ID.Table" minOccurs="0"/>
+              <xs:element name="ID.Partition" type="xs:string" sql:field="ID.Partition" minOccurs="0"/>
+              <xs:element name="DataSourceID" type="xs:unsignedLong" sql:field="DataSourceID" minOccurs="0"/>
+              <xs:element name="DataSourceID.DataSource" type="xs:string" sql:field="DataSourceID.DataSource" minOccurs="0"/>
+              <xs:element name="QueryDefinition" type="xs:string" sql:field="QueryDefinition" minOccurs="0"/>
+              <xs:element name="Type" type="xs:long" sql:field="Type" minOccurs="0"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:schema>
+        
+        <row xmlns="urn:schemas-microsoft-com:xml-analysis:rowset">
+          <ID.Table>{{TableName}}</ID.Table>
+          <ID.Partition>{{PartitionName}}</ID.Partition>
+          <QueryDefinition>{{QueryDefinition}}</QueryDefinition>
+        </row>
+      </Partitions>
+    </Binding>
+  </Bindings>
+</Refresh>

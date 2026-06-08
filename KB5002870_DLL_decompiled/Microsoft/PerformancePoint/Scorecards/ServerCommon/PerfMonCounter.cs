@@ -1,0 +1,35 @@
+namespace Microsoft.PerformancePoint.Scorecards.ServerCommon;
+
+public enum PerfMonCounter
+{
+	ElementTotalReads,
+	ElementReadsSec,
+	ElementCacheHit,
+	ElementCacheHitBase,
+	MetaDataTotalQueries,
+	MetaDataQueriesSec,
+	MetaDataLastLatency,
+	MetaDataAverageLatency,
+	MetaDataAverageLatencyBase,
+	MetaDataCacheHit,
+	MetaDataCacheHitBase,
+	ViewTotalReads,
+	ViewReadsSec,
+	ViewCacheHit,
+	ViewCacheHitBase,
+	ViewLastLatency,
+	ViewAverageLatency,
+	ViewAverageLatencyBase,
+	ParameterTotalQueries,
+	ParameterQueriesSec,
+	ParameterLastLatency,
+	ParameterAverageLatency,
+	ParameterAverageLatencyBase,
+	ParameterCacheHit,
+	ParameterCacheHitBase,
+	ApplicationProxyCacheHit,
+	ApplicationProxyCacheHitBase,
+	ApplicationCacheHit,
+	ApplicationCacheHitBase,
+	Invalid
+}

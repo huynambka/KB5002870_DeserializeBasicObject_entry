@@ -1,0 +1,272 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+  <Operator name="FlowStarter" type="Microsoft.Ceres.Evaluation.Operators.BuiltIn.Utility.RangeGenerator">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//MultipleDatabaseParameters" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="count" value="1" />
+        <Property name="fieldName" value="&quot;Counter&quot;" />
+        <Property name="increment" value="1" />
+        <Property name="start" value="1" />
+      </Properties>
+    </Operator>
+
+    <Operator name="MultipleDatabaseParameters" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//UnpivotParameters" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="False" />
+      </Properties>
+      <OutputSchema sortedPrefix="0">
+        <Field name="connectionStrings" type="String" canBeNull="true" expression="&quot;${ConnectionString}&quot;" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="UnpivotParameters" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Unpivot">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//EmbeddedReaderQueryLogs" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="delimiter" value="&#10;" />
+        <Property name="inputField" value="&quot;connectionStrings&quot;" />
+        <Property name="pivotMode" value="&quot;SingleField&quot;" />
+        <Property name="valueField" value="&quot;connectionString&quot;" />
+      </Properties>
+	  <OutputSchema>
+	  <Field name="connectionString" type="String" canBeNull="false" />
+	  </OutputSchema>
+    </Operator>
+ 
+    <Operator name="DatabaseReaderQueries" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.DatabaseReader">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//EmbeddedReaderQueryLogs" />
+        </Target>
+      </Targets>
+      <Properties>
+        <!-- The click types in the query below are defined in \dev\search\managed\lib\OM\Query\QueryLogPageClick.cs -->
+        <!-- ToDo: Pass the threasholds in the SQL query (from the RankingModel) via the analytics and flow properties -->
+        <Property name="query" value="SELECT CAST(COUNT(*) as bigint) as QueryCount ,QueryString, UserId, TenantId, SiteId, WebId, SourceId, LCID 
+                FROM (
+                    SELECT  LOWER(QueryString) AS QueryString, UserName AS UserId, LOWER(CONVERT(nvarchar(50), TenantId)) AS TenantId,
+                        CONVERT(nvarchar(50), siteGuid) AS SiteId, CONVERT(nvarchar(50), webGuid) as WebId, CAST(LCID AS bigint) AS LCID, 
+                        CONVERT(nvarchar(50), originalSourceId) AS SourceId, Q.pageImpressionId
+                            FROM MSSQLogPageImpressionQuery AS Q WITH (NOLOCK)
+                            JOIN MSSQLogPageClick WITH (NOLOCK)
+                                ON Q.pageImpressionId = MSSQLogPageClick.pageImpressionId
+                                AND clickType IN (0, 3, 6, 7, 9, 10, 11, 12)
+                     WHERE LEN(QueryString) > 2  AND LEN(QueryString) &lt; 40
+                ) AS Queries
+                GROUP BY QueryString, UserId, TenantId, SiteId, WebId, SourceId, LCID 
+        "/>
+        <Property name="preQueryCommand" />
+        <Property name="postQueryCommand" />
+        <Property name="connectionType" value="System.Data.SqlClient" />
+        <Property name="connection" />
+        <Property name="bucketFieldName" />
+        <Property name="automaticPreview" value="False" />
+        <Property name="connectionString" value="&quot;CannotBeEmpty&quot;" />
+      </Properties>
+      <OutputSchema>
+        <Field name="QueryString"       type="String" canBeNull="false" />
+        <Field name="QueryCount"        type="Int64"  canBeNull="false" />
+        <Field name="UserId"            type="String" canBeNull="false" />
+        <Field name="TenantId"          type="String" canBeNull="false" />
+        <Field name="SiteId"            type="String" canBeNull="false" />
+        <Field name="WebId"             type="String" canBeNull="false" />
+        <Field name="LCID"              type="Int64"  canBeNull="false" />
+        <Field name="SourceId"          type="String" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+   
+    <Operator name="EmbeddedReaderQueryLogs" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.EmbeddedReader">
+      <Targets>
+        <Target>
+          <operatorMoniker name="FilterTerms" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="forwardInputFields" value="False" />
+        <Property name="readerOperator" value="&quot;DatabaseReaderQueries&quot;" />
+      </Properties>
+    </Operator>
+
+     <Operator name="FilterTerms" type="Filter">
+      <!-- 
+            0022 " QUOTATION MARK
+            0028-002c
+               0028 ( LEFT PARENTHESIS 
+               0029 ) RIGHT PARENTHESIS 
+               002A * ASTERISK 
+               002B + PLUS SIGN 
+               002C , COMMA 
+            0009 TAB   
+            002f \ SOLIDUS
+            003a-003f
+               003A : COLON 
+               003B ; SEMICOLON 
+               003C < LESS-THAN SIGN 
+               003D = EQUALS SIGN 
+               003E > GREATER-THAN SIGN 
+               003F ? QUESTION MARK 
+            005b-005d
+               005B [ LEFT SQUARE BRACKET 
+               005C \ REVERSE SOLIDUS 
+               005D ] RIGHT SQUARE BRACKET 
+            005f: _ LOW LINE
+            007b-00b3
+               007B { LEFT CURLY BRACKET 
+               007C | VERTICAL LINE 
+               007D } RIGHT CURLY BRACKET 
+               007E ~ TILDE 
+               007F <control> 
+               0080 <control> 
+               0081 <control> 
+               0082 <control> 
+               0083 <control> 
+               0084 <control> 
+               0085 <control> 
+               0086 <control> 
+               0087 <control> 
+               0088 <control> 
+               0089 <control> 
+               008A <control> 
+               008B <control> 
+               008C <control> 
+               008D <control> 
+               008E <control> 
+               008F <control> 
+               0090 <control> 
+               0091 <control> 
+               0092 <control> 
+               0093 <control> 
+               0094 <control> 
+               0095 <control> 
+               0096 <control> 
+               0097 <control> 
+               0098 <control> 
+               0099 <control> 
+               009A <control> 
+               009B <control> 
+               009C <control> 
+               009D <control> 
+               009E <control> 
+               009F <control> 
+               00A0    NO-BREAK SPACE 
+               00A1 ¡  INVERTED EXCLAMATION MARK 
+               00A2 ¢  CENT SIGN 
+               00A3 £  POUND SIGN 
+               00A4 ¤  CURRENCY SIGN 
+               00A5 ¥  YEN SIGN 
+               00A6 ¦  BROKEN BAR 
+               00A7 §  SECTION SIGN 
+               00A8 ¨  DIAERESIS 
+               00A9 ©  COPYRIGHT SIGN 
+               00AA ª  FEMININE ORDINAL INDICATOR 
+               00AB «  LEFT-POINTING DOUBLE ANGLE QUOTATION MARK 
+               00AC ¬  NOT SIGN 
+               00AD ­  SOFT HYPHEN 
+               00AE ®  REGISTERED SIGN 
+               00AF ¯  MACRON 
+               00B0 °  DEGREE SIGN 
+               00B1 ±  PLUS-MINUS SIGN 
+               00B2 ²  SUPERSCRIPT TWO 
+               00B3 ³  SUPERSCRIPT THREE 
+            00b6-00b7
+               00B6 ¶  PILCROW SIGN 
+               00B7 ·  MIDDLE DOT 
+            00b9-00bf
+               00B9 ¹  SUPERSCRIPT ONE 
+               00BA º  MASCULINE ORDINAL INDICATOR 
+               00BB »  RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK 
+               00BC ¼  VULGAR FRACTION ONE QUARTER 
+               00BD ½  VULGAR FRACTION ONE HALF 
+               00BE ¾  VULGAR FRACTION THREE QUARTERS 
+               00BF ¿  INVERTED QUESTION MARK 
+            00d7 × MULTIPLICATION SIGN 
+            00f7 ÷ DIVISION SIGN 
+            ranges excluded and included (+) starting from 1D00:
+				     1D00 Phonetic Extensions
+				   + 1E00 Latin Extended Additional
+				   + 1F00 Greek Extended
+				     2000 General Punctuation
+				     2070 Superscripts and Subscripts
+				     20A0 Currency Symbols
+				     20D0 Combining Marks for Symbols
+				     2100 Letterlike Symbols
+				     2150 Number Forms
+				     2190 Arrows
+				     2200 Mathematical Operators
+				     2300 Miscellaneous Technical
+				     2400 Control Pictures
+				     2440 Optical Character Recognition
+				     2460 Enclosed Alphanumerics
+				     2500 Box Drawing
+				     2580 Block Elements
+				     25A0 Geometric Shapes
+				     2600 Miscellaneous Symbols
+				     2700 Dingbats
+				     27C0 Miscellaneous Mathematical Symbols-A
+				     27F0 Supplemental Arrows-A
+				     2800 Braille Patterns
+				     2900 Supplemental Arrows-B
+				     2980 Miscellaneous Mathematical Symbols-B
+				     2A00 Supplemental Mathematical Operators
+				     2B00 Miscellaneous Symbols and Arrows
+				     2E80 CJK Radicals Supplement
+				     2F00 Kangxi Radicals
+				     2FF0 Ideographic Description Characters
+				     3000 CJK Symbols and Punctuation
+				   + 3040 Hiragana
+				   + 30A0 Katakana
+				   + 3100 Bopomofo
+				   + 3130 Hangul Compatibility Jamo
+				   + 3190 Kanbun
+				   + 31A0 Bopomofo Extended
+				   + 31F0 Katakana Phonetic Extensions
+				     3200 Enclosed CJK Letters and Months
+				   + 3300 CJK Compatibility
+				   + 3400 CJK Unified Ideographs Extension A
+				     4DC0 Yijing Hexagram Symbols
+				   + 4E00 CJK Unified Ideographs (5MB)
+				   + A000 Yi Syllables
+				   + A490 Yi Radicals
+				   + AC00 Hangul Syllables (7MB)
+				     D800 High Surrogates
+				     DC00 Low Surrogates
+				     E000 Private Use Area
+				   + F900 CJK Compatibility Ideographs
+				   + FB00 Alphabetic Presentation Forms
+				   + FB50 Arabic Presentation Forms-A
+				   + FE00 Variation Selectors
+				   + FE20 Combining Half Marks
+				   + FE30 CJK Compatibility Forms
+				     FE50 Small Form Variants
+				   + FE70 Arabic Presentation Forms-B
+				   + FF00 Halfwidth and Fullwidth Forms
+				     FFF0 Specials
+				-->        
+      <Targets>
+         <Target>
+            <operatorMoniker name="//LinksDBClickedQueries" />
+         </Target>
+      </Targets>
+      <Properties>
+         <Property name="condition" value="&quot;NOT IsMatch(QueryString, \&quot;^.{0,2}$|.{50,}|[aeiouy]{7,}|[bcdfghjklmnpqrtsvwxz]{7,}|[\\\\u0022\\\\u0028-\\\\u002c\\\\u0009\\\\u002f\\\\u003a-\\\\u003f\\\\u005b-\\\\u005d\\\\u005f\\\\u007b-\\\\u00b3\\\\u00b6-\\\\u00b7\\\\u00b9-\\\\u00bf\\\\u00d7\\\\u00f7\\\\u1d00-\\\\u1dff\\\\u2000-\\\\u3000\\\\u3200-\\\\u32ff\\\\u4dc0-\\\\u4dff\\\\ud800-\\\\uf8ff\\\\ufe50-\\\\ufe6f\\\\ufff0-\\\\uffff]\&quot;,Compiled)&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="LinksDBClickedQueries" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+  </Operators>
+  <Parameters>
+  </Parameters>
+</OperatorGraph>

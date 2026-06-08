@@ -1,0 +1,2076 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns="http://schemas.microsoft.com/office/accessservices/2009/11/application"
+            xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+            targetNamespace="http://schemas.microsoft.com/office/accessservices/2009/11/application"
+            xmlns:a="http://schemas.microsoft.com/office/accessservices/2009/11/forms"
+            xmlns:wbld="http://schemas.microsoft.com/office/word/2004/5/build"
+            wbld:hash="true"
+            wbld:prefix="axl14"
+            wbld:cname="AXL14"
+            elementFormDefault="qualified"
+            xmlns:odoc="http://schemas.microsoft.com/internal/obd"
+            odoc:orderElements="alpha"
+            odoc:orderAttributes="alpha"
+            odoc:ID="c0d44fa3-0000-0000-0000-000000000000"
+            odoc:book="MS-AXL#FullXsds">
+
+  <xsd:annotation>
+    <xsd:documentation xml:lang="en-us">
+      This is the application XML schema used to describe Office data applications.
+      Copyright 2007 Microsoft Corporation
+    </xsd:documentation>
+  </xsd:annotation>
+
+  <xsd:annotation wbld:directive="validation"
+                  wbld:rule="1.01"
+                  wbld:val="off" />
+  <xsd:annotation wbld:directive="validation"
+                  wbld:rule="3.02"
+                  wbld:val="off" />
+  <xsd:annotation wbld:directive="validation"
+                  wbld:rule="3.09"
+                  wbld:val="off" />
+  <xsd:annotation wbld:directive="validation"
+                  wbld:rule="3.11"
+                  wbld:val="off" />
+  <xsd:annotation wbld:directive="validation"
+                  wbld:rule="4.2"
+                  wbld:val="off" />
+  <xsd:annotation wbld:directive="validation"
+                  wbld:rule="4.8"
+                  wbld:val="off" />
+  <xsd:annotation wbld:directive="validation"
+                  wbld:rule="4.01"
+                  wbld:val="off" />
+  <xsd:annotation wbld:directive="validation"
+                  wbld:rule="4.07"
+                  wbld:val="off" />
+  <xsd:annotation wbld:directive="validation"
+                  wbld:rule="4.12"
+                  wbld:val="off" />
+  <xsd:annotation wbld:directive="validation"
+                  wbld:rule="4.14"
+                  wbld:val="off" />
+  <xsd:annotation wbld:directive="validation"
+                  wbld:rule="4.17"
+                  wbld:val="off" />
+
+  <!-- Types -->
+  <xsd:complexType name="CT_Keywords"
+                   odoc:ID="fe28ca86-0000-0000-0000-000000000000"
+                   odoc:omit="true">
+    <xsd:annotation>
+      <xsd:documentation xml:lang="en-us">
+        Keywords are a collection of strings used to tag an item.
+      </xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="Keyword"
+                   maxOccurs="unbounded"
+                   type="ST_ObjectName"
+                   wbld:cname="Keyword"
+                   odoc:ID="bf9acfbc-0000-0000-0000-000000000000"
+                   odoc:omit="true" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:simpleType name="ST_Byte"
+                  odoc:omit="true"
+                  odoc:ID="25e27595-0000-0000-0000-000000000000">
+    <xsd:restriction base="xsd:int">
+      <xsd:minInclusive value="0" />
+      <xsd:maxInclusive value="255" />
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="ST_Short"
+                  odoc:omit="true"
+                  odoc:ID="9413063b-0000-0000-0000-000000000000">
+    <xsd:restriction base="xsd:int">
+      <xsd:minInclusive value="0" />
+      <xsd:maxInclusive value="65535" />
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="ST_Delim"
+                  odoc:omit="true"
+                  odoc:ID="0da6ecbd-0000-0000-0000-000000000000">
+    <xsd:restriction base="xsd:string">
+      <xsd:maxLength value="14" />
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="ST_ObjectName"
+                  odoc:ID="4653408d-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\AXL\AXLST">
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="72" />
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="ST_UserInterfaceObjectEvent"
+                  odoc:ID="72201599-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\AXL\AXLST">
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="64" />
+      <xsd:enumeration value="OnClick"
+                       wbld:cname="OnClick"
+                       odoc:ID="cfd7491a-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="OnDblClick"
+                       wbld:cname="OnDblClick"
+                       odoc:ID="31d0df7d-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="AfterUpdate"
+                       wbld:cname="AfterUpdate"
+                       odoc:ID="fcec4cf7-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="OnChange"
+                       wbld:cname="OnChange"
+                       odoc:ID="341f76b6-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="OnCurrent"
+                       wbld:cname="OnCurrent"
+                       odoc:ID="3f10b6b4-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="OnLoad"
+                       wbld:cname="OnLoad"
+                       odoc:ID="61ab3e53-0000-0000-0000-000000000000"
+                       odoc:book="" />
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="ST_DataObjectEvent"
+                  odoc:ID="9f9a09cb-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\AXL\AXLST">
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="64" />
+      <xsd:enumeration value="AfterInsert"
+                       wbld:cname="AfterInsert"
+                       odoc:ID="1411a2f0-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="AfterUpdate"
+                       wbld:cname="AfterUpdate"
+                       odoc:ID="e80e0fdf-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="AfterDelete"
+                       wbld:cname="AfterDelete"
+                       odoc:ID="d234b688-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="BeforeChange"
+                       wbld:cname="BeforeChange"
+                       odoc:ID="db073fb3-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="BeforeDelete"
+                       wbld:cname="BeforeDelete"
+                       odoc:ID="c392c2cd-0000-0000-0000-000000000000"
+                       odoc:book="" />
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="ST_ShortString"
+                  odoc:ID="a2a3448b-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\AXL\AXLST">
+    <xsd:restriction base="xsd:string">
+      <xsd:maxLength value="255" />
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="ST_LongString"
+                  odoc:ID="bd58262c-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\AXL\AXLST">
+    <xsd:restriction base="xsd:string">
+      <xsd:maxLength value="1024" />
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <!-- TODO: What is the max length for an expression? -->
+  <xsd:complexType name="CT_Expression"
+                   mixed="true"
+                   odoc:ID="be17f3ab-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT" />
+
+  <xsd:simpleType name="ST_JoinDirection"
+                  odoc:ID="047ec4b0-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\AXL\AXLST">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="Inner"
+                       wbld:cname="Inner"
+                       odoc:ID="7fd5451e-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="Left Outer"
+                       wbld:cname="LeftOuter"
+                       odoc:ID="8f459658-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="Right Outer"
+                       wbld:cname="RightOuter"
+                       odoc:ID="715098ed-0000-0000-0000-000000000000"
+                       odoc:book="" />
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="ST_FieldType"
+                  odoc:ID="e207f7e7-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\AXL\AXLST">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="Text"
+                       wbld:cname="Text"
+                       odoc:ID="3708c4cc-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="Number"
+                       wbld:cname="Number"
+                       odoc:ID="0f5777fc-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="Yes/No"
+                       wbld:cname="YesNo"
+                       odoc:ID="ca76d2e6-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="Currency"
+                       wbld:cname="Currency"
+                       odoc:ID="65353e78-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="Date/Time"
+                       wbld:cname="DateTime"
+                       odoc:ID="68baec29-0000-0000-0000-000000000000"
+                       odoc:book="" />
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:simpleType name="ST_SortDirection"
+                  odoc:ID="acbfd9de-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\AXL\AXLST">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="Ascending"
+                       wbld:cname="Ascending"
+                       odoc:ID="2405524a-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="Descending"
+                       wbld:cname="Descending"
+                       odoc:ID="47abd833-0000-0000-0000-000000000000"
+                       odoc:book="" />
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:complexType name="CT_Property"
+                   odoc:ID="ab283af7-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:complexContent>
+      <xsd:extension base="CT_Expression">
+        <xsd:attribute name="Name"
+                       type="xsd:string"
+                       use="required"
+                       wbld:cname="Name"
+                       odoc:ID="bec4dd5b-0000-0000-0000-000000000000"
+                       odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+        <xsd:attribute name="Type"
+                       type="xsd:string"
+                       use="required"
+                       wbld:cname="Type"
+                       odoc:ID="16996e0c-0000-0000-0000-000000000000"
+                       odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_PropertyBag"
+                   odoc:ID="609778b5-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Property"
+                   maxOccurs="unbounded"
+                   wbld:cname="Property"
+                   type="CT_Property"
+                   odoc:ID="11135ff7-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <!-- _______________________________________________________________________________ -->
+  <!-- Query types -->
+
+  <xsd:complexType name="CT_Order"
+                   odoc:ID="b0c19d15-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:attribute name="Name"
+                   type="ST_LongString"
+                   use="required"
+                   wbld:cname="Name"
+                   odoc:ID="62860fdb-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Source"
+                   type="ST_ObjectName"
+                   use="required"
+                   wbld:cname="Source"
+                   odoc:ID="4d42bb42-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Direction"
+                   type="ST_SortDirection"
+                   default="Ascending"
+                   wbld:cname="Direction"
+                   use="optional"
+                   odoc:ID="5daa1fe3-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_Ordering"
+                   odoc:ID="32a70950-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Order"
+                   maxOccurs="255"
+                   wbld:cname="Order"
+                   type="CT_Order"
+                   odoc:ID="381d7686-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_AdHocOrder"
+                   odoc:ID="145a2921-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:attribute name="Name"
+                   type="ST_LongString"
+                   use="required"
+                   wbld:cname="Name"
+                   odoc:ID="1aef45d8-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Direction"
+                   type="ST_SortDirection"
+                   default="Ascending"
+                   wbld:cname="Direction"
+                   use="optional"
+                   odoc:ID="74c5b3c9-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_AdHocOrdering"
+                   odoc:ID="36725993-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Order"
+                   maxOccurs="255"
+                   wbld:cname="Order"
+                   type="CT_AdHocOrder"
+                   odoc:ID="c8bc6c3a-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_Reference"
+                   odoc:ID="89d68ea3-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:attribute name="Source"
+                   type="ST_ObjectName"
+                   use="required"
+                   wbld:cname="Source"
+                   odoc:ID="9691f16d-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Alias"
+                   type="ST_ObjectName"
+                   wbld:cname="Alias"
+                   use="optional"
+                   odoc:ID="4d03afbb-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_References"
+                   odoc:ID="89c98ea3-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Reference"
+                   maxOccurs="unbounded"
+                   wbld:cname="Reference"
+                   type="CT_Reference"
+                   odoc:ID="56a701c0-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_Result"
+                   odoc:ID="316758bb-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:all>
+      <xsd:element name="Expression"
+                   type="CT_Expression"
+                   minOccurs="0"
+                   wbld:cname="Expression"
+                   odoc:ID="34beafea-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:all>
+    <xsd:attribute name="Source"
+                   type="ST_ObjectName"
+                   wbld:cname="Source"
+                   use="optional"
+                   odoc:ID="823c83da-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Name"
+                   type="ST_LongString"
+                   wbld:cname="Name"
+                   use="optional"
+                   odoc:ID="e479bf61-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Alias"
+                   type="ST_ObjectName"
+                   wbld:cname="Alias"
+                   use="optional"
+                   odoc:ID="d0d1618c-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="All"
+                   type="xsd:boolean"
+                   default="false"
+                   wbld:cname="All"
+                   use="optional"
+                   odoc:ID="3dea2d83-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_Results"
+                   odoc:ID="2c647bb7-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Property"
+                   maxOccurs="255"
+                   wbld:cname="Property"
+                   type="CT_Result"
+                   odoc:ID="b8d02bfb-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_Join"
+                   odoc:ID="96529cb4-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:attribute name="Left"
+                   type="ST_ObjectName"
+                   use="required"
+                   wbld:cname="Left"
+                   odoc:ID="6586477e-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Right"
+                   type="ST_ObjectName"
+                   use="required"
+                   wbld:cname="Right"
+                   odoc:ID="dc3a0866-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="LeftProperty"
+                   type="ST_LongString"
+                   use="required"
+                   wbld:cname="LeftProperty"
+                   odoc:ID="9340c4bc-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="RightProperty"
+                   type="ST_LongString"
+                   use="required"
+                   wbld:cname="RightProperty"
+                   odoc:ID="3e5482fc-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Type"
+                   type="ST_JoinDirection"
+                   default="Inner"
+                   wbld:cname="Type"
+                   use="optional"
+                   odoc:ID="f2df05cd-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_Joins"
+                   odoc:ID="dab5a108-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Join"
+                   wbld:cname="Join"
+                   minOccurs="0"
+                   maxOccurs="unbounded"
+                   type="CT_Join"
+                   odoc:ID="cfff5611-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_Parameter"
+                   odoc:ID="ba8b0219-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:attribute name="Name"
+                   type="ST_ObjectName"
+                   use="required"
+                   wbld:cname="Name"
+                   odoc:ID="188b00ae-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Type"
+                   type="ST_FieldType"
+                   use="required"
+                   wbld:cname="Type"
+                   odoc:ID="eb5db9b1-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_Parameters"
+                   odoc:ID="ba5e0219-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Parameter"
+                   maxOccurs="unbounded"
+                   wbld:cname="Parameter"
+                   type="CT_Parameter"
+                   odoc:ID="6777cd37-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_ParameterDefinition"
+                   odoc:ID="274f18b1-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:attribute name="Name"
+                   type="ST_ObjectName"
+                   use="required"
+                   wbld:cname="Name"
+                   odoc:ID="00d4ce61-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Description"
+                   type="ST_LongString"
+                   wbld:cname="Description"
+                   use="optional"
+                   odoc:ID="6be6715f-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_ParameterDefinitions"
+                   odoc:ID="c5ae18b1-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Parameter"
+                   maxOccurs="unbounded"
+                   wbld:cname="Parameter"
+                   type="CT_ParameterDefinition"
+                   odoc:ID="6d8a136d-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_ParameterValue"
+                   odoc:ID="203ef6ac-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:attribute name="Name"
+                   type="ST_ObjectName"
+                   use="required"
+                   wbld:cname="Name"
+                   odoc:ID="4cb7d101-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Value"
+                   type="ST_LongString"
+                   use="required"
+                   wbld:cname="Value"
+                   odoc:ID="d561d0f1-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_ParameterValues"
+                   odoc:ID="9db24c7b-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Parameter"
+                   maxOccurs="unbounded"
+                   wbld:cname="Parameter"
+                   type="CT_ParameterValue"
+                   odoc:ID="f8bb45ce-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_Query"
+                   odoc:ID="2196264d-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Parameters"
+                   minOccurs="0"
+                   type="CT_Parameters"
+                   wbld:cname="Parameters"
+                   odoc:ID="842d4358-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="References"
+                   type="CT_References"
+                   wbld:cname="References"
+                   odoc:ID="8db9cff1-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Results"
+                   type="CT_Results"
+                   wbld:cname="Results"
+                   odoc:ID="e597200b-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Joins"
+                   minOccurs="0"
+                   type="CT_Joins"
+                   wbld:cname="Joins"
+                   odoc:ID="2d3e1f36-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Restriction"
+                   type="CT_Expression"
+                   minOccurs="0"
+                   wbld:cname="Restriction"
+                   odoc:ID="d5461700-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Ordering"
+                   minOccurs="0"
+                   type="CT_Ordering"
+                   wbld:cname="Ordering"
+                   odoc:ID="5e785e4e-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Name"
+                   type="ST_ObjectName"
+                   wbld:cname="Name"
+                   use="optional"
+                   odoc:ID="950a4d95-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Caption"
+                   type="ST_LongString"
+                   wbld:cname="Caption"
+                   use="optional"
+                   odoc:ID="a0058d4e-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="MinimumClientDesignVersion"
+                   type="ST_ShortString"
+                   wbld:cname="MinimumClientDesignVersion"
+                   use="optional"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES"
+                   odoc:ID="6f188c8b-0000-0000-0000-000000000000" />
+  </xsd:complexType>
+
+  <!-- _______________________________________________________________________________ -->
+  <!-- Macro types -->
+
+  <xsd:complexType name="CT_Argument"
+                   odoc:ID="df106f46-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:complexContent>
+      <xsd:extension base="CT_Expression">
+        <xsd:attribute name="Name"
+                       type="ST_ObjectName"
+                       use="required"
+                       wbld:cname="Name"
+                       odoc:ID="9eba90a9-0000-0000-0000-000000000000"
+                       odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_Action"
+                   odoc:ID="50f7e696-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Argument"
+                   minOccurs="0"
+                   maxOccurs="unbounded"
+                   wbld:cname="Argument"
+                   type="CT_Argument"
+                   odoc:ID="e526bad8-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Parameters"
+                   minOccurs="0"
+                   type="CT_ParameterValues"
+                   wbld:cname="Parameters"
+                   odoc:ID="d2e5e240-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Name"
+                   type="ST_ObjectName"
+                   use="required"
+                   wbld:cname="Name"
+                   odoc:ID="03e8604c-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Collapsed"
+                   type="xsd:boolean"
+                   wbld:cname="Collapsed"
+                   use="optional"
+                   odoc:ID="dc951818-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_ForEachRecordData"
+                   odoc:ID="6c1621fb-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:choice>
+        <xsd:element name="Query"
+                     type="CT_Query"
+                     wbld:cname="Query"
+                     odoc:ID="42c49345-0000-0000-0000-000000000000"
+                     odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+        <xsd:element name="Reference"
+                     type="ST_ObjectName"
+                     wbld:cname="Reference"
+                     odoc:ID="858484d8-0000-0000-0000-000000000000"
+                     odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      </xsd:choice>
+      <xsd:element name="WhereCondition"
+                   minOccurs="0"
+                   type="CT_Expression"
+                   wbld:cname="WhereCondition"
+                   odoc:ID="5c0e6031-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Parameters"
+                   minOccurs="0"
+                   type="CT_ParameterValues"
+                   wbld:cname="Parameters"
+                   odoc:ID="181cf849-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Alias"
+                   type="ST_ObjectName"
+                   wbld:cname="Alias"
+                   use="optional"
+                   odoc:ID="ac0d2461-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_ForEachRecord"
+                   odoc:ID="df2ae73a-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Data"
+                   wbld:cname="Data"
+                   type="CT_ForEachRecordData"
+                   odoc:ID="3bd4784e-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Statements"
+                   type="CT_DataMacroStatements"
+                   wbld:cname="Statements"
+                   odoc:ID="b7ace4ee-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Collapsed"
+                   type="xsd:boolean"
+                   wbld:cname="Collapsed"
+                   use="optional"
+                   odoc:ID="884fa3c1-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_LookupRecordData"
+                   odoc:ID="b43302be-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:choice>
+        <xsd:element name="Query"
+                     type="CT_Query"
+                     wbld:cname="Query"
+                     odoc:ID="a92a36a2-0000-0000-0000-000000000000"
+                     odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+        <xsd:element name="Reference"
+                     type="ST_ObjectName"
+                     wbld:cname="Reference"
+                     odoc:ID="ec943c92-0000-0000-0000-000000000000"
+                     odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      </xsd:choice>
+      <xsd:element name="WhereCondition"
+                   minOccurs="0"
+                   type="CT_Expression"
+                   wbld:cname="WhereCondition"
+                   odoc:ID="5b9cbd7d-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Parameters"
+                   minOccurs="0"
+                   type="CT_ParameterValues"
+                   wbld:cname="Parameters"
+                   odoc:ID="ffbac068-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Alias"
+                   type="ST_ObjectName"
+                   wbld:cname="Alias"
+                   use="optional"
+                   odoc:ID="7cafb7bd-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_LookupRecord"
+                   odoc:ID="81d6e944-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Data"
+                   wbld:cname="Data"
+                   type="CT_LookupRecordData"
+                   odoc:ID="3dad4b55-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Statements"
+                   type="CT_DataMacroStatements"
+                   wbld:cname="Statements"
+                   odoc:ID="7ac27eb1-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Collapsed"
+                   type="xsd:boolean"
+                   wbld:cname="Collapsed"
+                   use="optional"
+                   odoc:ID="197473db-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_CreateRecordData"
+                   odoc:ID="03ce293e-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:choice>
+      <xsd:element name="Reference"
+                   type="ST_ObjectName"
+                   wbld:cname="Reference"
+                   odoc:ID="e8c54a44-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:choice>
+    <xsd:attribute name="Alias"
+                   type="ST_ObjectName"
+                   wbld:cname="Alias"
+                   use="optional"
+                   odoc:ID="8a4ce6a6-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_CreateRecord"
+                   odoc:ID="a1baf735-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Data"
+                   wbld:cname="Data"
+                   type="CT_CreateRecordData"
+                   odoc:ID="263beb38-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Statements"
+                   type="CT_DataMacroStatements"
+                   wbld:cname="Statements"
+                   odoc:ID="1d677072-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Collapsed"
+                   type="xsd:boolean"
+                   wbld:cname="Collapsed"
+                   use="optional"
+                   odoc:ID="3dd4f0f9-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_EditRecordData"
+                   odoc:ID="9c026303-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:attribute name="Alias"
+                   type="ST_ObjectName"
+                   wbld:cname="Alias"
+                   use="optional"
+                   odoc:ID="c7a3eea1-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_EditRecord"
+                   odoc:ID="05a064cb-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Data"
+                   type="CT_EditRecordData"
+                   wbld:cname="Data"
+                   odoc:ID="9310cae7-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Statements"
+                   type="CT_DataMacroStatements"
+                   wbld:cname="Statements"
+                   odoc:ID="44323691-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Collapsed"
+                   type="xsd:boolean"
+                   wbld:cname="Collapsed"
+                   use="optional"
+                   odoc:ID="b852ae9f-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_UserInterfaceIf"
+                   odoc:ID="fbb99aa0-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Condition"
+                   type="CT_Expression"
+                   wbld:cname="Condition"
+                   odoc:ID="1a140f11-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Statements"
+                   type="CT_UserInterfaceMacroStatements"
+                   wbld:cname="Statements"
+                   odoc:ID="f38fc555-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Collapsed"
+                   type="xsd:boolean"
+                   wbld:cname="Collapsed"
+                   use="optional"
+                   odoc:ID="d413772f-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_UserInterfaceElseIf"
+                   odoc:ID="c82e48c8-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Condition"
+                   type="CT_Expression"
+                   wbld:cname="Condition"
+                   odoc:ID="ffa8f7da-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Statements"
+                   type="CT_UserInterfaceMacroStatements"
+                   wbld:cname="Statements"
+                   odoc:ID="a1902a1a-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Collapsed"
+                   type="xsd:boolean"
+                   wbld:cname="Collapsed"
+                   use="optional"
+                   odoc:ID="44455ba1-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_UserInterfaceElse"
+                   odoc:ID="9e7a8de5-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Statements"
+                   type="CT_UserInterfaceMacroStatements"
+                   wbld:cname="Statements"
+                   odoc:ID="adf0ba0b-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Collapsed"
+                   type="xsd:boolean"
+                   wbld:cname="Collapsed"
+                   use="optional"
+                   odoc:ID="a8faa12a-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_DataIf"
+                   odoc:ID="ab59e617-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Condition"
+                   type="CT_Expression"
+                   wbld:cname="Condition"
+                   odoc:ID="e7ed4016-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Statements"
+                   type="CT_DataMacroStatements"
+                   wbld:cname="Statements"
+                   odoc:ID="f2a31f24-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Collapsed"
+                   type="xsd:boolean"
+                   wbld:cname="Collapsed"
+                   use="optional"
+                   odoc:ID="2bedaf01-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_DataElseIf"
+                   odoc:ID="0810d457-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Condition"
+                   type="CT_Expression"
+                   wbld:cname="Condition"
+                   odoc:ID="c5ce921e-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Statements"
+                   type="CT_DataMacroStatements"
+                   wbld:cname="Statements"
+                   odoc:ID="b0283fc5-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Collapsed"
+                   type="xsd:boolean"
+                   wbld:cname="Collapsed"
+                   use="optional"
+                   odoc:ID="336cdc65-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_DataElse"
+                   odoc:ID="107385a5-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Statements"
+                   type="CT_DataMacroStatements"
+                   wbld:cname="Statements"
+                   odoc:ID="c83507ef-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Collapsed"
+                   type="xsd:boolean"
+                   wbld:cname="Collapsed"
+                   use="optional"
+                   odoc:ID="f2d21b53-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_UserInterfaceConditionalBlock"
+                   odoc:ID="2b61122c-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="If"
+                   wbld:cname="If"
+                   type="CT_UserInterfaceIf"
+                   odoc:ID="4897a8cf-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="ElseIf"
+                   minOccurs="0"
+                   maxOccurs="unbounded"
+                   wbld:cname="ElseIf"
+                   type="CT_UserInterfaceElseIf"
+                   odoc:ID="a57af747-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Else"
+                   minOccurs="0"
+                   wbld:cname="Else"
+                   type="CT_UserInterfaceElse"
+                   odoc:ID="8696f8d4-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_DataConditionalBlock"
+                   odoc:ID="a80df409-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="If"
+                   wbld:cname="If"
+                   type="CT_DataIf"
+                   odoc:ID="91572fce-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="ElseIf"
+                   minOccurs="0"
+                   maxOccurs="unbounded"
+                   wbld:cname="ElseIf"
+                   type="CT_DataElseIf"
+                   odoc:ID="3673cbaa-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Else"
+                   minOccurs="0"
+                   wbld:cname="Else"
+                   type="CT_DataElse"
+                   odoc:ID="93420f42-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_Sub"
+                   odoc:ID="3b2f8328-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Statements"
+                   minOccurs="0"
+                   maxOccurs="unbounded"
+                   type="CT_UserInterfaceMacroStatements"
+                   wbld:cname="Statements"
+                   odoc:ID="20e5a81a-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Name"
+                   type="ST_ObjectName"
+                   use="required"
+                   wbld:cname="Name"
+                   odoc:ID="00409c42-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Collapsed"
+                   type="xsd:boolean"
+                   wbld:cname="Collapsed"
+                   use="optional"
+                   odoc:ID="3ec1457d-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_UserInterfaceMacroStatements"
+                   odoc:ID="c1d21963-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:choice minOccurs="0"
+                maxOccurs="unbounded">
+      <xsd:element name="Action"
+                   type="CT_Action"
+                   wbld:cname="Action"
+                   odoc:ID="c1b252d3-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Comment"
+                   type="ST_LongString"
+                   wbld:cname="Comment"
+                   odoc:ID="90d40055-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="ConditionalBlock"
+                   type="CT_UserInterfaceConditionalBlock"
+                   wbld:cname="ConditionalBlock"
+                   odoc:ID="17d76491-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="StatementGroup"
+                   type="CT_UserInterfaceMacroStatementGroup"
+                   wbld:cname="StatementGroup"
+                   odoc:ID="92212498-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:choice>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_DataMacroStatements"
+                   odoc:ID="54a5ea24-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:choice minOccurs="0"
+                maxOccurs="unbounded">
+      <xsd:element name="Action"
+                   type="CT_Action"
+                   wbld:cname="Action"
+                   odoc:ID="52be0193-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Comment"
+                   type="ST_LongString"
+                   wbld:cname="Comment"
+                   odoc:ID="47cd2eab-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="ForEachRecord"
+                   type="CT_ForEachRecord"
+                   wbld:cname="ForEachRecord"
+                   odoc:ID="39a70d9d-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="LookUpRecord"
+                   type="CT_LookupRecord"
+                   wbld:cname="LookupRecord"
+                   odoc:ID="8075a3d8-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="CreateRecord"
+                   type="CT_CreateRecord"
+                   wbld:cname="CreateRecord"
+                   odoc:ID="7fd0f8e7-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="EditRecord"
+                   type="CT_EditRecord"
+                   wbld:cname="EditRecord"
+                   odoc:ID="2dc1bae9-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="ConditionalBlock"
+                   type="CT_DataConditionalBlock"
+                   wbld:cname="ConditionalBlock"
+                   odoc:ID="842279e2-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="StatementGroup"
+                   type="CT_DataMacroStatementGroup"
+                   wbld:cname="StatementGroup"
+                   odoc:ID="48efb995-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:choice>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_UserInterfaceMacroStatementGroup"
+                   odoc:ID="311919a5-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Statements"
+                   type="CT_UserInterfaceMacroStatements"
+                   wbld:cname="Statements"
+                   odoc:ID="d3ebf586-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Description"
+                   type="ST_LongString"
+                   wbld:cname="Description"
+                   use="optional"
+                   odoc:ID="38f67852-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Collapsed"
+                   type="xsd:boolean"
+                   wbld:cname="Collapsed"
+                   use="optional"
+                   odoc:ID="655da21b-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_DataMacroStatementGroup"
+                   odoc:ID="594f2d36-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Statements"
+                   type="CT_DataMacroStatements"
+                   wbld:cname="Statements"
+                   odoc:ID="628c6045-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Description"
+                   type="ST_LongString"
+                   wbld:cname="Description"
+                   use="optional"
+                   odoc:ID="ff244ff7-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Collapsed"
+                   type="xsd:boolean"
+                   wbld:cname="Collapsed"
+                   use="optional"
+                   odoc:ID="1335459b-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <!-- ================================================================================ -->
+  <!-- Elements -->
+  <!-- _______________________________________________________________________________ -->
+  <!-- Application -->
+
+  <xsd:annotation>
+    <xsd:documentation xml:lang="en-us">
+      Application is the root node of an application, used to represent application
+      level settings as well as being an encapsulation for data, logic, and ui portions
+      of the application schema.
+    </xsd:documentation>
+  </xsd:annotation>
+
+  <xsd:complexType name="CT_Application"
+                   odoc:ID="29b23c26-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:all>
+      <xsd:element name="Properties"
+                   type="CT_PropertyBag"
+                   wbld:cname="Properties"
+                   odoc:ID="0bd8ea94-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:all>
+  </xsd:complexType>
+
+  <xsd:element name="Application"
+               wbld:cname="Application"
+               wbld:codeName="Application"
+               type="CT_Application"
+               odoc:ID="27b9d832-0000-0000-0000-000000000000"
+               odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+
+  <!-- _______________________________________________________________________________ -->
+  <!-- ObjectMetadata -->
+
+  <xsd:annotation>
+    <xsd:documentation xml:lang="en-us">
+      ObjectMetadata is the root node of the storage for metadata stored on an object and its sub objects
+    </xsd:documentation>
+  </xsd:annotation>
+
+  <xsd:complexType name="CT_SubObject"
+                   odoc:omit="true"
+                   odoc:ID="bea23ba9-0000-0000-0000-000000000000">
+    <xsd:sequence>
+      <xsd:element name="Properties"
+                   type="CT_PropertyBag"
+                   wbld:cname="Properties"
+                   odoc:omit="true"
+                   odoc:ID="cb9f0cfb-0000-0000-0000-000000000000" />
+    </xsd:sequence>
+    <xsd:attribute name="Name"
+                   type="ST_ObjectName"
+                   use="required"
+                   wbld:cname="Name"
+                   odoc:omit="true"
+                   odoc:ID="42488504-0000-0000-0000-000000000000" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_SubObjects"
+                   odoc:omit="true"
+                   odoc:ID="be333ba9-0000-0000-0000-000000000000">
+    <xsd:sequence>
+      <xsd:element name="SubObject"
+                   maxOccurs="unbounded"
+                   wbld:cname="SubObject"
+                   type="CT_SubObject"
+                   odoc:omit="true"
+                   odoc:ID="12100463-0000-0000-0000-000000000000" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_ObjectMetadata"
+                   odoc:omit="true"
+                   odoc:ID="60327354-0000-0000-0000-000000000000">
+    <xsd:sequence>
+      <xsd:element name="Properties"
+                   type="CT_PropertyBag"
+                   wbld:cname="Properties"
+                   odoc:omit="true"
+                   odoc:ID="d1f72a04-0000-0000-0000-000000000000" />
+      <xsd:element name="SubObjects"
+                   minOccurs="0"
+                   wbld:cname="SubObjects"
+                   type="CT_SubObjects"
+                   odoc:omit="true"
+                   odoc:ID="35b403a3-0000-0000-0000-000000000000" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:element name="ObjectMetadata"
+               wbld:cname="ObjectMetadata"
+               wbld:codeName="ObjectMetadata"
+               type="CT_ObjectMetadata"
+               odoc:omit="true"
+               odoc:ID="12fed226-0000-0000-0000-000000000000" />
+
+  <!-- _______________________________________________________________________________ -->
+  <!-- Query -->
+
+  <xsd:annotation>
+    <xsd:documentation xml:lang="en-us">
+      Query describes a single query object in the system.  This element name can
+      be specified as the root of the file or it can be embedded within the application
+      element.
+    </xsd:documentation>
+  </xsd:annotation>
+
+  <xsd:element name="Query"
+               type="CT_Query"
+               wbld:cname="Query"
+               wbld:codeName="Query"
+               odoc:ID="c70f836a-0000-0000-0000-000000000000"
+               odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+
+  <!-- _______________________________________________________________________________ -->
+  <!-- Ordering -->
+
+  <xsd:annotation>
+    <xsd:documentation xml:lang="en-us">
+      Ordering describes a an ordering specification which can be applied
+      to a result set.  This element name can be specified as the root of
+      the file or it can be embedded within the Query element.
+    </xsd:documentation>
+  </xsd:annotation>
+
+  <xsd:element name="Ordering"
+               type="CT_AdHocOrdering"
+               wbld:cname="Ordering"
+               wbld:codeName="Ordering"
+               odoc:ID="e5709eb4-0000-0000-0000-000000000000"
+               odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+
+  <!-- _______________________________________________________________________________ -->
+  <!-- LinkedTable -->
+
+  <xsd:annotation>
+    <xsd:documentation xml:lang="en-us">
+      Description of and Access linked table
+    </xsd:documentation>
+  </xsd:annotation>
+
+  <xsd:complexType name="CT_SpecColumn"
+                   odoc:omit="true"
+                   odoc:ID="79418485-0000-0000-0000-000000000000">
+    <xsd:attribute name="Name"
+                   type="ST_ObjectName"
+                   use="required"
+                   wbld:cname="Name"
+                   odoc:omit="true"
+                   odoc:ID="a9daf034-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="DataType"
+                   type="ST_Short"
+                   wbld:cname="DataType"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="cfc89ae8-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Start"
+                   type="ST_Short"
+                   wbld:cname="Start"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="db0d044c-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Width"
+                   type="ST_Short"
+                   wbld:cname="Width"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="d56894fd-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="IndexType"
+                   type="ST_Byte"
+                   wbld:cname="IndexType"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="62991955-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="SkipColumn"
+                   type="ST_Byte"
+                   wbld:cname="SkipColumn"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="72ae35ec-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Atts"
+                   type="xsd:integer"
+                   wbld:cname="Atts"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="c88e044b-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_SpecColumns"
+                   odoc:omit="true"
+                   odoc:ID="ba06b5df-0000-0000-0000-000000000000">
+    <xsd:sequence>
+      <xsd:element name="SpecColumn"
+                   maxOccurs="unbounded"
+                   wbld:cname="SpecColumn"
+                   wbld:codeName="SpecColumn"
+                   type="CT_SpecColumn"
+                   odoc:ID="ce52d199-0000-0000-0000-000000000000"
+                   odoc:omit="true" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_Spec"
+                   odoc:omit="true"
+                   odoc:ID="af8b2557-0000-0000-0000-000000000000">
+    <xsd:sequence>
+      <xsd:element name="SpecColumns"
+                   minOccurs="0"
+                   wbld:cname="SpecColumns"
+                   wbld:codeName="SpecColumns"
+                   type="CT_SpecColumns"
+                   odoc:omit="true"
+                   odoc:ID="e01cbe9d-0000-0000-0000-000000000000" />
+    </xsd:sequence>
+    <xsd:attribute name="Name"
+                   type="ST_ObjectName"
+                   use="required"
+                   wbld:cname="Name"
+                   odoc:omit="true"
+                   odoc:ID="4cbdb93d-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="SpecType"
+                   type="ST_Byte"
+                   wbld:cname="SpecType"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="8f34ee09-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="FileType"
+                   type="ST_Short"
+                   wbld:cname="FileType"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="f1edc95a-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="FourDigitYear"
+                   type="ST_Byte"
+                   wbld:cname="FourDigitYear"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="e123bb63-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="LeadingZeros"
+                   type="ST_Byte"
+                   wbld:cname="LeadingZeros"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="6624f8a3-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="DateOrder"
+                   type="ST_Short"
+                   wbld:cname="DateOrder"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="0718c869-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="DateDelim"
+                   type="ST_Delim"
+                   wbld:cname="DateDelim"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="d54a3fba-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="TimeDelim"
+                   type="ST_Delim"
+                   wbld:cname="TimeDelim"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="5cab4082-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="DecimalPoint"
+                   type="ST_Delim"
+                   wbld:cname="DecimalPoint"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="039f4107-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="FieldSeparator"
+                   type="ST_Delim"
+                   wbld:cname="FieldSeparator"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="1225b34e-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="TextDelim"
+                   type="ST_Delim"
+                   wbld:cname="TextDelim"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="ab415a1d-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="StartRow"
+                   type="xsd:integer"
+                   wbld:cname="StartRow"
+                   use="optional"
+                   odoc:omit="true"
+                   odoc:ID="a8c2f28b-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_UniqueRecordIdentifier"
+                   odoc:omit="true">
+    <xsd:sequence>
+      <xsd:element name="Field"
+                   maxOccurs="10"
+                   type="xsd:string"
+                   wbld:cname="Field"
+                   odoc:omit="true" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_LinkedTable"
+                   odoc:omit="true"
+                   odoc:ID="dbba65a3-0000-0000-0000-000000000000">
+    <xsd:sequence>
+      <xsd:element name="ForeignName"
+                   type="xsd:string"
+                   wbld:cname="ForeignName"
+                   odoc:omit="true"
+                   odoc:ID="78a21aae-0000-0000-0000-000000000000" />
+      <xsd:element name="DataSourceName"
+                   minOccurs="0"
+                   type="xsd:string"
+                   wbld:cname="DataSourceName"
+                   odoc:omit="true"
+                   odoc:ID="6ca68011-0000-0000-0000-000000000000" />
+      <xsd:element name="ConnectionString"
+                   minOccurs="0"
+                   type="xsd:string"
+                   wbld:cname="ConnectionString"
+                   odoc:omit="true"
+                   odoc:ID="d3507903-0000-0000-0000-000000000000" />
+      <xsd:element name="Spec"
+                   minOccurs="0"
+                   wbld:cname="Spec"
+                   wbld:codeName="Spec"
+                   type="CT_Spec"
+                   odoc:omit="true"
+                   odoc:ID="e0ae7a17-0000-0000-0000-000000000000" />
+      <xsd:element name="UniqueRecordIdentifier"
+                   minOccurs="0"
+                   wbld:cname="UniqueRecordIdentifier"
+                   type="CT_UniqueRecordIdentifier"
+                   odoc:omit="true" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:element name="LinkedTable"
+               wbld:cname="LinkedTable"
+               wbld:codeName="LinkedTable"
+               type="CT_LinkedTable"
+               odoc:omit="true"
+               odoc:ID="8f348c31-0000-0000-0000-000000000000" />
+
+  <!-- _______________________________________________________________________________ -->
+  <!-- Macro -->
+
+  <xsd:annotation>
+    <xsd:documentation xml:lang="en-us">
+      Entity represents a single table of data within the application.  The schema allows
+      entity to be specified as a root node or as a child in the application data model.
+    </xsd:documentation>
+  </xsd:annotation>
+
+  <xsd:complexType mixed="true"
+                   name="CT_MacroReference"
+                   odoc:ID="d9278361-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:attribute name="For"
+                   type="ST_ObjectName"
+                   wbld:cname="For"
+                   use="optional"
+                   odoc:ID="1df5e99b-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Event"
+                   type="ST_UserInterfaceObjectEvent"
+                   wbld:cname="Event"
+                   use="optional"
+                   odoc:ID="b31dd218-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_UserInterfaceMacros"
+                   odoc:ID="78d3d2f3-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:choice maxOccurs="unbounded">
+      <xsd:element name="UserInterfaceMacro"
+                   minOccurs="0"
+                   maxOccurs="unbounded"
+                   type="CT_UserInterfaceMacro"
+                   wbld:cname="UserInterfaceMacro"
+                   odoc:ID="859fad09-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="MacroReference"
+                   wbld:cname="MacroReference"
+                   type="CT_MacroReference"
+                   odoc:ID="5ead4295-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:choice>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_DataMacros"
+                   odoc:ID="44f71ee5-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:choice maxOccurs="unbounded">
+      <xsd:element name="DataMacro"
+                   minOccurs="0"
+                   maxOccurs="unbounded"
+                   type="CT_DataMacro"
+                   wbld:cname="DataMacro"
+                   odoc:ID="ee62f689-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:choice>
+  </xsd:complexType>
+
+  <xsd:element name="UserInterfaceMacros"
+               wbld:cname="UserInterfaceMacros"
+               wbld:codeName="UserInterfaceMacros"
+               type="CT_UserInterfaceMacros"
+               odoc:ID="fbb3ab46-0000-0000-0000-000000000000"
+               odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+  <xsd:element name="DataMacros"
+               wbld:cname="DataMacros"
+               wbld:codeName="DataMacros"
+               type="CT_DataMacros"
+               odoc:ID="f4e1f41a-0000-0000-0000-000000000000"
+               odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+  <xsd:element name="UserInterfaceMacro"
+               wbld:cname="UserInterfaceMacro"
+               wbld:codeName="UserInterfaceMacro"
+               type="CT_UserInterfaceMacro"
+               odoc:ID="269eab46-0000-0000-0000-000000000000"
+               odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+
+  <xsd:annotation>
+    <xsd:documentation xml:lang="en-us">
+      Macro describes a single data or presentation macro in the application.  It applies
+      to both embedded and standalone macro objects.
+    </xsd:documentation>
+  </xsd:annotation>
+
+  <xsd:complexType name="CT_UserInterfaceMacro"
+                   odoc:ID="3c17eba3-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Statements"
+                   minOccurs="0"
+                   type="CT_UserInterfaceMacroStatements"
+                   wbld:cname="Statements"
+                   odoc:ID="79a27680-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Sub"
+                   minOccurs="0"
+                   maxOccurs="unbounded"
+                   type="CT_Sub"
+                   wbld:cname="Sub"
+                   odoc:ID="0acfe15b-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="For"
+                   type="ST_ObjectName"
+                   wbld:cname="For"
+                   use="optional"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES"
+                   odoc:ID="491470ce-0000-0000-0000-000000000000" />
+    <xsd:attribute name="Event"
+                   type="ST_UserInterfaceObjectEvent"
+                   wbld:cname="Event"
+                   use="optional"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES"
+                   odoc:ID="c89d4143-0000-0000-0000-000000000000" />
+    <xsd:attribute name="MinimumClientDesignVersion"
+                   type="ST_ShortString"
+                   wbld:cname="MinimumClientDesignVersion"
+                   use="optional"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES"
+                   odoc:ID="8e4b59c6-0000-0000-0000-000000000000" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_DataMacro"
+                   odoc:ID="45241ee5-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Parameters"
+                   minOccurs="0"
+                   type="CT_ParameterDefinitions"
+                   wbld:cname="Parameters"
+                   odoc:ID="42433460-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Statements"
+                   minOccurs="0"
+                   type="CT_DataMacroStatements"
+                   wbld:cname="Statements"
+                   odoc:ID="89d7707e-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Event"
+                   type="ST_DataObjectEvent"
+                   wbld:cname="Event"
+                   use="optional"
+                   odoc:ID="f566b9b5-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="Name"
+                   type="ST_ObjectName"
+                   wbld:cname="Name"
+                   use="optional"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES"
+                   odoc:ID="05ab164f-0000-0000-0000-000000000000" />
+  </xsd:complexType>
+
+  <!-- _______________________________________________________________________________ -->
+  <!-- View -->
+
+  <xsd:annotation>
+    <xsd:documentation xml:lang="en-us">
+      View represents a single presentation object in the data aplication.  Form presentation is described
+      by FormXML, but this schema includes some decoration to represent databinding semantics.
+    </xsd:documentation>
+  </xsd:annotation>
+
+  <xsd:complexType mixed="true"
+                   name="CT_RecordSource"
+                   odoc:ID="d9959381-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Query"
+                   type="CT_Query"
+                   minOccurs="0"
+                   wbld:cname="Query"
+                   odoc:ID="ca59a266-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_ViewData"
+                   odoc:ID="f86061ca-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:all>
+      <xsd:element name="RecordSource"
+                   minOccurs="0"
+                   wbld:cname="RecordSource"
+                   type="CT_RecordSource"
+                   odoc:ID="2921c3cb-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:all>
+    <xsd:attribute name="AllowEdits"
+                   type="xsd:boolean"
+                   default="true"
+                   wbld:cname="AllowEdits"
+                   use="optional"
+                   odoc:ID="a4dbbbe1-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="AllowDeletions"
+                   type="xsd:boolean"
+                   default="true"
+                   wbld:cname="AllowDeletions"
+                   use="optional"
+                   odoc:ID="74f67874-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="AllowAdditions"
+                   type="xsd:boolean"
+                   default="true"
+                   wbld:cname="AllowAdditions"
+                   use="optional"
+                   odoc:ID="09226e4f-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="DataEntry"
+                   type="xsd:boolean"
+                   default="false"
+                   wbld:cname="DataEntry"
+                   use="optional"
+                   odoc:ID="b1264c8b-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="RecordSetType"
+                   type="xsd:string"
+                   wbld:cname="RecordSetType"
+                   use="optional"
+                   odoc:ID="b7b7dc99-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_View"
+                   odoc:ID="93582554-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:choice>
+        <xsd:element ref="UserInterfaceMacros"
+                     minOccurs="0"
+                     wbld:cname="UserInterfaceMacros"
+                     odoc:ID="06d2daa4-0000-0000-0000-000000000000"
+                     odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      </xsd:choice>
+      <xsd:element name="Data"
+                   wbld:cname="Data"
+                   minOccurs="0"
+                   type="CT_ViewData"
+                   odoc:ID="ec139795-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element ref="a:Form"
+                   wbld:cname="Form"
+                   odoc:ID="9d143630-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+    <xsd:attribute name="Name"
+                   type="ST_ObjectName"
+                   use="required"
+                   wbld:cname="Name"
+                   odoc:ID="7841a628-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="MinimumClientDesignVersion"
+                   type="ST_ShortString"
+                   use="optional"
+                   wbld:cname="MinimumClientDesignVersion"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES"
+                   odoc:ID="b8c7b719-0000-0000-0000-000000000000" />
+  </xsd:complexType>
+
+  <xsd:element name="View"
+               wbld:cname="View"
+               wbld:codeName="View"
+               type="CT_View"
+               odoc:ID="7c5c9f81-0000-0000-0000-000000000000"
+               odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+
+  <!-- _______________________________________________________________________________ -->
+  <!-- ApplicationReference -->
+
+  <xsd:annotation>
+    <xsd:documentation xml:lang="en-us">
+      ApplicationReference is a pointer to a web application, as used in the .accdw
+      file format.  They tell access what site to open and optionally what object to
+      open and in what mode on that site.
+    </xsd:documentation>
+  </xsd:annotation>
+
+  <xsd:complexType name="CT_Object"
+                   odoc:ID="08d02b32-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="Name"
+                   type="ST_ObjectName"
+                   wbld:cname="Name"
+                   odoc:ID="a6a84b52-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Type"
+                   type="ST_ShortString"
+                   wbld:cname="Type"
+                   odoc:ID="d405924f-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Mode"
+                   type="ST_ShortString"
+                   minOccurs="0"
+                   wbld:cname="Mode"
+                   odoc:ID="34221b12-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_ApplicationReference"
+                   odoc:ID="d0e2f898-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLCT">
+    <xsd:sequence>
+      <xsd:element name="URL"
+                   type="xsd:anyURI"
+                   wbld:cname="URL"
+                   odoc:ID="666f5724-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+      <xsd:element name="Object"
+                   minOccurs="0"
+                   wbld:cname="Object"
+                   type="CT_Object"
+                   odoc:ID="a34e97c8-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:element name="ApplicationReference"
+               wbld:cname="ApplicationReference"
+               wbld:codeName="ApplicationReference"
+               type="CT_ApplicationReference"
+               odoc:ID="50170778-0000-0000-0000-000000000000"
+               odoc:book="MS-AXL#Structures\AXL\AXLELEM" />
+
+  <!-- _______________________________________________________________________________ -->
+  <!-- Conditional Format types -->
+
+  <xsd:simpleType name="ST_CDFRuleType"
+                  odoc:ID="a12fe055-0000-0000-0000-000000000000"
+                  odoc:omit="true">
+    <xsd:restriction base="xsd:string">
+      <xsd:enumeration value="Between"
+                       wbld:cname="Between"
+                       odoc:ID="2904a8d6-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="NotBetween"
+                       wbld:cname="NotBetween"
+                       odoc:ID="7086942e-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="Equal"
+                       wbld:cname="Equal"
+                       odoc:ID="5528805a-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="NotEqual"
+                       wbld:cname="NotEqual"
+                       odoc:ID="c31747a9-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="LessThan"
+                       wbld:cname="LessThan"
+                       odoc:ID="c74304cc-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="GreaterThan"
+                       wbld:cname="GreaterThan"
+                       odoc:ID="5f2db43c-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="LessThanOrEqual"
+                       wbld:cname="LessThanOrEqual"
+                       odoc:ID="79da1abb-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="GreaterThanOrEqual"
+                       wbld:cname="GreaterThanOrEqual"
+                       odoc:ID="83d96701-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="Expression"
+                       wbld:cname="Expression"
+                       odoc:ID="a75aa2e9-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="HasFocus"
+                       wbld:cname="HasFocus"
+                       odoc:ID="8ab3537b-0000-0000-0000-000000000000"
+                       odoc:book="" />
+      <xsd:enumeration value="DataBar"
+                       wbld:cname="DataBar"
+                       odoc:ID="1379db3c-0000-0000-0000-000000000000"
+                       odoc:book="" />
+    </xsd:restriction>
+  </xsd:simpleType>
+
+  <xsd:complexType name="CT_CDFRange"
+                   odoc:ID="ed176fe6-0000-0000-0000-000000000000"
+                   odoc:omit="true">
+    <xsd:sequence>
+      <xsd:element name="Expression"
+                   maxOccurs="2"
+                   wbld:cname="Expression"
+                   type="xsd:string"
+                   odoc:ID="50ddca80-0000-0000-0000-000000000000"
+                   odoc:omit="true" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_Display"
+                   odoc:ID="83cfc1ef-0000-0000-0000-000000000000"
+                   odoc:omit="true">
+    <xsd:attribute name="bold"
+                   type="xsd:boolean"
+                   wbld:cname="Bold"
+                   use="optional"
+                   odoc:ID="dd2d3e9a-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="underline"
+                   type="xsd:boolean"
+                   wbld:cname="Underline"
+                   use="optional"
+                   odoc:ID="54cdc246-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="italic"
+                   type="xsd:boolean"
+                   wbld:cname="Italic"
+                   use="optional"
+                   odoc:ID="22ffe400-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="enabled"
+                   type="xsd:boolean"
+                   wbld:cname="Enabled"
+                   use="optional"
+                   odoc:ID="b7c235d6-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="background-color"
+                   type="xsd:string"
+                   wbld:cname="BackColor"
+                   use="optional"
+                   odoc:ID="25631a94-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+    <xsd:attribute name="fore-color"
+                   type="xsd:string"
+                   wbld:cname="ForeColor"
+                   use="optional"
+                   odoc:ID="c523b83e-0000-0000-0000-000000000000"
+                   odoc:book="MS-AXL#Structures\AXL\AXLATTRIBUTES" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_Rule"
+                   odoc:ID="7e353ecb-0000-0000-0000-000000000000"
+                   odoc:omit="true">
+    <xsd:sequence>
+      <xsd:element name="Range"
+                   minOccurs="0"
+                   type="CT_CDFRange"
+                   wbld:cname="Range"
+                   odoc:ID="cc14dc7a-0000-0000-0000-000000000000"
+                   odoc:omit="true" />
+      <xsd:element name="Display"
+                   wbld:cname="Display"
+                   type="CT_Display"
+                   odoc:ID="fecf4fbc-0000-0000-0000-000000000000"
+                   odoc:omit="true" />
+    </xsd:sequence>
+    <xsd:attribute name="type"
+                   type="ST_CDFRuleType"
+                   wbld:cname="type"
+                   use="optional"
+                   odoc:ID="15a13432-0000-0000-0000-000000000000"
+                   odoc:omit="true" />
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_Rules"
+                   odoc:ID="c5583f5f-0000-0000-0000-000000000000"
+                   odoc:omit="true">
+    <xsd:sequence>
+      <xsd:element name="Rule"
+                   minOccurs="0"
+                   maxOccurs="50"
+                   wbld:cname="Rule"
+                   type="CT_Rule"
+                   odoc:ID="6214b463-0000-0000-0000-000000000000"
+                   odoc:omit="true" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_ConditionalFormatting"
+                   odoc:ID="5d494fe1-0000-0000-0000-000000000000"
+                   odoc:omit="true">
+    <xsd:sequence>
+      <xsd:element name="Rules"
+                   wbld:cname="Rules"
+                   type="CT_Rules"
+                   odoc:ID="dee5a828-0000-0000-0000-000000000000"
+                   odoc:omit="true" />
+    </xsd:sequence>
+  </xsd:complexType>
+
+  <xsd:complexType name="CT_CDFConditionalFormatting"
+                   odoc:ID="06348814-0000-0000-0000-000000000000"
+                   odoc:omit="true">
+    <xsd:sequence>
+      <xsd:element name="ConditionalFormatting"
+                   minOccurs="0"
+                   wbld:cname="ConditionalFormatting"
+                   type="CT_ConditionalFormatting"
+                   odoc:ID="a1083a13-0000-0000-0000-000000000000"
+                   odoc:omit="true" />
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

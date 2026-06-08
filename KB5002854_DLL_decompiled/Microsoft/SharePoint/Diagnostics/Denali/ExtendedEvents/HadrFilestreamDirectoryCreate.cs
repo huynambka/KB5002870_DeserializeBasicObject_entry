@@ -1,0 +1,26 @@
+using System;
+using System.Globalization;
+
+namespace Microsoft.SharePoint.Diagnostics.Denali.ExtendedEvents;
+
+internal sealed class HadrFilestreamDirectoryCreate : SqlDenaliExtendedEvent
+{
+	public uint ErrorNumber { get; set; }
+
+	public string DirectoryPath { get; set; }
+
+	public override string EventName => "sqlserver.hadr_filestream_directory_create";
+
+	public override void SetData(int id, string value)
+	{
+		switch (id)
+		{
+		case 0:
+			ErrorNumber = Convert.ToUInt32(value, CultureInfo.InvariantCulture);
+			break;
+		case 1:
+			DirectoryPath = value;
+			break;
+		}
+	}
+}

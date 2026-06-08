@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="Microsoft.ExplorerFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+    <Operator name="FlowInput" type="Microsoft.Ceres.Evaluation.Operators.Core.Input">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//Init" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputName" value="&quot;CSS&quot;" />
+        <Property name="useDisk" value="False" />
+        <Property name="sortedPrefix" value="0" />
+        <Property name="updatePerfomanceCounters" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="content" type="Bucket" />
+        <Field name="id" type="String" />
+        <Field name="actions" type="Blob" />
+      </OutputSchema>
+    </Operator>
+    <Operator name="Init" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//GraphConverter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="expressions" value="{&quot;externalId&quot;=&quot;ToInt64(Substring(id, 7))&quot;}"/>
+        <Property name="fieldsToRemove" />
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="tenantId" type="Guid" canBeNull="true" expression="IfThenElse(BucketHasField(content, &quot;012357BD-1113-171D-1F25-292BB0B0B0B0:#104&quot;), ToGuidFromObject(GetFieldFromBucket(content, &quot;012357BD-1113-171D-1F25-292BB0B0B0B0:#104&quot;)), ToGuid(&quot;0C37852B-34D0-418E-91C6-2AC25AF4BE5B&quot;))" />
+        <Field name="externalId" type="Int64" expression="&quot;ToInt64(Substring(id, 7))&quot;" />
+        <Field name="featureName" type="String" expression="&quot;GraphFeeding&quot;" />
+      </OutputSchema>
+    </Operator>
+    <Operator name="GraphConverter" type="Microsoft.Ceres.ContentEngine.Operators.Mars.GraphConverter">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//TenantIndexSystemMapper" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="idField" value="externalId" />
+        <Property name="actionsField" value="actions" />
+        <Property name="tenantIdField" value="tenantId" />
+        <Property name="documentDataField" value="indexDocument" />
+      </Properties>
+    </Operator>
+    <Operator name="TenantIndexSystemMapper" type="Microsoft.Office.Server.Search.TenantMapping.CTS.TenantIndexSystemFeedMapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//SplitToScratchIndexSystem" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="tenantIdField" value="tenantId" />
+        <Property name="indexSystemField" value="GraphIndexSystem" />
+        <Property name="scratchIndexSystemField" value="ScratchGraphIndexSystem" />
+        <Property name="indexSystemType" value="GraphServer" />
+      </Properties>
+    </Operator>
+    <Operator name="SplitToScratchIndexSystem" type="Copy">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//MainGraphIndexWriter" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//NullIndexSystemRouter" />
+        </Target>
+      </Targets>
+    </Operator>
+    <Operator name="NullIndexSystemRouter" type="Router">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//ScratchGraphIndexWriter" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//NullIndexSystemWriter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="routerGroups" value="[
+         (0,
+            &quot;default&quot;,
+            &quot;&quot;,
+            &quot;ScratchGraphIndexWriter&quot;
+          ),
+          (1,
+            &quot;NullIndexSystem&quot;,
+            &quot;IsNull(ScratchGraphIndexSystem)&quot;,
+            &quot;NullIndexSystemWriter&quot;
+          )]" />
+      </Properties>
+    </Operator>
+    <Operator name="MainGraphIndexWriter" type="Microsoft.Ceres.ContentEngine.Operators.Mars.IndexWriter">
+      <Properties>
+        <Property name="idField" value="externalId" />
+        <Property name="provideCallbacks" value="True" />
+        <Property name="documentDataField" value="indexDocument" />
+        <Property name="indexType" value="GraphServer" />
+        <Property name="indexSystemField" value="GraphIndexSystem" />
+      </Properties>
+    </Operator>
+    <Operator name="ScratchGraphIndexWriter" type="Microsoft.Ceres.ContentEngine.Operators.Mars.IndexWriter">
+      <Properties>
+        <Property name="idField" value="externalId" />
+        <Property name="provideCallbacks" value="True" />
+        <Property name="documentDataField" value="indexDocument" />
+        <Property name="indexType" value="GraphServer" />
+        <Property name="indexSystemField" value="ScratchGraphIndexSystem" />
+      </Properties>
+    </Operator>	
+    <Operator name="NullIndexSystemWriter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.NullWriter">
+      <Properties>
+        <Property name="provideCallbacks" value="True" />
+      </Properties>
+    </Operator>
+  </Operators>
+</OperatorGraph>

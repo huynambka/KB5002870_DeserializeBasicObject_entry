@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+  <OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+
+    <Operators>
+ 	<Operator name="DelimitedFileReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.DelimitedFileReader">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DictionaryCompiler" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="delimiter" value="," />
+        <!--
+            Note: Ideally we'd like to also set escapeChar to &quot; but DelimitedFileReader cannot deal with that.
+            Currently we accept (and will document) this restriction, even though it's against the CSV 'standard'
+            (see e.g. http://en.wikipedia.org/wiki/Comma-separated_values).
+            E.g. Excel input:
+                This is "a test"
+            Resulting CSV entry:
+                "This is ""a test"""
+        -->
+        <Property name="quoteChar" value="&quot;" />
+        <Property name="dynamic" value="False" />
+        <Property name="skipLines" value="1" />
+        <Property name="headerLine" value="1" />
+        <Property name="numberGroupSeparator" />
+        <Property name="numberDecimalSeparator" />
+        <Property name="dateTimeFormat" />
+        <Property name="fileName" value="&quot;${FileName}&quot;" /> 
+        <Property name="maxLineLength" value="65536" />
+        <Property name="encoding" value="&quot;utf-8&quot;" />
+        <Property name="automaticPreview" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="Key" type="String" canBeNull="False" />
+        <Field name="Value" type="String" canBeNull="True" />
+      </OutputSchema>
+    </Operator>
+ 	
+ 	<Operator name="DictionaryCompiler" type="Microsoft.Ceres.ContentEngine.NlpOperators.CompileDictionary">
+      <Targets>
+       <Target breakpointEnabled="false">
+          <operatorMoniker name="//DictionaryRepositoryWriter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="keyField" value="&quot;Key&quot;" />
+        <Property name="filename" value="&quot;&quot;" /> 
+        <Property name="provideCallbacks" value="False" />
+        <Property name="transformation" value="UnicodeTransformations" />
+        <Property name="correlationId" value="&quot;${Correlation}&quot;" />
+        <Property name="dictionarySizeLimit" value="1073741824" />
+      </Properties>
+    </Operator>
+	
+    <Operator name="DictionaryRepositoryWriter" type="Microsoft.Ceres.ContentEngine.NlpOperators.Dictionary.Deployment.DictionaryRepositoryWriter">
+      <Properties>
+        <Property name="assemblyName" value="&quot;${DictionaryName}&quot;"  />
+        <Property name="assemblyMajorVersion" value="15" />
+        <Property name="assemblyMinorVersion" value="0" />
+        <Property name="provideCallbacks" value="False" />
+        <Property name="callbackType" value="Completed" />
+        <Property name="correlationId" value="&quot;${Correlation}&quot;" />
+	    </Properties>
+    </Operator>	
+  </Operators>
+</OperatorGraph>

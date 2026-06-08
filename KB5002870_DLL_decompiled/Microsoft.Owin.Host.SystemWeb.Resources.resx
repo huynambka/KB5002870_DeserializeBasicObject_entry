@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="Trace_OwinCallContextCallbackException" xml:space="preserve"><value>The IAsyncResult callback for OwinCallHandler threw an exception:</value></data>
+  <data name="Exception_HowToDisableAutoAppStartup" xml:space="preserve"><value>To disable OWIN startup discovery, add the appSetting owin:AutomaticAppStartup with a value of "false" in your web.config.</value></data>
+  <data name="Exception_UnsupportedPipelineStage" xml:space="preserve"><value>The given stage '{0}' is not supported.</value></data>
+  <data name="Trace_WebSocketsSupportNotDetected" xml:space="preserve"><value>No support for WebSockets has been detected.</value></data>
+  <data name="Exception_DuplicateKey" xml:space="preserve"><value>The key '{0}' is already present in the dictionary.</value></data>
+  <data name="Exception_AppLoderFailure" xml:space="preserve"><value>The following errors occurred while attempting to load the app.</value></data>
+  <data name="HttpContext_OwinEnvironmentNotFound" xml:space="preserve"><value>No owin.Environment item was found in the context.</value></data>
+  <data name="Trace_TimerCallbackException" xml:space="preserve"><value>An exception was thrown from a timer callback:</value></data>
+  <data name="Trace_WebSocketException" xml:space="preserve"><value>An exception was thrown while processing the WebSocket:</value></data>
+  <data name="Trace_EntryPointException" xml:space="preserve"><value>The OWIN entry point threw an exception:</value></data>
+  <data name="Trace_WebSocketsSupportDetected" xml:space="preserve"><value>Support for WebSockets has been detected.</value></data>
+  <data name="Trace_ShutdownDetectionSetupException" xml:space="preserve"><value>Shutdown detection setup failed:</value></data>
+  <data name="Trace_RegisterModuleException" xml:space="preserve"><value>Failed to register the OWIN module:</value></data>
+  <data name="Trace_ClientCertException" xml:space="preserve"><value>An exception was thrown while trying to load the client certificate:</value></data>
+  <data name="Exception_CannotRegisterAfterHeadersSent" xml:space="preserve"><value>Cannot register for 'OnSendingHeaders' event after response headers have been sent.</value></data>
+  <data name="Trace_RequestDisconnectCallbackExceptions" xml:space="preserve"><value>The application threw one or more exceptions when notified of a client disconnect:</value></data>
+  <data name="Exception_HowToSpecifyAppStartup" xml:space="preserve"><value>To specify the OWIN startup Assembly, Class, or Method, add the appSetting owin:AppStartup with the fully qualified startup class or configuration method name in your web.config.</value></data>
+  <data name="Trace_ShutdownException" xml:space="preserve"><value>One or more exceptions were thrown during app pool shutdown:</value></data>
+  </root>

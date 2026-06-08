@@ -1,0 +1,2711 @@
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/Office/ServiceInfrastructure/Runtime/IRuntimeSettings.cs	Mon Jun  1 13:07:48 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/Office/ServiceInfrastructure/Runtime/IRuntimeSettings.cs	Mon Jun  1 13:20:13 2026
+@@ -1,15 +1,15 @@
+ using System;
+ using System.CodeDom.Compiler;
+ using System.Collections.Generic;
+ using Microsoft.Office.ServiceInfrastructure.Runtime.Settings;
+ 
+ namespace Microsoft.Office.ServiceInfrastructure.Runtime;
+ 
+-[GeneratedCode("OsiSettingsWrapperGen", "16.0.10417.20114")]
++[GeneratedCode("OsiSettingsWrapperGen", "16.0.10417.20128")]
+ public interface IRuntimeSettings : IOsiSettings
+ {
+ 	IOsiSetting<int> DefaultSeverityForWatchdogFailures { get; }
+ 
+ 	IOsiSetting<double> MinimumPercentageMachinesOnline { get; }
+ 
+ 	IOsiSetting<int> DefaultSeverityForLowCapacityAlert { get; }
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/Office/ServiceInfrastructure/Runtime/RuntimeSettings.cs	Mon Jun  1 13:07:48 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/Office/ServiceInfrastructure/Runtime/RuntimeSettings.cs	Mon Jun  1 13:20:13 2026
+@@ -4,15 +4,15 @@
+ using System.ComponentModel.Composition;
+ using System.Threading;
+ using Microsoft.Office.ServiceInfrastructure.Runtime.Settings;
+ 
+ namespace Microsoft.Office.ServiceInfrastructure.Runtime;
+ 
+ [Export(typeof(IOsiSettings))]
+-[GeneratedCode("OsiSettingsWrapperGen", "16.0.10417.20114")]
++[GeneratedCode("OsiSettingsWrapperGen", "16.0.10417.20128")]
+ public class RuntimeSettings : AOsiSettings, IRuntimeSettings, IOsiSettings
+ {
+ 	private static IRuntimeSettings _instance = new RuntimeSettings();
+ 
+ 	private IOsiSetting<int> _defaultSeverityForWatchdogFailures = new OsiClusterSpecificSetting<int>("DefaultSeverityForWatchdogFailures", "DefaultSeverityForWatchdogFailures", "The default severity to set for escalations caused by watchdog failures");
+ 
+ 	private IOsiSetting<double> _minimumPercentageMachinesOnline = new OsiClusterSpecificSetting<double>("MinimumPercentageMachinesOnline", "MinimumPercentageMachinesOnline", "The minimum percentage of machines that should be online, otherwise an escalation will be raised.");
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/Administration/SPAutoSerializingObject.cs	Mon Jun  1 13:10:14 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/Administration/SPAutoSerializingObject.cs	Mon Jun  1 13:22:35 2026
+@@ -817,48 +817,52 @@
+ 			{
+ 				dictionary[DeserializeBasicObject((XmlElement)xmlValue.ChildNodes[num], isMerge, bResolveMissingTypes)] = DeserializeBasicObject((XmlElement)xmlValue.ChildNodes[++num], isMerge, bResolveMissingTypes);
+ 			}
+ 			obj = dictionary;
+ 		}
+ 		else if (IsTypeIList(type))
+ 		{
++			ValidateIListType(type);
+ 			int count3 = xmlValue.ChildNodes.Count;
+ 			IList list = (IList)InvokeEmptyConstructor(type);
+ 			for (int k = 0; k < count3; k++)
+ 			{
+ 				list.Add(DeserializeBasicObject((XmlElement)xmlValue.ChildNodes[k], isMerge, bResolveMissingTypes));
+ 			}
+ 			obj = list;
+ 		}
+ 		else if (IsTypeICollection(type, typeof(int)))
+ 		{
++			ValidateICollectionType(type);
+ 			ICollection<int> collection = InvokeEmptyConstructor(type) as ICollection<int>;
+ 			int count4 = xmlValue.ChildNodes.Count;
+ 			for (int l = 0; l < count4; l++)
+ 			{
+ 				collection.Add((int)DeserializeBasicObject((XmlElement)xmlValue.ChildNodes[l], isMerge, bResolveMissingTypes));
+ 			}
+ 			obj = collection;
+ 		}
+ 		else if (IsTypeICollection(type, typeof(string)))
+ 		{
++			ValidateICollectionType(type);
+ 			ICollection<string> collection2 = InvokeEmptyConstructor(type) as ICollection<string>;
+ 			int count5 = xmlValue.ChildNodes.Count;
+ 			for (int m = 0; m < count5; m++)
+ 			{
+ 				collection2.Add((string)DeserializeBasicObject((XmlElement)xmlValue.ChildNodes[m], isMerge, bResolveMissingTypes));
+ 			}
+ 			obj = collection2;
+ 		}
+ 		else
+ 		{
+ 			if (!IsTypeICollection(type, typeof(Guid)))
+ 			{
+ 				throw new InvalidOperationException(SPResource.GetString("UnsupportedDeserializationType", type.ToString()));
+ 			}
++			ValidateICollectionType(type);
+ 			ICollection<Guid> collection3 = InvokeEmptyConstructor(type) as ICollection<Guid>;
+ 			int count6 = xmlValue.ChildNodes.Count;
+ 			for (int n = 0; n < count6; n++)
+ 			{
+ 				collection3.Add((Guid)DeserializeBasicObject((XmlElement)xmlValue.ChildNodes[n], isMerge, bResolveMissingTypes));
+ 			}
+ 			obj = collection3;
+@@ -917,21 +921,21 @@
+ 			case "Version":
+ 				goto IL_033a;
+ 			default:
+ 				goto IL_034b;
+ 			}
+ 			obj = xmlValue.Value;
+ 		}
+-		goto IL_0af1;
++		goto IL_0b09;
+ 		IL_0329:
+ 		obj = new Uri(xmlValue.Value);
+-		goto IL_0af1;
++		goto IL_0b09;
+ 		IL_033a:
+ 		obj = new Version(xmlValue.Value);
+-		goto IL_0af1;
++		goto IL_0b09;
+ 		IL_034b:
+ 		text = "System." + text;
+ 		goto IL_0357;
+ 		IL_0357:
+ 		Type type = SPTypeSerializer.DeserializeType(text, bThrowOnError: false);
+ 		if (bResolveMissingTypes)
+ 		{
+@@ -1036,15 +1040,15 @@
+ 				{
+ 					id = new Guid(xmlValue.Value);
+ 				}
+ 				catch (FormatException)
+ 				{
+ 					ULS.SendTraceTag(8128282u, ULSCat.msoulscat_WSS_ConfigCache, ULSTraceLevel.High, "A value of type {0} cannot be deserialized.  This may be expected if the type of the value recently changed to be a derivative of SPPersistedObject.  The field value will be set to null.  Upgrade code may need to be written to populate this field with a new value. ", type.FullName);
+ 					obj = null;
+-					goto IL_0af1;
++					goto IL_0b09;
+ 				}
+ 				SPPersistedObject sPPersistedObject = this as SPPersistedObject;
+ 				SPConfigurationDatabase configurationDatabase;
+ 				if (sPPersistedObject != null)
+ 				{
+ 					configurationDatabase = sPPersistedObject.ConfigurationDatabase;
+ 				}
+@@ -1112,67 +1116,71 @@
+ 				}
+ 				num4++;
+ 			}
+ 			obj = dictionary;
+ 		}
+ 		else if (IsTypeIList(type))
+ 		{
++			ValidateIListType(type);
+ 			IList list = (IList)InvokeEmptyConstructor(type);
+ 			foreach (XElement item5 in xmlValue.Elements())
+ 			{
+ 				list.Add(DeserializeBasicObjectNew(item5, isMerge, bResolveMissingTypes));
+ 			}
+ 			obj = list;
+ 		}
+ 		else if (IsTypeICollection(type, typeof(int)))
+ 		{
++			ValidateICollectionType(type);
+ 			ICollection<int> collection = InvokeEmptyConstructor(type) as ICollection<int>;
+ 			foreach (XElement item6 in xmlValue.Elements())
+ 			{
+ 				collection.Add((int)DeserializeBasicObjectNew(item6, isMerge, bResolveMissingTypes));
+ 			}
+ 			obj = collection;
+ 		}
+ 		else if (IsTypeICollection(type, typeof(string)))
+ 		{
++			ValidateICollectionType(type);
+ 			ICollection<string> collection2 = InvokeEmptyConstructor(type) as ICollection<string>;
+ 			foreach (XElement item7 in xmlValue.Elements())
+ 			{
+ 				collection2.Add((string)DeserializeBasicObjectNew(item7, isMerge, bResolveMissingTypes));
+ 			}
+ 			obj = collection2;
+ 		}
+ 		else
+ 		{
+ 			if (!IsTypeICollection(type, typeof(Guid)))
+ 			{
+ 				throw new InvalidOperationException(SPResource.GetString("UnsupportedDeserializationType", type.ToString()));
+ 			}
++			ValidateICollectionType(type);
+ 			ICollection<Guid> collection3 = InvokeEmptyConstructor(type) as ICollection<Guid>;
+ 			foreach (XElement item8 in xmlValue.Elements())
+ 			{
+ 				collection3.Add((Guid)DeserializeBasicObjectNew(item8, isMerge, bResolveMissingTypes));
+ 			}
+ 			obj = collection3;
+ 		}
+-		goto IL_0af1;
++		goto IL_0b09;
+ 		IL_01b8:
+ 		obj = new Guid(xmlValue.Value);
+-		goto IL_0af1;
++		goto IL_0b09;
+ 		IL_01ce:
+ 		obj = bool.Parse(xmlValue.Value);
+-		goto IL_0af1;
++		goto IL_0b09;
+ 		IL_01e4:
+ 		if (!DateTime.TryParse(xmlValue.Value, out var result2))
+ 		{
+ 			result2 = DateTime.MaxValue;
+ 		}
+ 		obj = result2;
+-		goto IL_0af1;
+-		IL_0af1:
++		goto IL_0b09;
++		IL_0b09:
+ 		ULSTraceLevel level = ULSTraceLevel.VerboseEx;
+ 		if (ULS.ShouldTrace(ULSCat.msoulscat_WSS_ConfigCache, level))
+ 		{
+ 			XmlDocument xmlDocument = new XmlDocument();
+ 			using (XmlReader reader = xmlValue.CreateReader())
+ 			{
+ 				xmlDocument.Load(reader);
+@@ -1185,45 +1193,45 @@
+ 			{
+ 				ULS.SendTraceTag(8128287u, ULSCat.msoulscat_WSS_ConfigCache, ULSTraceLevel.Medium, "DeserializeBasicObject mismatch: old [{0}] != new [{1}] ", text3, text2);
+ 			}
+ 		}
+ 		return obj;
+ 		IL_0313:
+ 		obj = char.Parse(xmlValue.Value);
+-		goto IL_0af1;
++		goto IL_0b09;
+ 		IL_0205:
+ 		obj = short.Parse(xmlValue.Value, CultureInfo.InvariantCulture);
+-		goto IL_0af1;
++		goto IL_0b09;
+ 		IL_0220:
+ 		obj = ushort.Parse(xmlValue.Value, CultureInfo.InvariantCulture);
+-		goto IL_0af1;
++		goto IL_0b09;
+ 		IL_023b:
+ 		obj = int.Parse(xmlValue.Value, CultureInfo.InvariantCulture);
+-		goto IL_0af1;
++		goto IL_0b09;
+ 		IL_0256:
+ 		obj = uint.Parse(xmlValue.Value, CultureInfo.InvariantCulture);
+-		goto IL_0af1;
++		goto IL_0b09;
+ 		IL_0271:
+ 		obj = long.Parse(xmlValue.Value, CultureInfo.InvariantCulture);
+-		goto IL_0af1;
++		goto IL_0b09;
+ 		IL_028c:
+ 		obj = ulong.Parse(xmlValue.Value, CultureInfo.InvariantCulture);
+-		goto IL_0af1;
++		goto IL_0b09;
+ 		IL_02a7:
+ 		obj = byte.Parse(xmlValue.Value, CultureInfo.InvariantCulture);
+-		goto IL_0af1;
++		goto IL_0b09;
+ 		IL_02c2:
+ 		obj = sbyte.Parse(xmlValue.Value, CultureInfo.InvariantCulture);
+-		goto IL_0af1;
++		goto IL_0b09;
+ 		IL_02dd:
+ 		obj = double.Parse(xmlValue.Value, CultureInfo.InvariantCulture);
+-		goto IL_0af1;
++		goto IL_0b09;
+ 		IL_02f8:
+ 		obj = float.Parse(xmlValue.Value, CultureInfo.InvariantCulture);
+-		goto IL_0af1;
++		goto IL_0b09;
+ 	}
+ 
+ 	private object InvokeEmptyConstructor(Type type)
+ 	{
+ 		if (type == null)
+ 		{
+ 			throw new ArgumentNullException("type");
+@@ -1292,14 +1300,32 @@
+ 		}
+ 		Type type2 = type.GetInterface("System.Collections.Generic.ICollection`1");
+ 		if (type2 != null && type2.GetGenericArguments().Length == 1 && type2.GetGenericArguments()[0] == collectType)
+ 		{
+ 			return true;
+ 		}
+ 		return false;
++	}
++
++	internal static void ValidateIListType(Type type)
++	{
++		if (!Microsoft.SharePoint.Utilities.SPUtility.IsAllowedIListType(type))
++		{
++			ULS.SendTraceTag(528781731u, ULSCat.msoulscat_WSS_ConfigCache, ULSTraceLevel.Unexpected, "An unsupported IList type '{0}' from assembly '{1}' was detected and deserialization will be blocked. If this type is expected, please contact your farm administrator to add it to the IList allowlist.", type.FullName, type.Assembly.GetName().Name);
++			throw new InvalidOperationException(SPResource.GetString("UnsupportedDeserializationType", type.ToString()));
++		}
++	}
++
++	internal static void ValidateICollectionType(Type type)
++	{
++		if (!Microsoft.SharePoint.Utilities.SPUtility.IsAllowedICollectionType(type))
++		{
++			ULS.SendTraceTag(528781730u, ULSCat.msoulscat_WSS_ConfigCache, ULSTraceLevel.Unexpected, "An unsupported ICollection type '{0}' from assembly '{1}' was detected and deserialization will be blocked. If this type is expected, please contact your farm administrator to add it to the ICollection allowlist.", type.FullName, type.Assembly.GetName().Name);
++			throw new InvalidOperationException(SPResource.GetString("UnsupportedDeserializationType", type.ToString()));
++		}
+ 	}
+ 
+ 	private void CopyIList(IList copyTo, IList copyFrom)
+ 	{
+ 		if (copyTo == null)
+ 		{
+ 			throw new ArgumentNullException("copyTo");
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/Administration/SPFarm.cs	Mon Jun  1 13:10:18 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/Administration/SPFarm.cs	Mon Jun  1 13:22:39 2026
+@@ -199,18 +199,22 @@
+ 
+ 	public static readonly string AdditionalValidBCSEndpointUriSchemes = "AdditionalValidBCSEndpointUriSchemes";
+ 
+ 	public static readonly string AdditionalExplicitTypesForSerialization = "AdditionalExplicitTypesForSerialization";
+ 
+ 	public static readonly string AllowedTagPrefixesWhichAreNotWebControlsListName = "AllowedTagPrefixesWhichAreNotWebControlsList";
+ 
++	public static readonly string AllowedIListTypes = "AllowedIListTypes";
++
++	public static readonly string AllowedICollectionTypes = "AllowedICollectionTypes";
++
+ 	private static ReadOnlyCollection<string> supportedGenericAllowedListNames = new ReadOnlyCollection<string>(new List<string>
+ 	{
+ 		AllowIframeAppAuthorizePageDomainsListName, ExcludedMachineTranslationTagsListName, "AllowIframeAppAuthorizePageDomains2", WebPartSupportedSimplePropertyNamesListName, WebPartSupportedBoundPropertyNamesListName, SPSerializationCustomizedAllowListListName, SignOutRefererAllowListName, AdditionalValidSPFarmHosts, ExecuteRemoteLOBAllowlistHosts, AdditionalValidBCSEndpointUriSchemes,
+-		AdditionalExplicitTypesForSerialization, AllowedTagPrefixesWhichAreNotWebControlsListName
++		AdditionalExplicitTypesForSerialization, AllowedTagPrefixesWhichAreNotWebControlsListName, AllowedIListTypes, AllowedICollectionTypes
+ 	});
+ 
+ 	private static readonly Guid EnableGeoLocationUpperKillSwitch = new Guid("92108FA4-E464-43ED-973A-F02369F32F30");
+ 
+ 	private static Dictionary<string, string> s_SPO2AADGeoMap = new Dictionary<string, string>
+ 	{
+ 		{ "APAC", "APC" },
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/ApplicationPages/AppCacheManifestPage.cs	Mon Jun  1 13:10:06 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/ApplicationPages/AppCacheManifestPage.cs	Mon Jun  1 13:22:27 2026
+@@ -106,15 +106,15 @@
+ 			{
+ 				EmitScript(writer, resourceManifestInformation.BaseUrl, text);
+ 			}
+ 			writer.Write("\n");
+ 		}
+ 		else
+ 		{
+-			writer.Write("#16.0.10417.20114");
++			writer.Write("#16.0.10417.20128");
+ 		}
+ 	}
+ 
+ 	protected void Send404(HttpContext context)
+ 	{
+ 		SPUtilityInternal.Send404(context);
+ 	}
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/ApplicationPages/AppWebProxyPage.cs	Mon Jun  1 13:10:06 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/ApplicationPages/AppWebProxyPage.cs	Mon Jun  1 13:22:28 2026
+@@ -5,14 +5,15 @@
+ using System.Web.UI;
+ using Microsoft.SharePoint.Administration;
+ using Microsoft.SharePoint.Administration.Claims;
+ using Microsoft.SharePoint.AppManagement;
+ using Microsoft.SharePoint.ApplicationRuntime;
+ using Microsoft.SharePoint.Diagnostics;
+ using Microsoft.SharePoint.Flighting.Runtime;
++using Microsoft.SharePoint.Library;
+ using Microsoft.SharePoint.Utilities;
+ using Microsoft.SharePoint.WebControls;
+ 
+ namespace Microsoft.SharePoint.ApplicationPages;
+ 
+ public class AppWebProxyPage : LayoutsPageBase
+ {
+@@ -226,14 +227,23 @@
+ 		layoutsFolder = SPUtilityInternal.AppendQueryParametersToUrl(layoutsFolder, (IEnumerable<string>)new string[2] { "SP.CloseWindow", "SP.ClientTag" }, ((Page)this).Request.QueryString);
+ 		string value = SPRequestParameterUtility.GetValue<string>(((Page)this).Request, "SP.ReturnUrl", (SPRequestParameterSource)0);
+ 		if (!string.IsNullOrEmpty(value))
+ 		{
+ 			string text = "SP.ReturnUrl" + Guid.NewGuid().ToString("N");
+ 			HttpCookie httpCookie = new HttpCookie(text, SPHttpUtility.Base64UrlEncode(value));
+ 			httpCookie.Expires = DateTime.UtcNow.AddMinutes(5.0);
++			if (!SPFarm.CheckFlag((ServerDebugFlags)114))
++			{
++				Uri contextUri = SPAlternateUrl.ContextUri;
++				if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
++				{
++					httpCookie.Secure = true;
++				}
++				httpCookie.HttpOnly = true;
++			}
+ 			ULS.SendTraceTag(4834319u, (ULSCatBase)(object)ULSCat.msoulscat_WSS_AppAuth, (ULSTraceLevel)50, "Add ReturnUrl to cookie. Name={0}, Value={1}", new object[2] { text, value });
+ 			((Page)this).Response.AppendCookie(httpCookie);
+ 			layoutsFolder = SPUtilityInternal.AppendQueryStringParameterToUrl(layoutsFolder, "SP.ReturnUrlCookie", text);
+ 		}
+ 		string text2 = SPUrlUtility.CombineUrl(appWebFullUrl, SPUtility.GetLayoutsFolder(((UnsecuredLayoutsPageBase)this).Web));
+ 		text2 = SPUrlUtility.CombineUrl(text2, "SilentSignIn.aspx");
+ 		text2 = SPUtilityInternal.AppendQueryStringParameterToUrl(text2, "redirect_uri", layoutsFolder);
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/ApplicationPages/MDSStartAppCacheManifestPage.cs	Mon Jun  1 13:10:06 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/ApplicationPages/MDSStartAppCacheManifestPage.cs	Mon Jun  1 13:22:27 2026
+@@ -24,15 +24,15 @@
+ 	{
+ 		if (SPContext.Current != null && VariantConfiguration.IsExpFeatureToggleEnabled(SPContext.Current, ExpFeatureId.OneDriveAppCacheVersionWithoutRPR))
+ 		{
+ 			writer.Write("#16.0.10417");
+ 		}
+ 		else
+ 		{
+-			writer.Write("#16.0.10417.20114");
++			writer.Write("#16.0.10417.20128");
+ 		}
+ 		if (SPContext.Current != null && VariantConfiguration.IsExpFeatureToggleEnabled(SPContext.Current, ExpFeatureId.OneDriveAppCacheToken))
+ 		{
+ 			string appCacheToken = SPUtility.AppCacheToken;
+ 			if (!string.IsNullOrEmpty(appCacheToken))
+ 			{
+ 				writer.Write(string.Format(CultureInfo.InvariantCulture, "\n#AppCacheToken:[{0}]", new object[1] { appCacheToken }));
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/ApplicationPages/StorefrontBase.cs	Mon Jun  1 13:10:07 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/ApplicationPages/StorefrontBase.cs	Mon Jun  1 13:22:28 2026
+@@ -5,14 +5,15 @@
+ using System.Text;
+ using System.Web;
+ using System.Web.UI;
+ using System.Xml.Linq;
+ using Microsoft.SharePoint.Administration;
+ using Microsoft.SharePoint.Diagnostics;
+ using Microsoft.SharePoint.JsonUtilities;
++using Microsoft.SharePoint.Library;
+ using Microsoft.SharePoint.Marketplace;
+ using Microsoft.SharePoint.Marketplace.CorporateCuratedGallery;
+ using Microsoft.SharePoint.Marketplace.OfficeProxy;
+ using Microsoft.SharePoint.Utilities;
+ using Microsoft.SharePoint.WebControls;
+ 
+ namespace Microsoft.SharePoint.ApplicationPages;
+@@ -1019,14 +1020,23 @@
+ 		{
+ 			ULS.SendTraceTag(3547744u, (ULSCatBase)(object)ULSCat.msoulscat_WSS_AppMarketplace, (ULSTraceLevel)10, "Unsupported billing market: {0}", new object[1] { text2 });
+ 		}
+ 		string key = "cm" + CultureInfo.CurrentUICulture.Name;
+ 		((Page)this).Response.Cookies["StorefrontCookie"][key] = text;
+ 		((Page)this).Response.Cookies["StorefrontCookie"]["bm"] = text2;
+ 		((Page)this).Response.Cookies["StorefrontCookie"].Expires = DateTime.Now.AddYears(1);
++		if (!SPFarm.CheckFlag((ServerDebugFlags)114))
++		{
++			Uri contextUri = SPAlternateUrl.ContextUri;
++			if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
++			{
++				((Page)this).Response.Cookies["StorefrontCookie"].Secure = true;
++			}
++			((Page)this).Response.Cookies["StorefrontCookie"].HttpOnly = true;
++		}
+ 	}
+ 
+ 	internal List<SPAppMetadata> GetMergedMyApps(SPAppSubtype subtype, string sort, string query, bool filtered, bool promoted, out bool tooMany)
+ 	{
+ 		//IL_0016: Unknown result type (might be due to invalid IL or missing references)
+ 		//IL_003d: Unknown result type (might be due to invalid IL or missing references)
+ 		//IL_0049: Unknown result type (might be due to invalid IL or missing references)
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/ApplicationRuntime/SPRequestModule.cs	Mon Jun  1 13:10:23 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/ApplicationRuntime/SPRequestModule.cs	Mon Jun  1 13:22:44 2026
+@@ -2468,14 +2468,29 @@
+ 				{
+ 					httpContext.Response.AddHeader("client-request-id", value2);
+ 				}
+ 				if (SPGlobal.IsSPO && SPEdgeHeaderManager.IsRequestFromEdge(httpContext) && SPContext.IsCurrentContextInitialized && SPContext.Current.Site.DatabaseReadOnly)
+ 				{
+ 					SPEdgeHeaderManager.HandleEdgeCacheFlushHeader(httpContext);
+ 				}
++				if (!SPFarm.CheckFlag((ServerDebugFlags)114))
++				{
++					Uri contextUri = SPAlternateUrl.ContextUri;
++					if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
++					{
++						for (int i = 0; i < httpContext.Response.Cookies.Count; i++)
++						{
++							HttpCookie httpCookie = httpContext.Response.Cookies[i];
++							if (httpCookie != null && !httpCookie.Secure)
++							{
++								httpCookie.Secure = true;
++							}
++						}
++					}
++				}
+ 			}
+ 			catch (Exception ex)
+ 			{
+ 				ULS.SendTraceTag(2121946u, ULSCat.msoulscat_WSS_Runtime, ULSTraceLevel.Medium, "An Exception occurred when setting the headers in PreSendRequestHeaders. This is error is ignorable in most cases. Error: {0}", ex.ToString());
+ 			}
+ 			if (httpContext != null && httpContext.Items.Contains(RequestIsThrottledFlag))
+ 			{
+@@ -2837,25 +2852,43 @@
+ 				{
+ 					HttpCookie httpCookie3 = context.Request.Cookies[SPSecurity.CookieWssKeepSessionAuthenticated];
+ 					HttpCookie httpCookie4 = context.Request.Cookies[SPSecurity.CookieWssKeepAuthenticated];
+ 					ULS.SendTraceTag(2373644u, ULSCat.msoulscat_WSS_Runtime, ULSTraceLevel.Medium, "ExistingCookie is {0}", (httpCookie3 == null) ? "null" : httpCookie3.ToString());
+ 					if (httpCookie3 == null)
+ 					{
+ 						HttpCookie httpCookie5 = new HttpCookie(SPSecurity.CookieWssKeepSessionAuthenticated, s_KeepSessionAuthenticatedCookieValue);
+-						if (context.Request.IsSecureConnection)
++						if (!SPFarm.CheckFlag((ServerDebugFlags)114))
++						{
++							Uri contextUri3 = SPAlternateUrl.ContextUri;
++							if (contextUri3 != null && string.Equals(Uri.UriSchemeHttps, contextUri3.Scheme, StringComparison.OrdinalIgnoreCase))
++							{
++								httpCookie5.Secure = true;
++							}
++							httpCookie5.HttpOnly = true;
++						}
++						else if (context.Request.IsSecureConnection)
+ 						{
+ 							httpCookie5.Secure = true;
+ 						}
+ 						context.Response.Cookies.Add(httpCookie5);
+ 						ULS.SendTraceTag(2373645u, ULSCat.msoulscat_WSS_Runtime, ULSTraceLevel.Medium, "cookie is {0} added.", httpCookie5.ToString());
+ 					}
+ 					if (flag2 && httpCookie4 == null)
+ 					{
+ 						HttpCookie httpCookie6 = new HttpCookie(SPSecurity.CookieWssKeepAuthenticated, s_KeepSessionAuthenticatedCookieValue);
+-						if (context.Request.IsSecureConnection)
++						if (!SPFarm.CheckFlag((ServerDebugFlags)114))
++						{
++							Uri contextUri4 = SPAlternateUrl.ContextUri;
++							if (contextUri4 != null && string.Equals(Uri.UriSchemeHttps, contextUri4.Scheme, StringComparison.OrdinalIgnoreCase))
++							{
++								httpCookie6.Secure = true;
++							}
++							httpCookie6.HttpOnly = true;
++						}
++						else if (context.Request.IsSecureConnection)
+ 						{
+ 							httpCookie6.Secure = true;
+ 						}
+ 						httpCookie6.Expires = DateTime.Now.AddMinutes(SPSecurity.CookieExpirationMinutes);
+ 						context.Response.Cookies.Add(httpCookie6);
+ 					}
+ 				}
+@@ -2925,16 +2958,16 @@
+ 							{
+ 								stringBuilder.Append(text6.Substring(1));
+ 							}
+ 							else
+ 							{
+ 								stringBuilder.Append(text6);
+ 							}
+-							Uri contextUri3 = new Uri(stringBuilder.ToString());
+-							SPAlternateUrl.SetContextUri(contextUri3);
++							Uri contextUri5 = new Uri(stringBuilder.ToString());
++							SPAlternateUrl.SetContextUri(contextUri5);
+ 						}
+ 					}
+ 				}
+ 				context.RewritePath(text4, text5, queryString);
+ 			}
+ 			if (RequestPathIndex == PathIndex._vti_bin && SPUtilityInternal.StsBinaryCompareIndexOf(text4, "/_vti_bin/BDCResolverPickerService.svc") != -1 && SPUtilityInternal.StsCompareStrings(text5, "/resolverpicker"))
+ 			{
+@@ -4216,15 +4249,23 @@
+ 			SPWebApplication sPWebApplication = SPWebApplication.Lookup(SPAlternateUrl.ContextUri, fallbackToHttpContext: true);
+ 			if (sPWebApplication != null && sPWebApplication.AllowAnalyticsCookieForAnonymousUsers)
+ 			{
+ 				HttpCookie httpCookie = context.Request.Cookies.Get("SPUsageId");
+ 				if (httpCookie == null)
+ 				{
+ 					httpCookie = new HttpCookie("SPUsageId");
+-					if (context.Request.IsSecureConnection)
++					if (!SPFarm.CheckFlag((ServerDebugFlags)114))
++					{
++						Uri contextUri = SPAlternateUrl.ContextUri;
++						if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
++						{
++							httpCookie.Secure = true;
++						}
++					}
++					else if (context.Request.IsSecureConnection)
+ 					{
+ 						httpCookie.Secure = true;
+ 					}
+ 					httpCookie.Value = Guid.NewGuid().ToString("D");
+ 					httpCookie.Expires = DateTime.Now.AddDays(14.0);
+ 					httpCookie.HttpOnly = true;
+ 					SPUtility.MarkCookieAsShareable(httpCookie, isShareable: true);
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/Client/Utilities/Utility.cs	Mon Jun  1 13:08:26 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/Client/Utilities/Utility.cs	Mon Jun  1 13:20:49 2026
+@@ -206,14 +206,26 @@
+ 		context.AddQuery(val);
+ 		ClientResult<LogAppErrorResult> val2 = new ClientResult<LogAppErrorResult>();
+ 		context.AddQueryIdAndResultObject(val.Id, (object)val2);
+ 		return val2;
+ 	}
+ 
+ 	[Remote]
++	public static ListItem CreateNewDiscussion(ClientRuntimeContext context, List list, string title)
++	{
++		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
++		//IL_0034: Expected O, but got Unknown
++		if (context == null)
++		{
++			throw new ArgumentNullException("context");
++		}
++		return new ListItem(context, (ObjectPath)new ObjectPathStaticMethod(context, "{16f43e7e-bf35-475d-b677-9dc61e549339}", "CreateNewDiscussion", new object[2] { list, title }));
++	}
++
++	[Remote]
+ 	public static ListItem CreateNewDiscussionReply(ClientRuntimeContext context, ListItem parent)
+ 	{
+ 		//IL_0026: Unknown result type (might be due to invalid IL or missing references)
+ 		//IL_0030: Expected O, but got Unknown
+ 		if (context == null)
+ 		{
+ 			throw new ArgumentNullException("context");
+@@ -257,26 +269,14 @@
+ 			throw new ArgumentNullException("context");
+ 		}
+ 		ClientAction val = (ClientAction)new ClientActionInvokeStaticMethod(context, "{16f43e7e-bf35-475d-b677-9dc61e549339}", "GetLocalizedString", new object[3] { source, defaultResourceFile, language });
+ 		context.AddQuery(val);
+ 		ClientResult<string> val2 = new ClientResult<string>();
+ 		context.AddQueryIdAndResultObject(val.Id, (object)val2);
+ 		return val2;
+-	}
+-
+-	[Remote]
+-	public static ListItem CreateNewDiscussion(ClientRuntimeContext context, List list, string title)
+-	{
+-		//IL_002a: Unknown result type (might be due to invalid IL or missing references)
+-		//IL_0034: Expected O, but got Unknown
+-		if (context == null)
+-		{
+-			throw new ArgumentNullException("context");
+-		}
+-		return new ListItem(context, (ObjectPath)new ObjectPathStaticMethod(context, "{16f43e7e-bf35-475d-b677-9dc61e549339}", "CreateNewDiscussion", new object[2] { list, title }));
+ 	}
+ 
+ 	[Remote]
+ 	public static ClientResult<string> GetCurrentUserEmailAddresses(ClientRuntimeContext context)
+ 	{
+ 		//IL_001a: Unknown result type (might be due to invalid IL or missing references)
+ 		//IL_0020: Expected O, but got Unknown
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/Client/Web.cs	Mon Jun  1 13:08:26 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/Client/Web.cs	Mon Jun  1 13:20:50 2026
+@@ -3195,16 +3195,23 @@
+ 	}
+ 
+ 	[Remote]
+ 	public AppInstance LoadAndInstallAppInSpecifiedLocale(Stream appPackageStream, int installationLocaleLCID)
+ 	{
+ 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+ 		//IL_0033: Expected O, but got Unknown
++		//IL_0045: Unknown result type (might be due to invalid IL or missing references)
++		//IL_004b: Expected O, but got Unknown
+ 		ClientRuntimeContext context = ((ClientObject)this).Context;
+-		return new AppInstance(context, (ObjectPath)new ObjectPathMethod(context, ((ClientObject)this).Path, "LoadAndInstallAppInSpecifiedLocale", new object[2] { appPackageStream, installationLocaleLCID }));
++		AppInstance appInstance = new AppInstance(context, (ObjectPath)new ObjectPathMethod(context, ((ClientObject)this).Path, "LoadAndInstallAppInSpecifiedLocale", new object[2] { appPackageStream, installationLocaleLCID }));
++		((ClientObject)appInstance).Path.SetPendingReplace();
++		ObjectIdentityQuery val = new ObjectIdentityQuery(((ClientObject)appInstance).Path);
++		context.AddQueryIdAndResultObject(((ClientAction)val).Id, (object)appInstance);
++		context.AddQuery((ClientAction)(object)val);
++		return appInstance;
+ 	}
+ 
+ 	[Remote]
+ 	public AppInstance LoadApp(Stream appPackageStream, int installationLocaleLCID)
+ 	{
+ 		//IL_0029: Unknown result type (might be due to invalid IL or missing references)
+ 		//IL_0033: Expected O, but got Unknown
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/ClientSideComponent/SPClientSideCachedThirdPartyComponentProvider.cs	Mon Jun  1 13:10:21 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/ClientSideComponent/SPClientSideCachedThirdPartyComponentProvider.cs	Mon Jun  1 13:22:43 2026
+@@ -4,14 +4,15 @@
+ using System.Linq;
+ using System.Web;
+ using Microsoft.SharePoint.Administration;
+ using Microsoft.SharePoint.Diagnostics;
+ using Microsoft.SharePoint.Flighting;
+ using Microsoft.SharePoint.Flighting.Runtime;
+ using Microsoft.SharePoint.Internal;
++using Microsoft.SharePoint.Library;
+ 
+ namespace Microsoft.SharePoint.ClientSideComponent;
+ 
+ internal static class SPClientSideCachedThirdPartyComponentProvider
+ {
+ 	private const string ClientSideAppUpdateTime = "ClientSideAppUpdateTime";
+ 
+@@ -251,22 +252,32 @@
+ 				ULS.SendTraceTag(36292380u, ULSCat.msoulscat_WSS_General, ULSTraceLevel.Medium, "Adding cache key {0} to the cache", cacheKey);
+ 			}
+ 		}
+ 	}
+ 
+ 	internal static void AddDisableCacheCookieToRequest()
+ 	{
+-		if (HttpContext.Current != null && HttpContext.Current.Response != null && HttpContext.Current.Response.Cookies != null)
++		if (HttpContext.Current == null || HttpContext.Current.Response == null || HttpContext.Current.Response.Cookies == null)
+ 		{
+-			HttpCookie httpCookie = new HttpCookie("ClientSideDisableThirdPartyCache");
+-			httpCookie.Value = string.Empty;
+-			TimeSpan timeSpan = new TimeSpan(0, 0, 15, 0);
+-			httpCookie.Expires = DateTime.Now + timeSpan;
+-			HttpContext.Current.Response.Cookies.Add(httpCookie);
++			return;
+ 		}
++		HttpCookie httpCookie = new HttpCookie("ClientSideDisableThirdPartyCache");
++		httpCookie.Value = string.Empty;
++		TimeSpan timeSpan = new TimeSpan(0, 0, 15, 0);
++		httpCookie.Expires = DateTime.Now + timeSpan;
++		if (!SPFarm.CheckFlag((ServerDebugFlags)114))
++		{
++			Uri contextUri = SPAlternateUrl.ContextUri;
++			if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
++			{
++				httpCookie.Secure = true;
++			}
++			httpCookie.HttpOnly = true;
++		}
++		HttpContext.Current.Response.Cookies.Add(httpCookie);
+ 	}
+ 
+ 	internal static int GetNotFoundComponents(SPClientSideComponentQueryResultCollection requests, SPSiteSubscription subscription, Guid siteId)
+ 	{
+ 		if (subscription != null)
+ 		{
+ 			Guid id = subscription.Id.Id;
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/ClientSideComponent/SPClientSideDevCookie.cs	Mon Jun  1 13:10:22 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/ClientSideComponent/SPClientSideDevCookie.cs	Mon Jun  1 13:22:43 2026
+@@ -1,16 +1,18 @@
+ using System;
+ using System.Collections.Generic;
+ using System.Collections.Specialized;
+ using System.Globalization;
+ using System.Web;
++using Microsoft.SharePoint.Administration;
+ using Microsoft.SharePoint.Diagnostics;
+ using Microsoft.SharePoint.Flighting;
+ using Microsoft.SharePoint.Flighting.Runtime;
+ using Microsoft.SharePoint.Internal;
++using Microsoft.SharePoint.Library;
+ using Microsoft.SharePoint.Utilities;
+ 
+ namespace Microsoft.SharePoint.ClientSideComponent;
+ 
+ public class SPClientSideDevCookie : IClientSideDevCookie
+ {
+ 	private const string CookieNameReset = "reset";
+@@ -203,14 +205,22 @@
+ 	{
+ 		if (SPRequestParameterUtility.GetValue<bool>(currentHttpContext.Request, "reset", SPRequestParameterSource.QueryStringValues))
+ 		{
+ 			HttpCookie httpCookie = currentHttpContext.Request.Cookies[ClientSideFrameworkDevCookieName];
+ 			if (httpCookie != null)
+ 			{
+ 				httpCookie.Expires = DateTime.Now.AddDays(-1.0);
++				if (!SPFarm.CheckFlag((ServerDebugFlags)114))
++				{
++					Uri contextUri = SPAlternateUrl.ContextUri;
++					if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
++					{
++						httpCookie.Secure = true;
++					}
++				}
+ 				currentHttpContext.Response.Cookies.Add(httpCookie);
+ 			}
+ 			devCookiePairs = null;
+ 		}
+ 		else
+ 		{
+ 			devCookiePairs = currentHttpContext.Request.Cookies[ClientSideFrameworkDevCookieName]?.Values;
+@@ -246,14 +256,23 @@
+ 			{
+ 				httpCookie.Values.Remove(name);
+ 			}
+ 			httpCookie.Values.Add(name, tempDevCookiePairs.Get(name));
+ 		}
+ 		devCookiePairs = httpCookie.Values;
+ 		httpCookie.Expires = DateTime.Now.AddDays(1.0);
++		if (!SPFarm.CheckFlag((ServerDebugFlags)114))
++		{
++			Uri contextUri = SPAlternateUrl.ContextUri;
++			if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
++			{
++				httpCookie.Secure = true;
++			}
++			httpCookie.HttpOnly = true;
++		}
+ 		currentHttpContext.Response.Cookies.Add(httpCookie);
+ 	}
+ 
+ 	internal static CultureInfo GetCurrentCultureInfo(string marketOverride)
+ 	{
+ 		CultureInfo cultureInfo = null;
+ 		if (!string.IsNullOrEmpty(marketOverride))
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/IdentityModel/SPIdentityReliabilityMonitorCookie.cs	Mon Jun  1 13:08:30 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/IdentityModel/SPIdentityReliabilityMonitorCookie.cs	Mon Jun  1 13:20:53 2026
+@@ -1,19 +1,22 @@
+ using System;
+ using System.Collections.Specialized;
+ using System.Text;
+ using System.Web;
+ using Microsoft.IdentityModel.Web;
++using Microsoft.SharePoint.Administration;
+ 
+ namespace Microsoft.SharePoint.IdentityModel;
+ 
+ public class SPIdentityReliabilityMonitorCookie : SPIdentityReliabilityMonitorCookieBase
+ {
+ 	private const string ADALCookieName = "SPOADAL";
+ 
++	private const int DisableSecureCookieFix = 114;
++
+ 	private char[] keyValueSeperator = new char[1] { '=' };
+ 
+ 	private char[] keyValuePairSeperator = new char[1] { '&' };
+ 
+ 	protected string m_CookieDomain;
+ 
+ 	protected string m_CookiePath;
+@@ -83,20 +86,31 @@
+ 		Empty();
+ 		string value = string.Empty;
+ 		if ("false" == m_Context.Request.Browser["supportsEmptyStringInCookieValue"])
+ 		{
+ 			value = "NoCookie";
+ 		}
+ 		HttpCookie httpCookie = m_Context.Request.Cookies["SPOADAL"];
+-		if (httpCookie != null)
++		if (httpCookie == null)
++		{
++			return;
++		}
++		httpCookie.Value = value;
++		SPFarm local = SPFarm.Local;
++		if ((SPPersistedObject)(object)local == (SPPersistedObject)null || !local.ServerDebugFlags.Contains(114))
+ 		{
+-			httpCookie.Value = value;
+-			m_Context.Response.Cookies.Remove("SPOADAL");
+-			m_Context.Response.Cookies.Add(httpCookie);
++			Uri contextUri = SPAlternateUrl.ContextUri;
++			if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
++			{
++				httpCookie.Secure = true;
++			}
++			httpCookie.HttpOnly = true;
+ 		}
++		m_Context.Response.Cookies.Remove("SPOADAL");
++		m_Context.Response.Cookies.Add(httpCookie);
+ 	}
+ 
+ 	public virtual void Empty()
+ 	{
+ 		m_contents = new NameValueCollection();
+ 	}
+ 
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/PageInstrumentation/PageImpressionManager.cs	Mon Jun  1 13:10:37 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/PageInstrumentation/PageImpressionManager.cs	Mon Jun  1 13:23:00 2026
+@@ -4,14 +4,15 @@
+ using System.Security.Permissions;
+ using System.Text;
+ using System.Web;
+ using System.Web.UI;
+ using System.Web.UI.WebControls.WebParts;
+ using Microsoft.SharePoint.Administration;
+ using Microsoft.SharePoint.Diagnostics;
++using Microsoft.SharePoint.Library;
+ using Microsoft.SharePoint.Security;
+ using Microsoft.SharePoint.Utilities;
+ using Microsoft.SharePoint.WebControls;
+ 
+ namespace Microsoft.SharePoint.PageInstrumentation;
+ 
+ [SharePointPermission(SecurityAction.InheritanceDemand, ObjectModel = true)]
+@@ -169,31 +170,41 @@
+ 
+ 	internal void AddMapAndWriteData(Page page, HtmlTextWriter htmlWriter)
+ 	{
+ 	}
+ 
+ 	private void SetSessionId(HttpRequest request, HttpResponse response)
+ 	{
+-		if (Page != null)
++		if (Page == null)
+ 		{
+-			HttpCookie httpCookie = request.Cookies["piSessionId"];
+-			Guid empty = Guid.Empty;
+-			if (httpCookie == null)
+-			{
+-				empty = Guid.NewGuid();
+-				httpCookie = new HttpCookie("piSessionId");
+-				httpCookie.Value = empty.ToString();
+-				response.Cookies.Add(httpCookie);
+-			}
+-			else
++			return;
++		}
++		HttpCookie httpCookie = request.Cookies["piSessionId"];
++		Guid empty = Guid.Empty;
++		if (httpCookie == null)
++		{
++			empty = Guid.NewGuid();
++			httpCookie = new HttpCookie("piSessionId");
++			httpCookie.HttpOnly = true;
++			if (!SPFarm.CheckFlag((ServerDebugFlags)114))
+ 			{
+-				empty = Guid.Parse(httpCookie.Value);
++				Uri contextUri = SPAlternateUrl.ContextUri;
++				if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
++				{
++					httpCookie.Secure = true;
++				}
+ 			}
+-			Page.SessionId = empty;
++			httpCookie.Value = empty.ToString();
++			response.Cookies.Add(httpCookie);
++		}
++		else
++		{
++			empty = Guid.Parse(httpCookie.Value);
+ 		}
++		Page.SessionId = empty;
+ 	}
+ 
+ 	private void WriteUsage()
+ 	{
+ 		SPUsageManager local = SPUsageManager.Local;
+ 		if (!(local == null) && local.LoggingEnabled && pi != null)
+ 		{
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/ServerStub/Utilities/SPUtilityServerStub.cs	Mon Jun  1 13:08:35 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/ServerStub/Utilities/SPUtilityServerStub.cs	Mon Jun  1 13:20:58 2026
+@@ -168,14 +168,23 @@
+ 		XmlNode argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 0);
+ 		Guid guid = DataConverter.ToGuid(argument, proxyContext);
+ 		argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 1);
+ 		string text = DataConverter.ToString(argument, proxyContext);
+ 		return SPUtility.LogCustomRemoteAppError(guid, text);
+ 	}
+ 
++	private static SPListItem CreateNewDiscussion_MethodProxy(XmlNodeList xmlargs, ProxyContext proxyContext)
++	{
++		XmlNode argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 0);
++		SPList val = DataConverter.GetObject<SPList>(argument, proxyContext);
++		argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 1);
++		string text = DataConverter.ToString(argument, proxyContext);
++		return SPUtility.CreateNewDiscussion(val, text);
++	}
++
+ 	private static SPListItem CreateNewDiscussionItem_MethodProxy(XmlNodeList xmlargs, ProxyContext proxyContext)
+ 	{
+ 		XmlNode argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 0);
+ 		Guid guid = DataConverter.ToGuid(argument, proxyContext);
+ 		argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 1);
+ 		string text = DataConverter.ToString(argument, proxyContext);
+ 		return SPUtility.CreateNewDiscussion_Client(guid, text);
+@@ -213,23 +222,14 @@
+ 		argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 1);
+ 		string text2 = DataConverter.ToString(argument, proxyContext);
+ 		argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 2);
+ 		int num = DataConverter.ToInt32(argument, proxyContext);
+ 		return SPUtility.GetLocalizedString_Client(text, text2, num);
+ 	}
+ 
+-	private static SPListItem CreateNewDiscussion_MethodProxy(XmlNodeList xmlargs, ProxyContext proxyContext)
+-	{
+-		XmlNode argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 0);
+-		SPList val = DataConverter.GetObject<SPList>(argument, proxyContext);
+-		argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 1);
+-		string text = DataConverter.ToString(argument, proxyContext);
+-		return SPUtility.CreateNewDiscussion(val, text);
+-	}
+-
+ 	private static string GetCurrentUserEmailAddresses_MethodProxy(XmlNodeList xmlargs, ProxyContext proxyContext)
+ 	{
+ 		return SPUtility.GetCurrentUserEmailAddresses();
+ 	}
+ 
+ 	private static string CreateEmailBodyForInvitation_MethodProxy(XmlNodeList xmlargs, ProxyContext proxyContext)
+ 	{
+@@ -357,14 +357,18 @@
+ 			isVoid = false;
+ 			CheckBlockedMethod("LogCustomAppError", proxyContext);
+ 			return LogCustomAppError_MethodProxy(xmlargs, proxyContext);
+ 		case "LogCustomRemoteAppError":
+ 			isVoid = false;
+ 			CheckBlockedMethod("LogCustomRemoteAppError", proxyContext);
+ 			return LogCustomRemoteAppError_MethodProxy(xmlargs, proxyContext);
++		case "CreateNewDiscussion":
++			isVoid = false;
++			CheckBlockedMethod("CreateNewDiscussion", proxyContext);
++			return CreateNewDiscussion_MethodProxy(xmlargs, proxyContext);
+ 		case "CreateNewDiscussionItem":
+ 			isVoid = false;
+ 			CheckBlockedMethod("CreateNewDiscussionItem", proxyContext);
+ 			return CreateNewDiscussionItem_MethodProxy(xmlargs, proxyContext);
+ 		case "CreateNewDiscussionReply":
+ 			isVoid = false;
+ 			CheckBlockedMethod("CreateNewDiscussionReply", proxyContext);
+@@ -379,18 +383,14 @@
+ 			CheckBlockedMethod("UnmarkDiscussionAsFeatured", proxyContext);
+ 			UnmarkDiscussionAsFeatured_MethodProxy(xmlargs, proxyContext);
+ 			return null;
+ 		case "GetLocalizedString":
+ 			isVoid = false;
+ 			CheckBlockedMethod("GetLocalizedString", proxyContext);
+ 			return GetLocalizedString_MethodProxy(xmlargs, proxyContext);
+-		case "CreateNewDiscussion":
+-			isVoid = false;
+-			CheckBlockedMethod("CreateNewDiscussion", proxyContext);
+-			return CreateNewDiscussion_MethodProxy(xmlargs, proxyContext);
+ 		case "GetCurrentUserEmailAddresses":
+ 			isVoid = false;
+ 			CheckBlockedMethod("GetCurrentUserEmailAddresses", proxyContext);
+ 			return GetCurrentUserEmailAddresses_MethodProxy(xmlargs, proxyContext);
+ 		case "CreateEmailBodyForInvitation":
+ 			isVoid = false;
+ 			CheckBlockedMethod("CreateEmailBodyForInvitation", proxyContext);
+@@ -609,14 +609,23 @@
+ 		ClientValue argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 0);
+ 		Guid guid = argument.ConvertTo<Guid>();
+ 		argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 1);
+ 		string text = argument.ConvertTo<string>();
+ 		return SPUtility.LogCustomRemoteAppError(guid, text);
+ 	}
+ 
++	private static SPListItem CreateNewDiscussion_MethodProxy(ClientValueCollection xmlargs, ProxyContext proxyContext)
++	{
++		ClientValue argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 0);
++		SPList val = argument.ConvertTo<SPList>();
++		argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 1);
++		string text = argument.ConvertTo<string>();
++		return SPUtility.CreateNewDiscussion(val, text);
++	}
++
+ 	private static SPListItem CreateNewDiscussionItem_MethodProxy(ClientValueCollection xmlargs, ProxyContext proxyContext)
+ 	{
+ 		ClientValue argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 0);
+ 		Guid guid = argument.ConvertTo<Guid>();
+ 		argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 1);
+ 		string text = argument.ConvertTo<string>();
+ 		return SPUtility.CreateNewDiscussion_Client(guid, text);
+@@ -654,23 +663,14 @@
+ 		argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 1);
+ 		string text2 = argument.ConvertTo<string>();
+ 		argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 2);
+ 		int num = argument.ConvertTo<int>();
+ 		return SPUtility.GetLocalizedString_Client(text, text2, num);
+ 	}
+ 
+-	private static SPListItem CreateNewDiscussion_MethodProxy(ClientValueCollection xmlargs, ProxyContext proxyContext)
+-	{
+-		ClientValue argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 0);
+-		SPList val = argument.ConvertTo<SPList>();
+-		argument = Microsoft.SharePoint.Client.ServerStub.GetArgument(xmlargs, 1);
+-		string text = argument.ConvertTo<string>();
+-		return SPUtility.CreateNewDiscussion(val, text);
+-	}
+-
+ 	private static string GetCurrentUserEmailAddresses_MethodProxy(ClientValueCollection xmlargs, ProxyContext proxyContext)
+ 	{
+ 		return SPUtility.GetCurrentUserEmailAddresses();
+ 	}
+ 
+ 	private static string CreateEmailBodyForInvitation_MethodProxy(ClientValueCollection xmlargs, ProxyContext proxyContext)
+ 	{
+@@ -798,14 +798,18 @@
+ 			isVoid = false;
+ 			CheckBlockedMethod("LogCustomAppError", proxyContext);
+ 			return LogCustomAppError_MethodProxy(xmlargs, proxyContext);
+ 		case "LogCustomRemoteAppError":
+ 			isVoid = false;
+ 			CheckBlockedMethod("LogCustomRemoteAppError", proxyContext);
+ 			return LogCustomRemoteAppError_MethodProxy(xmlargs, proxyContext);
++		case "CreateNewDiscussion":
++			isVoid = false;
++			CheckBlockedMethod("CreateNewDiscussion", proxyContext);
++			return CreateNewDiscussion_MethodProxy(xmlargs, proxyContext);
+ 		case "CreateNewDiscussionItem":
+ 			isVoid = false;
+ 			CheckBlockedMethod("CreateNewDiscussionItem", proxyContext);
+ 			return CreateNewDiscussionItem_MethodProxy(xmlargs, proxyContext);
+ 		case "CreateNewDiscussionReply":
+ 			isVoid = false;
+ 			CheckBlockedMethod("CreateNewDiscussionReply", proxyContext);
+@@ -820,18 +824,14 @@
+ 			CheckBlockedMethod("UnmarkDiscussionAsFeatured", proxyContext);
+ 			UnmarkDiscussionAsFeatured_MethodProxy(xmlargs, proxyContext);
+ 			return null;
+ 		case "GetLocalizedString":
+ 			isVoid = false;
+ 			CheckBlockedMethod("GetLocalizedString", proxyContext);
+ 			return GetLocalizedString_MethodProxy(xmlargs, proxyContext);
+-		case "CreateNewDiscussion":
+-			isVoid = false;
+-			CheckBlockedMethod("CreateNewDiscussion", proxyContext);
+-			return CreateNewDiscussion_MethodProxy(xmlargs, proxyContext);
+ 		case "GetCurrentUserEmailAddresses":
+ 			isVoid = false;
+ 			CheckBlockedMethod("GetCurrentUserEmailAddresses", proxyContext);
+ 			return GetCurrentUserEmailAddresses_MethodProxy(xmlargs, proxyContext);
+ 		case "CreateEmailBodyForInvitation":
+ 			isVoid = false;
+ 			CheckBlockedMethod("CreateEmailBodyForInvitation", proxyContext);
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/Utilities/SPMobileUtility.cs	Mon Jun  1 13:10:30 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/Utilities/SPMobileUtility.cs	Mon Jun  1 13:22:53 2026
+@@ -23,14 +23,15 @@
+ using Microsoft.IdentityModel.Claims;
+ using Microsoft.SharePoint.Administration;
+ using Microsoft.SharePoint.Administration.Claims;
+ using Microsoft.SharePoint.ApplicationPages.Calendar;
+ using Microsoft.SharePoint.Diagnostics;
+ using Microsoft.SharePoint.Flighting;
+ using Microsoft.SharePoint.Flighting.Runtime;
++using Microsoft.SharePoint.Library;
+ using Microsoft.SharePoint.Mobile.WebControls;
+ using Microsoft.SharePoint.MobileControls;
+ using Microsoft.SharePoint.Security;
+ using Microsoft.SharePoint.WebControls;
+ using Microsoft.SharePoint.WebPartPages;
+ 
+ namespace Microsoft.SharePoint.Utilities;
+@@ -1711,25 +1712,31 @@
+ 				context.Response.Cookies.Set(httpCookie);
+ 			}
+ 			else if (httpCookie.Value != value)
+ 			{
+ 				httpCookie.Value = value;
+ 				context.Response.Cookies.Set(httpCookie);
+ 			}
++			return;
+ 		}
+-		else
++		HttpCookie httpCookie2 = new HttpCookie("mobile", value);
++		if (!SPFarm.CheckFlag((ServerDebugFlags)114))
+ 		{
+-			HttpCookie httpCookie2 = new HttpCookie("mobile", value);
+-			if (context.Request.IsSecureConnection)
++			Uri contextUri = SPAlternateUrl.ContextUri;
++			if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
+ 			{
+ 				httpCookie2.Secure = true;
+ 			}
+-			SPUtility.MarkCookieAsShareable(httpCookie2, isShareable: true);
+-			context.Response.Cookies.Add(httpCookie2);
+ 		}
++		else if (context.Request.IsSecureConnection)
++		{
++			httpCookie2.Secure = true;
++		}
++		SPUtility.MarkCookieAsShareable(httpCookie2, isShareable: true);
++		context.Response.Cookies.Add(httpCookie2);
+ 	}
+ 
+ 	internal static bool AutoRedirectionEnabled(HttpCapabilitiesBase capabilities)
+ 	{
+ 		if (capabilities == null)
+ 		{
+ 			throw new ArgumentNullException("capabilities");
+@@ -3457,37 +3464,57 @@
+ 		}
+ 		return null;
+ 	}
+ 
+ 	public static void RemoveWssAuthCookies()
+ 	{
+ 		HttpContext current = HttpContext.Current;
+-		if (current != null)
++		if (current == null)
+ 		{
+-			string value = string.Empty;
+-			if (current.Request.Browser["supportsEmptyStringInCookieValue"] == "false")
+-			{
+-				value = "NoCookie";
+-			}
+-			HttpCookie httpCookie = current.Request.Cookies[SPSecurity.CookieWssKeepSessionAuthenticated];
+-			if (httpCookie != null)
++			return;
++		}
++		string value = string.Empty;
++		if (current.Request.Browser["supportsEmptyStringInCookieValue"] == "false")
++		{
++			value = "NoCookie";
++		}
++		HttpCookie httpCookie = current.Request.Cookies[SPSecurity.CookieWssKeepSessionAuthenticated];
++		if (httpCookie != null)
++		{
++			httpCookie.Value = value;
++			if (!SPFarm.CheckFlag((ServerDebugFlags)114))
+ 			{
+-				httpCookie.Value = value;
+-				current.Response.Cookies.Remove(SPSecurity.CookieWssKeepSessionAuthenticated);
+-				current.Response.Cookies.Add(httpCookie);
++				Uri contextUri = SPAlternateUrl.ContextUri;
++				if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
++				{
++					httpCookie.Secure = true;
++				}
++				httpCookie.HttpOnly = true;
+ 			}
+-			HttpCookie httpCookie2 = current.Request.Cookies[SPSecurity.CookieWssKeepAuthenticated];
+-			if (httpCookie2 != null)
++			current.Response.Cookies.Remove(SPSecurity.CookieWssKeepSessionAuthenticated);
++			current.Response.Cookies.Add(httpCookie);
++		}
++		HttpCookie httpCookie2 = current.Request.Cookies[SPSecurity.CookieWssKeepAuthenticated];
++		if (httpCookie2 == null)
++		{
++			return;
++		}
++		httpCookie2.Value = value;
++		httpCookie2.Expires = new DateTime(1970, 1, 1);
++		if (!SPFarm.CheckFlag((ServerDebugFlags)114))
++		{
++			Uri contextUri2 = SPAlternateUrl.ContextUri;
++			if (contextUri2 != null && string.Equals(Uri.UriSchemeHttps, contextUri2.Scheme, StringComparison.OrdinalIgnoreCase))
+ 			{
+-				httpCookie2.Value = value;
+-				httpCookie2.Expires = new DateTime(1970, 1, 1);
+-				current.Response.Cookies.Remove(SPSecurity.CookieWssKeepAuthenticated);
+-				current.Response.Cookies.Add(httpCookie2);
++				httpCookie2.Secure = true;
+ 			}
++			httpCookie2.HttpOnly = true;
+ 		}
++		current.Response.Cookies.Remove(SPSecurity.CookieWssKeepAuthenticated);
++		current.Response.Cookies.Add(httpCookie2);
+ 	}
+ 
+ 	internal static bool SPMobileShouldBeBypassedForCurrentRequest()
+ 	{
+ 		if (SPUtility.ContextCompatibilityLevel < 15)
+ 		{
+ 			SPFeature sPFeature = SPContext.Current.Web.Features[siteDesignerFeatureGuid];
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/Utilities/SPUtility.cs	Mon Jun  1 13:10:21 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/Utilities/SPUtility.cs	Mon Jun  1 13:22:42 2026
+@@ -656,14 +656,41 @@
+ 		typeof(Version),
+ 		typeof(SortedList),
+ 		typeof(SortedList<, >),
+ 		typeof(Dictionary<, >),
+ 		typeof(Collection<>)
+ 	};
+ 
++	private static readonly HashSet<Type> safeIListTypes = new HashSet<Type>
++	{
++		typeof(ArrayList),
++		typeof(List<>),
++		typeof(Collection<>)
++	};
++
++	private static readonly HashSet<Type> safeICollectionTypes = new HashSet<Type>
++	{
++		typeof(List<>),
++		typeof(Collection<>),
++		typeof(HashSet<>),
++		typeof(SortedSet<>),
++		typeof(HashSet<string>),
++		typeof(HashSet<Guid>),
++		typeof(SortedSet<string>),
++		typeof(HashSet<int>),
++		typeof(SortedSet<Guid>),
++		typeof(SortedSet<int>)
++	};
++
++	private static readonly HashSet<string> safeAssemblies = new HashSet<string>(new string[3] { "MICROSOFT.SHAREPOINT", "MICROSOFT.OFFICE.PROJECT.SERVER.DATABASE.EXTENSION.PROJECTDATABASEEXTENSION", "MICROSOFT.OFFICE.SECURESTORESERVICE.SERVER.SECURESTORESERVICEDATABASEEXTENSION" }, StringComparer.OrdinalIgnoreCase);
++
++	private static readonly IReadOnlyList<Type> s_farmAllowedIListTypes = GetFarmAllowedTypes(SPFarm.AllowedIListTypes);
++
++	private static readonly IReadOnlyList<Type> s_farmAllowedICollectionTypes = GetFarmAllowedTypes(SPFarm.AllowedICollectionTypes);
++
+ 	private static Regex s_UIVersionRegexOp = null;
+ 
+ 	private static Random s_randomGenerator;
+ 
+ 	private static string[] s_aspNetSuffixes = new string[4] { ".aspx", ".svc", ".ashx", ".asmx" };
+ 
+ 	private static Hashtable s_htLightBoxExtentions;
+@@ -2075,14 +2102,33 @@
+ 				{
+ 					SPFile.WriteFileActivityLog(spFile, Microsoft.Office.Audit.Schema.SLAPI.SharePoint.SharePointAuditOperation.FileSyncDownloadedFull, null, null, null, machineId, domainGuid, includeVirusDetails: false, null, null, 0L);
+ 				}
+ 			}
+ 		}
+ 	}
+ 
++	internal static bool IsCurrentOrSafeAssembly(Type type)
++	{
++		if (type == null)
++		{
++			return false;
++		}
++		Assembly executingAssembly = Assembly.GetExecutingAssembly();
++		if (string.Equals(executingAssembly.FullName, type.Assembly.FullName, StringComparison.Ordinal))
++		{
++			return true;
++		}
++		Assembly assembly = type.Assembly;
++		if (safeAssemblies.Contains(assembly.GetName().Name))
++		{
++			return true;
++		}
++		return false;
++	}
++
+ 	[SubsetCallableExcludeMember(SubsetCallableExcludeMemberType.PerSpec)]
+ 	public static bool IsAllowConvertType(Type curType)
+ 	{
+ 		if (curType == null)
+ 		{
+ 			return false;
+ 		}
+@@ -2120,30 +2166,137 @@
+ 		{
+ 			return true;
+ 		}
+ 		if (type.IsGenericType && safeIDictionaryTypes.Contains(type.GetGenericTypeDefinition()))
+ 		{
+ 			return true;
+ 		}
+-		Assembly executingAssembly = Assembly.GetExecutingAssembly();
+-		if (string.Equals(executingAssembly.FullName, type.Assembly.FullName, StringComparison.OrdinalIgnoreCase))
++		if (IsCurrentOrSafeAssembly(type))
+ 		{
+ 			return true;
+ 		}
+ 		if (IsAllowedType("AllowedIDictionaryType", type))
+ 		{
+ 			return true;
+ 		}
+ 		if (type.IsGenericType && IsAllowedType("AllowedIDictionaryType", type.GetGenericTypeDefinition()))
+ 		{
+ 			return true;
+ 		}
+ 		return false;
+ 	}
+ 
++	private static IReadOnlyList<Type> GetFarmAllowedTypes(string farmAllowlistKey)
++	{
++		List<Type> list = new List<Type>();
++		if (SPFarm.Local == null)
++		{
++			return list.AsReadOnly();
++		}
++		ReadOnlyCollection<string> genericAllowedListValues = SPFarm.Local.GetGenericAllowedListValues(farmAllowlistKey);
++		if (genericAllowedListValues == null)
++		{
++			return list.AsReadOnly();
++		}
++		foreach (string item in genericAllowedListValues)
++		{
++			Type type = null;
++			try
++			{
++				type = SPTypeSerializer.DeserializeType(item, bThrowOnError: false);
++			}
++			catch (Exception ex)
++			{
++				ULS.SendTraceTag(495846601u, ULSCat.msoulscat_WSS_ConfigCache, ULSTraceLevel.Medium, "SPUtility::GetFarmAllowedTypes. Exception deserializing type '{0}' from allowlist '{1}': {2}", item, farmAllowlistKey, ex.Message);
++			}
++			if (type == null)
++			{
++				ULS.SendTraceTag(495846600u, ULSCat.msoulscat_WSS_ConfigCache, ULSTraceLevel.High, "SPUtility::GetFarmAllowedTypes. Invalid type name '{0}' in allowlist '{1}' could not be resolved", item, farmAllowlistKey);
++			}
++			else
++			{
++				list.Add(type);
++			}
++		}
++		return list.AsReadOnly();
++	}
++
++	private static bool IsTypeInFarmAllowedList(Type type, IReadOnlyList<Type> farmAllowedTypes)
++	{
++		foreach (Type farmAllowedType in farmAllowedTypes)
++		{
++			if (farmAllowedType == type)
++			{
++				return true;
++			}
++			if (type.IsGenericType && farmAllowedType.IsGenericTypeDefinition && type.GetGenericTypeDefinition() == farmAllowedType)
++			{
++				return true;
++			}
++		}
++		return false;
++	}
++
++	internal static bool IsAllowedIListType(Type type)
++	{
++		if (type != null)
++		{
++			if (safeIListTypes.Contains(type))
++			{
++				return true;
++			}
++			if (IsCurrentOrSafeAssembly(type))
++			{
++				return true;
++			}
++			if (type.IsGenericType && safeIListTypes.Contains(type.GetGenericTypeDefinition()))
++			{
++				return true;
++			}
++			if (type.IsArray)
++			{
++				return true;
++			}
++			if (IsTypeInFarmAllowedList(type, s_farmAllowedIListTypes))
++			{
++				return true;
++			}
++		}
++		return false;
++	}
++
++	internal static bool IsAllowedICollectionType(Type type)
++	{
++		if (type == null)
++		{
++			return false;
++		}
++		if (safeICollectionTypes.Contains(type))
++		{
++			return true;
++		}
++		if (type.IsArray)
++		{
++			return true;
++		}
++		if (type.IsGenericType && safeICollectionTypes.Contains(type.GetGenericTypeDefinition()))
++		{
++			return true;
++		}
++		if (IsCurrentOrSafeAssembly(type))
++		{
++			return true;
++		}
++		if (IsTypeInFarmAllowedList(type, s_farmAllowedICollectionTypes))
++		{
++			return true;
++		}
++		return false;
++	}
++
+ 	internal static bool IsAllowedWCFWellKnownAssemblyType(Type type, int depth = 0)
+ 	{
+ 		if (depth > 50)
+ 		{
+ 			return false;
+ 		}
+ 		if (type == null)
+@@ -6203,15 +6356,24 @@
+ 		}
+ 		string text = Encoding.ASCII.GetString(Encoding.UTF7.GetBytes(name));
+ 		HttpRequest request = current.Request;
+ 		HttpCookie httpCookie = request.Cookies["previousLoggedInAs"];
+ 		if (httpCookie == null || string.IsNullOrEmpty(httpCookie.Value))
+ 		{
+ 			httpCookie = new HttpCookie("previousLoggedInAs", text);
+-			if (current.Request.IsSecureConnection)
++			httpCookie.HttpOnly = true;
++			if (!SPFarm.CheckFlag((ServerDebugFlags)114))
++			{
++				Uri contextUri = SPAlternateUrl.ContextUri;
++				if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
++				{
++					httpCookie.Secure = true;
++				}
++			}
++			else if (current.Request.IsSecureConnection)
+ 			{
+ 				httpCookie.Secure = true;
+ 			}
+ 			current.Response.Cookies.Add(httpCookie);
+ 		}
+ 		SPIisSettings settingsForContext = SPClaimProviderManager.GetSettingsForContext(SPAlternateUrl.GetOriginalUriFromRequest(request));
+ 		bool flag = settingsForContext.UseWindowsClaimsAuthenticationProvider && settingsForContext.ClaimsAuthenticationProviders.Count() == 1;
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/WebControls/AggregateDataSourceView.cs	Mon Jun  1 13:10:35 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/WebControls/AggregateDataSourceView.cs	Mon Jun  1 13:22:56 2026
+@@ -191,14 +191,24 @@
+ 							stringBuilder.Append(type.Assembly.FullName);
+ 							stringBuilder.Append("\" %>");
+ 						}
+ 					}
+ 					stringBuilder.Append(text);
+ 				}
+ 				_dataSourcesString = stringBuilder.ToString();
++				SPWeb sPWeb = null;
++				HttpContext current = HttpContext.Current;
++				if (current != null)
++				{
++					sPWeb = SPControl.GetContextWeb(current);
++				}
++				if (sPWeb != null)
++				{
++					EditingPageParser.VerifyControlOnSafeList(_dataSourcesString.Trim(), null, sPWeb, blockServerSideIncludes: true);
++				}
+ 			}
+ 			return _dataSourcesString;
+ 		}
+ 		set
+ 		{
+ 			_dataSourcesString = value;
+ 		}
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/WebControls/ContextSelector.cs	Mon Jun  1 13:10:33 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/WebControls/ContextSelector.cs	Mon Jun  1 13:22:53 2026
+@@ -2,14 +2,15 @@
+ using System.ComponentModel;
+ using System.Globalization;
+ using System.Security.Permissions;
+ using System.Web;
+ using System.Web.UI;
+ using System.Web.UI.WebControls;
+ using Microsoft.SharePoint.Administration;
++using Microsoft.SharePoint.Library;
+ using Microsoft.SharePoint.Security;
+ using Microsoft.SharePoint.Utilities;
+ 
+ namespace Microsoft.SharePoint.WebControls;
+ 
+ [AspNetHostingPermission(SecurityAction.InheritanceDemand, Level = AspNetHostingPermissionLevel.Minimal)]
+ [AspNetHostingPermission(SecurityAction.LinkDemand, Level = AspNetHostingPermissionLevel.Minimal)]
+@@ -135,15 +136,24 @@
+ 				return;
+ 			}
+ 			string name = typeof(T).ToString();
+ 			HttpCookie httpCookie = current.Response.Cookies[name];
+ 			if (httpCookie == null)
+ 			{
+ 				httpCookie = new HttpCookie(name);
+-				if (current.Request.IsSecureConnection)
++				httpCookie.HttpOnly = true;
++				if (!SPFarm.CheckFlag((ServerDebugFlags)114))
++				{
++					Uri contextUri = SPAlternateUrl.ContextUri;
++					if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
++					{
++						httpCookie.Secure = true;
++					}
++				}
++				else if (current.Request.IsSecureConnection)
+ 				{
+ 					httpCookie.Secure = true;
+ 				}
+ 				httpCookie.Expires = DateTime.Now.AddYears(1);
+ 				SPUtility.MarkCookieAsShareable(httpCookie, isShareable: true);
+ 				current.Response.Cookies.Add(httpCookie);
+ 			}
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/WebControls/SPControl.cs	Mon Jun  1 13:10:22 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/WebControls/SPControl.cs	Mon Jun  1 13:22:42 2026
+@@ -528,15 +528,23 @@
+ 		{
+ 			for (int i = 0; i < num; i++)
+ 			{
+ 				keyValuePairs[i] = SPHttpUtility.UrlKeyValueEncode(keyValuePairs[i]);
+ 			}
+ 		}
+ 		HttpCookie httpCookie = new HttpCookie(name);
+-		if (context.Request.IsSecureConnection)
++		if (!SPFarm.CheckFlag((ServerDebugFlags)114))
++		{
++			Uri contextUri = SPAlternateUrl.ContextUri;
++			if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
++			{
++				httpCookie.Secure = true;
++			}
++		}
++		else if (context.Request.IsSecureConnection)
+ 		{
+ 			httpCookie.Secure = true;
+ 		}
+ 		if (num == 1)
+ 		{
+ 			httpCookie.Value = keyValuePairs[0];
+ 		}
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/WebPartPages/DataFormWebPart.cs	Mon Jun  1 13:10:37 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/WebPartPages/DataFormWebPart.cs	Mon Jun  1 13:22:58 2026
+@@ -939,14 +939,18 @@
+ 							num5--;
+ 						}
+ 						stringBuilder.Append(GenerateRegisterDirective(text2.Substring(num5, num4 - num5), typeFromHandle2, registerDirectives));
+ 					}
+ 					stringBuilder.Append(text2);
+ 				}
+ 				_dataSourcesString = stringBuilder.ToString();
++				if (base.Web != null)
++				{
++					EditingPageParser.VerifyControlOnSafeList(_dataSourcesString.Trim(), null, base.Web, blockServerSideIncludes: true);
++				}
+ 			}
+ 			return _dataSourcesString;
+ 		}
+ 		set
+ 		{
+ 			if (_dataSourcesString.Length > 0 && _dataSourcesString != value)
+ 			{
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/WebPartPages/ToolPane.cs	Mon Jun  1 13:10:36 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/WebPartPages/ToolPane.cs	Mon Jun  1 13:22:57 2026
+@@ -772,15 +772,15 @@
+ 			string text2 = AddDummyZoneToMWD(null, documentDesigner, out elementDesigner);
+ 			val = ((IServerNestableDocumentDesigner)documentDesigner).CreateNestedElementDesigner((IServerElementMarkup)(object)serverElementMarkupSource, elementDesigner, 0, true, blockPropertyTraversal);
+ 			documentDesigner.OnLoadComplete(false);
+ 			webPart2 = val.Control as System.Web.UI.WebControls.WebParts.WebPart;
+ 			markupProperties = GetMarkupProperties(val, serverElementMarkupSource, markupStorageKey, markupOption);
+ 			if (prependRegisterDirectivesToMarkup)
+ 			{
+-				markupProperties.Properties = PrependRegisterDirectivesToMarkup(documentDesigner, markupProperties.Properties);
++				markupProperties.Properties = PrependRegisterDirectivesToMarkup(documentDesigner, manager.Web, markupProperties.Properties);
+ 			}
+ 			frontPageZoneId = text2;
+ 			if (webPart2 is WebPart)
+ 			{
+ 				((WebPart)webPart2).PromoteStateIntoAspWebPart(manager, null);
+ 			}
+ 		}
+@@ -833,15 +833,15 @@
+ 		string text = AddDummyZoneToMWD(null, documentDesigner, out elementDesigner);
+ 		markupStorageKey = Guid.NewGuid().ToString("B");
+ 		val = documentDesigner.AddControlToZone((Control)frontPagePart, text, true);
+ 		documentDesigner.OnLoadComplete(false);
+ 		markupProperties = GetMarkupProperties(val, null, markupStorageKey, markupOption);
+ 		if (prependRegisterDirectivesToMarkup)
+ 		{
+-			markupProperties.Properties = PrependRegisterDirectivesToMarkup(documentDesigner, markupProperties.Properties);
++			markupProperties.Properties = PrependRegisterDirectivesToMarkup(documentDesigner, manager.Web, markupProperties.Properties);
+ 		}
+ 		frontPageZoneId = text;
+ 		return markupProperties;
+ 	}
+ 
+ 	internal static MarkupProperties GetMarkupPropertiesFromPart(Uri pageUri, System.Web.UI.WebControls.WebParts.WebPart webPart, string frontPageMarkupStorageKey, string frontPageZoneId, WebPartImporter webPartImporter, List<RegisterDirectiveData> registerDirectiveDataList, bool prependRegisterDirectivesToMarkup, SPWebPartManager manager, SPWeb web)
+ 	{
+@@ -870,15 +870,15 @@
+ 				string text = AddDummyZoneToMWD(frontPageZoneId, val2, out elementDesigner);
+ 				val = val2.AddControlToZone((Control)webPart, text, true);
+ 				val2.OnLoadComplete(false);
+ 				markupProperties = GetMarkupProperties(val, null, frontPageMarkupStorageKey, MarkupOption.PreviewAndProperties);
+ 				frontPageZoneId = text;
+ 				if (prependRegisterDirectivesToMarkup)
+ 				{
+-					markupProperties.Properties = PrependRegisterDirectivesToMarkup(val2, markupProperties.Properties);
++					markupProperties.Properties = PrependRegisterDirectivesToMarkup(val2, manager.Web, markupProperties.Properties);
+ 				}
+ 			}
+ 			catch (Exception e)
+ 			{
+ 				markupProperties.Error = SPUtility.GetErrorMessageFromException(e, renderForEdit: true, WebPartPageResource.GetString("GenericErrorText"), out var _);
+ 			}
+ 			finally
+@@ -929,30 +929,31 @@
+ 			return markupProperties;
+ 		}
+ 		EditingPageParser.AddAttributesToMarkup(tagParser, elementDesigner.Control, !string.IsNullOrEmpty(markupStorageKey), markupStorageKey, null);
+ 		markupProperties.Properties = tagParser.TagText + text;
+ 		return markupProperties;
+ 	}
+ 
+-	private static string PrependRegisterDirectivesToMarkup(IServerDocumentDesigner serverDocumentDesigner, string properties)
++	private static string PrependRegisterDirectivesToMarkup(IServerDocumentDesigner serverDocumentDesigner, SPWeb web, string properties)
+ 	{
+ 		StringWriter stringWriter = null;
+ 		if (!string.IsNullOrEmpty(properties))
+ 		{
+ 			try
+ 			{
+ 				stringWriter = new StringWriter(CultureInfo.InvariantCulture);
+ 				RegisterDirectiveManager registerDirectiveManager = serverDocumentDesigner.GetRegisterDirectiveManager();
+ 				if (registerDirectiveManager != null)
+ 				{
+ 					registerDirectiveManager.AllDirectives.GetHtml((TextWriter)stringWriter, false, false);
+-					string value = stringWriter.ToString();
+-					if (!string.IsNullOrEmpty(value))
++					string text = stringWriter.ToString();
++					if (!string.IsNullOrEmpty(text))
+ 					{
+-						properties = properties.Insert(0, value);
++						EditingPageParser.VerifyControlOnSafeList(text, null, web, blockServerSideIncludes: true);
++						properties = properties.Insert(0, text);
+ 					}
+ 				}
+ 			}
+ 			finally
+ 			{
+ 				stringWriter?.Dispose();
+ 			}
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/WebPartPages/Utility.cs	Mon Jun  1 13:10:36 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/WebPartPages/Utility.cs	Mon Jun  1 13:22:58 2026
+@@ -13,14 +13,15 @@
+ using System.Web;
+ using System.Web.UI;
+ using System.Xml;
+ using Microsoft.SharePoint.Administration;
+ using Microsoft.SharePoint.Client;
+ using Microsoft.SharePoint.Diagnostics;
+ using Microsoft.SharePoint.Internal;
++using Microsoft.SharePoint.Library;
+ using Microsoft.SharePoint.Security;
+ using Microsoft.SharePoint.Utilities;
+ using Microsoft.SharePoint.WebControls;
+ 
+ namespace Microsoft.SharePoint.WebPartPages;
+ 
+ internal class Utility
+@@ -1551,27 +1552,37 @@
+ 	{
+ 		string text = null;
+ 		string text2 = null;
+ 		HttpCookie httpCookie = Context.Request.Cookies["Microsoft.Sharepoint.AcceptHeaders"];
+ 		text = ((httpCookie != null) ? httpCookie.Value : Context.Request.ServerVariables["HTTP_ACCEPT"]);
+ 		delEnsureWeb();
+ 		text2 = web.Request.HandleCookieOrAcceptTypes(web.Url, text, web.Site.CompatibilityLevel, httpCookie != null);
+-		if (text2 != null)
++		if (text2 == null)
+ 		{
+-			HttpCookie httpCookie2 = new HttpCookie("Microsoft.Sharepoint.AcceptHeaders");
+-			httpCookie2.Value = text2;
+-			httpCookie2.Expires = DateTime.Now.Add(new TimeSpan(365, 0, 0, 0));
+-			if (httpCookie == null)
+-			{
+-				Context.Response.Cookies.Add(httpCookie2);
+-			}
+-			else
++			return;
++		}
++		HttpCookie httpCookie2 = new HttpCookie("Microsoft.Sharepoint.AcceptHeaders");
++		httpCookie2.Value = text2;
++		httpCookie2.Expires = DateTime.Now.Add(new TimeSpan(365, 0, 0, 0));
++		httpCookie2.HttpOnly = true;
++		if (!SPFarm.CheckFlag((ServerDebugFlags)114))
++		{
++			Uri contextUri = SPAlternateUrl.ContextUri;
++			if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
+ 			{
+-				Context.Response.Cookies.Set(httpCookie2);
++				httpCookie2.Secure = true;
+ 			}
++		}
++		if (httpCookie == null)
++		{
++			Context.Response.Cookies.Add(httpCookie2);
++		}
++		else
++		{
++			Context.Response.Cookies.Set(httpCookie2);
+ 		}
+ 	}
+ 
+ 	internal static string SerializeObjectToString(SPSerializationBinderBase binder, object state)
+ 	{
+ 		byte[] array = null;
+ 		string result = null;
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/WebPartPages/XsltListViewWebPart.cs	Mon Jun  1 13:10:38 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/WebPartPages/XsltListViewWebPart.cs	Mon Jun  1 13:22:59 2026
+@@ -20,14 +20,15 @@
+ using Microsoft.SharePoint.ClientSideComponent;
+ using Microsoft.SharePoint.Diagnostics;
+ using Microsoft.SharePoint.Flighting;
+ using Microsoft.SharePoint.Flighting.Runtime;
+ using Microsoft.SharePoint.Internal;
+ using Microsoft.SharePoint.JSGrid;
+ using Microsoft.SharePoint.JsonUtilities;
++using Microsoft.SharePoint.Library;
+ using Microsoft.SharePoint.Marketplace.CorporateCuratedGallery;
+ using Microsoft.SharePoint.Meetings;
+ using Microsoft.SharePoint.PageInstrumentation;
+ using Microsoft.SharePoint.Security;
+ using Microsoft.SharePoint.Utilities;
+ using Microsoft.SharePoint.WebControls;
+ using Microsoft.SharePoint.WebControls.SharePointJsApiUtils.SPGantt;
+@@ -1073,14 +1074,23 @@
+ 					SPReliabilityMonitorBase.WriteUsageTag(6157145u, "User requested to hide the ribbon");
+ 				}
+ 				string value2 = (value ? "1" : "0");
+ 				HttpCookieCollection cookies = HttpContext.Current.Response.Cookies;
+ 				HttpCookie httpCookie = cookies[ShowRibbonCookieName];
+ 				httpCookie.Value = value2;
+ 				httpCookie.Expires = DateTime.Now.AddYears(1);
++				if (!SPFarm.CheckFlag((ServerDebugFlags)114))
++				{
++					Uri contextUri = SPAlternateUrl.ContextUri;
++					if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
++					{
++						httpCookie.Secure = true;
++					}
++					httpCookie.HttpOnly = true;
++				}
+ 				return value;
+ 			}
+ 			HttpCookie httpCookie2 = HttpContext.Current.Request.Cookies[ShowRibbonCookieName];
+ 			if (httpCookie2 != null && httpCookie2.Value == "1")
+ 			{
+ 				return true;
+ 			}
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/EditingPageParser.cs	Mon Jun  1 13:10:24 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/EditingPageParser.cs	Mon Jun  1 13:22:46 2026
+@@ -369,74 +369,106 @@
+ 			string text = tuple.Item2.ToLower(CultureInfo.InvariantCulture);
+ 			bool item2 = tuple.Item3;
+ 			bool item3 = tuple.Item4;
+ 			if (hashtable.ContainsKey(text))
+ 			{
+ 				ArrayList arrayList2 = (ArrayList)hashtable[text];
+ 				string unsafeErrorMessage = null;
++				bool flag = false;
+ 				int i = 0;
+ 				for (int count = arrayList2.Count; i < count; i++)
+ 				{
+ 					Triplet triplet2 = (Triplet)arrayList2[i];
+ 					string text2 = (string)triplet2.Third;
+ 					if (!string.IsNullOrEmpty(text2))
+ 					{
+ 						string strA = (string)triplet2.First;
+ 						if (string.Compare(strA, item, ignoreCase: true, CultureInfo.InvariantCulture) == 0)
+ 						{
+-							string text3 = text2;
+-							if (text3.StartsWith("~"))
++							string urlServerRelative = text2;
++							urlServerRelative = NormalizeControlSrcPath(web, urlServerRelative);
++							if (!web.SafeControls.IsSafeControl(web.IsAppWeb, urlServerRelative))
+ 							{
+-								text3 = text3.Substring(1);
++								throw new SafeControls.UnsafeControlException(SPResource.GetString("UserControlNotSafeControl", text2, web.Url));
+ 							}
+-							if (web.SafeControls.IsSafeControl(web.IsAppWeb, text3))
+-							{
+-								break;
+-							}
+-							throw new SafeControls.UnsafeControlException(SPResource.GetString("UserControlNotSafeControl", text2, web.Url));
++							flag = true;
+ 						}
+ 						continue;
+ 					}
+-					string text4 = (string)triplet2.First + "." + item;
+-					string text5 = (string)triplet2.Second;
++					string text3 = (string)triplet2.First + "." + item;
++					string text4 = (string)triplet2.Second;
+ 					Type type = null;
+ 					try
+ 					{
+-						type = PageParser.GetControlType(text5, text4, throwOnTypeNotFound: true);
++						type = PageParser.GetControlType(text4, text3, throwOnTypeNotFound: true);
+ 					}
+-					catch (TypeLoadException)
++					catch (Exception ex)
+ 					{
+-						if (i < count - 1)
++						if (!(ex is TypeLoadException) && !(ex is FileNotFoundException) && !(ex is BadImageFormatException))
++						{
++							throw;
++						}
++						if (i < count - 1 || flag)
+ 						{
+ 							continue;
+ 						}
+-						ULS.SendTraceTag(504656267u, ULSCat.msoulscat_WSS_General, ULSTraceLevel.Unexpected, "Failed to GetType for TagMapping tagType {0}:{1} tagPrefix={2} controlName={3}", text5, text4, text, item);
++						ULS.SendTraceTag(504656267u, ULSCat.msoulscat_WSS_General, ULSTraceLevel.Unexpected, "Failed to GetType for TagMapping tagType {0}:{1} tagPrefix={2} controlName={3}", text4, text3, text, item);
+ 						throw new SafeControls.UnsafeControlException(SPResource.GetString("UnsafeControlReasonTypeMarkedUnsafe"));
+ 					}
+-					if (web.SafeControls.IsSafeControl(web.IsAppWeb, type, blockPropertyTraversal, item3, out unsafeErrorMessage))
++					if (!web.SafeControls.IsSafeControl(web.IsAppWeb, type, blockPropertyTraversal, item3, out unsafeErrorMessage))
+ 					{
+-						break;
+-					}
+-					if (blockPropertyTraversal && item3)
+-					{
+-						ULS.SendTraceTag(539813467u, ULSCat.msoulscat_WSS_General, ULSTraceLevel.Medium, "Unsafe control={0} for having property traversal char in attribute value.", type.AssemblyQualifiedName);
+-						throw new SafeControls.UnsafeControlException(unsafeErrorMessage);
++						if (blockPropertyTraversal && item3)
++						{
++							ULS.SendTraceTag(539813467u, ULSCat.msoulscat_WSS_General, ULSTraceLevel.Medium, "Unsafe control={0} for having property traversal char in attribute value.", type.AssemblyQualifiedName);
++							throw new SafeControls.UnsafeControlException(unsafeErrorMessage);
++						}
++						if (item2 || type.IsSubclassOf(typeof(Control)))
++						{
++							throw new SafeControls.UnsafeControlException(unsafeErrorMessage);
++						}
+ 					}
+-					if (item2 || type.IsSubclassOf(typeof(Control)))
++					else
+ 					{
+-						throw new SafeControls.UnsafeControlException(unsafeErrorMessage);
++						flag = true;
+ 					}
+ 				}
+ 				continue;
+ 			}
+ 			ULS.SendTraceTag(504656266u, ULSCat.msoulscat_WSS_General, ULSTraceLevel.Unexpected, "Failed to GetType for TagMapping tagType {0}:{1}.", text, item);
+ 			throw new SafeControls.UnsafeControlException(SPResource.GetString("UnsafeControlReasonTypeMarkedUnsafe"));
+ 		}
+ 	}
+ 
++	private static string NormalizeControlSrcPath(SPWeb web, string urlServerRelative)
++	{
++		if (urlServerRelative.StartsWith("~"))
++		{
++			urlServerRelative = urlServerRelative.Substring(1);
++		}
++		if (!string.IsNullOrEmpty(urlServerRelative))
++		{
++			string text = urlServerRelative;
++			try
++			{
++				Uri baseUri = new Uri("http://localhost");
++				urlServerRelative = new Uri(baseUri, urlServerRelative).AbsolutePath;
++				if (!string.Equals(urlServerRelative, text, StringComparison.OrdinalIgnoreCase))
++				{
++					ULS.SendTraceTag(503317127u, ULSCat.msoulscat_WSS_General, ULSTraceLevel.Unexpected, "Path was normalized in control Src: '" + text + "' normalized to '" + urlServerRelative + "'");
++				}
++			}
++			catch (UriFormatException)
++			{
++				ULS.SendTraceTag(503317126u, ULSCat.msoulscat_WSS_General, ULSTraceLevel.Unexpected, "Malformed URI in control Src blocked as unsafe: '" + text + "'");
++				throw new SafeControls.UnsafeControlException(SPResource.GetString("UserControlNotSafeControl", text, web.ID));
++			}
++		}
++		return urlServerRelative;
++	}
++
+ 	private static void EnsureNamespacesRegisteredFromFarm(Hashtable typeNames)
+ 	{
+ 		IReadOnlyList<TagPrefixRegistration> value = _farmTagPrefixes.Value;
+ 		if (value == null || value.Count == 0)
+ 		{
+ 			return;
+ 		}
+@@ -513,27 +545,34 @@
+ 					{
+ 						if (!typeNames.ContainsKey(text))
+ 						{
+ 							typeNames[text] = new ArrayList();
+ 						}
+ 						arrayList = (ArrayList)typeNames[text];
+ 						arrayList.Add(new Triplet(tagName, string.Empty, src));
++						string text2 = val.Namespace;
++						string assembly = val.Assembly;
++						if (!string.IsNullOrEmpty(text2) || !string.IsNullOrEmpty(assembly))
++						{
++							ULS.SendTraceTag(503317518u, ULSCat.msoulscat_WSS_General, ULSTraceLevel.High, "Register directive has both Src and Namespace/Assembly attributes");
++							arrayList.Add(new Triplet(text2, assembly, string.Empty));
++						}
+ 					}
+ 					continue;
+ 				}
+-				string text2 = val.Namespace;
+-				string assembly = val.Assembly;
+-				if (!string.IsNullOrEmpty(text) && !string.IsNullOrEmpty(text2) && !string.IsNullOrEmpty(assembly))
++				string text3 = val.Namespace;
++				string assembly2 = val.Assembly;
++				if (!string.IsNullOrEmpty(text) && !string.IsNullOrEmpty(text3) && !string.IsNullOrEmpty(assembly2))
+ 				{
+ 					if (!typeNames.ContainsKey(text))
+ 					{
+ 						typeNames[text] = new ArrayList();
+ 					}
+ 					arrayList = (ArrayList)typeNames[text];
+-					arrayList.Add(new Triplet(text2, assembly, string.Empty));
++					arrayList.Add(new Triplet(text3, assembly2, string.Empty));
+ 				}
+ 			}
+ 		}
+ 		EnsureNamespaceRegistered(typeNames, SharePointTagPrefix, SPWebcontrolsNamespace, SPAssembly);
+ 		EnsureNamespaceRegistered(typeNames, SharePointWebControlsTagPrefix, SPWebcontrolsNamespace, SPAssembly);
+ 		EnsureNamespaceRegistered(typeNames, PublishingWebControlsTagPrefix, PublishingWebControlsNamespace, PublishingAssembly);
+ 		EnsureNamespaceRegistered(typeNames, ApplicationPagesTagPrefix, ApplicationPagesNamespace, SPAssembly);
+@@ -589,31 +628,35 @@
+ 				text5 = text6;
+ 			}
+ 		}
+ 		if (string.IsNullOrWhiteSpace(text) || PageParser.ContainsWhiteSpace(text))
+ 		{
+ 			return;
+ 		}
+-		if (!string.IsNullOrEmpty(text3) && !string.IsNullOrEmpty(text2))
++		if (!string.IsNullOrEmpty(text4) && !string.IsNullOrEmpty(text5))
+ 		{
+ 			if (!typeNames.ContainsKey(text))
+ 			{
+ 				typeNames[text] = new ArrayList();
+ 			}
+ 			ArrayList arrayList = (ArrayList)typeNames[text];
+-			arrayList.Add(new Triplet(text2, text3, string.Empty));
++			arrayList.Add(new Triplet(text4, string.Empty, text5));
+ 		}
+-		else if (!string.IsNullOrEmpty(text4) && !string.IsNullOrEmpty(text5))
++		if (!string.IsNullOrEmpty(text3) || !string.IsNullOrEmpty(text2))
+ 		{
++			if (!string.IsNullOrEmpty(text5))
++			{
++				ULS.SendTraceTag(503317517u, ULSCat.msoulscat_WSS_General, ULSTraceLevel.High, "Register directive has both Src and Namespace/Assembly attributes");
++			}
+ 			if (!typeNames.ContainsKey(text))
+ 			{
+ 				typeNames[text] = new ArrayList();
+ 			}
+ 			ArrayList arrayList2 = (ArrayList)typeNames[text];
+-			arrayList2.Add(new Triplet(text4, string.Empty, text5));
++			arrayList2.Add(new Triplet(text2, text3, string.Empty));
+ 		}
+ 	}
+ 
+ 	internal static bool ParseSPDStringInternals(string text)
+ 	{
+ 		int num = 0;
+ 		int num2 = text.LastIndexOf('>');
+@@ -1201,14 +1244,18 @@
+ 		}
+ 	}
+ 
+ 	private void RenderFormFieldContent(StringBuilder output, ExpandableElement elem)
+ 	{
+ 		ULS.SendTraceTag(1701984362u, ULSCat.msoulscat_WSS_General, ULSTraceLevel.Verbose, "PageParser: RenderingFormFieldContent.");
+ 		string text = ControlPersister.PersistInnerProperties(elem.Control, _documentDesigner.GetDesignerHost());
++		if (_spWeb != null)
++		{
++			VerifyControlOnSafeList(text, null, _spWeb, blockServerSideIncludes: true);
++		}
+ 		ULS.SendTraceTag(1701984363u, ULSCat.msoulscat_WSS_General, ULSTraceLevel.VerboseEx, "PageParser: Content of formfield - {0}", text);
+ 		if (elem.ChildWebParts == null || elem.ChildWebParts.Count == 0)
+ 		{
+ 			ULS.SendTraceTag(1701984364u, ULSCat.msoulscat_WSS_General, ULSTraceLevel.Verbose, "PageParser: No webparts in form field control.");
+ 			output.Append(text);
+ 			return;
+ 		}
+@@ -1307,15 +1354,20 @@
+ 		IDesignerHost designerHost = _documentDesigner.GetDesignerHost();
+ 		if (designerHost == null)
+ 		{
+ 			return empty;
+ 		}
+ 		SPWebPartConnectionCollection connectionCollection = ((elem == null) ? GetChildConnections() : elem.ChildConnections);
+ 		SPWebPartsConnectionBuilder component = new SPWebPartsConnectionBuilder(connectionCollection);
+-		return ControlPersister.PersistInnerProperties(component, designerHost);
++		empty = ControlPersister.PersistInnerProperties(component, designerHost);
++		if (_spWeb != null)
++		{
++			VerifyControlOnSafeList(empty, null, _spWeb, blockServerSideIncludes: true);
++		}
++		return empty;
+ 	}
+ 
+ 	private void WriteBeginTag(StringBuilder output, ExpandableElement elem, TagParser tagParser)
+ 	{
+ 		if (tagParser.IsEmpty)
+ 		{
+ 			output.Append(tagParser.BeginTagText);
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/ServerElementMarkupSource.cs	Mon Jun  1 13:10:27 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/ServerElementMarkupSource.cs	Mon Jun  1 13:22:50 2026
+@@ -1,8 +1,10 @@
+ using System;
++using System.Text;
++using Microsoft.SharePoint.Diagnostics;
+ using Microsoft.SharePoint.WebPartPages;
+ using Microsoft.Web.Design.Server;
+ 
+ namespace Microsoft.SharePoint;
+ 
+ internal class ServerElementMarkupSource : IServerElementMarkup
+ {
+@@ -68,40 +70,69 @@
+ 
+ 	string IServerElementMarkup.TagName => _tagParser.Name;
+ 
+ 	public ServerElementMarkupSource(string source)
+ 	{
+ 		_source = source;
+ 		int length = _source.Length;
++		StringBuilder stringBuilder = new StringBuilder();
++		int num = -1;
+ 		int i = 0;
+-		while (i + 1 < length && _source[i] == '<' && _source[i + 1] == '%')
++		while (i < length)
+ 		{
+-			for (i += 2; i + 1 < length && (_source[i] != '%' || _source[i + 1] != '>'); i++)
++			if (i + 1 < length && _source[i] == '<' && _source[i + 1] == '%')
+ 			{
+-			}
+-			if (i + 1 >= length)
+-			{
+-				break;
+-			}
+-			for (i += 2; i < length && char.IsWhiteSpace(_source[i]); i++)
+-			{
+-			}
+-			if (i >= length)
+-			{
+-				break;
++				int num2 = i;
++				for (i += 2; i + 1 < length && (_source[i] != '%' || _source[i + 1] != '>'); i++)
++				{
++				}
++				if (i + 1 >= length)
++				{
++					if (num < 0)
++					{
++						num = num2;
++					}
++					break;
++				}
++				i += 2;
++				if (stringBuilder.Length > 0)
++				{
++					stringBuilder.Append(' ');
++				}
++				stringBuilder.Append(_source, num2, i - num2);
++				if (num >= 0)
++				{
++					ULS.SendTraceTag(503653659u, ULSCat.msoulscat_WSS_General, ULSTraceLevel.Monitorable, "Disconnected Register Directive found at position {0} after Web Part Markup at position {1}.", num2, num);
++				}
++				for (; i < length && char.IsWhiteSpace(_source[i]); i++)
++				{
++				}
++			}
++			else
++			{
++				if (num < 0)
++				{
++					num = i;
++				}
++				for (; i + 1 < length && (_source[i] != '<' || _source[i + 1] != '%'); i++)
++				{
++				}
++				if (i + 1 >= length)
++				{
++					break;
++				}
+ 			}
+ 		}
+-		if (i + 1 < length && _source[i] == '<' && _source[i] != '%')
++		_registerDirectiveBlob = stringBuilder.ToString();
++		if (num >= 0)
+ 		{
+-			_registerDirectiveBlob = _source.Substring(0, i);
+-			_webPartMarkup = _source.Substring(i, length - i);
++			_webPartMarkup = _source.Substring(num);
+ 		}
+ 		else
+ 		{
+-			_registerDirectiveBlob = string.Empty;
+ 			_webPartMarkup = _source;
+ 		}
+ 		_tagParser = new TagParser(_webPartMarkup, 0);
+ 		_restOfTheMarkup = EditingPageParser.GetMarkupAfterTag(_webPartMarkup, _tagParser);
+ 		_tagParser.ParseName();
+ 	}
+ 
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/SharePoint/SPList.cs	Mon Jun  1 13:10:23 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/SharePoint/SPList.cs	Mon Jun  1 13:22:45 2026
+@@ -4614,14 +4614,23 @@
+ 				else
+ 				{
+ 					flag = !string.IsNullOrEmpty(SPRequestParameterUtility.GetValue<string>(current.Request, "TryNewExperience"));
+ 					if (flag)
+ 					{
+ 						httpCookie = new HttpCookie("splfnu");
+ 						httpCookie.Value = "1";
++						httpCookie.HttpOnly = true;
++						if (!SPFarm.CheckFlag((ServerDebugFlags)114))
++						{
++							Uri contextUri = SPAlternateUrl.ContextUri;
++							if (contextUri != null && string.Equals(Uri.UriSchemeHttps, contextUri.Scheme, StringComparison.OrdinalIgnoreCase))
++							{
++								httpCookie.Secure = true;
++							}
++						}
+ 						current.Response.Cookies.Set(httpCookie);
+ 					}
+ 				}
+ 			}
+ 			return flag;
+ 		}
+ 	}
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/Web/Design/Server/InstanceMarkup.cs	Mon Jun  1 13:08:48 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/Web/Design/Server/InstanceMarkup.cs	Mon Jun  1 13:21:10 2026
+@@ -1,12 +1,11 @@
+ using System;
+ using System.Collections;
+ using System.ComponentModel.Design;
+ using System.Web.UI;
+-using System.Web.UI.Design;
+ 
+ namespace Microsoft.Web.Design.Server;
+ 
+ internal sealed class InstanceMarkup : IServerElementMarkup
+ {
+ 	private Control _control;
+ 
+@@ -22,20 +21,21 @@
+ 
+ 	private string PersistHtml
+ 	{
+ 		get
+ 		{
+ 			if (_outerHtml == null)
+ 			{
+-				_outerHtml = ControlPersister.PersistControl(_control, DesignerHost);
++				_outerHtml = _document.SafePersistControl(_control, DesignerHost);
+ 			}
+ 			return _outerHtml;
+ 		}
+ 		set
+ 		{
++			_document.CheckMarkupForSafeControls(value);
+ 			_outerHtml = value;
+ 		}
+ 	}
+ 
+ 	internal Control Control => _control;
+ 
+ 	string IServerElementMarkup.InnerHtml
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/Web/Design/Server/ProxyUpdateExecutor.cs	Mon Jun  1 13:08:48 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/Web/Design/Server/ProxyUpdateExecutor.cs	Mon Jun  1 13:21:10 2026
+@@ -1,14 +1,15 @@
+ using System;
+ using System.Collections;
+ using System.ComponentModel;
+ using System.ComponentModel.Design;
+ using System.Globalization;
+ using System.IO;
+ using System.Text;
++using System.Text.RegularExpressions;
+ using System.Web.UI;
+ using System.Web.UI.Design;
+ using System.Web.UI.WebControls;
+ using System.Web.UI.WebControls.WebParts;
+ using System.Xml;
+ using Microsoft.Web.Design.Interop;
+ using Microsoft.Web.Design.Utility;
+@@ -370,14 +371,18 @@
+ 
+ 		private string _src;
+ 
+ 		private string _namespace;
+ 
+ 		private string _assembly;
+ 
++		private static readonly Regex AssemblyRegex = new Regex("^[a-zA-Z_][a-zA-Z0-9_.\\s,-=]*$", RegexOptions.Compiled);
++
++		private static readonly Regex NamespaceRegex = new Regex("^[a-zA-Z_][a-zA-Z0-9_]*(\\.[a-zA-Z_][a-zA-Z0-9_]*)*$", RegexOptions.Compiled);
++
+ 		internal RegisterDirectiveContext(IServerDocumentDesigner document)
+ 			: base("Register")
+ 		{
+ 			_document = document;
+ 		}
+ 
+ 		internal override void HandleAttribute(string attributeName, string attributeValue)
+@@ -385,44 +390,80 @@
+ 			switch (attributeName)
+ 			{
+ 			case "TagPrefix":
+ 				_tagPrefix = attributeValue;
+ 				if (!string.IsNullOrEmpty(_tagPrefix))
+ 				{
+ 					_tagPrefix = _tagPrefix.Trim();
++					ValidateNCName(_tagPrefix);
+ 				}
+ 				break;
+ 			case "TagName":
+ 				_tagName = attributeValue;
+ 				if (!string.IsNullOrEmpty(_tagName))
+ 				{
+ 					_tagName = _tagName.Trim();
++					ValidateNCName(_tagName);
+ 				}
+ 				break;
+ 			case "Src":
+ 				_src = attributeValue;
+ 				if (!string.IsNullOrEmpty(_src))
+ 				{
+ 					_src = _src.Trim();
++					CheckForUnsafeCharacters(_src);
+ 				}
+ 				break;
+ 			case "Namespace":
+ 				_namespace = attributeValue;
+ 				if (!string.IsNullOrEmpty(_namespace))
+ 				{
+ 					_namespace = _namespace.Trim();
++					if (!NamespaceRegex.IsMatch(_namespace))
++					{
++						throw new InvalidOperationException(SR.GetString(SR.Ids.RemoteClientRequestRequestError, CultureInfo.CurrentUICulture));
++					}
+ 				}
+ 				break;
+ 			case "Assembly":
+ 				_assembly = attributeValue;
+ 				if (!string.IsNullOrEmpty(_assembly))
+ 				{
+ 					_assembly = _assembly.Trim();
++					if (!AssemblyRegex.IsMatch(_assembly))
++					{
++						throw new InvalidOperationException(SR.GetString(SR.Ids.RemoteClientRequestRequestError, CultureInfo.CurrentUICulture));
++					}
+ 				}
+ 				break;
++			}
++		}
++
++		private static void ValidateNCName(string value)
++		{
++			try
++			{
++				XmlConvert.VerifyNCName(value);
++			}
++			catch (XmlException)
++			{
++				throw new InvalidOperationException(SR.GetString(SR.Ids.RemoteClientRequestRequestError, CultureInfo.CurrentUICulture));
++			}
++		}
++
++		private static void CheckForUnsafeCharacters(string value)
++		{
++			char[] anyOf = new char[13]
++			{
++				'<', '>', '"', '\'', '&', '#', '%', '@', '\0', '\r',
++				'\n', ';', ':'
++			};
++			if (value.IndexOfAny(anyOf) >= 0)
++			{
++				throw new InvalidOperationException(SR.GetString(SR.Ids.RemoteClientRequestRequestError, CultureInfo.CurrentUICulture));
+ 			}
+ 		}
+ 
+ 		internal override void DoneReadingAttributes()
+ 		{
+ 			if (_tagPrefix != null)
+ 			{
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/Web/Design/Server/ServerDocument.cs	Mon Jun  1 13:08:48 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/Web/Design/Server/ServerDocument.cs	Mon Jun  1 13:21:10 2026
+@@ -287,35 +287,52 @@
+ 		{
+ 			_editableRegionParentStack.Pop();
+ 		}
+ 	}
+ 
+ 	private void UpdateRegisterDirectives()
+ 	{
+-		if (_registerDirectivesDirty)
++		RegisterDirectiveManager registerDirectiveManager = ((_designer != null) ? _designer.TheRegisterDirectiveManager : null);
++		if (registerDirectiveManager != null && registerDirectiveManager.RegisterDirectiveValidator == null && _webApplication != null)
+ 		{
+-			int num = 0;
+-			int[] array = new int[_registerAttributeCounts.Count];
+-			for (num = 0; num < _registerAttributeCounts.Count; num++)
++			registerDirectiveManager.RegisterDirectiveValidator = delegate(string markup)
+ 			{
+-				array[num] = (int)_registerAttributeCounts[num];
+-			}
+-			int[] array2 = new int[_registerAttributeIDs.Count];
+-			for (num = 0; num < _registerAttributeIDs.Count; num++)
+-			{
+-				array2[num] = (int)_registerAttributeIDs[num];
+-			}
+-			string[] array3 = new string[_registerAttributeValues.Count];
+-			for (num = 0; num < _registerAttributeValues.Count; num++)
+-			{
+-				array3[num] = (string)_registerAttributeValues[num];
+-			}
+-			IWebRegisterDirectiveManager registerDirectiveManager = Designer.GetRegisterDirectiveManager();
+-			registerDirectiveManager.UpdateRegisterDirectives(array.Length, array, array2.Length, array2, array3);
+-			_registerDirectivesDirty = false;
++				_webApplication.CheckMarkupForSafeControls(markup, null);
++			};
++		}
++		if (!_registerDirectivesDirty)
++		{
++			return;
++		}
++		int num = 0;
++		int[] array = new int[_registerAttributeCounts.Count];
++		for (num = 0; num < _registerAttributeCounts.Count; num++)
++		{
++			array[num] = (int)_registerAttributeCounts[num];
++		}
++		int[] array2 = new int[_registerAttributeIDs.Count];
++		for (num = 0; num < _registerAttributeIDs.Count; num++)
++		{
++			array2[num] = (int)_registerAttributeIDs[num];
++		}
++		string[] array3 = new string[_registerAttributeValues.Count];
++		for (num = 0; num < _registerAttributeValues.Count; num++)
++		{
++			array3[num] = (string)_registerAttributeValues[num];
++		}
++		IWebRegisterDirectiveManager registerDirectiveManager2 = Designer.GetRegisterDirectiveManager();
++		registerDirectiveManager2.UpdateRegisterDirectives(array.Length, array, array2.Length, array2, array3);
++		_registerDirectivesDirty = false;
++		if (_serverElements == null || _serverElements.Count <= 0 || _webApplication == null || _designer == null)
++		{
++			return;
++		}
++		foreach (ServerElement serverElement in _serverElements)
++		{
++			((IWebElement)serverElement).GetOuterHtml();
+ 		}
+ 	}
+ 
+ 	internal string GetUpdateId(ServerElement element)
+ 	{
+ 		if (_updateIdMap != null)
+ 		{
+@@ -597,14 +614,21 @@
+ 			else if (((IServerDocumentDesigner)this).IncludeDesignerAttributes)
+ 			{
+ 				item.AddDesignerAttributes();
+ 			}
+ 		}
+ 	}
+ 
++	internal string SafePersistControl(Control control, IDesignerHost designerHost)
++	{
++		string text = ControlPersister.PersistControl(control, designerHost);
++		CheckMarkupForSafeControls(text);
++		return text;
++	}
++
+ 	internal void CheckMarkupForSafeControls(string outerHtml, bool blockPropertyTraversal = false)
+ 	{
+ 		UpdateRegisterDirectives();
+ 		if (!_webApplication.CheckMarkupForSafeControls(outerHtml, _designer.TheRegisterDirectiveManager, blockPropertyTraversal))
+ 		{
+ 			throw new InvalidOperationException();
+ 		}
+@@ -662,14 +686,15 @@
+ 
+ 	void IWebDocument.OnTransactionEnd(bool commit)
+ 	{
+ 	}
+ 
+ 	string IWebDocument.AddControlToDocument(string originalId, string controlOuterHTML, IWebElement referenceControl, ControlLocation location)
+ 	{
++		CheckMarkupForSafeControls(controlOuterHTML);
+ 		if (_isInteractiveMode)
+ 		{
+ 			throw new InvalidOperationException();
+ 		}
+ 		IServerElementDesigner serverElementDesigner = null;
+ 		foreach (IServerElementDesigner serverElement in ServerElements)
+ 		{
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/Web/Design/Server/ServerElement.cs	Mon Jun  1 13:08:48 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/Web/Design/Server/ServerElement.cs	Mon Jun  1 13:21:10 2026
+@@ -415,41 +415,53 @@
+ 			}
+ 			if (_newInnerHtml != null)
+ 			{
+ 				return _newInnerHtml;
+ 			}
+ 			if (_newOuterHtml != null)
+ 			{
+-				_newInnerHtml = ControlDesigner.GetPersistenceContent();
++				string persistenceContent = ControlDesigner.GetPersistenceContent();
++				Document.CheckMarkupForSafeControls(persistenceContent);
++				_newInnerHtml = persistenceContent;
+ 				return _newInnerHtml;
+ 			}
+ 		}
+ 		return Markup.InnerHtml;
+ 	}
+ 
+ 	string IWebElement.GetOuterHtml()
+ 	{
++		string text;
+ 		if (Designer != null)
+ 		{
+ 			if (Designer.IsContentDirty())
+ 			{
+ 				Designer.OnSave();
+ 			}
+ 			if (_newOuterHtml != null)
+ 			{
+-				return _newOuterHtml;
++				text = _newOuterHtml;
+ 			}
+-			if (_newInnerHtml != null)
++			else if (_newInnerHtml != null)
+ 			{
+ 				Control control = _designer.GetControl() as Control;
+-				_newOuterHtml = ControlPersister.PersistControl(control, Document.DesignerHost);
+-				return _newOuterHtml;
++				_newOuterHtml = Document.SafePersistControl(control, Document.DesignerHost);
++				text = _newOuterHtml;
+ 			}
++			else
++			{
++				text = Markup.OuterHtml;
++			}
++		}
++		else
++		{
++			text = Markup.OuterHtml;
+ 		}
+-		return Markup.OuterHtml;
++		Document.CheckMarkupForSafeControls(text);
++		return text;
+ 	}
+ 
+ 	IWebElementDesigner IWebElement.GetParentDesigner(out int indexRegion)
+ 	{
+ 		indexRegion = _parentRegion;
+ 		if (_parentElement == null)
+ 		{
+@@ -510,15 +522,15 @@
+ 		}
+ 		else
+ 		{
+ 			object[] parameters2 = new object[2] { attributeName, attributeValue };
+ 			Document.WriteResponseMethod(this, "SetAttribute", parameters2);
+ 		}
+ 		Control control = _designer.GetControl() as Control;
+-		_newOuterHtml = ControlPersister.PersistControl(control, Document.DesignerHost);
++		_newOuterHtml = Document.SafePersistControl(control, Document.DesignerHost);
+ 	}
+ 
+ 	void IWebElement.SetAttributeEx(string attributeName, bool isStyleAttribute, bool designTimeOnly, bool ignoreCase, object attributeValue)
+ 	{
+ 	}
+ 
+ 	void IWebElement.SetInnerHtml(string innerHtml)
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/Microsoft/Web/Design/RegisterDirectiveManager.cs	Mon Jun  1 13:08:48 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/Microsoft/Web/Design/RegisterDirectiveManager.cs	Mon Jun  1 13:21:10 2026
+@@ -34,14 +34,16 @@
+ 
+ 	private RegisterDirectiveCollection _defaultASPDirectives;
+ 
+ 	private RegisterDirectiveCollection _controlSerializerAddedRegisterDirectives;
+ 
+ 	private ITypeResolutionService _typeResolutionService;
+ 
++	internal Action<string> RegisterDirectiveValidator { get; set; }
++
+ 	public TopLevelRegisterDirectiveCollection AllDirectives
+ 	{
+ 		get
+ 		{
+ 			if (_allDirectives == null)
+ 			{
+ 				_allDirectives = new TopLevelRegisterDirectiveCollection(this);
+@@ -331,20 +333,33 @@
+ 		return AllDirectives.TagPrefixDirectives(tagPrefix);
+ 	}
+ 
+ 	internal string GetRegisterDirectivesHtml()
+ 	{
+ 		StringWriter stringWriter = new StringWriter(CultureInfo.InvariantCulture);
+ 		AllDirectives.GetHtml(stringWriter, includeCodeAssembly: false, includeImplicit: false);
+-		return stringWriter.ToString();
++		string text = stringWriter.ToString();
++		if (RegisterDirectiveValidator != null)
++		{
++			RegisterDirectiveValidator(text);
++		}
++		return text;
+ 	}
+ 
+ 	internal ICollection GetRegisterDirectivesHtmlCollection()
+ 	{
+-		return AllDirectives.GetHtmlCollection();
++		ICollection htmlCollection = AllDirectives.GetHtmlCollection();
++		if (RegisterDirectiveValidator != null)
++		{
++			foreach (string item in htmlCollection)
++			{
++				RegisterDirectiveValidator(item);
++			}
++		}
++		return htmlCollection;
+ 	}
+ 
+ 	private string GetUserControlPathHelper(RegisterDirectiveCollection registerDirectives, string tagPrefix, string tagName)
+ 	{
+ 		string text = null;
+ 		if (registerDirectives != null)
+ 		{
+--- D:/Research/KB5002870/KB5002854_DLL_decompiled/System/Data/XmlValidator.cs	Mon Jun  1 13:10:12 2026
++++ D:/Research/KB5002870/KB5002870_DLL_decompiled/System/Data/XmlValidator.cs	Mon Jun  1 13:22:33 2026
+@@ -1,13 +1,14 @@
+ using System.Collections.Generic;
+ using System.Data.SqlTypes;
+ using System.Globalization;
+ using System.Reflection;
+ using System.Xml.Linq;
+ using Microsoft.SharePoint.Administration;
++using Microsoft.SharePoint.Diagnostics;
+ 
+ namespace System.Data;
+ 
+ public sealed class XmlValidator
+ {
+ 	public class TypeMappingProvider
+ 	{
+@@ -78,14 +79,32 @@
+ 		}
+ 	}
+ 
+ 	private readonly TypeMap _allowedTypes = new TypeMap();
+ 
+ 	private readonly TypeMappingProvider _typeMapper = new TypeMappingProvider();
+ 
++	private readonly Dictionary<string, HashSet<string>> _blockedElements = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase) { 
++	{
++		"http://www.w3.org/2001/XMLSchema",
++		new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "import", "include", "redefine", "override" }
++	} };
++
++	private readonly Dictionary<string, HashSet<string>> _blockedAttributes = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase)
++	{
++		{
++			"http://www.w3.org/2001/XMLSchema",
++			new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "schemaLocation" }
++		},
++		{
++			"http://www.w3.org/2001/XMLSchema-instance",
++			new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "schemaLocation", "noNamespaceSchemaLocation" }
++		}
++	};
++
+ 	private static readonly XmlValidator _default = new XmlValidator();
+ 
+ 	public static XmlValidator Default => _default;
+ 
+ 	public XmlValidator()
+ 		: this(DefaultAllowList.Members)
+ 	{
+@@ -153,14 +172,36 @@
+ 			{
+ 				stack.Push(innerType);
+ 			}
+ 		}
+ 		return true;
+ 	}
+ 
++	private bool IsAllowedElement(XElement element)
++	{
++		string localName = element.Name.LocalName;
++		string namespaceName = element.Name.NamespaceName;
++		if (_blockedElements.TryGetValue(namespaceName, out var value))
++		{
++			return !value.Contains(localName);
++		}
++		return true;
++	}
++
++	private bool IsAllowedAttribute(XAttribute attribute)
++	{
++		string localName = attribute.Name.LocalName;
++		string namespaceName = attribute.Name.NamespaceName;
++		if (_blockedAttributes.TryGetValue(namespaceName, out var value))
++		{
++			return !value.Contains(localName);
++		}
++		return true;
++	}
++
+ 	private void ValidateExpressionIsAllowed(string expression)
+ 	{
+ 		if (!IsAllowedExpression(expression))
+ 		{
+ 			ThrowInvalidExpressionException(expression);
+ 		}
+ 	}
+@@ -182,18 +223,39 @@
+ 			if (!IsAllowedType(parsedType))
+ 			{
+ 				ThrowInvalidTypeException(fullTypeName);
+ 			}
+ 		}
+ 	}
+ 
++	private void ValidateElementIsAllowed(XElement element)
++	{
++		if (!IsAllowedElement(element))
++		{
++			ThrowInvalidElementException(element);
++		}
++	}
++
++	private void ValidateAttributesAreAllowed(XElement element)
++	{
++		foreach (XAttribute item in element.Attributes())
++		{
++			if (!IsAllowedAttribute(item))
++			{
++				ThrowInvalidAttributeException(element, item);
++			}
++		}
++	}
++
+ 	private void ValidateXml(XDocument document)
+ 	{
+ 		foreach (XElement item in document.Descendants())
+ 		{
++			ValidateElementIsAllowed(item);
++			ValidateAttributesAreAllowed(item);
+ 			foreach (XAttribute item2 in item.Attributes(Constants.MSD_DATATYPE_XName))
+ 			{
+ 				ValidateTypeIsAllowed(item2.Value);
+ 			}
+ 			foreach (XAttribute item3 in item.Attributes(Constants.MSD_INSTANCETYPE_XName))
+ 			{
+ 				ValidateTypeIsAllowed(item3.Value);
+@@ -209,9 +271,25 @@
+ 	{
+ 		throw new InvalidOperationException(string.Format(CultureInfo.InvariantCulture, "The expression '{0}' is forbidden.", new object[1] { expression }));
+ 	}
+ 
+ 	private void ThrowInvalidTypeException(string typeName)
+ 	{
+ 		throw new InvalidOperationException(string.Format(CultureInfo.InvariantCulture, "The parsed type '{0}' is forbidden.", new object[1] { typeName }));
++	}
++
++	private void ThrowInvalidElementException(XElement element)
++	{
++		ULS.SendTraceTag(503623948u, ULSCat.msoulscat_WSS_General, ULSTraceLevel.Unexpected, "Found dangerous XML element: '{0}' in namespace '{1}'.", element.Name.LocalName, element.Name.NamespaceName);
++		throw new InvalidOperationException(string.Format(CultureInfo.InvariantCulture, "The element '{0}' is forbidden.", new object[1] { element.Name.LocalName }));
++	}
++
++	private void ThrowInvalidAttributeException(XElement element, XAttribute attribute)
++	{
++		ULS.SendTraceTag(503623947u, ULSCat.msoulscat_WSS_General, ULSTraceLevel.Unexpected, "Found dangerous XML element: '{0}' with attribute: '{1}' in namespace '{2}'.", element.Name.LocalName, attribute.Name.LocalName, attribute.Name.NamespaceName);
++		throw new InvalidOperationException(string.Format(CultureInfo.InvariantCulture, "The element '{0}' attribute '{1}' is forbidden.", new object[2]
++		{
++			element.Name.LocalName,
++			attribute.Name.LocalName
++		}));
+ 	}
+ }

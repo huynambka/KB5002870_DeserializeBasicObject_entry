@@ -1,0 +1,192 @@
+using System;
+using System.Collections.Generic;
+using Microsoft.SharePoint.Client;
+
+namespace Microsoft.SharePoint.ServerStub;
+
+[ServerStub(typeof(SPChangeAlert), TargetTypeId = "{04f51ef5-013c-4e05-b23f-a9719e69a49a}")]
+internal class SPChangeAlertServerStub : SPChangeServerStub
+{
+	private static string[] s_valueProperties = new string[2] { "AlertId", "WebId" };
+
+	private static string[] s_refProperties = new string[0];
+
+	private static Guid s_targetTypeId = new Guid("{04f51ef5-013c-4e05-b23f-a9719e69a49a}");
+
+	protected override Type TargetType => typeof(SPChangeAlert);
+
+	protected override Type TargetBaseType => typeof(SPChange);
+
+	protected override Guid TargetTypeId => s_targetTypeId;
+
+	protected override string TargetTypeScriptClientFullName => "SP.ChangeAlert";
+
+	protected override ClientLibraryTargets ClientLibraryTargets => ClientLibraryTargets.All;
+
+	protected override object GetProperty(object target, string propName, ProxyContext proxyContext)
+	{
+		if (propName == null)
+		{
+			throw new ArgumentNullException("propName");
+		}
+		if (proxyContext == null)
+		{
+			throw new ArgumentNullException("proxyContext");
+		}
+		SPChangeAlert val = (SPChangeAlert)((target is SPChangeAlert) ? target : null);
+		if (val == null)
+		{
+			throw new ArgumentNullException("target");
+		}
+		propName = GetMemberName(propName, proxyContext);
+		switch (propName)
+		{
+		case "AlertId":
+			CheckBlockedGetProperty("AlertId", proxyContext);
+			return val.Id;
+		case "WebId":
+			CheckBlockedGetProperty("WebId", proxyContext);
+			return val.WebId;
+		default:
+			return base.GetProperty(target, propName, proxyContext);
+		}
+	}
+
+	protected override bool HasProperty(string propName, bool valueObject)
+	{
+		if (valueObject && Array.IndexOf(s_valueProperties, propName) >= 0)
+		{
+			return true;
+		}
+		if (!valueObject && Array.IndexOf(s_refProperties, propName) >= 0)
+		{
+			return true;
+		}
+		return base.HasProperty(propName, valueObject);
+	}
+
+	protected override bool WriteOnePropertyValueAsJson(JsonWriter writer, object target, ClientQueryProperty field, ProxyContext proxyContext)
+	{
+		bool flag = false;
+		SPChangeAlert val = (SPChangeAlert)((target is SPChangeAlert) ? target : null);
+		if (val == null)
+		{
+			throw new ArgumentNullException("target");
+		}
+		switch (field.Name)
+		{
+		case "AlertId":
+			if (field.ScalarProperty.HasValue && !field.ScalarProperty.Value)
+			{
+				throw new InvalidClientQueryException();
+			}
+			CheckBlockedGetProperty("AlertId", proxyContext);
+			flag = true;
+			DataConverter.WriteGuid(writer, val.Id, proxyContext);
+			break;
+		case "WebId":
+			if (field.ScalarProperty.HasValue && !field.ScalarProperty.Value)
+			{
+				throw new InvalidClientQueryException();
+			}
+			CheckBlockedGetProperty("WebId", proxyContext);
+			flag = true;
+			DataConverter.WriteGuid(writer, val.WebId, proxyContext);
+			break;
+		default:
+			flag = base.WriteOnePropertyValueAsJson(writer, target, field, proxyContext);
+			break;
+		}
+		return flag;
+	}
+
+	protected override void WritePropertiesAsJson(JsonWriter writer, object target, ProxyContext proxyContext)
+	{
+		SPChangeAlert val = (SPChangeAlert)((target is SPChangeAlert) ? target : null);
+		if (val != null)
+		{
+			base.WritePropertiesAsJson(writer, target, proxyContext);
+			CheckBlockedGetProperty("AlertId", proxyContext);
+			writer.WriteName("AlertId");
+			proxyContext.BeginPerformanceMarker("AlertId");
+			DataConverter.WriteGuid(writer, val.Id, proxyContext);
+			proxyContext.EndPerformanceMarker("AlertId");
+			CheckBlockedGetProperty("WebId", proxyContext);
+			writer.WriteName("WebId");
+			proxyContext.BeginPerformanceMarker("WebId");
+			DataConverter.WriteGuid(writer, val.WebId, proxyContext);
+			proxyContext.EndPerformanceMarker("WebId");
+		}
+	}
+
+	protected override bool IsMethodBlocked(string name, ProxyContext proxyContext)
+	{
+		if (proxyContext.IsMethodBlocked(s_targetTypeId, name))
+		{
+			return true;
+		}
+		return base.IsMethodBlocked(name, proxyContext);
+	}
+
+	protected override bool IsGetPropertyBlocked(string name, ProxyContext proxyContext)
+	{
+		if (proxyContext.IsGetPropertyBlocked(s_targetTypeId, name))
+		{
+			return true;
+		}
+		return base.IsGetPropertyBlocked(name, proxyContext);
+	}
+
+	protected override bool IsSetPropertyBlocked(string name, ProxyContext proxyContext)
+	{
+		if (proxyContext.IsSetPropertyBlocked(s_targetTypeId, name))
+		{
+			return true;
+		}
+		return base.IsSetPropertyBlocked(name, proxyContext);
+	}
+
+	protected override IEnumerable<PropertyInformation> GetProperties(ProxyContext proxyContext)
+	{
+		if (proxyContext == null)
+		{
+			throw new ArgumentNullException("proxyContext");
+		}
+		foreach (PropertyInformation property in base.GetProperties(proxyContext))
+		{
+			yield return property;
+		}
+		yield return new PropertyInformation
+		{
+			Name = "AlertId",
+			IsStatic = false,
+			PropertyODataType = ODataType.Primitive,
+			ExcludeFromDefaultRetrieval = false,
+			PropertyType = typeof(Guid),
+			ReadOnly = true,
+			RequiredForHttpPutRequest = true,
+			DefaultValue = default(Guid),
+			OriginalName = "Id",
+			RESTfulPropertyType = null,
+			RequiredRight = ResourceRight.Default,
+			IsBeta = false,
+			RESTfulUseRawQueryStringValue = false
+		};
+		yield return new PropertyInformation
+		{
+			Name = "WebId",
+			IsStatic = false,
+			PropertyODataType = ODataType.Primitive,
+			ExcludeFromDefaultRetrieval = false,
+			PropertyType = typeof(Guid),
+			ReadOnly = true,
+			RequiredForHttpPutRequest = true,
+			DefaultValue = default(Guid),
+			OriginalName = "WebId",
+			RESTfulPropertyType = null,
+			RequiredRight = ResourceRight.Default,
+			IsBeta = false,
+			RESTfulUseRawQueryStringValue = false
+		};
+	}
+}

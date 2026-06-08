@@ -1,0 +1,35 @@
+﻿using System;
+
+namespace Microsoft.SharePoint.Utilities.Win32
+{
+	// Token: 0x020037DD RID: 14301
+	internal enum RegistryAccessRights
+	{
+		// Token: 0x0401AD41 RID: 109889
+		KEY_QUERY_VALUE = 1,
+		// Token: 0x0401AD42 RID: 109890
+		KEY_SET_VALUE,
+		// Token: 0x0401AD43 RID: 109891
+		KEY_CREATE_SUB_KEY = 4,
+		// Token: 0x0401AD44 RID: 109892
+		KEY_ENUMERATE_SUB_KEYS = 8,
+		// Token: 0x0401AD45 RID: 109893
+		KEY_NOTIFY = 16,
+		// Token: 0x0401AD46 RID: 109894
+		KEY_CREATE_LINK = 32,
+		// Token: 0x0401AD47 RID: 109895
+		KEY_WOW64_32KEY = 512,
+		// Token: 0x0401AD48 RID: 109896
+		KEY_WOW64_64KEY = 256,
+		// Token: 0x0401AD49 RID: 109897
+		KEY_WOW64_RES = 768,
+		// Token: 0x0401AD4A RID: 109898
+		KEY_READ = 131097,
+		// Token: 0x0401AD4B RID: 109899
+		KEY_WRITE = 131078,
+		// Token: 0x0401AD4C RID: 109900
+		KEY_EXECUTE = 131097,
+		// Token: 0x0401AD4D RID: 109901
+		KEY_ALL_ACCESS = 983103
+	}
+}

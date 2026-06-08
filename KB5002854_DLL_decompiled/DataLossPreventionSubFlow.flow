@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="Microsoft.DataLossPreventionSubFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//DLPClassification" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="DLPClassification" type="Microsoft.Office.Server.Search.DataLossPrevention.CTS.DLPClassification">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//PolicyTagsPopulator" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="contentField" value="&quot;body&quot;" />
+        <Property name="contentBucketField" value="&quot;content&quot;" />
+        <Property name="managedPropertiesField" value="&quot;ManagedPropertiesBucket&quot;" />
+        <Property name="pathField" value="&quot;Path&quot;" />
+        <Property name="propertiesField" value="&quot;properties&quot;" />
+        <Property name="tenantIdField" value="&quot;tenantId&quot;" />
+        <Property name="idField" value="&quot;externalId&quot;" />
+        <Property name="isDocumentField" value="&quot;IsDocument&quot;" />
+        <Property name="fileExtensionField" value="&quot;FileExtension&quot;" />
+        <Property name="contentClassField" value="&quot;contentclass&quot;" />
+        <Property name="uniqueIdField" value="&quot;00130329-0000-0130-C000-000000131346:ows_UniqueId&quot;" />
+        <Property name="characterProcessingLimit" value="5000000" />
+      </Properties>
+    </Operator>
+
+    <Operator name="PolicyTagsPopulator" type="Microsoft.Office.Server.Search.DataLossPrevention.CTS.PolicyTagsPopulator">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DLPExpressLaneClient" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="contentBucketField" value="&quot;content&quot;" />
+        <Property name="uniqueIdField" value="&quot;00130329-0000-0130-C000-000000131346:ows_UniqueId&quot;" />
+        <Property name="policyPropertiesField" value="&quot;00130329-0000-0130-C000-000000131346:ows__ip_UnifiedCompliancePolicyProperties&quot;" />
+        <Property name="managedPropertiesField" value="&quot;ManagedPropertiesBucket&quot;" />
+        <Property name="tenantIdField" value="&quot;tenantId&quot;" />
+        <Property name="idField" value="&quot;externalId&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="DLPExpressLaneClient" type="Microsoft.Office.Server.Search.DataLossPrevention.CTS.DLPExpressLaneClient">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="contentClassField" value="&quot;contentclass&quot;" />
+        <Property name="isDocumentField" value="&quot;IsDocument&quot;" />
+        <Property name="lastModifiedTimeField" value="&quot;LastModifiedTime&quot;" />
+        <Property name="managedPropertiesField" value="&quot;ManagedPropertiesBucket&quot;" />
+        <Property name="pathField" value="&quot;Path&quot;" />
+        <Property name="siteIDField" value="&quot;SiteID&quot;" />
+        <Property name="tenantIdField" value="&quot;tenantId&quot;" />
+        <Property name="webIdField" value="&quot;WebId&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

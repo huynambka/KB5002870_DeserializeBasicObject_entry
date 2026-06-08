@@ -1,0 +1,46 @@
+using System;
+using System.CodeDom.Compiler;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Xml.Serialization;
+
+namespace Microsoft.SharePoint.Portal.WebControls;
+
+[DebuggerStepThrough]
+[DesignerCategory("code")]
+[GeneratedCode("System.Xml", "2.0.50727.42")]
+[Serializable]
+[XmlType(Namespace = "http://schemas.microsoft.com/exchange/services/2006/messages")]
+public class GetItemType : BaseRequestType
+{
+	private ItemResponseShapeType itemShapeField;
+
+	private BaseItemIdType[] itemIdsField;
+
+	public ItemResponseShapeType ItemShape
+	{
+		get
+		{
+			return itemShapeField;
+		}
+		set
+		{
+			itemShapeField = value;
+		}
+	}
+
+	[XmlArrayItem("ItemId", typeof(ItemIdType), Namespace = "http://schemas.microsoft.com/exchange/services/2006/types", IsNullable = false)]
+	[XmlArrayItem("OccurrenceItemId", typeof(OccurrenceItemIdType), Namespace = "http://schemas.microsoft.com/exchange/services/2006/types", IsNullable = false)]
+	[XmlArrayItem("RecurringMasterItemId", typeof(RecurringMasterItemIdType), Namespace = "http://schemas.microsoft.com/exchange/services/2006/types", IsNullable = false)]
+	public BaseItemIdType[] ItemIds
+	{
+		get
+		{
+			return itemIdsField;
+		}
+		set
+		{
+			itemIdsField = value;
+		}
+	}
+}

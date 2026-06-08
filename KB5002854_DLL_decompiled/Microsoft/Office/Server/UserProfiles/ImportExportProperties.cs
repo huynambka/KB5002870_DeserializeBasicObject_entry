@@ -1,0 +1,13 @@
+using System.Security.Permissions;
+using Microsoft.SharePoint.Security;
+
+namespace Microsoft.Office.Server.UserProfiles;
+
+[SharePointPermission(SecurityAction.InheritanceDemand, ObjectModel = true)]
+[SharePointPermission(SecurityAction.LinkDemand, ObjectModel = true)]
+public class ImportExportProperties
+{
+	public string TypeName { get; set; }
+
+	public string[] Properties { get; set; }
+}

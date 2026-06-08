@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="Microsoft.CrawlerPropertyMappingSubFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//PropertyMapper" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="PropertyMapper" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.PropertyMapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="targetBucket" value="ManagedPropertiesBucket" />
+        <Property name="separator" value="&quot;\n\n&quot;" />
+        <Property name="tenantIdField" value="tenantId" />
+        <Property name="siteCollectionIdField" value="sitecollectionid" />
+        <Property name="managedPropertiesInfoField" value="ManagedPropertiesInfo" />
+        <Property name="indexSystemField" value="indexSystem" />
+      </Properties>
+      <OutputSchema>
+        <Field name="content" type="Bucket" />
+        <Field name="id" type="String" />
+        <Field name="source" type="String" />
+        <Field name="getpath" type="String" />
+        <Field name="extrapath" type="String" />
+        <Field name="encoding" type="String" />
+        <Field name="collection" type="String" />
+        <Field name="contentenrichmentrawdata" type="Blob" />
+        <Field name="isdir" type="Boolean" />
+        <Field name="noindex" type="Boolean" />
+        <Field name="oldnoindex" type="Boolean" />
+        <Field name="size" type="Int32" />
+        <Field name="docaclms" type="Blob" />
+        <Field name="docaclsp" type="Blob" />
+        <Field name="docacl" type="String" />
+        <Field name="sprestricteddomains" type="String" />
+        <Field name="accesspolicy" type="String" />
+        <Field name="policyacl" type="List&lt;String&gt;" />
+        <Field name="docaclmeta" type="String" />
+        <Field name="docaclgrantaccesstoall" type="Boolean" />
+        <Field name="sitecollectionid" type="Guid" />
+        <Field name="body" type="Textual" />
+        <Field name="properties" type="Bucket" />
+        <Field name="FileType" type="String" />
+        <Field name="MimeType" type="String" />
+        <Field name="Format" type="String" />
+        <Field name="AboutMe" type="String" />
+        <Field name="Account" type="String" />
+        <Field name="AccountName" type="String" />
+        <Field name="AnchorLink" type="String" />
+        <Field name="AnchorText" type="String" />
+        <Field name="artifacts" type="List&lt;Bucket&gt;" />
+        <Field name="AssignedTo" type="String" />
+        <Field name="Author" type="List&lt;String&gt;" />
+        <Field name="BaseHref" type="String" />
+        <Field name="BaseOfficeLocation" type="String" />
+        <Field name="BestBetKeywords" type="List&lt;String&gt;" />
+        <Field name="CategoryNavigationUrl" type="String" />
+        <Field name="ChangeID" type="List&lt;String&gt;" />
+        <Field name="ChangeIDEnd" type="String" />
+        <Field name="Colleagues" type="List&lt;String&gt;" />
+        <Field name="CombinedName" type="List&lt;String&gt;" />
+        <Field name="contentclass" type="String" />
+        <Field name="Contents" type="String" />
+        <Field name="ContentsHidden" type="List&lt;String&gt;" />
+        <Field name="ContentSourceID" type="Int64" />
+        <Field name="ContentType" type="String" />
+        <Field name="CrawlLogLevel" type="Int64" />
+        <Field name="CrawlObjectID" type="String" />
+        <Field name="CRC" type="Int64" />
+        <Field name="CreatedBy" type="String" />
+        <Field name="Department" type="String" />
+        <Field name="Description" type="String" />
+        <Field name="DirLink" type="String" />
+        <Field name="DirLinkSecurityUpdate" type="Blob" />
+        <Field name="DirLinkWithTime" type="Blob" />
+        <Field name="DisplayDate" type="DateTime" />
+        <Field name="DocComments" type="String" />
+        <Field name="DocId" type="String" />
+        <Field name="DocKeywords" type="String" />
+        <Field name="DocSignature" type="String" />
+        <Field name="DocSubject" type="String" />
+        <Field name="EndAnchor" type="String" />
+        <Field name="EndDate" type="DateTime" />
+        <Field name="EntityName" type="String" />
+        <Field name="EntityNamespace" type="String" />
+        <Field name="ExcludeFromSummary" type="String" />
+        <Field name="ExpirationTime" type="DateTime" />
+        <Field name="FileExtension" type="String" />
+        <Field name="Filename" type="String" />
+        <Field name="FirstName" type="List&lt;String&gt;" />
+        <Field name="FollowAll" type="String" />
+        <Field name="FollowAllAnchor" type="String" />
+        <Field name="HierarchyUrl" type="String" />
+        <Field name="ImageDateCreated" type="DateTime" />
+        <Field name="IndexRare" type="String" />
+        <Field name="Interests" type="List&lt;String&gt;" />
+        <Field name="IsDefaultView" type="String" />
+        <Field name="IsDocument" type="Boolean" />
+        <Field name="IsEmptyList" type="String" />
+        <Field name="IsListItem" type="String" />
+        <Field name="IsPartiallyProcessed" type="Boolean" />
+        <Field name="JobTitle" type="String" />
+        <Field name="Keywords" type="String" />
+        <Field name="LastModifiedTime" type="DateTime" />
+        <Field name="LastName" type="String" />
+        <Field name="LevelsToTop" type="Int64" />
+        <Field name="LinkHRef" type="String" />
+        <Field name="LinkOfficeChild" type="String" />
+        <Field name="LinkOfficeChildList" type="String" />
+        <Field name="Location" type="String" />
+        <Field name="ManagedPropertiesInfo" type="List&lt;ManagedProperty&gt;" />
+        <Field name="Memberships" type="List&lt;String&gt;" />
+        <Field name="MetadataAuthor" type="String" />
+        <Field name="MobilePhone" type="String" />
+        <Field name="ModifiedBy" type="String" />
+        <Field name="NLCodePage" type="Int64" />
+        <Field name="NonDocument" type="String" />
+        <Field name="NormalizedForwardURL" type="String" />
+        <Field name="NormalizedURL" type="String" />
+        <Field name="Notes" type="String" />
+        <Field name="NtSdid" type="Int64" />
+        <Field name="ObjectEmbeddings" type="List&lt;String&gt;" />
+        <Field name="OfficeNumber" type="String" />
+        <Field name="OrgNames" type="List&lt;String&gt;" />
+        <Field name="OrgParentNames" type="List&lt;String&gt;" />
+        <Field name="OrgParentUrls" type="List&lt;String&gt;" />
+        <Field name="OrgUrls" type="List&lt;String&gt;" />
+        <Field name="OriginalPath" type="String" />
+        <Field name="ows_MetadataFacetInfo" type="String" />
+        <Field name="ows_SPLocationInfo" type="String" />
+        <Field name="ows_taxId_SPLocationInfo" type="String" />
+        <Field name="ows_taxId_SPLocationList" type="String" />
+        <Field name="ows_taxId_SPLocationSite" type="String" />
+        <Field name="OWS_URL" type="String" />
+		<Field name="ParsingErrors" type="List&lt;Exception&gt;" />
+        <Field name="PastProjects" type="List&lt;String&gt;" />
+        <Field name="Path" type="String" />
+        <Field name="PHFlags" type="Int64" />
+        <Field name="PictureHeight" type="Int64" />
+        <Field name="PictureThumbnailURL" type="String" />
+        <Field name="PictureURL" type="String" />
+        <Field name="PictureWidth" type="Int64" />
+        <Field name="PluggableSecurityBlob" type="Blob" />
+        <Field name="PluggableSecurityTrimmerId" type="Int64" />
+        <Field name="PreferredName" type="String" />
+        <Field name="Priority" type="String" />
+        <Field name="PrivateColleagues" type="List&lt;String&gt;" />
+        <Field name="Pronunciations" type="String" />
+        <Field name="Purpose" type="String" />
+        <Field name="RankingWeightHigh" type="List&lt;String&gt;" />
+        <Field name="RankingWeightLow" type="List&lt;String&gt;" />
+        <Field name="RankingWeightName" type="List&lt;String&gt;" />
+        <Field name="RedirectedURL" type="String" />
+        <Field name="Responsibilities" type="List&lt;String&gt;" />
+        <Field name="Robots" type="String" />
+        <Field name="SameEnumDepthProps" type="String" />
+        <Field name="Schools" type="List&lt;String&gt;" />
+        <Field name="SecondaryFileExtension" type="String" />
+        <Field name="SecurityBlob" type="Blob" />
+        <Field name="SecurityId" type="List&lt;String&gt;" />
+        <Field name="SecurityProvider" type="String" />
+        <Field name="ServerRedirectedURL" type="String" />
+        <Field name="SipAddress" type="String" />
+        <Field name="SiteContainer" type="String" />
+        <Field name="SiteID" type="String" />
+        <Field name="SiteTitle" type="String" />
+        <Field name="Size" type="Int64" />
+        <Field name="Skills" type="List&lt;String&gt;" />
+        <Field name="SocialTagTextUrl" type="List&lt;String&gt;" />
+        <Field name="SPSiteURL" type="String" />
+        <Field name="StartDate" type="DateTime" />
+        <Field name="Status" type="String" />
+        <Field name="SummaryDescription" type="String" />
+        <Field name="TempTitle" type="String" />
+        <Field name="Title" type="String" />
+        <Field name="URLAnchor" type="String" />
+        <Field name="UsageAnalyticsId" type="String" />
+        <Field name="UsageEventItemId" type="String" />
+        <Field name="UserName" type="String" />
+        <Field name="UserProfile_GUID" type="String" />
+        <Field name="WebId" type="String" />
+        <Field name="WeightedMemberships" type="List&lt;String&gt;" />
+        <Field name="WikiCategory" type="String" />
+        <Field name="WorkEmail" type="String" />
+        <Field name="WorkPhone" type="String" />
+        <Field name="YomiDisplayName" type="String" />
+        <Field name="ManagedPropertiesBucket" type="Bucket" />
+        <Field name="externalId" type="Int64" />
+        <Field name="fallbackLanguage" type="String" />
+        <Field name="language" type="String" />
+        <Field name="tenantId" type="Guid" />
+        <Field name="companies" type="List&lt;String&gt;" />
+        <Field name="WordCustomRefiner1" type="List&lt;String&gt;" />
+        <Field name="WordCustomRefiner2" type="List&lt;String&gt;" />
+        <Field name="WordCustomRefiner3" type="List&lt;String&gt;" />
+        <Field name="WordCustomRefiner4" type="List&lt;String&gt;" />
+        <Field name="WordCustomRefiner5" type="List&lt;String&gt;" />
+        <Field name="WordExactCustomRefiner" type="List&lt;String&gt;" />
+        <Field name="WordPartCustomRefiner1" type="List&lt;String&gt;" />
+        <Field name="WordPartCustomRefiner2" type="List&lt;String&gt;" />
+        <Field name="WordPartCustomRefiner3" type="List&lt;String&gt;" />
+        <Field name="WordPartCustomRefiner4" type="List&lt;String&gt;" />
+        <Field name="WordPartCustomRefiner5" type="List&lt;String&gt;" />
+        <Field name="WordPartExactCustomRefiner" type="List&lt;String&gt;" />
+        <Field name="UnmappedFields" type="List&lt;String&gt;" />
+        <Field name="indexSystem" type="String" canBeNull="true" />
+        <Field name="scratchIndexSystem" type="String" canBeNull="true" />
+        <Field name="ViewableByExternalUsers" type="Boolean" />
+        <Field name="ViewableByAnonymousUsers" type="Boolean" />
+        <Field name="NormSiteID" type="String" canBeNull="true" />
+        <Field name="NormWebID" type="String" canBeNull="true" />
+        <Field name="NormUniqueID" type="String" canBeNull="true" />
+        <Field name="NormListID" type="String" canBeNull="true" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

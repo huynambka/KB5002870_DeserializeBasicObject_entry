@@ -1,0 +1,11 @@
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
+
+namespace fs.dump;
+
+[NativeCppClass]
+[StructLayout(LayoutKind.Sequential, Size = 32)]
+internal struct attribute_vectors_dump_parameters
+{
+	private long _003Calignment_0020member_003E;
+}

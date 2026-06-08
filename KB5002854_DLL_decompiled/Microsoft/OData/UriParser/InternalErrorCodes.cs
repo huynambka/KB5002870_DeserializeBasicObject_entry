@@ -1,0 +1,10 @@
+namespace Microsoft.OData.UriParser;
+
+internal enum InternalErrorCodes
+{
+	TypePromotionUtils_GetFunctionSignatures_Binary_UnreachableCodepath,
+	TypePromotionUtils_GetFunctionSignatures_Unary_UnreachableCodepath,
+	UriQueryExpressionParser_ParseComparison,
+	UriPrimitiveTypeParser_TryUriStringToPrimitive,
+	QueryNodeUtils_BinaryOperatorResultType_UnreachableCodepath
+}

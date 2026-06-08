@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="WPFSubset"
+           targetNamespace="http://schemas.microsoft.com/client/2009/11"
+           elementFormDefault="qualified"
+           xmlns="http://schemas.microsoft.com/client/2009/11"
+           xmlns:a="http://schemas.microsoft.com/office/accessservices/2009/11/forms"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:x="http://schemas.microsoft.com/winfx/2009/04/xaml"
+           xmlns:wbld="http://schemas.microsoft.com/office/word/2004/5/build"
+           wbld:hash="true"
+           wbld:prefix="xaml"
+           wbld:cname="XAML"
+           xmlns:odoc="http://schemas.microsoft.com/internal/obd"
+           odoc:orderElements="alpha"
+           odoc:orderAttributes="alpha"
+           odoc:ID="1d105985-0000-0000-0000-000000000000"
+           odoc:book="MS-AXL#FullXsds">
+
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="1.01"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="3.02"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="3.09"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="3.11"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.2"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.8"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.01"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.07"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.12"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.13"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.14"
+                 wbld:val="off" />
+  <xs:annotation wbld:directive="validation"
+                 wbld:rule="4.17"
+                 wbld:val="off" />
+
+  <xs:complexType name="CT_StackPanelResource"
+                  odoc:ID="7fe54eed-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFCT">
+    <xs:sequence>
+      <xs:element name="Style"
+                  type="CT_Style"
+                  minOccurs="0"
+                  maxOccurs="unbounded"
+                  wbld:cname="Style"
+                  odoc:ID="1dfaba84-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CT_Style"
+                  odoc:ID="ea83ca8c-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFCT">
+    <xs:sequence>
+      <xs:element name="Setter"
+                  type="CT_Setter"
+                  minOccurs="0"
+                  maxOccurs="unbounded"
+                  wbld:cname="Setter"
+                  odoc:ID="1c08b43a-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+    </xs:sequence>
+    <xs:attribute name="TargetType"
+                  type="xs:string"
+                  fixed="Border"
+                  wbld:cname="TargetType"
+                  use="optional"
+                  odoc:ID="91bbd936-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+    <xs:attribute ref="x:Key"
+                  use="optional"
+                  odoc:ID="91859d8b-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+  </xs:complexType>
+
+  <xs:complexType name="CT_Setter"
+                  odoc:ID="ad478385-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFCT">
+    <xs:attribute name="Property"
+                  type="ST_SetterProperty"
+                  wbld:cname="Property"
+                  use="optional"
+                  odoc:ID="247348ce-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+    <xs:attribute name="Value"
+                  type="xs:string"
+                  wbld:cname="Value"
+                  use="optional"
+                  odoc:ID="ef40070f-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+  </xs:complexType>
+
+  <xs:simpleType name="ST_SetterProperty"
+                 odoc:ID="812bff52-0000-0000-0000-000000000000"
+                 odoc:book="MS-AXL#Structures\XAML\WPF\WPFST">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Control.FontFamily"
+                      wbld:cname="Control_FontFamily"
+                      odoc:ID="49ebc2f0-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="Control.FontSize"
+                      wbld:cname="Control_FontSize"
+                      odoc:ID="e39f8ab6-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="Control.FontStyle"
+                      wbld:cname="Control_FontStyle"
+                      odoc:ID="4a9f4d18-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="Control.FontWeight"
+                      wbld:cname="Control_FontWeight"
+                      odoc:ID="be389751-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="Control.Foreground"
+                      wbld:cname="Control_Foreground"
+                      odoc:ID="85ba0f89-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="Control.Background"
+                      wbld:cname="Control_Background"
+                      odoc:ID="81d61960-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="Control.TextDecorations"
+                      wbld:cname="Control_TextDecorations"
+                      odoc:ID="f39beb13-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="Control.Padding"
+                      wbld:cname="Control_Padding"
+                      odoc:ID="4baf4693-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.TextAlignment"
+                      wbld:cname="AccessControl_TextAlignment"
+                      odoc:ID="76d2532f-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.LineHeight"
+                      wbld:cname="AccessControl_LineHeight"
+                      odoc:ID="b2a52b6b-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.GridlineBorderBrush"
+                      wbld:cname="Control_BorderBrush"
+                      odoc:ID="45616139-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="Control.BorderThickness"
+                      wbld:cname="Control_BorderThickness"
+                      odoc:ID="f5175e58-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.BorderColor"
+                      wbld:cname="AccessControl_BorderColor"
+                      odoc:ID="81d98d9a-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.BackColor"
+                      wbld:cname="AccessControl_BackColor"
+                      odoc:ID="69a5dd94-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.BackShade"
+                      wbld:cname="AccessControl_BackgroundShade"
+                      odoc:ID="58ffc730-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.BackTint"
+                      wbld:cname="AccessControl_BackgroundTint"
+                      odoc:ID="204f3e44-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.BackThemeColorIndex"
+                      wbld:cname="AccessControl_BackThemeColorIndex"
+                      odoc:ID="b41b4449-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.ForeShade"
+                      wbld:cname="AccessControl_ForegroundShade"
+                      odoc:ID="5b5c41b1-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.ForeTint"
+                      wbld:cname="AccessControl_ForegroundTint"
+                      odoc:ID="7067bb4b-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.ForeThemeColorIndex"
+                      wbld:cname="AccessControl_ForeThemeColorIndex"
+                      odoc:ID="502434d3-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.BorderBrushShade"
+                      wbld:cname="AccessControl_BorderBrushShade"
+                      odoc:ID="97bdb82e-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.BorderTint"
+                      wbld:cname="AccessControl_BorderTint"
+                      odoc:ID="23217f1d-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.BorderThemeColorIndex"
+                      wbld:cname="AccessControl_BorderThemeColorIndex"
+                      odoc:ID="2ce711f9-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.Bevel"
+                      wbld:cname="AccessControl_Bevel"
+                      odoc:ID="ba7e270e-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.UseTheme"
+                      wbld:cname="AccessControl_UseTheme"
+                      odoc:ID="abe49144-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.Glow"
+                      wbld:cname="AccessControl_Glow"
+                      odoc:ID="0844bb6e-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.Shape"
+                      wbld:cname="AccessControl_Shape"
+                      odoc:ID="7468fa31-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.Shadow"
+                      wbld:cname="AccessControl_Shadow"
+                      odoc:ID="8778b5d3-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.SoftEdge"
+                      wbld:cname="AccessControl_SoftEdge"
+                      odoc:ID="648692fa-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.Gradient"
+                      wbld:cname="AccessControl_Gradient"
+                      odoc:ID="aee071ee-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.Preset"
+                      wbld:cname="AccessControl_Preset"
+                      odoc:ID="2a18aad8-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.PresetMask"
+                      wbld:cname="AccessControl_PresetMask"
+                      odoc:ID="9e717244-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.WebImageTop"
+                      wbld:cname="AccessControl_WebImageTop"
+                      odoc:ID="b706b258-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.WebImageLeft"
+                      wbld:cname="AccessControl_WebImageLeft"
+                      odoc:ID="04edc3ba-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.WebImageWidth"
+                      wbld:cname="AccessControl_WebImageWidth"
+                      odoc:ID="7fc3fbe7-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.WebImageHeight"
+                      wbld:cname="AccessControl_WebImageHeight"
+                      odoc:ID="6bfb3d81-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.EffectSize"
+                      wbld:cname="AccessControl_EffectSize"
+                      odoc:ID="536eb46d-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.ThemeFontIndex"
+                      wbld:cname="AccessControl_ThemeFontIndex"
+                      odoc:ID="daf8373e-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.BorderLineStyle"
+                      wbld:cname="AccessControl_BorderLineStyle"
+                      odoc:ID="f22ddaf8-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="AccessControl.CharSet"
+                      wbld:cname="AccessControl_CharSet"
+                      odoc:ID="da2fa0ea-0000-0000-0000-000000000000"
+                      odoc:book="" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="Grid"
+              type="CT_Grid"
+              wbld:cname="Grid"
+              odoc:ID="7b6481a3-0000-0000-0000-000000000000"
+              odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+
+  <xs:complexType name="CT_StackPanelSection"
+                  odoc:ID="2df65513-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFCT">
+    <xs:sequence>
+      <xs:choice minOccurs="0"
+                 maxOccurs="unbounded">
+        <xs:element ref="Grid"
+                    odoc:ID="22dee1f0-0000-0000-0000-000000000000"
+                    odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+      </xs:choice>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CT_Grid"
+                  odoc:ID="bc260ff5-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFCT">
+    <xs:sequence>
+      <xs:element name="Grid.ColumnDefinitions"
+                  type="CT_GridColumnDefinitions"
+                  wbld:cname="Grid_ColumnDefinitions"
+                  odoc:ID="cafdd97d-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+      <xs:element name="Grid.RowDefinitions"
+                  type="CT_GridRowDefinitions"
+                  wbld:cname="Grid_RowDefinitions"
+                  odoc:ID="00f1f1c7-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+      <xs:element ref="Border"
+                  minOccurs="0"
+                  maxOccurs="unbounded"
+                  odoc:ID="c17b4b2d-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+    </xs:sequence>
+    <xs:attribute ref="a:LayoutGroup"
+                  use="required"
+                  odoc:ID="8bbdc43e-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+  </xs:complexType>
+
+  <xs:complexType name="CT_GridColumnDefinitions"
+                  odoc:ID="c140e867-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFCT">
+    <xs:sequence>
+      <xs:element name="ColumnDefinition"
+                  type="CT_ColumnDefinition"
+                  minOccurs="0"
+                  maxOccurs="unbounded"
+                  wbld:cname="ColumnDefinition"
+                  odoc:ID="a5c92c8e-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CT_ColumnDefinition"
+                  odoc:ID="f25b2aad-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFCT">
+    <xs:attribute name="Width"
+                  type="xs:unsignedInt"
+                  use="optional"
+                  wbld:cname="Width"
+                  odoc:ID="e2e9e532-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+  </xs:complexType>
+
+  <xs:complexType name="CT_GridRowDefinitions"
+                  odoc:ID="b798bdfc-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFCT">
+    <xs:sequence>
+      <xs:element name="RowDefinition"
+                  type="CT_RowDefinition"
+                  minOccurs="0"
+                  maxOccurs="unbounded"
+                  wbld:cname="RowDefinition"
+                  odoc:ID="f9de8649-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CT_RowDefinition"
+                  odoc:ID="cdc7344e-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFCT">
+    <xs:attribute name="Height"
+                  type="xs:unsignedInt"
+                  use="optional"
+                  wbld:cname="Height"
+                  odoc:ID="4aef940d-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+  </xs:complexType>
+
+  <xs:complexType name="CT_DataTemplateProperty"
+                  odoc:ID="e1030b46-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFCT">
+    <xs:all>
+      <xs:element name="DataTemplate"
+                  type="CT_DataTemplate"
+                  wbld:cname="DataTemplate"
+                  odoc:ID="9665e91c-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+    </xs:all>
+  </xs:complexType>
+
+  <xs:complexType name="CT_DataTemplate"
+                  odoc:ID="b3020e5a-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFCT">
+    <xs:sequence>
+      <xs:element ref="a:Section"
+                  odoc:ID="109a994e-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CT_Border"
+                  odoc:ID="9570c9d4-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFCT">
+    <xs:choice minOccurs="0">
+      <xs:element ref="a:TextBox"
+                  odoc:ID="41e803b7-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+      <xs:element ref="a:Button"
+                  odoc:ID="f088f415-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+      <xs:element ref="a:ComboBox"
+                  odoc:ID="3283681d-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+      <xs:element ref="a:CheckBox"
+                  odoc:ID="dfa394b9-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+      <xs:element ref="a:ListBox"
+                  odoc:ID="033441b6-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+      <xs:element ref="a:Label"
+                  odoc:ID="46f0e606-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+      <xs:element ref="a:Attachment"
+                  odoc:ID="2e093d0e-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+      <xs:element ref="a:Image"
+                  odoc:ID="07eca32d-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+      <xs:element ref="a:SubForm"
+                  odoc:ID="55f4e63a-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+      <xs:element ref="a:NavigationControl"
+                  odoc:ID="9eebecf7-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+      <xs:element ref="a:NavigationButton"
+                  odoc:ID="7cdeea6e-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+      <xs:element ref="a:TabControl"
+                  odoc:ID="1a33db91-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+      <xs:element ref="a:WebBrowser"
+                  odoc:ID="23d856e2-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+    </xs:choice>
+    <xs:attribute name="Style"
+                  type="ST_ReferenceType"
+                  use="optional"
+                  wbld:cname="Style"
+                  odoc:ID="7281bf54-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+    <xs:attribute name="Grid.Column"
+                  type="xs:unsignedInt"
+                  use="optional"
+                  wbld:cname="Grid_Column"
+                  odoc:ID="38b40d3e-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+    <xs:attribute name="Grid.ColumnSpan"
+                  type="xs:unsignedInt"
+                  wbld:cname="Grid_ColumnSpan"
+                  use="optional"
+                  odoc:ID="874ae3ac-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+    <xs:attribute name="Grid.Row"
+                  type="xs:unsignedInt"
+                  use="optional"
+                  wbld:cname="Grid_Row"
+                  odoc:ID="b7c9e5a1-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+    <xs:attribute name="Grid.RowSpan"
+                  type="xs:unsignedInt"
+                  wbld:cname="Grid_RowSpan"
+                  use="optional"
+                  odoc:ID="785b3d55-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+    <xs:attribute name="MinWidth"
+                  type="xs:unsignedInt"
+                  wbld:cname="MinWidth"
+                  use="optional"
+                  odoc:ID="340e9efe-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+    <xs:attribute name="MinHeight"
+                  type="xs:unsignedInt"
+                  wbld:cname="MinHeight"
+                  use="optional"
+                  odoc:ID="0b7debf5-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+    <xs:attribute name="ControlHeight"
+                  type="xs:unsignedInt"
+                  wbld:cname="ControlHeight"
+                  use="optional"
+                  odoc:ID="14b67f36-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+    <xs:attribute name="ControlWidth"
+                  type="xs:unsignedInt"
+                  wbld:cname="ControlWidth"
+                  use="optional"
+                  odoc:ID="e99c698e-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+    <xs:attribute ref="x:Name"
+                  use="optional"
+                  odoc:ID="bb46488e-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+    <xs:attribute name="Tag"
+                  type="xs:string"
+                  wbld:cname="Tag"
+                  use="optional"
+                  odoc:ID="079a512a-0000-0000-0000-000000000000"
+                  odoc:book="MS-AXL#Structures\XAML\WPF\WPFATTRIBUTES" />
+  </xs:complexType>
+
+  <xs:element name="Border"
+              wbld:cname="Border"
+              type="CT_Border"
+              odoc:ID="e8531efe-0000-0000-0000-000000000000"
+              odoc:book="MS-AXL#Structures\XAML\WPF\WPFELEM" />
+
+  <!-- XAML Types -->
+  <xs:simpleType name="ST_Color"
+                 odoc:ID="582c5fbc-0000-0000-0000-000000000000"
+                 odoc:book="MS-AXL#Structures\XAML\WPF\WPFST">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="^#([a-f]|[A-F]|[0-9]){6}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ST_ReferenceType"
+                 odoc:ID="066bae1b-0000-0000-0000-000000000000"
+                 odoc:book="MS-AXL#Structures\XAML\WPF\WPFST">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\{StaticResource .*\}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ST_FlowDirection"
+                 odoc:ID="4c471568-0000-0000-0000-000000000000"
+                 odoc:book="MS-AXL#Structures\XAML\WPF\WPFST">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="LeftToRight"
+                      wbld:cname="LeftToRight"
+                      odoc:ID="0a82a6a5-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="RightToLeft"
+                      wbld:cname="RightToLeft"
+                      odoc:ID="59351e4a-0000-0000-0000-000000000000"
+                      odoc:book="" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ST_Visibility"
+                 odoc:ID="ebe4235f-0000-0000-0000-000000000000"
+                 odoc:book="MS-AXL#Structures\XAML\WPF\WPFST">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Hidden"
+                      wbld:cname="Hidden"
+                      odoc:ID="7c336926-0000-0000-0000-000000000000"
+                      odoc:book="" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ST_ScrollBarVisibility"
+                 odoc:ID="97e6cc5a-0000-0000-0000-000000000000"
+                 odoc:book="MS-AXL#Structures\XAML\WPF\WPFST">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Hidden"
+                      wbld:cname="Hidden"
+                      odoc:ID="36c0638f-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="Visible"
+                      wbld:cname="Visible"
+                      odoc:ID="98c27a4c-0000-0000-0000-000000000000"
+                      odoc:book="" />
+      <xs:enumeration value="Auto"
+                      wbld:cname="Auto"
+                      odoc:ID="5fce8f07-0000-0000-0000-000000000000"
+                      odoc:book="" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ST_Cursor"
+                 odoc:ID="66b65d99-0000-0000-0000-000000000000"
+                 odoc:book="MS-AXL#Structures\XAML\WPF\WPFST">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Hand"
+                      wbld:cname="Hand"
+                      odoc:ID="61e74ca5-0000-0000-0000-000000000000"
+                      odoc:book="" />
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

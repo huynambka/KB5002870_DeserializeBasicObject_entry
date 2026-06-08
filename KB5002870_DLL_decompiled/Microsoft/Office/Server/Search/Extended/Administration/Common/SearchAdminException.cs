@@ -1,0 +1,57 @@
+namespace Microsoft.Office.Server.Search.Extended.Administration.Common;
+
+internal enum SearchAdminException
+{
+	[SearchAdminException("FSAdmin_Exception_KeywordExists")]
+	FSAdmin_Exception_KeywordExists,
+	[SearchAdminException("FSAdmin_Exception_DuplicateKeyword")]
+	FSAdmin_Exception_DuplicateKeyword,
+	[SearchAdminException("FSAdmin_Exception_BestBetExists")]
+	FSAdmin_Exception_BestBetExists,
+	[SearchAdminException("FSAdmin_Exception_SynonymExists")]
+	FSAdmin_Exception_SynonymExists,
+	[SearchAdminException("FSAdmin_Exception_FailedSaveKeyword")]
+	FSAdmin_Exception_FailedSaveKeyword,
+	[SearchAdminException("FSAdmin_Exception_FailedSaveSynonyms")]
+	FSAdmin_Exception_FailedSaveSynonyms,
+	[SearchAdminException("FSAdmin_Exception_FailedSaveBestBetOrder")]
+	FSAdmin_Exception_FailedSaveBestBetOrder,
+	[SearchAdminException("FSAdmin_Exception_FailedGetKeywordList")]
+	FSAdmin_Exception_FailedGetKeywordList,
+	[SearchAdminException("FSAdmin_Exception_FailedGetKeyword")]
+	FSAdmin_Exception_FailedGetKeyword,
+	[SearchAdminException("FSAdmin_Exception_FailedGetBestBet")]
+	FSAdmin_Exception_FailedGetBestBet,
+	[SearchAdminException("FSAdmin_Exception_DeleteBestBet")]
+	FSAdmin_Exception_DeleteBestBet,
+	[SearchAdminException("FSAdmin_Exception_DeleteBoost")]
+	FSAdmin_Exception_DeleteBoost,
+	[SearchAdminException("FSAdmin_Exception_DeleteDemotion")]
+	FSAdmin_Exception_DeleteDemotion,
+	[SearchAdminException("FSAdmin_Exception_DeleteFeaturedContent")]
+	FSAdmin_Exception_DeleteFeaturedContent,
+	[SearchAdminException("FSAdmin_Exception_OneWaySynonym")]
+	FSAdmin_Exception_OneWaySynonym,
+	[SearchAdminException("FSAdmin_Exception_TwoWaySynonym")]
+	FSAdmin_Exception_TwoWaySynonym,
+	[SearchAdminException("FSAdmin_Exception_KeywordBoost_Exists")]
+	FSAdmin_Exception_KeywordBoost_Exists,
+	[SearchAdminException("FSAdmin_Exception_KeywordDemotion_Exists")]
+	FSAdmin_Exception_KeywordDemotion_Exists,
+	[SearchAdminException("FSAdmin_Exception_SiteBoost_Exists")]
+	FSAdmin_Exception_SiteBoost_Exists,
+	[SearchAdminException("FSAdmin_Exception_SiteDemotion_Exists")]
+	FSAdmin_Exception_SiteDemotion_Exists,
+	[SearchAdminException("FSAdmin_Exception_FailedGetSiteBoost")]
+	FSAdmin_Exception_FailedGetSiteBoost,
+	[SearchAdminException("FSAdmin_Exception_FailedGetSiteDemotion")]
+	FSAdmin_Exception_FailedGetSiteDemotion,
+	[SearchAdminException("FSAdmin_Exception_FailedGetKeywordBoost")]
+	FSAdmin_Exception_FailedGetKeywordBoost,
+	[SearchAdminException("FSAdmin_Exception_FailedGetKeywordDemotion")]
+	FSAdmin_Exception_FailedGetKeywordDemotion,
+	[SearchAdminException("FSADMIN_Keyword_Save_Err_Msg")]
+	FSADMIN_Keyword_Save_Err_Msg,
+	[SearchAdminException("FSAdmin_Exception_NoException")]
+	FSAdmin_Exception_NoException
+}

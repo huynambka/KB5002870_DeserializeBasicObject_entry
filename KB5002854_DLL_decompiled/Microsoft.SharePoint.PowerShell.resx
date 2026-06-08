@@ -1,0 +1,595 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="SPDiagnosticsUsageApplicationDoesNotExist" xml:space="preserve"><value>The default usage application does not exist.</value></data>
+  <data name="UserSolutionAllowListReplaceWarning" xml:space="preserve"><value>The existing user solution allow list will be replaced. Existing values: User solution allow list ID: {0}; User solution allow list site collection ID: {1}</value></data>
+  <data name="UserLicenseMappingNotFound" xml:space="preserve"><value>The specified user license mapping does not exist: {0}</value></data>
+  <data name="InvalidWarningMaxSize" xml:space="preserve"><value>WarningSize should be less or equal to the MaxSize.</value></data>
+  <data name="MoreResultFound" xml:space="preserve"><value>More results were found in {0} but were not returned.  Use '-Limit ALL' to return all possible results.</value></data>
+  <data name="UpdateFileNotFound" xml:space="preserve"><value>File not found.</value></data>
+  <data name="PSSnapinFailCreateCmdletConfiguration" xml:space="preserve"><value>could not create a CmdletConfiguration for CmdletName {0}, CmldetClass  {1}, CmdletHelpFile {2}.</value></data>
+  <data name="BdcServiceApplicationProxyAlreadyExists" xml:space="preserve"><value>There is already a proxy to this application with this name. Select another using -Name.</value></data>
+  <data name="NoChangesNeededForServer" xml:space="preserve"><value>No changes needed for SPServer: {0}</value></data>
+  <data name="ServiceApplicationDatabaseUsernameHelpMessage" xml:space="preserve"><value>Username to use when connecting to the External System database server.</value></data>
+  <data name="NewWOPIBindingFileNotFound" xml:space="preserve"><value>{0} cannot find {1}. The operation has been cancelled.</value></data>
+  <data name="ApplicationCredentialKeyConfirmationCaption" xml:space="preserve"><value>Set-SPApplicationCredentialKey Confirmation</value></data>
+  <data name="IrmAuthenticationCertificateNoPassword" xml:space="preserve"><value>Please specify a password used for accessing the certificate's private key.</value></data>
+  <data name="ServicesSPServiceProvisionSuccess" xml:space="preserve"><value>Successfully provisioned service: {0}.</value></data>
+  <data name="ServiceConnectionPointCannotBeUpdated" xml:space="preserve"><value>Unable to update Service Connection Point at {0}: Object Not Found</value></data>
+  <data name="SiteSubscriptionNotFound" xml:space="preserve"><value>Could not find the SiteSubscription specified as a parameter.</value></data>
+  <data name="WebApplicationNotFound" xml:space="preserve"><value>The web application could not be found.</value></data>
+  <data name="ServicesSPServiceInstallSuccess" xml:space="preserve"><value>Successfully installed service: {0}.</value></data>
+  <data name="CantDeleteNoPermissions" xml:space="preserve"><value>The model needs to be deleted before it can be overwritten. However, the edit right is not available on the model.</value></data>
+  <data name="PSSnapinDuplicateCmdletConfiguration" xml:space="preserve"><value>duplicate of the CmdletConfiguration: CmdletName {0}, CmldetClass  {1}, CmdletHelpFile {2}.</value></data>
+  <data name="PreExistingSiteSubscriptionProperty" xml:space="preserve"><value>The property '{0}' already exists and will not be updated. To update, specify the -Force parameter.</value></data>
+  <data name="IrmAuthenticationCertificateNoSubjectName" xml:space="preserve"><value>The specified certificate does not have a subject name. The certificate used for Service Authentication must have a valid subject name.</value></data>
+  <data name="AddRoleMemberException" xml:space="preserve"><value>
+     "Cannot add {0} to the {1} role of the database {2}. A possible cause of this error is that the account name was already added to the database as a login using a different user name than the account name."</value></data>
+  <data name="PSCannotSiteBackupAsDirectory" xml:space="preserve"><value>The path specified is a directory. To back up, choose a filename instead.</value></data>
+  <data name="ServicesSPServiceNoneToInstall" xml:space="preserve"><value>Service installation has determined that there are no services to install.</value></data>
+  <data name="FeatureGuidMissing" xml:space="preserve"><value>The Feature is not found. Provide a Guid and -Force parameter then try again. </value></data>
+  <data name="ShouldProcessServiceConnectionPointDelete" xml:space="preserve"><value>Deleting the Service Connection Point for the current farm from Active Directory</value></data>
+  <data name="ServiceApplicationProxyWithSpecifiedNameExists" xml:space="preserve"><value>A service application with the specified name already exists.</value></data>
+  <data name="ContentDatabaseNotFoundWithName" xml:space="preserve"><value>The content database '{0}' could not be found.</value></data>
+  <data name="SPGroupDoesNotExist" xml:space="preserve"><value>The specified group does not exist.</value></data>
+  <data name="AppInstallationConfirmationMessage" xml:space="preserve"><value>This will install the App.</value></data>
+  <data name="PSSnapinDuplicateCmdlet" xml:space="preserve"><value>duplicate of the CmdletConfiguration: CmdletName {0}.</value></data>
+  <data name="ArgumentException" xml:space="preserve"><value>The {0} argument is invalid.</value></data>
+  <data name="MissingSecureStoreTargetApplicationId" xml:space="preserve"><value>The secure store target application ID is missing.</value></data>
+  <data name="SPCmdletSPAppStateQueryJobDefinitionNotFound" xml:space="preserve"><value>A valid object could not be found for the SharePoint app state query job definition.</value></data>
+  <data name="UriIsNotInCorrectFormat" xml:space="preserve"><value>Uri is not in the correct format.</value></data>
+  <data name="SPSiteNotFound" xml:space="preserve"><value>Syntax Error: Either provide a full Url or an SPSite object.</value></data>
+  <data name="UpdateDownloadCabinetFailureErrorID" xml:space="preserve"><value>CabinetError</value></data>
+  <data name="UpdateBuildingFileList" xml:space="preserve"><value>Building a list of files to update.</value></data>
+  <data name="AppCatalog_MissingMarketplaceRuleList" xml:space="preserve"><value>There is no Marketplace Rule List on the root site of the site collection {0}.</value></data>
+  <data name="AppCatalog_MissingAppCatalog" xml:space="preserve"><value>There is no App Catalog on the root site of the site collection {0}.</value></data>
+  <data name="ErrorInSPWebFilterProperty" xml:space="preserve"><value>A filter matching "{0}" could not be found. This command accepts the following filters: “Title” or “Template”.</value></data>
+  <data name="FeatureDefinitionAlreadyExists" xml:space="preserve"><value>The feature definition '{0}' already exists in the site subscription feature pack.</value></data>
+  <data name="RequestManagementPoolDoesNotExist" xml:space="preserve"><value>Machine Pool does not exist in pool collection.</value></data>
+  <data name="IncompleteDatabaseParameters" xml:space="preserve"><value>In order to update database settings, both a database server and database name are required.</value></data>
+  <data name="SSLCertificateShouldProcess" xml:space="preserve"><value>You are about to change the SSL certificate for all service applications in this farm. Changing the certificate to an invalid, inaccessible or non-existent certificate will cause services in your SharePoint installation to stop functioning. Refer to the following article for instructions on how to change this certificate: https://go.microsoft.com/fwlink/?LinkID=178472. Are you sure you want to continue?</value></data>
+  <data name="SPCmdletPipeBindObjectNotFound" xml:space="preserve"><value>Cannot find an {0} object with {1}.</value></data>
+  <data name="NotInTypeEnumeration" xml:space="preserve"><value>The BdcObjectType specified was not a valid member of the BdcObjectType enumeration.</value></data>
+  <data name="SiteSubscriptionFeaturePackMappingDescription" xml:space="preserve"><value>FeaturePack mapping For SiteSubscription '{0}'</value></data>
+  <data name="RemoveMemberShell" xml:space="preserve"><value> '{0}' from {1} of the database {2}</value></data>
+  <data name="SetEntityNotificationWebConfirmationMessage" xml:space="preserve"><value>This will set the entity notification web.</value></data>
+  <data name="UserSettingsProviderManagerNotAvailable" xml:space="preserve"><value>User Settings Provider Manager is not currently available.</value></data>
+  <data name="SPCmdletPipeBindReadEmpty" xml:space="preserve"><value>A valid object could not be read from the provided pipebind parameter.</value></data>
+  <data name="IdentityNull" xml:space="preserve"><value>Identity was null</value></data>
+  <data name="ServiceProxyDoesntExistSoInvokeFirst" xml:space="preserve"><value>The service proxy does not exist, so it will be created.</value></data>
+  <data name="LobSystemInstanceRequiresNameAndNamespace" xml:space="preserve"><value>LobSystemInstance (External System Instance) requires a -Name and a -Namespace, where the -Namespace is its LobSystem's (External System's) name.</value></data>
+  <data name="ShouldProcessRestoreFarm" xml:space="preserve"><value>Restore the data contained in backup package.</value></data>
+  <data name="SPServiceApplicationObjectNotFound" xml:space="preserve"><value>Object not found.</value></data>
+  <data name="DefaultProxyGroupHelpMessage" xml:space="preserve"><value>True if the proxy should be added to the default proxy group.</value></data>
+  <data name="UpdateComponentManifest" xml:space="preserve"><value>Help manifest</value></data>
+  <data name="InvalidWebApplication" xml:space="preserve"><value>The web application provided could not be found.</value></data>
+  <data name="UpdatePhaseValidating" xml:space="preserve"><value>Validating Help updates</value></data>
+  <data name="ProvidedProxyNull" xml:space="preserve"><value>Provided proxy was null</value></data>
+  <data name="InvalidHttpsUrl" xml:space="preserve"><value>The Url must begin with https:// because SecureSocketsLayer parameter is specified.</value></data>
+  <data name="ModifyingBdcServiceApp" xml:space="preserve"><value>Modifying BDC Service Application to name {0}.</value></data>
+  <data name="UpdateInstallationNotFoundErrorID" xml:space="preserve"><value>ExchangeNotFound</value></data>
+  <data name="TooManyCredentialsProvided" xml:space="preserve"><value>If DatabaseCredentials are specified, DatabaseUsername and DatabasePassword may not be specified.</value></data>
+  <data name="AdministrationVirtualServerUnableToFindWebApplication" xml:space="preserve"><value>A SharePoint Central Administration Web Application could not be found in the server farm.  A SharePoint Central Administration Web Application should have been created when the server was joined to the server farm.  To avoid this failure, you may have to disconnect and then reconnect this server to the server farm.</value></data>
+  <data name="FeatureInstalledFail" xml:space="preserve"><value>Feature {0} had failed to install for the following reason: {1}.</value></data>
+  <data name="ServiceApplicationDatabaseCredentialsHelpMessage" xml:space="preserve"><value>Credentials to use when connecting to the External System database server.</value></data>
+  <data name="UpdateDownloadCancelled" xml:space="preserve"><value>Download cancelled.</value></data>
+  <data name="SubscriptionSettingsServiceApplicationProxyAlreadyCreated" xml:space="preserve"><value>A SPSubscriptionSettingsServiceApplicationProxy with id '{0}' already exists. Only one can exist per farm.</value></data>
+  <data name="NoValidLocalSPWebSericeInstaceWarningMessage" xml:space="preserve"><value>Skipping orphaned Web Part check. This check can be performed on servers that host a content Web application, such as servers assigned to the WebFrontEnd server role.</value></data>
+  <data name="InvalidFeaturePath" xml:space="preserve"><value>Invalid Feature Path {0}. The Path is either the name of the feature (feature folder), or the file name of the feature (full path or relative path to Feature.xml from system feature directory).</value></data>
+  <data name="SPAppSiteSubscriptionNameConfirmation" xml:space="preserve"><value>This will set the name for this site subscription.</value></data>
+  <data name="SynchronizeWithLocal" xml:space="preserve"><value>Synchronize parameter cannot be specified with Local parameter.</value></data>
+  <data name="UpdateUnsupportedFileType" xml:space="preserve"><value>This file type is not supported. Only valid PSMAML XML and Text files are allowed.</value></data>
+  <data name="SPHealthAnalysisRuleNotFoundWithSpecifiedId" xml:space="preserve"><value>The Health Analysis Rule with the specified id {0} is not found.</value></data>
+  <data name="ZoneWithClaimsWindowsAuthWithoutSamlAuth" xml:space="preserve"><value>There exists a zone with claims windows authentication enabled without SAML auth so we can't migrate safely.</value></data>
+  <data name="NeitherRemovePropertyValue" xml:space="preserve"><value>If PropertyName is specified, exactly one of PropertyValue or Remove must be provided.</value></data>
+  <data name="UpdatingServer" xml:space="preserve"><value>Updating SPServer: {0}</value></data>
+  <data name="WOPIProofKeysInvalidInput" xml:space="preserve"><value>Sorry, the WOPI Proof Key data was missing or malformed, and {0} has failed.</value></data>
+  <data name="SolutionDeploymentErrorsOccurred" xml:space="preserve"><value>Errors occurred during solution deployment.</value></data>
+  <data name="UpdateManifestXmlValidationFailure" xml:space="preserve"><value>The manifest contains malformed XML.</value></data>
+  <data name="UpdatePhaseDownloading" xml:space="preserve"><value>Downloading Help updates</value></data>
+  <data name="UserSettingsProviderNotFound" xml:space="preserve"><value>The User Settings Provider was not found.</value></data>
+  <data name="UpdatePhaseInstalling" xml:space="preserve"><value>Installing Help updates</value></data>
+  <data name="SPServiceApplicationInvalidDatabaseError" xml:space="preserve"><value>Database 'Id = {0}' does not belong to service application 'Id = {1}, Name = {2}, Type = {3}'.</value></data>
+  <data name="ServiceApplicationApplicationPoolHelpMessage" xml:space="preserve"><value>Name of the application pool to be used.</value></data>
+  <data name="SetPortInvalidPort" xml:space="preserve"><value>Invalid Port</value></data>
+  <data name="UnattachedDBNotSupported" xml:space="preserve"><value>Get-SPSiteAdministration does not support unattached content databases. Use Get-SPSite instead.</value></data>
+  <data name="ScaleOutDatabaseNotFound" xml:space="preserve"><value>The specified database object could not be found.</value></data>
+  <data name="UpdateUseForceToUpdateHelp" xml:space="preserve"><value>Help was not updated because a call to update SharePoint help was issued within the last {0} hour(s). Use the Force parameter to force an update.</value></data>
+  <data name="SubscriptionSettingsServiceNotConfigured" xml:space="preserve"><value>The requested operation cannot be completed.  The subscription settings service is not configured.</value></data>
+  <data name="BrowserCEIPConfirmationPrompt" xml:space="preserve"><value>Update Browser Customer Experience Improvement Program configuration</value></data>
+  <data name="EmptySiteSubscriptionObject" xml:space="preserve"><value>The specified SPSiteSubscription object is empty.  Add one or more SPSite objects and try again.</value></data>
+  <data name="UpdateMultipleHelpItems" xml:space="preserve"><value>XML Schema violation: File contains multiple helpItems nodes.</value></data>
+  <data name="SolutionAllowGacInstall" xml:space="preserve"><value>The solution "{0}" needs to install assemblies in the Global Assembly Cache (GAC). If you fully trust this solution, use the -GACDeployment parameter to deploy.</value></data>
+  <data name="ScaleOutDatabaseRangeMissing" xml:space="preserve"><value>A scale out database range must be specified.</value></data>
+  <data name="DefaultZoneUrl" xml:space="preserve"><value>You cannot delete the default zone alternate URL.</value></data>
+  <data name="WindowsAuthenticationProviderUnknown" xml:space="preserve"><value>The Windows authentication provider "{0}" is unknown. Please specify "NTLM" or "Kerberos"</value></data>
+  <data name="PSSnapinFarmNotAvailable" xml:space="preserve"><value>The local farm is not accessible. Cmdlets with FeatureDependencyId are not registered.</value></data>
+  <data name="SettingServerStatusTo" xml:space="preserve"><value>SPServer: {0}, setting status to: {1} (from: {2}).</value></data>
+  <data name="SPUserDoesNotExist" xml:space="preserve"><value>The user named '{0}' does not exist.</value></data>
+  <data name="IrmAuthenticationCertificateButNoIrm" xml:space="preserve"><value>The specified certificate will not be imported since IRM is being disabled in this farm.</value></data>
+  <data name="SPDiagnosticsProviderDoesNotExist" xml:space="preserve"><value>The diagnostics provider with the given identity does not exist.</value></data>
+  <data name="SolutionTimerJobRequiresAdminSvc" xml:space="preserve"><value>Admin SVC must be running in order to create deployment timer job.</value></data>
+  <data name="PSSnapinXMLTypesNotLoaded" xml:space="preserve"><value>"No Types files Found."</value></data>
+  <data name="AppAcquisitionSettingsTitle" xml:space="preserve"><value>App Acquisition Settings</value></data>
+  <data name="SharedTopNav" xml:space="preserve"><value>{0} parameter is ignored because the parent web use a shared top navigation bar.</value></data>
+  <data name="UpdateCurrentHelpVersion" xml:space="preserve"><value>The current installed Help version is: {0}.</value></data>
+  <data name="NonMarketplaceAppsMustNotIncludeAssetIdOrContentMarket" xml:space="preserve"><value>Non-Marketplace Apps must not include an AssetId or a ContentMarket.</value></data>
+  <data name="SPUserMustBelongToSite" xml:space="preserve"><value>User must belong to a site.</value></data>
+  <data name="UpdateRegkeyNotFoundErrorID" xml:space="preserve"><value>MissingRegValue</value></data>
+  <data name="TimerNoGuid" xml:space="preserve"><value>Timer job name cannot be specified without a parent web application. Use a GUID or specify the web application.</value></data>
+  <data name="ExecutionPolicyChanged" xml:space="preserve"><value>ExecutionPolicy successfully changed from Restricted to AllSigned.</value></data>
+  <data name="NoEntriesFound" xml:space="preserve"><value>No matching access control entries were found.</value></data>
+  <data name="ApplicationCredentialKeyRemoveConfirmationMessage" xml:space="preserve"><value>Do you want to remove the application credential key from the local server?</value></data>
+  <data name="AppCatalog_UnexpectedWebTemplate" xml:space="preserve"><value>Site collection {0} was not created by using the App Catalog web template.</value></data>
+  <data name="EnteringProcessMethod" xml:space="preserve"><value>Entering {0} Method of {1}.</value></data>
+  <data name="ClaimMappingMissingClaimType" xml:space="preserve"><value>Claim mapping does not contain a claim type.</value></data>
+  <data name="NoJobFound" xml:space="preserve"><value>Job definition was not found.</value></data>
+  <data name="SPUserPipeBindRequired" xml:space="preserve"><value>You must specify a valid user object or user identity.</value></data>
+  <data name="ClaimMappingClaimTypeReserved" xml:space="preserve"><value>The mapping is not allowed as the claim type {0} is a reserved claim type.</value></data>
+  <data name="SPUsageDefinitionDoesNotExist" xml:space="preserve"><value>The usage definition with the given identity does not exist.</value></data>
+  <data name="SubscriptionSettingsServiceProxyObjectUnavailable" xml:space="preserve"><value>The SPSubscriptionSettingsServiceProxy object is unavailable.</value></data>
+  <data name="RegistryKeyFailedToAccess" xml:space="preserve"><value>A failure occurred when accessing the {0} registry key.  Repair this product by selecting it from the Add/Remove Programs menu.</value></data>
+  <data name="SPServiceApplicationErrorReturnedMultiple" xml:space="preserve"><value>There are multiple Service Applications which match the name '{1}':{0}{0}{2}{0}Use the ID to specify a unique Service Application.</value></data>
+  <data name="UpdateRegkeyNotFound" xml:space="preserve"><value>The required registry value {0} wasn't found.</value></data>
+  <data name="ClaimMappingClaimTypeNotValid" xml:space="preserve"><value>The mapping is not allowed as the claim type {0} is not valid.</value></data>
+  <data name="CanNotStartOrStopRequiredService" xml:space="preserve"><value>Cannot start or stop the service '{0}'. It is a required service.</value></data>
+  <data name="ContentDatabaseRemoveWarning" xml:space="preserve"><value>Removing '{0}' will permananetly delete the SQL database, permananetly deleting all content stored within it. Use Dismount-SPContentDatabase if you do not want to delete the SQL database.</value></data>
+  <data name="OnModelsOnly" xml:space="preserve"><value>This command is only supported on Models.</value></data>
+  <data name="ObjectExists" xml:space="preserve"><value>The object of Id {0} already exists.</value></data>
+  <data name="RoleConversionTimerJobScheduled" xml:space="preserve"><value>A server role conversion timer job has been successfully scheduled for server '{0}'.{1}You can run '{2}' to query its status.</value></data>
+  <data name="UserSolutionAlreadyActivated" xml:space="preserve"><value>The given userSolution is already activated. Cannot activate it again.</value></data>
+  <data name="ServiceApplicationDatabaseNameHelpMessage" xml:space="preserve"><value>Name of the BDC Metadata Store.</value></data>
+  <data name="WOPIDiscoveryXMLInvalid" xml:space="preserve"><value>{0} is unable to add the requested WOPI bindings because the provided XML is invalid.</value></data>
+  <data name="UpdateDuplicateUpdateRevision" xml:space="preserve"><value>The update can't proceed because the manifest contains duplicate entries for version {0}, revision {1}.</value></data>
+  <data name="FeatureDefinitionNotFoundInFeaturePack" xml:space="preserve"><value>The feature definition '{0}' does not exist in the site subscription feature pack.</value></data>
+  <data name="ShouldProcessImportWeb" xml:space="preserve"><value>Import the contents in package {1} to the destination site specified by {0}. By default, all files will be imported as new versions of any existing file.</value></data>
+  <data name="ContentDatabaseOrphanedDataWebPartMissingSafeControlsEntry" xml:space="preserve"><value>Missing SafeControls entry</value></data>
+  <data name="UpdateDownloadTimeout" xml:space="preserve"><value>Download timed out after {0} second(s).</value></data>
+  <data name="UpdateTooManyUriRedirectionsErrorID" xml:space="preserve"><value>TooManyRedirections</value></data>
+  <data name="FeatureDefinitionNotFarmScope" xml:space="preserve"><value>The Feature is either not found or not a Farm Level Feature. Use Url parameter to specify the scope of the Feature. </value></data>
+  <data name="UpdateInvalidXmlRoot" xml:space="preserve"><value>XML Schema violation: Root elements must be helpItems.</value></data>
+  <data name="FarmCeipNotEnabled" xml:space="preserve"><value>In order for Customer Experience Improvement Program to collect data both CEIPEnabled and BrowserCEIPEnabled must be True for the Farm.</value></data>
+  <data name="RequestManagementMachineDuplicateRuleName" xml:space="preserve"><value>The specified rule name already exists.</value></data>
+  <data name="ExportPartitionConfirmationMessage" xml:space="preserve"><value>This will export all of the Business Data Connectivity data for this partition to a file.</value></data>
+  <data name="UpdateDownloadCabinetFailure" xml:space="preserve"><value>Failed to download the updatable Help package.</value></data>
+  <data name="PSPreserveIdNotAllowed" xml:space="preserve"><value>The -Force option cannot be used when performing a restore with the -PreserveSiteID option.</value></data>
+  <data name="RoleParameterIgnoredBecauseMinRoleIsNotEnabled" xml:space="preserve"><value>The Role parameter was ignored since MinRole feature is not enabled.</value></data>
+  <data name="HostHeaderManagedPathNotFound" xml:space="preserve"><value>A site collection could not be created as the provided hostheader managed path does not exist.  Change the URL to use an existing hostheader managed path or create the missing hostheader managed path prior to calling this command.</value></data>
+  <data name="FederatedFarmScenarioWarning" xml:space="preserve"><value>If this cmdlet is run on a federated service application without specifying a value for AlternativeSiteSubscriptions, data loss may result.</value></data>
+  <data name="ClaimsMigrationTriggerConfirmation" xml:space="preserve"><value>This operation will trigger user migration. It may take several hours for this process to complete depending on the number of users. During this time the service will not be available. Do you want to continue?</value></data>
+  <data name="SPDatabaseMigrateSiteSubscriptionTargetDescription" xml:space="preserve"><value>Site subscription '{0}', service database '{1}', destination Content database '{2}', service type '{3}'.</value></data>
+  <data name="LobSystemRequiresName" xml:space="preserve"><value>External System requires a -Name.</value></data>
+  <data name="ServiceApplicationAdminAccountHelpMessage" xml:space="preserve"><value>User name of the service admin.</value></data>
+  <data name="MachineAdminRestricted" xml:space="preserve"><value>You need to have Machine administrator priviliges to run this cmdlet.</value></data>
+  <data name="ConfirmMsgDeleteODataConnectionSetting" xml:space="preserve"><value>You are about to delete this connection. Please ensure that this connection is not being used by any SharePoint Application.</value></data>
+  <data name="LocalServiceInstancesNotFound" xml:space="preserve"><value>Couldn't find any service instances on this server. Run Install-SPService on this server to ensure service instances are installed.</value></data>
+  <data name="PSAlreadyInUseRestoreSiteUrl" xml:space="preserve"><value>Another site collection already exists at {0}.  Choose a new URL or specify the -Force parameter to overwrite the existing site collection.</value></data>
+  <data name="FilterNotSupportedWithUnattachedDB" xml:space="preserve"><value>Filter parameter does not support unattached content databases.</value></data>
+  <data name="IrmSubscriptionShouldProcess" xml:space="preserve"><value>You are about to change the Information Rights Management (IRM) settings for the subscription with id {0}. Changing the certificate server to an invalid, inaccessible or non-existent address will cause IRM for the specified subscription to stop functioning. Are you sure you want to continue?</value></data>
+  <data name="AppManagementServiceApplicationNotFound" xml:space="preserve"><value>The specified AppManagementServiceApplication object could not be found.</value></data>
+  <data name="UpdateContentXmlValidationFailureErrorID" xml:space="preserve"><value>ContentInvalidXml</value></data>
+  <data name="SPServiceApplicationErrorReturnedMultipleInner" xml:space="preserve"><value>{1} {2} {3}{0}</value></data>
+  <data name="UpdateInstallationFound" xml:space="preserve"><value>A SharePoint installation was found in the following location: {0}.</value></data>
+  <data name="UpdateContentXmlValidationFailure" xml:space="preserve"><value>The update package contains malformed Help content.</value></data>
+  <data name="NoTimerJob" xml:space="preserve"><value>Identity not specified.</value></data>
+  <data name="MigrationErrorString" xml:space="preserve"><value>The conversion of the web application could not be completed. Refer to the ULS logs for the details.</value></data>
+  <data name="SetDeploymentIdOfTheTenant" xml:space="preserve"><value>Deployment ID of the subscription with ID {0} will be set to {1}.</value></data>
+  <data name="UnsupportedCompatibilityLevelSiteSubscription" xml:space="preserve"><value>{0} is not a supported version in the SiteSubscription {1} with SiteCreationMode {2} </value></data>
+  <data name="ServiceApplicationFailoverDatabaseServerHelpMessage" xml:space="preserve"><value>SPServer of the failover database.</value></data>
+  <data name="MarketplaceConnectionSettingsTitle" xml:space="preserve"><value>Marketplace Connection Settings</value></data>
+  <data name="TrustedAuthenticationProviderSupportWarning" xml:space="preserve"><value>Please note that using Trusted Token Issuers might cause compatibity issues with some applications. For permissions and the most current information about Windows PowerShell for SharePoint Products, see the online documentation (https://go.microsoft.com/fwlink/?LinkId=163185).</value></data>
+  <data name="NotIndividuallySecurable" xml:space="preserve"><value>The object provided was not individually securable.</value></data>
+  <data name="ContentDBAndWebAppMissmatch" xml:space="preserve"><value>The WebApplication doesn't use the ContentDB specified.</value></data>
+  <data name="ImportDotNetAssemblyConfirmationMessage" xml:space="preserve"><value>Importing this assembly will overwrite any preexisting assembly. When overwriting an existing dependent assembly, you must perform an Internet Information Services (IIS) reset or restart SharePoint server for this change to take effect. Only import assemblies from trusted sources that would not include malicious code. Ensure assembly and BDC Model are compatible before importing.</value></data>
+  <data name="UpdateStatus1" xml:space="preserve"><value>{0} ...</value></data>
+  <data name="UpdateStatus2" xml:space="preserve"><value>{0} ({1}) ...</value></data>
+  <data name="AddBusinessDataCatalogServiceApplicationFailed" xml:space="preserve"><value>The service application could not be added.</value></data>
+  <data name="ServicesSPServiceInstanceInstallSuccess" xml:space="preserve"><value>Successfully installed service instance: {0}.</value></data>
+  <data name="SPHealthAnalysisRuleNullOrEmptyName" xml:space="preserve"><value>The rule name cannot be empty.</value></data>
+  <data name="ServiceApplicationPartitionModeHelpMessage" xml:space="preserve"><value>True if data should be restricted by subscriber ID.</value></data>
+  <data name="UserSolutionFileInStore" xml:space="preserve"><value>The given solution file already exists in the store.</value></data>
+  <data name="IdentityFullUrlAndSiteNotAllowed" xml:space="preserve"><value>When Site parameter and Url are specified at the same time, Url must be a relative Url to the Site.</value></data>
+  <data name="GetMetadataObjectConfirmationMessage" xml:space="preserve"><value>This will fetch a metadata object for use in PowerShell.</value></data>
+  <data name="UpdateSubtaskCheckingManifest" xml:space="preserve"><value>Downloading the manifest.</value></data>
+  <data name="AppCatalog_UpdateSettingsCaption" xml:space="preserve"><value>Update App Catalog Settings</value></data>
+  <data name="IdWithoutName" xml:space="preserve"><value>A SettingId may not be specified without a PropertyName.</value></data>
+  <data name="PSInvalidServiceType" xml:space="preserve"><value>You must specify a valid mobile messaging service type (SMS or MMS).</value></data>
+  <data name="StopSPServiceCompleted" xml:space="preserve"><value>Service instance unprovisioning jobs has been successfully scheduled for service '{0}'. You can run 'Get-SPServiceInstance' to check the service instances statuses.</value></data>
+  <data name="UpdateDuplicateUpdateRevisionErrorID" xml:space="preserve"><value>ManifestDuplicateRevision</value></data>
+  <data name="ModelRequiresName" xml:space="preserve"><value>Model requires a -Name.</value></data>
+  <data name="AppExportFileAlreadyExists" xml:space="preserve"><value>The specified export file already exists.</value></data>
+  <data name="LegacyAuthenticationModeIsDeprecated" xml:space="preserve"><value>The Windows Classic authentication method is deprecated in this release and the default behavior of this cmdlet, which creates Windows Classic based web application, is obsolete. It is recommended to use Claims authentication methods. You can create a web application that uses Claims authentication method by specifying the AuthenticationProvider parameter set in this cmdlet. Refer to the https://go.microsoft.com/fwlink/?LinkId=234549 site for more information. Please note that the default behavior of this cmdlet is expected to change in the future release to create a Claims authentication based web application instead of a Windows Classic based web application.</value></data>
+  <data name="UpdateInvalidVersionNumber" xml:space="preserve"><value>A help revision number, {0} found in the manifest XML file is not valid.</value></data>
+  <data name="UpdateManifestUrl" xml:space="preserve"><value>The manifest download URL is: {0}.</value></data>
+  <data name="ManagedPathNotFound" xml:space="preserve"><value>A site collection could not be created as the provided managed path does not exist.  Change the URL to use an existing managed path or create the missing managed path prior to calling this command.</value></data>
+  <data name="PartitionDeleteWarning" xml:space="preserve"><value>Executing this cmdlet will completely remove the tenant's BDC Metadata Store.</value></data>
+  <data name="ShouldProcessBackupFarmFull" xml:space="preserve"><value>Perform a full backup of all items specified to the backup package {0}.</value></data>
+  <data name="ContentDatabaseOrphanedDataWebPartMissingType" xml:space="preserve"><value>Missing Type</value></data>
+  <data name="NoEntityWithoutNamespace" xml:space="preserve"><value>An External Content Type may not be specified without a namespace.</value></data>
+  <data name="UpdateCleaningTempDir" xml:space="preserve"><value>Cleaning up the temp directory.</value></data>
+  <data name="UpdateApplyingRevision" xml:space="preserve"><value>Applying Help revision {0} for the following culture(s): {1}</value></data>
+  <data name="DatabaseServerAddressNotFound" xml:space="preserve"><value>The database server address could not be found.</value></data>
+  <data name="ProxyAdded" xml:space="preserve"><value>Added service application proxy {0}.</value></data>
+  <data name="BinDirectoryIsObsolete" xml:space="preserve"><value>The solution "{0}" is installing assemblies into the bin directory.  The bin directory is deprecated and assemblies installed into it are no longer partially trusted, they are granted full trust.  This solution should be updated to install its assemblies into the Global Assembly Cache (GAC) instead.  If you fully trust this solution, and want to continue installing it into the obsolete bin directory, specify the -FullTrustBinDeployment parameter to suppress this warning.</value></data>
+  <data name="BinDirectoryIsObsoleteWPPack" xml:space="preserve"><value>The Web Part Package (WPPack) "{0}" is installing assemblies into the bin directory.  The bin directory is deprecated and assemblies installed into it are no longer partially trusted, they are granted full trust.  You should deploy the WPPack to the Global Assembly Cache (GAC) instead by specifying the -globalinstall flag.  If you fully trust this WPPack, and want to continue installing it into the deprecated bin directory, specify the -allowFullTrustBinDlls parameter to suppress this warning.</value></data>
+  <data name="InvalidSubscriptionSettingsServiceApplication" xml:space="preserve"><value>The specified service application is not a SPSubscriptionSettingsServiceApplication.</value></data>
+  <data name="EntityRequiresNameAndNamespace" xml:space="preserve"><value>External Content Type requires a -Name and -Namespace.</value></data>
+  <data name="AppCatalog_OverwriteSettingsWarning" xml:space="preserve"><value>App Catalog site will be changed from {0} to {1}.</value></data>
+  <data name="IdentityContentsNull" xml:space="preserve"><value>Identity contents were null</value></data>
+  <data name="ScaleOutDatabaseTenantMoveNotSupported" xml:space="preserve"><value>The tenant move is not supported by this service application.</value></data>
+  <data name="ContentDatabaseOrphanedDataWebPartMissingAssembly" xml:space="preserve"><value>Missing Assembly</value></data>
+  <data name="ServicesSPServiceInstanceNoneToInstall" xml:space="preserve"><value>Service installation has determined that there are no service instances to install.</value></data>
+  <data name="SPWebPipeBindRequired" xml:space="preserve"><value>You must specify a valid web object or web identity.</value></data>
+  <data name="UserSolutionActivated" xml:space="preserve"><value>The userSolution {0} is already activated. Cannot upgrade to it.</value></data>
+  <data name="AccessRestricted" xml:space="preserve"><value>Cannot change PowerShell ExecutionPolicy. Format files .ps1xml are not loaded!</value></data>
+  <data name="ErrorInFilterPropertySpecification" xml:space="preserve"><value>The filter property must be specified starting with a "$_ &lt;Property&gt;.</value></data>
+  <data name="ThrottleRemoveWarning" xml:space="preserve"><value>This will completely remove this throttle configuration.</value></data>
+  <data name="InvalidPort" xml:space="preserve"><value>Either specify a Port in the URL or in the Port Parameter, not in both places.</value></data>
+  <data name="ErrorInSPSiteLockSateValue" xml:space="preserve"><value>Value "{0}" unsupported. The property "lockstate" only takes "readOnly", "NoAdditions", "noaccess" ,"unlock" as arguments.</value></data>
+  <data name="ScaleOutDatabaseDataMoveFailed" xml:space="preserve"><value>Cannot split the database. There might be inconsistencies in the source or the target database. Run the Get-SPScaleOutDatabaseInconsistencies cmdlet for more details.</value></data>
+  <data name="SPHealthAnalysisRuleMultipleRulesWithSameName" xml:space="preserve"><value>There are two or more rules with the same name {0}.</value></data>
+  <data name="RemoveRoleMemberException" xml:space="preserve"><value>
+      "Cannot remove {0} from {1} role of the database {2}. Either the role doesn't exist, or the user is not a member of the role."
+    </value></data>
+  <data name="SPHealthAnalysisRuleInstancePipeBindRequired" xml:space="preserve"><value>Identity is not specified.</value></data>
+  <data name="DuplicateClaimMapping" xml:space="preserve"><value>Provider already contains a claim mapping of the same type.</value></data>
+  <data name="CasPolicyIsObsolete" xml:space="preserve"><value>Solutions no longer support deploying Code Access Security (CAS) policy so any CAS policy specified in solution "{0}" was skipped and not deployed.  Deploy this solution without the -CASPolicies flag to suppress this warning.</value></data>
+  <data name="UpdateInvalidVersionNumberErrorID" xml:space="preserve"><value>InvalidVersion</value></data>
+  <data name="PSSnapinCouldnotReadConfigurationEntry" xml:space="preserve"><value>Could not read any Cmdlet Configuration Entry from :\t{0}.</value></data>
+  <data name="InvalidFeaturePackIdentity" xml:space="preserve"><value>The specified SPSiteSubscriptionFeaturePack object could not be found.</value></data>
+  <data name="FarmNotADModeAccount" xml:space="preserve"><value>Farm is not on AD Mode Account. Cannot use the parameter DeleteADAccounts.</value></data>
+  <data name="SPWebHasNoRoleDefinitions" xml:space="preserve"><value>Web has no role definitions.</value></data>
+  <data name="UpdatePhaseFinalizing" xml:space="preserve"><value>Finalizing Help updates</value></data>
+  <data name="UserSolutionContentDbReadOnly" xml:space="preserve"><value>Operation failed because the content database of the site collection is read only.</value></data>
+  <data name="SiteSubscriptionAdminPropertyCollectionDescription" xml:space="preserve"><value>Admin Property collection For SPSiteSubscription '{0}'</value></data>
+  <data name="ImportFailedUseForce" xml:space="preserve"><value>The model being imported already exists. To import anyways, call with -force.</value></data>
+  <data name="IISWebServicePortNoScheme" xml:space="preserve"><value>Port cannot be specified without a scheme.</value></data>
+  <data name="UpdateTooManyUriRedirections" xml:space="preserve"><value>The maximum allowed number of redirections, {0}, has been reached for the manifest URL.</value></data>
+  <data name="AppCatalog_MissingOfficeExtensionCatalog" xml:space="preserve"><value>There is no Office App Catalog on the root site of the site collection {0}.</value></data>
+  <data name="BothRemovePropertyValue" xml:space="preserve"><value>Cannot specify the parameters -Remove and -PropertyValue at the same time.</value></data>
+  <data name="SPServiceProvisionNotAllowed" xml:space="preserve"><value>Services can be provisioned automatically only on servers where SharePoint is installed in standalone mode.</value></data>
+  <data name="UpdateAppDomainConfirmation" xml:space="preserve"><value>This will update the App domain for this farm.</value></data>
+  <data name="UpdateDownloadComplete" xml:space="preserve"><value>Download completed in {0} second(s).</value></data>
+  <data name="WindowsAuthenticationProviderSupportWarning" xml:space="preserve"><value>Please note that using Windows Claims authentication  might cause compatibity issues with some applications. For permissions and the most current information about Windows PowerShell for SharePoint Products, see the online documentation (https://go.microsoft.com/fwlink/?LinkId=163185).</value></data>
+  <data name="RequestManagementMachineSettingsNotFound" xml:space="preserve"><value>There were no settings for the machine specified.</value></data>
+  <data name="ServiceApplicationProxyGroupNotFound" xml:space="preserve"><value>The service application proxy group was not found.</value></data>
+  <data name="ClaimsMigrationErrorString" xml:space="preserve"><value>The conversion of web application and most of the users to Claims mode is completed. However, one or more users could not be converted to Claims mode. Refer to the ULS logs for the details. For the troubleshooting tips refer to the https://go.microsoft.com/fwlink/?LinkID=236943 article.</value></data>
+  <data name="ConfirmMsgUpdateODataConnectionSetting" xml:space="preserve"><value>This will update the OData Connection Setting properties. If you have changed the service address URL, then any customization to the metadata address URL will be lost.</value></data>
+  <data name="ClaimTypeNamePrimarySid" xml:space="preserve"><value>User SID</value></data>
+  <data name="ServiceApplicationProxyNameHelpMessage" xml:space="preserve"><value>The name to give the proxy.</value></data>
+  <data name="LocalFarmNotFound" xml:space="preserve"><value>Cannot access the local farm. Verify that the local farm is properly configured, currently available, and that you have the appropriate permissions to access the database before trying again.</value></data>
+  <data name="AzureAccessControlServiceProxyDoesNotExist" xml:space="preserve"><value>The Azure Access Control service proxy does not exist.</value></data>
+  <data name="AppPackageImportConfirmationMessage" xml:space="preserve"><value>This will import the package. Only import packages from trusted sources.</value></data>
+  <data name="RequestManagementRegexWarning" xml:space="preserve"><value>Using regular expression matching can be more expensive than other match types and should be used with caution.</value></data>
+  <data name="WopiBindingTargetIntervals" xml:space="preserve"><value>0||1||2-</value></data>
+  <data name="DatabaseNotFound" xml:space="preserve"><value>Cannot find the database.</value></data>
+  <data name="CanNotStartOrStopSystemService" xml:space="preserve"><value>Cannot start or stop the service '{0}'. It is a system service.</value></data>
+  <data name="InvalidHttpUrl" xml:space="preserve"><value>The Url must begin with http:// because SecureSocketsLayer parameter is not specified.</value></data>
+  <data name="UpdateGeneralException" xml:space="preserve"><value>The update couldn't be applied because an error occurred during processing.</value></data>
+  <data name="UpdateDiscoveryProofKeysFailServer" xml:space="preserve"><value>{0} failed to update proof keys for server {1}.</value></data>
+  <data name="BdcProxyMissing" xml:space="preserve"><value>No Business Connectivity Services proxy is associated with the current context.</value></data>
+  <data name="SecureResourceSuccess" xml:space="preserve"><value>Successfully secured resource '{0}' of type '{1}' by granting security group '{2}' '{3}' permissions .</value></data>
+  <data name="FarmAdminRestricted" xml:space="preserve"><value>You need to have Farm administrator priviliges to run this cmdlet.</value></data>
+  <data name="UpdatePhaseRollback" xml:space="preserve"><value>Unable to update Help, rolling back to the previous Help version.</value></data>
+  <data name="PSSnapinXMLFormatsNotLoaded" xml:space="preserve"><value>No Format files Found.</value></data>
+  <data name="SPContentDatabaseLimitsOutOfBounds" xml:space="preserve"><value>WarningSiteCount must be less than MaxSiteCount. If no warning threshold is desired, provide "0" as the WarningSiteCount value. The default value for these properties are as follows: MaxSiteCount defaults to 15000, WarningSiteCount defaults to 9000.  In order to set MaxSiteCount to a value less than the default WarningSiteCount, you must provide both parameters.</value></data>
+  <data name="PSCannotOverwriteExport" xml:space="preserve"><value>File {0} already exists. To overwrite the existing file use the -Force parameter.</value></data>
+  <data name="SPCmdletPipeBindContainerObjectNotFound" xml:space="preserve"><value>Cannot find an {0} object that contains the following {1}.</value></data>
+  <data name="LocalAndTimeNotAllowed" xml:space="preserve"><value>Cannot specify Local parameter and Time parameter at the same time.</value></data>
+  <data name="InvalidToFromPair" xml:space="preserve"><value>From and to parameter are unsupported together.</value></data>
+  <data name="SolutionTimeInvalid" xml:space="preserve"><value>The time input is invalid.</value></data>
+  <data name="ModelDeleteWarning" xml:space="preserve"><value>This will delete the model. This is not reversible.</value></data>
+  <data name="UpdateExtractingFiles" xml:space="preserve"><value>Extracting files.</value></data>
+  <data name="CopyAclToChildrenWarning" xml:space="preserve"><value>This will copy the access control list of the metadata object to its children.  This acts across all slices.</value></data>
+  <data name="CentralAdministrationServiceInstanceDisabled" xml:space="preserve"><value>Central Administration is already removed from this server.</value></data>
+  <data name="ParameterSetNameUnrecognized" xml:space="preserve"><value>The parameter set used is not recognized.</value></data>
+  <data name="SiteSubscriptionDeletionWarning" xml:space="preserve"><value>Deleting '{0}' will delete all member SPSites.</value></data>
+  <data name="SPGroupPipeBindReadMethodNotSupported" xml:space="preserve"><value>The parameterless Read method can only be used when this instance was initialized with an SPGroup object.</value></data>
+  <data name="EmailAddressInvalid" xml:space="preserve"><value>The e-mail address {0} is invalid.</value></data>
+  <data name="SPDatabaseMigrateInvalidDestinationDatabase" xml:space="preserve"><value>Cannot find destination content database specified by DestinationDatabase parameter.</value></data>
+  <data name="MissingTrustedProvider" xml:space="preserve"><value>Specified trusted login provider is not configured on a zone with claims windows auth.</value></data>
+  <data name="SiteSubscriptionPropertyCollectionDescription" xml:space="preserve"><value>Property collection For SPSiteSubscription '{0}'</value></data>
+  <data name="AllowUnattachedNotForAttachedDB" xml:space="preserve"><value>The -AllowUnattached switch can only be used with content databases that are not attached to the farm.</value></data>
+  <data name="PSCannotOverwriteBackup" xml:space="preserve"><value>File {0} already exists. Use the parameter -Force to overwrite an existing backup.</value></data>
+  <data name="UserSolutionAllowListMustNotBeInSiteSubscription" xml:space="preserve"><value>The site collection must not belong to a site subscription.</value></data>
+  <data name="UpdateRevisionApplied" xml:space="preserve"><value>Help update revision {0} was successfully applied.</value></data>
+  <data name="WOPIBindingOperationNoInput" xml:space="preserve"><value>{0} has no input. The operation has been cancelled.</value></data>
+  <data name="AppManagementProxyDoesNotExist" xml:space="preserve"><value>The App Management service proxy does not exist.</value></data>
+  <data name="ErrorInSPSiteFilterProperty" xml:space="preserve"><value>A filter matching {0} could not be found. This command accepts the following filters: “Owner”, “SecondaryContact”, or “LockState”.</value></data>
+  <data name="ContentDatabaseOrphanedDataWebPartMissing" xml:space="preserve"><value>Missing</value></data>
+  <data name="ImportModelConfirmationMessage" xml:space="preserve"><value>This will import the model from an xml file.</value></data>
+  <data name="PSSnapinFailedValidateXmlFile" xml:space="preserve"><value>Error occurred while validating the XML  configuration file {0}.    File ignored.</value></data>
+  <data name="ForceDeleteFailed" xml:space="preserve"><value>The catalog reported a duplicate metadata object on import even though the model was deleted by -force.</value></data>
+  <data name="SPCmdletPipeBindObjectNotUnique" xml:space="preserve"><value>More than one {0} object was found that matched {1}.</value></data>
+  <data name="SkipIntegrityChecksIsObsolete" xml:space="preserve"><value>SkipIntegrityChecks is no longer supported.</value></data>
+  <data name="ScaleOutLogEntryTimeOutNegative" xml:space="preserve"><value>The log entry timeout must be a non-negative value.</value></data>
+  <data name="TimerScheduleInvalid" xml:space="preserve"><value>Invalid Time: "The time given was not given in the proper format. See: Get-Help Set-SPTimerJob -detailed"</value></data>
+  <data name="BECWebServiceProxyDoesNotExist" xml:space="preserve"><value>The BEC web service proxy does not exist.</value></data>
+  <data name="SPDatabaseMigrateSiteCollectionValidationMessage" xml:space="preserve"><value>Validating migration of site collection with ID '{0}' from service database '{1}' to Content database '{2}' for service type '{3}'.</value></data>
+  <data name="PSInvalidServiceUrl" xml:space="preserve"><value>You must specify a valid mobile messaging service URL with HTTPS protocol.</value></data>
+  <data name="InvalidFilterString" xml:space="preserve"><value>Not a valid filter string format. The format is &lt;property&gt; &lt;operator&gt; &lt;value&gt;.</value></data>
+  <data name="SPDatabaseMigrateInvalidObjectTypeErrorMessage" xml:space="preserve"><value>Invalid site collection or site subscription object provided, cannot determine parameter type.</value></data>
+  <data name="UpdateInstallingFiles" xml:space="preserve"><value>Installing files</value></data>
+  <data name="UserSolutionNotActivated" xml:space="preserve"><value>The given userSolution is not Activated. Cannot uninstall it.</value></data>
+  <data name="NoTimerSchedule" xml:space="preserve"><value>Schedule must be specified.</value></data>
+  <data name="UpdateInvalidXml" xml:space="preserve"><value>XML Schema violation: Help contents contains invalid XML.</value></data>
+  <data name="CreatingBdcServiceAppProxy" xml:space="preserve"><value>Creating new BDC Service Application Proxy named {0}.</value></data>
+  <data name="LimitValue" xml:space="preserve"><value>Limit parameter can only be a positive integer or a String 'All'.</value></data>
+  <data name="MinRoleIsNotEnabled" xml:space="preserve"><value>The command was ignored since MinRole is not enabled.</value></data>
+  <data name="FarmCredentialsShouldBeProvidedIfNotUseVirtualAccount" xml:space="preserve"><value>UseVirtualAccount switch is not specified, farm credential should be supplied.</value></data>
+  <data name="PSAlreadyInUseRestoreSiteId" xml:space="preserve"><value>Another site collection with the same Site ID already exists at {0}. Remove the existing site collection or retry without using the -PreserveSiteID option.</value></data>
+  <data name="PSSnapinDescription" xml:space="preserve"><value>Register all administration Cmdlets for Microsoft SharePoint Server</value></data>
+  <data name="UpdateDownloadManifestFailure" xml:space="preserve"><value>Failed to download the manifest.</value></data>
+  <data name="ExportModelConfirmationMessage" xml:space="preserve"><value>This will export the model to an xml file.</value></data>
+  <data name="ClearAppDeniedEndpointsConfirmation" xml:space="preserve"><value>This will remove all App denied endpoints for this farm.</value></data>
+  <data name="AllWebApplicationNotAllowed" xml:space="preserve"><value>Cannot specify WebApplication parameter and AllWebApplication parameter at the same time.</value></data>
+  <data name="ScaleOutDatabaseSubRangePointMissing" xml:space="preserve"><value>A scale out database sub range point must be specified using the SubRangePoint parameter, pass $null as the value for the parameter to indicate the maximum.</value></data>
+  <data name="InvalidServiceApplicationProxyIdentity" xml:space="preserve"><value>The value specified for the Identity parameter is invalid.</value></data>
+  <data name="UpdateTooManySubdirectoryLevels" xml:space="preserve"><value>The update couldn't be applied because the content package contains too many subdirectory levels.</value></data>
+  <data name="ApplicationCredentialKeyWhatIfMessage" xml:space="preserve"><value>Sets the application credential key on the local server to the specified value.</value></data>
+  <data name="ScaleOutDatabaseRangePointMissing" xml:space="preserve"><value>A scale out database range point must be specified.</value></data>
+  <data name="UpdateInvalidHelpInfoUriErrorID" xml:space="preserve"><value>InvalidManifestUri</value></data>
+  <data name="MarketplaceAppsMustIncludeAssetIdAndContentMarket" xml:space="preserve"><value>Marketplace Apps must include an AssetId and a ContentMarket.</value></data>
+  <data name="UpdatedServer" xml:space="preserve"><value>Updated SPServer: {0}</value></data>
+  <data name="UriHelpMessage" xml:space="preserve"><value>URI to specify a remote service application to reference.</value></data>
+  <data name="NewWOPIBindingRetryMessage" xml:space="preserve"><value>The server did not respond. Trying again (attempt {0} of {1}).</value></data>
+  <data name="PSSnapinXMLFilesNotLoaded" xml:space="preserve"><value>No xml configuration files loaded.</value></data>
+  <data name="AllExistingFeatures" xml:space="preserve"><value>All existing features</value></data>
+  <data name="PSSnapinErrorsInXmlFile" xml:space="preserve"><value>Errors found in file {0}.</value></data>
+  <data name="GrantConfirmationMessage" xml:space="preserve"><value>This will give rights to the principal for the metadata object.</value></data>
+  <data name="DeleteCentralAdminWebApplication" xml:space="preserve"><value>Are you sure you want to delete Central Admin WebApplication? This will break the Farm!</value></data>
+  <data name="UpdateConfigRegKeyNotFound" xml:space="preserve"><value>The configuration registry key, {0}, wasn't found, and an attempt to create it failed.</value></data>
+  <data name="CanNotStartServiceDependedByServiceApplications" xml:space="preserve"><value>Cannot start the service '{0}', because service application '{1}' depends on it. Please create a service application to start the service.</value></data>
+  <data name="CreatingBdcServiceApp" xml:space="preserve"><value>Creating new BDC Service Application named {0} using server {1}.</value></data>
+  <data name="AssignmentThreshold" xml:space="preserve"><value>There are more than {0} objects in the AssignmentCollection object. This may consume a lot of memory. Start SPAssignment only when you need to keep the objects in memory. Use Stop-SPAssignment cmdlet to clear the assigment cache.</value></data>
+  <data name="IISSettingsNotFound" xml:space="preserve"><value>IIS settings for specified zone were not found.</value></data>
+  <data name="UpdateAppSiteDomainConfirmation" xml:space="preserve"><value>This will update the App site domain for this site.</value></data>
+  <data name="ServiceApplicationDoesNotSupportDefaultEndpointSelection" xml:space="preserve"><value>The service application does not support setting a default endpoint.</value></data>
+  <data name="UpdateInvalidHelpFiles" xml:space="preserve"><value>Aborting update because the following file(s) are not valid:</value></data>
+  <data name="NoFeaturesToInstall" xml:space="preserve"><value>There are no new features to install</value></data>
+  <data name="LanguagePackNotDeployed" xml:space="preserve"><value>Cannot uninstall the LanguagePack {0} because it is not deployed.</value></data>
+  <data name="SPDatabaseMigrateSiteCollectionTargetDescription" xml:space="preserve"><value>Site collection '{0}', service database '{1}', destination Content database '{2}', service type '{3}'.</value></data>
+  <data name="UpdateInstallFilesException" xml:space="preserve"><value>The update can't be completed due to an error encountered during installation. The Help files have been reverted to their original state before the update. We'll try to update the Help files again the next time you run Update-SPHelp.</value></data>
+  <data name="ServiceApplicationDoesNotSupportApplicationPool" xml:space="preserve"><value>The service application does not support an application pool property.</value></data>
+  <data name="UpdateSkipRevision" xml:space="preserve"><value>Skipping revision {0} because there are no updates for the installed cultures.</value></data>
+  <data name="UpdateRedirectingToHost" xml:space="preserve"><value>Redirecting URL {0} to {1}</value></data>
+  <data name="ConfirmMsgUpdateODataConnectionSettingMetadata" xml:space="preserve"><value>This will update the OData Connection Setting Metadata properties.</value></data>
+  <data name="InvalidAppManagementServiceApplication" xml:space="preserve"><value>The specified service application is not an AppManagementServiceApplication.</value></data>
+  <data name="ScaleOutDatabaseServiceApplicationNotFound" xml:space="preserve"><value>The specified SPScaleOutDatabaseServiceApplicationBase object could not be found.</value></data>
+  <data name="SPAppMarketplaceSettingsInvalidUrl" xml:space="preserve"><value>One of the specified Urls is invalid.</value></data>
+  <data name="SPWebTemplateNotEditable" xml:space="preserve"><value>The web template '{0}' with LCID '{1}' is a system template. Only custom installed templates can be modified.</value></data>
+  <data name="UpdateDownloadManifestFailureErrorID" xml:space="preserve"><value>ManifestError</value></data>
+  <data name="NeedsB2BUpgradeNotSupportedWithUnattachedDB" xml:space="preserve"><value>NeedsB2BUpgrade parameter does not support unattached content databases.</value></data>
+  <data name="MoveSPSiteDifferentWebApplication" xml:space="preserve"><value>The site collection being moved and the destination content database must be within the same Web application.</value></data>
+  <data name="NewServiceApplicationIdentityHelpMessage" xml:space="preserve"><value>The pipebind or guid of the BDC service.</value></data>
+  <data name="UpdateTooManySubdirectoryLevelsErrorID" xml:space="preserve"><value>ContentTooManySubdirLevels</value></data>
+  <data name="SubscriptionSettingsServiceObjectUnavailable" xml:space="preserve"><value>The SPSubscriptionSettingsService object is unavailable.</value></data>
+  <data name="ApplicationCredentialKeyRemoveWhatIfMessage" xml:space="preserve"><value>Removes the application credential key from the local server.</value></data>
+  <data name="ClaimsAuthenticationProvidersMixed" xml:space="preserve"><value>Authentication provider list contains both Claims and Classic providers.</value></data>
+  <data name="GetThrottleConfirmationMessage" xml:space="preserve"><value>This will fetch a throttle configuration for manipulation in PowerShell.</value></data>
+  <data name="ClaimsMigrationTriggerPermissionConfirmation" xml:space="preserve"><value>This operation will add full rights to the web application for '{0}'. Do you want to continue?</value></data>
+  <data name="CanNotStopServiceDependedByServiceApplications" xml:space="preserve"><value>Cannot stop the service '{0}', because service application '{1}' depends on it. Please delete all service applications to stop the service.</value></data>
+  <data name="SPServiceApplicationDoesNotSupportPublish" xml:space="preserve"><value>This service application does not support the publish operation.</value></data>
+  <data name="RegistryEntryFailedToAccess" xml:space="preserve"><value>A failure occurred when accessing the registry entry {0} located at registry key {1}.  Repair this product by selecting it from the Add/Remove Programs menu.</value></data>
+  <data name="SPServiceInstanceAlreadyStarted" xml:space="preserve"><value>'{0}' is already started on server '{1}'</value></data>
+  <data name="SecurityTokenServiceCertificateShouldProcess" xml:space="preserve"><value>You are about to change the signing certificate for the Security Token Service. Changing the certificate to an invalid, inaccessible or non-existent certificate will cause your SharePoint installation to stop functioning. Refer to the following article for instructions on how to change this certificate: https://go.microsoft.com/fwlink/?LinkID=178475. Are you sure you want to continue?</value></data>
+  <data name="OfficeExtensionSettingsTitle" xml:space="preserve"><value>Apps for Office Settings</value></data>
+  <data name="UserSolutionInvalidName" xml:space="preserve"><value>Given name is not in a valid format.</value></data>
+  <data name="UpdateCancelledErrorID" xml:space="preserve"><value>UpdateAborted</value></data>
+  <data name="AllServersInFarm" xml:space="preserve"><value>All Servers in the Farm.</value></data>
+  <data name="CentralAdministrationServiceInstanceNotFound" xml:space="preserve"><value>Couldn't find the Central Administration service instance on this server. Run Install-SPService on this server to ensure service instances are installed.</value></data>
+  <data name="ClaimIsNotIdentity" xml:space="preserve"><value>Claim does not represent a SharePoint Identity.</value></data>
+  <data name="SolutionRemovalOverride" xml:space="preserve"><value>Solution removal overridden.</value></data>
+  <data name="WOPIBindingAlreadyExist" xml:space="preserve"><value>One or more of the WOPI bindings specified in {0} already exist. The operation has been cancelled.</value></data>
+  <data name="SetMetadataObjectConfirmationMessage" xml:space="preserve"><value>This will change properties on the metadata object.</value></data>
+  <data name="FeatureInstalledSuccess" xml:space="preserve"><value>Feature {0} was successfully installed.</value></data>
+  <data name="WopiBindingTarget" xml:space="preserve"><value>{0} WOPI bindings||{0} WOPI binding||{0} WOPI bindings</value></data>
+  <data name="UserSolutionUpgradeUnnecessary" xml:space="preserve"><value>Source and destination solutions are identical.</value></data>
+  <data name="UpdatePhaseChecking" xml:space="preserve"><value>Checking for available Help updates</value></data>
+  <data name="ServiceApplicationPipeBindHelpMessage" xml:space="preserve"><value>Name or pipebind of the service application to reference.</value></data>
+  <data name="NoImportingInlineProxies" xml:space="preserve"><value>Importing inline proxies is not supported</value></data>
+  <data name="SPCmdletPipeBindObjectNotFound2" xml:space="preserve"><value>Cannot find a {0} object with {1}.</value></data>
+  <data name="StopSPAssignment" xml:space="preserve"><value>No assignment object was provided. Either specify the assignment object to stop or use -Global to stop the global assignment.</value></data>
+  <data name="PSSnapinXSDNotRead" xml:space="preserve"><value>Failed to read the XSD schema file {0}.</value></data>
+  <data name="ErrorInFilterValue" xml:space="preserve"><value>With "-eq and -ne" operators, the filter cannot contain wildcards in value.</value></data>
+  <data name="ClaimTypeNameSecurityGroup" xml:space="preserve"><value>Security Group</value></data>
+  <data name="ShouldProcessExportWeb" xml:space="preserve"><value>Perform an export of the site identified by {0}, into package file {1}. By default, only the last major versions of files and list items will be exported.</value></data>
+  <data name="ContinueWithOperationQuestion" xml:space="preserve"><value>Are you sure you want to perform this action?</value></data>
+  <data name="SPServerDoesNotExist" xml:space="preserve"><value>The server named '{0}' does not exist.</value></data>
+  <data name="ClearEntityNotificationWebConfirmationMessage" xml:space="preserve"><value>This will clear the entity notification web setting.</value></data>
+  <data name="RootWebExist" xml:space="preserve"><value>The Url {0} is a root Site Collection. A Web already exist at this address.</value></data>
+  <data name="ServiceApplicationDatabasePasswordHelpMessage" xml:space="preserve"><value>Password to use when connecting to the External System database server.</value></data>
+  <data name="InvalidFeatureDefinitionIdentity" xml:space="preserve"><value>The specified SPFeatureDefinition object could not be found.</value></data>
+  <data name="UpdateInvalidHelpInfoUri" xml:space="preserve"><value>The manifest URL, {0}, is invalid.</value></data>
+  <data name="ServicesSPServiceInstanceProvisionSuccess" xml:space="preserve"><value>Successfully provisioned service instance: {0}.</value></data>
+  <data name="SolutionRemovalLangPackDeployed" xml:space="preserve"><value>Language pack must be retracted before it can be removed.</value></data>
+  <data name="AppManagementServiceApplicationUnavailable" xml:space="preserve"><value>The App Management Service Application "{0}" is not currently online. Please ensure that {0} is up and running.</value></data>
+  <data name="SubscriptionSettingsServiceApplicationNotFound" xml:space="preserve"><value>The specified SPSubscriptionSettingsServiceApplication object could not be found.</value></data>
+  <data name="TemplateNotFound" xml:space="preserve"><value>Template is not found and is not applied.</value></data>
+  <data name="ExportFileAlreadyExist" xml:space="preserve"><value>The specified export file already exists. To overwrite, specify the -Force parameter.</value></data>
+  <data name="ClearBdcPartitionWarning" xml:space="preserve"><value>This will completely remove the Business Data Connectivity data for this partition.</value></data>
+  <data name="SPDatabaseMigrateInvalidSourceDatabase" xml:space="preserve"><value>Cannot find source database specified by Identity parameter.</value></data>
+  <data name="SetDeploymentIdOfTheFarm" xml:space="preserve"><value>Deployment ID of the farm will be set to {0}.</value></data>
+  <data name="InvalidScaleOutDatabaseServiceApplication" xml:space="preserve"><value>The specified service application is not a SPScaleOutDatabaseServiceApplicationBase.</value></data>
+  <data name="DatabaseServerAssignedWithoutDatabaseName" xml:space="preserve"><value>Database Server parameter cannot be assigned without Database Name parameter.</value></data>
+  <data name="RequestManagementInvalidRegexValue" xml:space="preserve"><value>The supplied Regex value is not valid.</value></data>
+  <data name="InvalidScaleOutDatabase" xml:space="preserve"><value>The specified database is not an SPScaleOutDatabase.</value></data>
+  <data name="RequestManagementMachineDuplicateMachineAddress" xml:space="preserve"><value>The specified machine address already exists.</value></data>
+  <data name="SPWebTemplateDoesNotExist" xml:space="preserve"><value>The web template named '{0}' does not exist.</value></data>
+  <data name="ApplicationCredentialKeyConfirmationMessage" xml:space="preserve"><value>Do you want to set the application credential key on the local server to the specified value?</value></data>
+  <data name="HeavySystemUse" xml:space="preserve"><value>The Limit value in {0} is higher than the default limit. Performing this operation may result in heavy use of the local system because the SPAssignment is started.</value></data>
+  <data name="SolutionNotInStore" xml:space="preserve"><value>The solution requested is not in store.</value></data>
+  <data name="LocalServerNotFound" xml:space="preserve"><value>Couldn't connect to this SharePoint server. Make sure that this server is part of a SharePoint farm, and can access the configuration database.</value></data>
+  <data name="NewWOPIBindingUrlNotFound" xml:space="preserve"><value>Cannot contact {0}. {1} has been cancelled.</value></data>
+  <data name="ErrorInSPSiteLockSateOperator" xml:space="preserve"><value>Operator {0} unsupported. The property "lockstate" can only be filtered using the -eq and -ne operators.</value></data>
+  <data name="PSSnapinFailedOpenXmlFile" xml:space="preserve"><value>Failed to open the XML configuration file " {0} for reading.  File ignored".</value></data>
+  <data name="CanNotStartOrStopServiceDependedByServiceApplications" xml:space="preserve"><value>Cannot start or stop the service '{0}'. The service application related to this service should be created/deleted, then start/stop the service.</value></data>
+  <data name="IrmInvalidServerParameterCombination" xml:space="preserve"><value>IRM cannot be enabled with the current settings. Please provide an IRM Certificate Server Url using tne CertificateServerUrl parameter or enable SharePoint to discover an IRM server by using the UseActiveDirectoryDiscovery parameter.</value></data>
+  <data name="StartSPServiceCompleted" xml:space="preserve"><value>Service instance provisioning jobs have been successfully scheduled for service '{0}'. You can run 'Get-SPServiceInstance' to check the service instances statuses.</value></data>
+  <data name="NewWOPIBindingFileNameInvalid" xml:space="preserve"><value>{0} is not a valid filename. {1} has been cancelled.</value></data>
+  <data name="ObjectStillExists" xml:space="preserve"><value>Operation cannot be performed because |0 still exists in SharePoint. To overwrite, specify the -Force parameter.</value></data>
+  <data name="UpdateManifestXmlValidationFailureErrorID" xml:space="preserve"><value>ManifestInvalidXml</value></data>
+  <data name="SetThrottleConfirmationMessage" xml:space="preserve"><value>This will update, enable, or disable a throttle configuration.</value></data>
+  <data name="AppUninstallationConfirmationMessage" xml:space="preserve"><value>This will uninstall the App. This is not reversible. Data in the app will not be retained.</value></data>
+  <data name="UpdateComponentCabinet" xml:space="preserve"><value>Update package</value></data>
+  <data name="ScaleOutLogQueryCorrelationIdMissing" xml:space="preserve"><value>The correlation id must be specified to be able to query the scale out log for a range limit point.</value></data>
+  <data name="ClaimTypeNameUserName" xml:space="preserve"><value>User Name</value></data>
+  <data name="UpdateInstallFilesExceptionErrorID" xml:space="preserve"><value>InstallFilesException</value></data>
+  <data name="SPUserPipeBindReadMethodNotSupported" xml:space="preserve"><value>The parameterless Read method can only be used when this instance was initialized with an SPUser object.</value></data>
+  <data name="PSSnapinXMLFileNotRead" xml:space="preserve"><value>Could not read the XML Configuration file in the folder {0}.</value></data>
+  <data name="SPDatabaseMigrateSiteSubscriptionValidationMessage" xml:space="preserve"><value>Validating migration of site subscription with ID '{0}' from service database '{1}' to Content database '{2}' for service type '{3}'.</value></data>
+  <data name="RequestManagementRuleDoesNotExist" xml:space="preserve"><value>Rule does not exist in rule collection.</value></data>
+  <data name="ShouldContinueRestoreFarm" xml:space="preserve"><value>Warning: All selected items will be overwritten.  Do you want them to be overwritten (y/n)?</value></data>
+  <data name="IrmSettingsFarmShouldProcess" xml:space="preserve"><value>You are about to change the Information Rights Management (IRM) settings for this farm. Changing the certificate server to an invalid, inaccessible or non-existent address will cause IRM in your SharePoint installation to stop functioning. Are you sure you want to continue?</value></data>
+  <data name="AddMemberShell" xml:space="preserve"><value> '{0}' to {1} of the database {2}</value></data>
+  <data name="SPServiceApplicationUpgradeError" xml:space="preserve"><value>Upgrade of database 'Id = {0}, Name = {1}, Type = {2}' failed for service application 'Id = {3}, Name = {4}, Type = {5}'.</value></data>
+  <data name="AppManagementServiceApplicationProxyNameDuplicate" xml:space="preserve"><value>An App Management Service application proxy object with name {0} already exists.</value></data>
+  <data name="FeatureDefinitionNotFound" xml:space="preserve"><value>The Feature is not a Farm Level Feature and is not found in a Site level defined by the Url {0}.</value></data>
+  <data name="NeedsB2BUpgradeAndFilterNotTogether" xml:space="preserve"><value>Cannot specify the filter parameter and NeedsB2BUpgrade at the same time.</value></data>
+  <data name="ClaimIsNotEncodable" xml:space="preserve"><value>"Claim is not encodable."</value></data>
+  <data name="WarnModelHasNoChildren" xml:space="preserve"><value>BDC objects of type "Model" do not contain child objects.</value></data>
+  <data name="PSSiteFoundAsDeleted" xml:space="preserve"><value>A deleted site collection with the same ID already exists at {0}. Remove the existing site collection or retry without using the -PreserveSiteID option.</value></data>
+  <data name="SPServiceApplicationSecurityIncorrectType" xml:space="preserve"><value>Incorrect ObjectSecurity type</value></data>
+  <data name="InvalidScaleOutDatabaseDataPartSelection" xml:space="preserve"><value>The specified data range to be moved is conflicting with the range ordering of the source and target databases.</value></data>
+  <data name="AppUpdateConfirmationMessage" xml:space="preserve"><value>This will update the App to a new version. Once completed, the update is not reversible.</value></data>
+  <data name="InvalidScaleOutDatabaseSplitPercentage" xml:space="preserve"><value>The source percentage must be a value between 1 and 100.</value></data>
+  <data name="ServicesSPServiceProxyNoneToInstall" xml:space="preserve"><value>Service installation has determined that there are no proxies to install.</value></data>
+  <data name="InvalidUrl" xml:space="preserve"><value>Url should begin  either with http:// or https://</value></data>
+  <data name="InvalidKey" xml:space="preserve"><value>{0} is not a valid key. </value></data>
+  <data name="ApplicationPoolAccountInvalid" xml:space="preserve"><value>You cannot specify ApplicationPoolAccount if the ApplicationPool parameter is not provided.</value></data>
+  <data name="BdcServiceApplicationNotFound" xml:space="preserve"><value>The serivce application was not found.</value></data>
+  <data name="ServicesSPServiceProxyInstallSuccess" xml:space="preserve"><value>Successfully installed service proxy: {0}.</value></data>
+  <data name="SPIdentityProviderCmdletInvalidCertificate" xml:space="preserve"><value>Certificate file must contain only one valid X509 certificate without private keys.</value></data>
+  <data name="ClaimsAuthenticationDisabled" xml:space="preserve"><value>Claims authentication is not enabled on the Web Application.</value></data>
+  <data name="ImportPartitionConfirmationMessage" xml:space="preserve"><value>This will import an entire partition of Business Data Connectivity data from a file.</value></data>
+  <data name="RevokeConfirmationMessage" xml:space="preserve"><value>This will take away rights from the principal for the metadata object.</value></data>
+  <data name="UpdateInvalidFileDescription" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="SolutionRemovalDeployed" xml:space="preserve"><value>Solution must be retracted/uninstalled before it can be removed.</value></data>
+  <data name="ServicesSPServiceProxyProvisionSuccess" xml:space="preserve"><value>Successfully provisioned service proxy: {0}.</value></data>
+  <data name="ServerRoleConversionJobAlreadyExists" xml:space="preserve"><value>A server role conversion timer job for server '{0}' already exists.</value></data>
+  <data name="SPHealthAnalysisRuleNotFoundWithSpecifiedName" xml:space="preserve"><value>The Health Analysis Rule with the specified name {0} is not found.</value></data>
+  <data name="NewWOPIBindingUrlUnauthorized" xml:space="preserve"><value>You are not authorized to connect to {0}. {1} has been cancelled.</value></data>
+  <data name="IrmAuthenticationCertificateNoPrivateKey" xml:space="preserve"><value>Could not find a private key for the authentication certificate with the name {0} in the local certificate store. Ensure that the certificate has a private key installed in the local certificate store.</value></data>
+  <data name="FarmCredentialsShouldNotBeProvidedIfUseVirtualAccount" xml:space="preserve"><value>UseVirtualAccount switch is specified, farm credential should not be supplied.</value></data>
+  <data name="UpgradeIsPending" xml:space="preserve"><value>This SharePoint farm currently has pending upgrades.  The cmdlet {0} cannot be executed until the upgrade is completed.</value></data>
+  <data name="UpdateInvalidXmlNamespace" xml:space="preserve"><value>XML Schema violation: Help contents must be in the target namespace {0}.</value></data>
+  <data name="MigrationDestination" xml:space="preserve"><value>Destination</value></data>
+  <data name="SiteSubscriptionUnchangeableWarning" xml:space="preserve"><value>Once the site subscription is set, it cannot be changed.</value></data>
+  <data name="ScanForFeatures" xml:space="preserve"><value>Scanning for all existing features</value></data>
+  <data name="IdentityAndFilterNotAllowed" xml:space="preserve"><value>Cannot apply the filter parameter to the Identity because it is not a collection of Objects.</value></data>
+  <data name="WOPIProofKeysError" xml:space="preserve"><value>Sorry, we have encountered an error loading or refreshing the WOPI Proof Keys and {0} has failed.</value></data>
+  <data name="IrmSubscriptionEnabledButFarmDisabled" xml:space="preserve"><value>IRM has been disabled in the farm. Site Subscriptions cannot configure custom IRM settings when IRM is disabled at the farm level.</value></data>
+  <data name="UpdatePhaseExtracting" xml:space="preserve"><value>Extracting Help updates</value></data>
+  <data name="NewWOPIBindingAllowHttpHint" xml:space="preserve"><value> If you are using a server configured with HTTP, you must include the {0} parameter.</value></data>
+  <data name="PSSnapinCoreCmdlets" xml:space="preserve"><value>Unable to register core product cmdlets.</value></data>
+  <data name="UnsupportedCompatibilityLevelWebApp" xml:space="preserve"><value>{0} is not a supported version in the web application {1} with SiteCreationMode {2} </value></data>
+  <data name="UpdateModuleName" xml:space="preserve"><value>SharePoint Help Updater</value></data>
+  <data name="UpdateWopiBindingConcurrent" xml:space="preserve"><value> Sorry, the operation failed because another operation was updating WOPI bindings at the same time. Please try again. </value></data>
+  <data name="NoWayToBindNewCertificate" xml:space="preserve"><value>You might need to bind a certificate with the IIS site to use the app domain through SSL. Because no port is specified, an SSL certificate can’t be bound for the app domain. If SSL bridging is used and certificate errors are ignored at the bridge and in IIS, then this won’t cause a problem.</value></data>
+  <data name="SolutionDeploymentWarningsOccurred" xml:space="preserve"><value>Warnings occurred during solution deployment.</value></data>
+  <data name="BdcServiceApplicationRequired" xml:space="preserve"><value>A BdcServiceApplication is required. No service application was provided, or the one provided was not a Business Data Connectivity service application.</value></data>
+  <data name="WOPIOperationUnknownFailure" xml:space="preserve"><value>Sorry, we have encountered an error and {0} has failed.</value></data>
+  <data name="UserLicenseSecurityGroupNotFound" xml:space="preserve"><value>Cannot find a security group with the following name: {0}</value></data>
+  <data name="ApplicationPoolExists" xml:space="preserve"><value>ApplicationPool exists, either specify an existing ApplicationPool alone, or specify a non existing ApplicatioPool and an ApplicationPoolAccount.</value></data>
+  <data name="ContentDatabaseNotFound" xml:space="preserve"><value>The content database could not be found.</value></data>
+  <data name="ClaimsAuthenticationHasMultipleSamlAuthenticationProviders" xml:space="preserve"><value>Multiple SAML based authentication providers configured.</value></data>
+  <data name="ProxyNotBdc" xml:space="preserve"><value>Provided proxy was not a Business Data Connectivity proxy.</value></data>
+  <data name="RequestManagementInvalidValueForMatchType" xml:space="preserve"><value>The supplied Value is not valid for the supplied MatchType.</value></data>
+  <data name="ClaimTypeNameEmail" xml:space="preserve"><value>Email</value></data>
+  <data name="ClearAppDeniedEndpointConfirmation" xml:space="preserve"><value>This will remove the App denied endpoint for this farm.</value></data>
+  <data name="PSSnapinXMLFormatNotRead" xml:space="preserve"><value>Could not read the Format file in the folder {0}.</value></data>
+  <data name="UpdateConfigRegKeyNotFoundErrorID" xml:space="preserve"><value>MissingRegKey</value></data>
+  <data name="AppJobRetryConfirmationMessage" xml:space="preserve"><value>This will retry the tasks that have encountered errors for the App.</value></data>
+  <data name="InvokingAddBdcServiceAppProxy" xml:space="preserve"><value>The Business Data Connectivity Service Application Proxy is being added.</value></data>
+  <data name="SpecifyValidURI" xml:space="preserve"><value>Please specify a valid URI.</value></data>
+  <data name="UsernameAndPasswordTogether" xml:space="preserve"><value>Username and Password must be specified together. If you mean for one to be empty, use the empty string instead of null.</value></data>
+  <data name="ServiceProxyNotFound" xml:space="preserve"><value>The service proxy was not found.</value></data>
+  <data name="InvalidSiteObject" xml:space="preserve"><value>The specified SPSite object could not be found.</value></data>
+  <data name="ServiceApplicationDatabaseServerHelpMessage" xml:space="preserve"><value>SPServer of the BDC Metadata Store.</value></data>
+  <data name="InvalidFailoverInstance" xml:space="preserve"><value>The specified failover database instance could not be found.</value></data>
+  <data name="SPDatabaseMigrateInvalidSiteCollection" xml:space="preserve"><value>Cannot find site collection specified by SiteCollection parameter.</value></data>
+  <data name="OnCatalogsOnly" xml:space="preserve"><value>This command is only supported on Catalogs.</value></data>
+  <data name="PSSnapinXMLTypesNotRead" xml:space="preserve"><value>Could not read the Types files in the folder {0}.</value></data>
+  <data name="UpdateInstallationNotFound" xml:space="preserve"><value>The SharePoint installation wasn't found.</value></data>
+  <data name="InvalidDatabaseServer" xml:space="preserve"><value>The specified database server could not be found.</value></data>
+  <data name="WOPIBindingNotExist" xml:space="preserve"><value>{0} is trying to change one or more WOPI bindings that do not exist. The operation has been cancelled.</value></data>
+  <data name="SetLocalOnlyPassPhraseLater" xml:space="preserve"><value>The passphrase entered must first be applied to the farm by using this command without the LocalServerOnly parameter. The LocalServerOnly parameter should only be used once the command has been used successfully in the farm.</value></data>
+  <data name="CanNotStartOrStopHiddenService" xml:space="preserve"><value>Cannot start or stop the service '{0}'. It is a hidden service.</value></data>
+  <data name="SPDatabaseMigrateInvalidSiteSubscription" xml:space="preserve"><value>Cannot find site subscription specified by SiteSubscription parameter.</value></data>
+  <data name="LeavingProcessMethod" xml:space="preserve"><value>Leaving {0} Method of {1}.</value></data>
+  <data name="ClaimMappingIdentityProviderNotFound" xml:space="preserve"><value>Identity Provider Claim currently selected is not in the list of mapped claims.</value></data>
+  <data name="UpdateGeneralExceptionErrorID" xml:space="preserve"><value>UnhandledException</value></data>
+  <data name="ClaimTypeNameUpn" xml:space="preserve"><value>User Principal Name</value></data>
+  <data name="PSSnapinVendor" xml:space="preserve"><value>Microsoft Corporation</value></data>
+  <data name="UpdateNoApplicableUpdates" xml:space="preserve"><value>No applicable updates were found.</value></data>
+  <data name="IrmMissingSubscriptionIrmServerParameter" xml:space="preserve"><value>An RMS Certificate Server Url must be provided.</value></data>
+  <data name="ClaimMappingIdentityNotFound" xml:space="preserve"><value>Identifier Claim currently selected is not in the list of mapped claims.</value></data>
+  <data name="UpdateWopiZoneConcurrent" xml:space="preserve"><value> Sorry, the operation failed because another operation was updating the WOPI zone at the same time. Please try again. </value></data>
+  <data name="SPContentDatabaseMultipleMatchingNames" xml:space="preserve"><value>There exists more than one content database with the name "{0}". Provide the Id as input to uniquely identify the desired content database.</value></data>
+  <data name="IdentityDoesNotExist" xml:space="preserve"><value>The {0} entered in the command line does not exist.</value></data>
+  <data name="ShouldProcessBackupFarmDifferential" xml:space="preserve"><value>For all items specified, perform a backup of all changes since the last full backup occurred, to the backup package {0}.</value></data>
+  <data name="ServiceAddressUrlTooLong" xml:space="preserve"><value>Cannot validate argument on parameter 'ServiceAddressUrl'. The argument length of {0} is too long. Shorten the length of the argument to less than or equal to {1} and then try the command again.</value></data>
+  <data name="ServiceAppProxyWithGivenNameNotFound" xml:space="preserve"><value>The service application proxy with the given name was not found.</value></data>
+  <data name="ShouldProcessServiceConnectionPointBindingInformation" xml:space="preserve"><value>Ensuring and updating the Service Connection Point for the current farm in Active Directory</value></data>
+  <data name="ShouldProcessExportList" xml:space="preserve"><value>Perform an export of the list identified by {0}, into package file {1}. By default, only the last major versions of files and list items will be exported.</value></data>
+  <data name="ClaimsAuthenticationIsNotDefaultSaml" xml:space="preserve"><value>SAML based claim authentication is not compatible.</value></data>
+  <data name="ParameterIsUnsupported" xml:space="preserve"><value>Parameter is unsupported in this parameter set.</value></data>
+  <data name="UpdateInvalidTextCharacters" xml:space="preserve"><value>Text file contains invalid characters.</value></data>
+  <data name="UserSolutionUpgradeIncompatible" xml:space="preserve"><value>Given solution cannot be upgraded to the provided ToSolution because the solutions have different Guids.</value></data>
+  <data name="PSSnapinInvalidFeatureId" xml:space="preserve"><value>The format of FeatureDependencyId Field in CmdletName {0}, is invalid {1}.</value></data>
+  <data name="MigrationSource" xml:space="preserve"><value>Source</value></data>
+  <data name="ServiceApplicationNameHelpMessage" xml:space="preserve"><value>The name to call the service application.</value></data>
+  <data name="EntityActivationConfirmationMessage" xml:space="preserve"><value>Executing this cmdlet will activate the External Content Type.</value></data>
+  <data name="InvalidSiteSubscriptionObject" xml:space="preserve"><value>The specified SPSiteSubscription object could not be found.</value></data>
+  <data name="SPMobileMessagingAccountPipeBindReadMethodNotSupported" xml:space="preserve"><value>Use the SPMobileMessagingAccountPipeBind.Read methods that take a SPWebApplicationPipeBind.</value></data>
+  <data name="SPCmdletSPInternalAppStateQueryJobDefinitionNotFound" xml:space="preserve"><value>A valid object cannot be found for the SharePoint internal app state query job definition.</value></data>
+  <data name="ServiceApplicationSharingHelpMessage" xml:space="preserve"><value>True if the service application should be published.</value></data>
+  <data name="DefaultWebServiceNotFound" xml:space="preserve"><value>Could not find the default webservice.</value></data>
+  <data name="RoleConversionNotAllowedForServer" xml:space="preserve"><value>The role conversion from '{0}' to '{1}' for server '{2}' is not allowed.</value></data>
+  <data name="NoSettingsForDisplayName" xml:space="preserve"><value>The -SettingId parameter may not be specified when setting the display name, since display name is independent of SettingIds.</value></data>
+  <data name="ScaleOutLogQueryMajorActionMissing" xml:space="preserve"><value>The major action must be specified to be able to query the scale out log for a correlation id or range limit point.</value></data>
+  <data name="Cert_CertificateNotFoundInMetadataDocument" xml:space="preserve"><value>Metadata document does not contain any valid certificates.</value></data>
+  <data name="ScaleOutDatabaseMoveSuccessful" xml:space="preserve"><value>The move operation completed successfully.</value></data>
+  <data name="InvalidOperatorInFilterString" xml:space="preserve"><value>Illegal operator usage in specifying filter. The filter command takes only -eq, -ne, -like, -notlike operators.</value></data>
+  <data name="AccountNotFound" xml:space="preserve"><value>The account {0} was not found. If it is not registered yet, use the New-SPManagedAccount cmdlet.</value></data>
+  <data name="ErrorInSPWebTemplateFilterValue" xml:space="preserve"><value>The template config must be an integer.</value></data>
+  <data name="ApplicationPoolAccountNotFound" xml:space="preserve"><value>ApplicationPoolAccount is not found.</value></data>
+  <data name="InvalidCompatibilityLevel" xml:space="preserve"><value>{0} is not a valid version.</value></data>
+  <data name="NoSetPermissions" xml:space="preserve"><value>The invoker does not have rights to change permissions on this object.</value></data>
+  <data name="ObjectNotFound" xml:space="preserve"><value>The object was not found</value></data>
+  <data name="UpdateDiscoveryProofKeysFailAll" xml:space="preserve"><value>{0} failed to update proof keys for all servers.</value></data>
+  <data name="RestoreSPFarmOperationCanceled" xml:space="preserve"><value>Operation cancelled. Confirm the overwrite operation or use "-RestoreMethod new" to restore as a new database.</value></data>
+  <data name="ServiceAddressMetadataUrlTooLong" xml:space="preserve"><value>Cannot validate argument on parameter 'ServiceAddressMetadataUrl'. The argument length of {0} is too long. Shorten the length of the argument to less than or equal to {1} and then try the command again.</value></data>
+  <data name="CannotSwitchDatabaseAuthSchemes" xml:space="preserve"><value>Cannot switch database authentication schemes without creating a new database.</value></data>
+  <data name="ApplicationPoolNotFound" xml:space="preserve"><value>The specified application pool could not be found.</value></data>
+  <data name="SPMobileMessagingAccountPipeBindRequired" xml:space="preserve"><value>You must specify a valid mobile messaging account object or mobile messaging account identity.</value></data>
+  <data name="ServiceConnectionPointCannotBeDeleted" xml:space="preserve"><value>Unable to delete Service Connection Point at {0}: Object Not Found</value></data>
+  <data name="UpdateCancelled" xml:space="preserve"><value>Aborting the update because the user has cancelled the operation.</value></data>
+  <data name="ApplicationCredentialKeyRemoveConfirmationCaption" xml:space="preserve"><value>Remove-SPApplicationCredentialKey Confirmation</value></data>
+  </root>

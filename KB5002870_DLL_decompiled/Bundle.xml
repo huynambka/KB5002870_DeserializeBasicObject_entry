@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<bundle 
+  name="Microsoft.UsageAnalyticsUpdateFlow"
+  description="Partial update flow for usage analytics"
+  version="16.0.0.0">
+  <properties>
+    <property name="type" value="flow" />
+    <property name="flowFormat" value="flow" />
+    <property name="flowResource" value="UsageAnalyticsUpdateFlow.flow" />
+  </properties>
+</bundle>

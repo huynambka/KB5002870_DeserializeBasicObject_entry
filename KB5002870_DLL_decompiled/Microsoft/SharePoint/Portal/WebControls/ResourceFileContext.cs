@@ -1,0 +1,35 @@
+namespace Microsoft.SharePoint.Portal.WebControls;
+
+public enum ResourceFileContext
+{
+	Null,
+	SiteSpecificImage,
+	SiteSpecificStyle,
+	SharedImage,
+	SharedLocImage,
+	SharedStyle,
+	SharedScript,
+	SitePage,
+	SiteAdminPage,
+	SiteAdminPageWithSubWeb,
+	GlobalAdminPage,
+	SpsGlobalAdminScript,
+	GlobalAdminStyle,
+	GlobalAdminImage,
+	SharedOrGlobalAdminStyle,
+	SharedOrGlobalAdminImage,
+	SpsGlobalAdminImage,
+	StsGlobalAdminImage,
+	StsGlobalAdminPage,
+	SharedOrSpsGlobalAdminScript,
+	SharedOrStsGlobalAdminImage,
+	SharedOrStsGlobalAdminPage,
+	SiteSpecificOrSpsGlobalAdminImage,
+	SharedOrSpsGlobalAdminImage,
+	SiteURL,
+	OntFiles,
+	Layouts,
+	LayoutsPageWithSubWeb,
+	SSOPage,
+	LayoutsPageWithSubWebAndTenantCheck
+}

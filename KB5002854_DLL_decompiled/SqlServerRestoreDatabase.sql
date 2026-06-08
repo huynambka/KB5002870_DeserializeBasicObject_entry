@@ -1,0 +1,6 @@
+RESTORE DATABASE {0}
+	FROM DISK={1}
+	WITH
+	MOVE {2} TO {3},
+	MOVE {4} TO {5};
+

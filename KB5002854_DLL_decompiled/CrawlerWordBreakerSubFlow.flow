@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//WordBreakerManagedPropertiesInfo" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+        
+    <Operator name="WordBreakerManagedPropertiesInfo" type="Microsoft.Ceres.ContentEngine.NlpOperators.WordBreaker">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//SetFakeLanguage" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="languageField" value="&quot;language&quot;" />
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="tokenAnnotationName" value="token" />
+        <Property name="altTokenAnnotationName" value="alttoken" />
+        <Property name="annotateTokenSegments" value="True" />
+        <Property name="annotateNGramsForTokenSegments" value="True" />
+        <Property name="managedPropertiesInfoFieldName" value="ManagedPropertiesInfo" />
+        <!-- 
+          What to do when the operator stops processing premature? The value here/true means that 
+          the partial processed managed property (see propertiesField) is set and the operator is 
+          yielding partial results. 
+          The default/false would make the operator to raise an eval exception instead. 
+        -->
+        <Property name="enablePartialProcessing" value="True" />
+        <!-- The bool field to set in case of partial processing -->
+        <Property name="propertiesField" value="&quot;ManagedPropertiesBucket&quot;" />
+        <!-- maxInput limits the number of characters processed by the operator (per field!) -->
+        <Property name="maxInput" value="1000000" />
+        <!-- 
+           maxAnnotations limits the number of annotations produced by the operator (per field) 
+           before it stops processing (see enablePartialProcessing). In O15 M3 and Beta1 we used 
+           a 30000 annotations limit. Now we leave the annotations unlimited and use the input
+           size limit maxInput instead.
+           Setting it to null/default like here is deactivating the limit.
+           If you want back to the M3/B1 limit remove the comments...
+        -->
+        <!-- <Property name="maxAnnotations" value="30000" /> -->
+        <!-- The iterable part -->
+        <Property name="fieldListProvider" value="ManagedProperties" />
+        <Property name="fieldListProviderArguments" value="{&quot;ManagedPropertiesInfo&quot;=&quot;${ManagedPropertiesInfo}&quot;,&quot;AdditionalProperties&quot;=&quot;body,DisplayAuthor,ClassificationType,PhoneNumber,PrivacyIndicator&quot;}" />
+      <!-- All of the other mechanics to get the iteration done is derived from other settings -->
+      </Properties>
+    </Operator>
+
+    <Operator name="SetFakeLanguage" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//EnglishWordbreaker" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema sortedPrefix="0">
+        <Field name="fakeLanguage" type="String" canBeNull="true" expression="&quot;en&quot;" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="EnglishWordbreaker" type="Microsoft.Ceres.ContentEngine.NlpOperators.WordBreaker">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="languageField" value="&quot;fakeLanguage&quot;" />
+        <Property name="fieldList" value="[&quot;docacl&quot;,&quot;policyacl&quot;,&quot;policyacl2&quot;]" />
+      </Properties>
+    </Operator>    
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

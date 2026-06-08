@@ -1,0 +1,178 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<DlpPolicyTemplates>
+  <!-- U.S. Personally Identifiable Information (PII) Data -->
+  <DlpPolicyTemplate name="$Resources:dlccore,DlpPolicyTemplateUSPiiName;" version="16.0.0" id="F7C29AEC-A52D-4502-9670-141424A83F9B">
+    <ShortDescription>$Resources:dlccore,DlpPolicyTemplateUSPiiShortDescription;</ShortDescription>
+    <Description>$Resources:dlccore,DlpPolicyTemplateUSPiiDescription;</Description>
+    <SupportedContent>$Resources:dlccore,DlpPolicyTemplateUSPiiSupportedContent;</SupportedContent>
+    <DlpRuleTemplate name="$Resources:dlccore,DlpPolicyTemplateUSPiiRule1Name" id="dd4ebc8e-0bf3-46d5-a6e6-159a88d03345" index="1">
+      <Conditions>
+        <AccessScope>
+          <AccessScopeValue>OutsideTheOrganization</AccessScopeValue>
+        </AccessScope>
+        <ContentContainsSensitiveInformation>
+          <SensitiveInformationType name="U.S. Individual Taxpayer Identification Number (ITIN)" />
+          <SensitiveInformationType name="U.S. Social Security Number (SSN)" />
+          <SensitiveInformationType name="U.S. / U.K. Passport Number" />
+        </ContentContainsSensitiveInformation>
+      </Conditions>
+    </DlpRuleTemplate>
+  </DlpPolicyTemplate>
+  <!-- U.S. Gramm-Leach-Bliley Act (GLBA) -->
+  <DlpPolicyTemplate name="$Resources:dlccore,DlpPolicyTemplateUSGlbaName;" version="16.0.0" id="56897729-EF5F-4ED6-ACAB-3261C53FAC11">
+    <ShortDescription>$Resources:dlccore,DlpPolicyTemplateUSGlbaShortDescription;</ShortDescription>
+    <Description>$Resources:dlccore,DlpPolicyTemplateUSGlbaDescription;</Description>
+    <SupportedContent>$Resources:dlccore,DlpPolicyTemplateUSGlbaSupportedContent;</SupportedContent>
+    <DlpRuleTemplate name="$Resources:dlccore,DlpPolicyTemplateUSGlbaRule1Name;" id="ccf7c8a6-d609-467a-805e-82ee7d4ff49e" index="1">
+      <Conditions>
+        <AccessScope>
+          <AccessScopeValue>OutsideTheOrganization</AccessScopeValue>
+        </AccessScope>
+        <ContentContainsSensitiveInformation>
+          <SensitiveInformationType name="Credit Card Number" />
+          <SensitiveInformationType name="U.S. Bank Account Number" />
+          <SensitiveInformationType name="U.S. Individual Taxpayer Identification Number (ITIN)" />
+          <SensitiveInformationType name="U.S. Social Security Number (SSN)" />
+        </ContentContainsSensitiveInformation>
+      </Conditions>
+    </DlpRuleTemplate>
+  </DlpPolicyTemplate>
+  <!-- PCI Data Security Standard (PCI DSS) -->
+  <DlpPolicyTemplate name="$Resources:dlccore,DlpPolicyTemplatePciDssName;" version="16.0.0" id="95C83517-341A-48B8-9479-B82ADA039B09">
+    <ShortDescription>$Resources:dlccore,DlpPolicyTemplatePciDssShortDescription;</ShortDescription>
+    <Description>$Resources:dlccore,DlpPolicyTemplatePciDssDescription;</Description>
+    <SupportedContent>$Resources:dlccore,DlpPolicyTemplatePciDssSupportedContent;</SupportedContent>
+    <DlpRuleTemplate name="$Resources:dlccore,DlpPolicyTemplatePciDssRule1Name;" id="46fe1aa7-2e7d-4f2c-926e-84b6fc2a747c" index="1">
+      <Conditions>
+        <AccessScope>
+          <AccessScopeValue>OutsideTheOrganization</AccessScopeValue>
+        </AccessScope>
+        <ContentContainsSensitiveInformation>
+          <SensitiveInformationType name="Credit Card Number" />
+        </ContentContainsSensitiveInformation>
+      </Conditions>
+    </DlpRuleTemplate>
+  </DlpPolicyTemplate>
+  <!-- U.K. Financial Data -->
+  <DlpPolicyTemplate name="$Resources:dlccore,DlpPolicyTemplateUKFDName;" version="16.0.0" id="F5F8310F-A6DE-4837-828B-6A626F1CDF09">
+    <ShortDescription>$Resources:dlccore,DlpPolicyTemplateUKFDShortDescription;</ShortDescription>
+    <Description>$Resources:dlccore,DlpPolicyTemplateUKFDDescription;</Description>
+    <SupportedContent>$Resources:dlccore,DlpPolicyTemplateUKFDSupportedContent;</SupportedContent>
+    <DlpRuleTemplate name="$Resources:dlccore,DlpPolicyTemplateUKFDRule1Name;" id="6f4afda2-b465-46ce-98d3-83c26337db62" index="1">
+      <Conditions>
+        <AccessScope>
+          <AccessScopeValue>OutsideTheOrganization</AccessScopeValue>
+        </AccessScope>
+        <ContentContainsSensitiveInformation>
+          <SensitiveInformationType name="Credit Card Number" />
+          <SensitiveInformationType name="EU Debit Card Number" />
+          <SensitiveInformationType name="SWIFT Code" />
+        </ContentContainsSensitiveInformation>
+      </Conditions>
+    </DlpRuleTemplate>
+  </DlpPolicyTemplate>
+  <!-- U.S. Financial Data -->
+  <DlpPolicyTemplate name="$Resources:dlccore,DlpPolicyTemplateUSFDName;" version="16.0.0" id="EDB4ACC6-E696-4C34-966A-E66DC47A745F">
+    <ShortDescription>$Resources:dlccore,DlpPolicyTemplateUSFDShortDescription;</ShortDescription>
+    <Description>$Resources:dlccore,DlpPolicyTemplateUSFDDescription;</Description>
+    <SupportedContent>$Resources:dlccore,DlpPolicyTemplateUSFDSupportedContent;</SupportedContent>
+    <DlpRuleTemplate name="$Resources:dlccore,DlpPolicyTemplateUSFDRule1Name;" id="729e725e-d13d-4d50-8033-41dee64d8590" index="1">
+      <Conditions>
+        <AccessScope>
+          <AccessScopeValue>OutsideTheOrganization</AccessScopeValue>
+        </AccessScope>
+        <ContentContainsSensitiveInformation>
+          <SensitiveInformationType name="Credit Card Number" />
+          <SensitiveInformationType name="U.S. Bank Account Number" />
+          <SensitiveInformationType name="ABA Routing Number" />
+        </ContentContainsSensitiveInformation>
+      </Conditions>
+    </DlpRuleTemplate>
+  </DlpPolicyTemplate>
+  <!-- U.K. Personally Identifiable Information (PII) Data -->
+  <DlpPolicyTemplate name="$Resources:dlccore,DlpPolicyTemplateUKPiiName;" version="16.0.0" id="6D672331-5C2E-406C-B692-4A9816C986C6">
+    <ShortDescription>$Resources:dlccore,DlpPolicyTemplateUKPiiShortDescription;</ShortDescription>
+    <Description>$Resources:dlccore,DlpPolicyTemplateUKPiiDescription;</Description>
+    <SupportedContent>$Resources:dlccore,DlpPolicyTemplateUKPiiSupportedContent;</SupportedContent>
+    <DlpRuleTemplate name="$Resources:dlccore,DlpPolicyTemplateUKPiiRule1Name;" id="aeb027f9-2d57-4108-af84-cf605f3d81a8" index="1">
+      <Conditions>
+        <AccessScope>
+          <AccessScopeValue>OutsideTheOrganization</AccessScopeValue>
+        </AccessScope>
+        <ContentContainsSensitiveInformation>
+          <SensitiveInformationType name="U.K. National Insurance Number (NINO)" />
+          <SensitiveInformationType name="U.S. / U.K. Passport Number" />
+        </ContentContainsSensitiveInformation>
+      </Conditions>
+    </DlpRuleTemplate>
+  </DlpPolicyTemplate>
+  <!-- U.K. Data Protection Act -->
+  <DlpPolicyTemplate name="$Resources:dlccore,DlpPolicyTemplateUKDpaName;" version="16.0.0" id="B29BF14B-FEDA-45C2-9FB8-D05BC568CC68">
+    <ShortDescription>$Resources:dlccore,DlpPolicyTemplateUKDpaShortDescription;</ShortDescription>
+    <Description>$Resources:dlccore,DlpPolicyTemplateUKDpaDescription;</Description>
+    <SupportedContent>$Resources:dlccore,DlpPolicyTemplateUKDpaSupportedContent;</SupportedContent>
+    <DlpRuleTemplate name="$Resources:dlccore,DlpPolicyTemplateUKDpaRule1Name;" id="35c12597-dfb7-4133-b736-cdac69474b91" index="1">
+      <Conditions>
+        <AccessScope>
+          <AccessScopeValue>OutsideTheOrganization</AccessScopeValue>
+        </AccessScope>
+        <ContentContainsSensitiveInformation>
+          <SensitiveInformationType name="U.K. National Insurance Number (NINO)" />
+          <SensitiveInformationType name="U.S. / U.K. Passport Number" />
+          <SensitiveInformationType name="SWIFT Code" />
+        </ContentContainsSensitiveInformation>
+      </Conditions>
+    </DlpRuleTemplate>
+  </DlpPolicyTemplate>
+  <!-- U.K. Privacy and Electronic Communications Regulations -->
+  <DlpPolicyTemplate name="$Resources:dlccore,DlpPolicyTemplateUKPecrName;" version="16.0.0" id="4E8198BF-D34B-4D69-9C88-25B5031970D7">
+    <ShortDescription>$Resources:dlccore,DlpPolicyTemplateUKPecrShortDescription;</ShortDescription>
+    <Description>$Resources:dlccore,DlpPolicyTemplateUKPecrDescription;</Description>
+    <SupportedContent>$Resources:dlccore,DlpPolicyTemplateUKPecrSupportedContent;</SupportedContent>
+    <DlpRuleTemplate name="$Resources:dlccore,DlpPolicyTemplateUKPecrRule1Name;" id="9cc14aba-bc12-4d21-b2e1-a08d853f58bb" index="1">
+      <Conditions>
+        <AccessScope>
+          <AccessScopeValue>OutsideTheOrganization</AccessScopeValue>
+        </AccessScope>
+        <ContentContainsSensitiveInformation>
+          <SensitiveInformationType name="SWIFT Code" />
+        </ContentContainsSensitiveInformation>
+      </Conditions>
+    </DlpRuleTemplate>
+  </DlpPolicyTemplate>
+  <!-- U.S. State Social Security Number Confidentiality Laws -->
+  <DlpPolicyTemplate name="$Resources:dlccore,DlpPolicyTemplateUSSsnclName;" version="16.0.0" id="A82B4F3C-A01E-4812-B951-178D64B9B2A1">
+    <ShortDescription>$Resources:dlccore,DlpPolicyTemplateUSSsnclShortDescription;</ShortDescription>
+    <Description>$Resources:dlccore,DlpPolicyTemplateUSSsnclDescription;</Description>
+    <SupportedContent>$Resources:dlccore,DlpPolicyTemplateUSSsnclSupportedContent;</SupportedContent>
+    <DlpRuleTemplate name="$Resources:dlccore,DlpPolicyTemplateUSSsnclRule1Name;" id="3e18ab12-b948-4109-80a7-9e906e8c5611" index="1">
+      <Conditions>
+        <AccessScope>
+          <AccessScopeValue>OutsideTheOrganization</AccessScopeValue>
+        </AccessScope>
+        <ContentContainsSensitiveInformation>
+          <SensitiveInformationType name="U.S. Social Security Number (SSN)" />
+        </ContentContainsSensitiveInformation>
+      </Conditions>
+    </DlpRuleTemplate>
+  </DlpPolicyTemplate>
+  <!-- U.S. State Breach Notification Laws -->
+  <DlpPolicyTemplate name="$Resources:dlccore,DlpPolicyTemplateUSSbnlName;" version="16.0.0" id="7BC0E0DF-F97A-40AA-86AF-4AAD4C7A7CF4">
+    <ShortDescription>$Resources:dlccore,DlpPolicyTemplateUSSbnlShortDescription;</ShortDescription>
+    <Description>$Resources:dlccore,DlpPolicyTemplateUSSbnlDescription;</Description>
+    <SupportedContent>$Resources:dlccore,DlpPolicyTemplateUSSbnlSupportedContent;</SupportedContent>
+    <DlpRuleTemplate name="$Resources:dlccore,DlpPolicyTemplateUSSbnlRule1Name;" id="f32250a8-d316-49f4-b9d1-c21a4ccddf65" index="1">
+      <Conditions>
+        <AccessScope>
+          <AccessScopeValue>OutsideTheOrganization</AccessScopeValue>
+        </AccessScope>
+        <ContentContainsSensitiveInformation>
+          <SensitiveInformationType name="Credit Card Number" />
+          <SensitiveInformationType name="U.S. Bank Account Number" />
+          <SensitiveInformationType name="U.S. Driver's License Number" />
+          <SensitiveInformationType name="U.S. Social Security Number (SSN)" />
+        </ContentContainsSensitiveInformation>
+      </Conditions>
+    </DlpRuleTemplate>
+  </DlpPolicyTemplate>
+</DlpPolicyTemplates>

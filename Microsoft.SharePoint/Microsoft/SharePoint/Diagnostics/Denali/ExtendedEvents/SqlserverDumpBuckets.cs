@@ -1,0 +1,31 @@
+﻿using System;
+
+namespace Microsoft.SharePoint.Diagnostics.Denali.ExtendedEvents
+{
+	// Token: 0x0200276C RID: 10092
+	internal enum SqlserverDumpBuckets
+	{
+		// Token: 0x0400F88D RID: 63629
+		CONTEXT,
+		// Token: 0x0400F88E RID: 63630
+		DATABASECORRUPTION = 260,
+		// Token: 0x0400F88F RID: 63631
+		DEADLOCKEDSCHEDS = 257,
+		// Token: 0x0400F890 RID: 63632
+		NONYIELDINGIOCP = 259,
+		// Token: 0x0400F891 RID: 63633
+		NONYIELDINGRM = 263,
+		// Token: 0x0400F892 RID: 63634
+		NONYIELDINGSCHED = 256,
+		// Token: 0x0400F893 RID: 63635
+		SPLBACKOFF = 261,
+		// Token: 0x0400F894 RID: 63636
+		STUCKDISPATCHER = 264,
+		// Token: 0x0400F895 RID: 63637
+		STUCKSPSERVERDIAG,
+		// Token: 0x0400F896 RID: 63638
+		UNRESOLVEDDEADLOCK = 258,
+		// Token: 0x0400F897 RID: 63639
+		WSTRIMMED = 262
+	}
+}

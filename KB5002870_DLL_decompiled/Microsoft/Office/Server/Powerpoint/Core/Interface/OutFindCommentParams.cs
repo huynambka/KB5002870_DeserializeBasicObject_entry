@@ -1,0 +1,39 @@
+using System;
+
+namespace Microsoft.Office.Server.Powerpoint.Core.Interface;
+
+public sealed class OutFindCommentParams
+{
+	private byte[] m_xmlBytes;
+
+	private int m_perfTime;
+
+	public byte[] XmlBytes
+	{
+		get
+		{
+			return m_xmlBytes;
+		}
+		set
+		{
+			if (value != null)
+			{
+				m_xmlBytes = value;
+				return;
+			}
+			throw new ArgumentNullException("value");
+		}
+	}
+
+	public int PerfTime
+	{
+		get
+		{
+			return m_perfTime;
+		}
+		set
+		{
+			m_perfTime = value;
+		}
+	}
+}

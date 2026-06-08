@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//Alerts.RemoveFieldListBeforeAlerts" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="Alerts.RemoveFieldListBeforeAlerts" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//Alerts.Router" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+        <Property name="fieldsToRemove" value="[&quot;FieldList&quot;]" />
+      </Properties>
+      <OutputSchema>
+        <Field name="DiscoveredTime" type="DateTime" canBeNull="false" expression="ToDate(&quot;31.12.1999&quot;, &quot;dd.MM.yyyy&quot;)" />
+        <Field name="ContentModifiedTime" type="DateTime" canBeNull="false" expression="ToDate(&quot;31.12.1999&quot;, &quot;dd.MM.yyyy&quot;)" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="Alerts.Router" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//Alerts.SchemaLookupJoin" />
+        </Target>
+        <Target>
+          <operatorMoniker name="//Alerts.NoOp" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="routerGroups" value="[(0,&quot;AlertsDataGeneration&quot;,&quot;AlertsEnabled = 1&quot;,&quot;Alerts.SchemaLookupJoin&quot;),(1,&quot;DEFAULT&quot;,&quot;&quot;,&quot;Alerts.NoOp&quot;)]" />
+      </Properties>
+    </Operator>
+
+    <Operator name="Alerts.NoOp" type="Microsoft.Ceres.Evaluation.Operators.Core.NoOp">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//Alerts.Union" />
+        </Target>
+      </Targets>
+    </Operator>
+
+    <Operator name="Alerts.SchemaReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Schema.SchemaReader">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//Alerts.SchemaLookupJoin" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="tenantIdentifierField" value="&quot;tenantId&quot;" />
+        <Property name="indexSystemField" value="indexSystem" />
+        <Property name="filterPredicate" value="IncludeInAlertSignature" />
+      </Properties>
+    </Operator>
+
+    <Operator name="Alerts.SchemaLookupJoin" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.LookupJoin">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//Alerts.ContentSignature" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="cacheMode" value="NonCaching" />
+        <Property name="lookupSource" value="&quot;Alerts.SchemaReader&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="Alerts.ContentSignature" type="Microsoft.Ceres.SearchAnalytics.Operators.ContentSignature">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//Alerts.RemoveFieldListAfterAlerts" />
+        </Target>
+      </Targets>
+    </Operator>
+
+    <Operator name="Alerts.RemoveFieldListAfterAlerts" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//Alerts.Union" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+        <Property name="fieldsToRemove" value="[&quot;FieldList&quot;]" />
+      </Properties>
+    </Operator>
+
+    <Operator name="Alerts.Union" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Union">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SubFlowOutput" />
+        </Target>
+      </Targets>
+    </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

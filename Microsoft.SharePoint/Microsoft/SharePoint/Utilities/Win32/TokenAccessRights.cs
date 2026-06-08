@@ -1,0 +1,28 @@
+﻿using System;
+
+namespace Microsoft.SharePoint.Utilities.Win32
+{
+	// Token: 0x020037CF RID: 14287
+	[Flags]
+	internal enum TokenAccessRights
+	{
+		// Token: 0x0401ACC3 RID: 109763
+		TOKEN_ASSIGN_PRIMARY = 1,
+		// Token: 0x0401ACC4 RID: 109764
+		TOKEN_DUPLICATE = 2,
+		// Token: 0x0401ACC5 RID: 109765
+		TOKEN_IMPERSONATE = 4,
+		// Token: 0x0401ACC6 RID: 109766
+		TOKEN_QUERY = 8,
+		// Token: 0x0401ACC7 RID: 109767
+		TOKEN_QUERY_SOURCE = 16,
+		// Token: 0x0401ACC8 RID: 109768
+		TOKEN_ADJUST_PRIVILEGES = 32,
+		// Token: 0x0401ACC9 RID: 109769
+		TOKEN_ADJUST_GROUPS = 64,
+		// Token: 0x0401ACCA RID: 109770
+		TOKEN_ADJUST_DEFAULT = 128,
+		// Token: 0x0401ACCB RID: 109771
+		TOKEN_ADJUST_SESSIONID = 256
+	}
+}

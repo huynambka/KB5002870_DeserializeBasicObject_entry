@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="Exception_NoConstructorFound" xml:space="preserve"><value>The class '{0}' does not have a constructor taking {1} arguments.</value></data>
+  <data name="Exception_PathMustNotEndWithSlash" xml:space="preserve"><value>The path must not end with a '/'</value></data>
+  <data name="Exception_CookieLimitTooSmall" xml:space="preserve"><value>The cookie key and options are larger than ChunksSize, leaving no room for data.</value></data>
+  <data name="Exception_QueryStringMustStartWithDelimiter" xml:space="preserve"><value>The query string must start with a '?' unless null or empty.</value></data>
+  <data name="Exception_MissingOnSendingHeaders" xml:space="preserve"><value>The OWIN key 'server.OnSendingHeaders' is not available for this request.</value></data>
+  <data name="Exception_ConversionTakesOneParameter" xml:space="preserve"><value>Conversion delegate must take one parameter.</value></data>
+  <data name="Exception_ImcompleteChunkedCookie" xml:space="preserve"><value>The chunked cookie is incomplete. Only {0} of the expected {1} chunks were found, totaling {2} characters. A client size limit may have been exceeded.</value></data>
+  <data name="Exception_NoConversionExists" xml:space="preserve"><value>No conversion available between {0} and {1}.</value></data>
+  <data name="Exception_PathRequired" xml:space="preserve"><value>The path is required</value></data>
+  <data name="Exception_MiddlewareNotSupported" xml:space="preserve"><value>The type '{0}' does not match any known middleware pattern.</value></data>
+  <data name="Exception_PathMustStartWithSlash" xml:space="preserve"><value>The path must start with a '/' followed by one or more characters.</value></data>
+  </root>

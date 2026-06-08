@@ -1,0 +1,39 @@
+using System;
+using System.CodeDom.Compiler;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Xml.Serialization;
+
+namespace Microsoft.Office.Project.Server.ExchangeSync.Notifications;
+
+[DebuggerStepThrough]
+[DesignerCategory("code")]
+[GeneratedCode("wsdl", "2.0.50727.42")]
+[Serializable]
+[XmlType(Namespace = "http://schemas.microsoft.com/exchange/services/2006/types")]
+public class ArrayOfRealItemsType
+{
+	private ItemType[] itemsField;
+
+	[XmlElement("CalendarItem", typeof(CalendarItemType))]
+	[XmlElement("Contact", typeof(ContactItemType))]
+	[XmlElement("DistributionList", typeof(DistributionListType))]
+	[XmlElement("Item", typeof(ItemType))]
+	[XmlElement("MeetingCancellation", typeof(MeetingCancellationMessageType))]
+	[XmlElement("MeetingMessage", typeof(MeetingMessageType))]
+	[XmlElement("MeetingRequest", typeof(MeetingRequestMessageType))]
+	[XmlElement("MeetingResponse", typeof(MeetingResponseMessageType))]
+	[XmlElement("Message", typeof(MessageType))]
+	[XmlElement("Task", typeof(TaskType))]
+	public ItemType[] Items
+	{
+		get
+		{
+			return itemsField;
+		}
+		set
+		{
+			itemsField = value;
+		}
+	}
+}

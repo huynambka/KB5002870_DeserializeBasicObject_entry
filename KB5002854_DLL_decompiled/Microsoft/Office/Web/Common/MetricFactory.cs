@@ -1,0 +1,206 @@
+namespace Microsoft.Office.Web.Common;
+
+public class MetricFactory
+{
+	public static Metric Create(MetricId metricId)
+	{
+		switch (metricId)
+		{
+		case MetricId.AnchoredOjectRelativeToPageCount:
+		case MetricId.AnchoredOjectWithRotation:
+		case MetricId.AnchoredOjectWithWrapBehindTextCount:
+		case MetricId.AnchoredOjectWithWrapInFrontOfTextCount:
+		case MetricId.AnchoredOjectWithWrapSquareCount:
+		case MetricId.AnchoredOjectWithWrapThroughCount:
+		case MetricId.AnchoredOjectWithWrapTightCount:
+		case MetricId.AnchoredOjectWithWrapTopAndBottomCount:
+		case MetricId.AtMentionsCount:
+		case MetricId.BookmarkCount:
+		case MetricId.CitationCount:
+		case MetricId.CollectionWithoutChangeCount:
+		case MetricId.CollectionWithSupportedRunsOnly:
+		case MetricId.CollectionWithUnsupportedRuns:
+		case MetricId.CommentCount:
+		case MetricId.CommentMarkerWithinEquationCount:
+		case MetricId.CommentParagraphWithNonPlainTextCount:
+		case MetricId.ComplexHyperlinkCount:
+		case MetricId.ConflictsKeepMineCount:
+		case MetricId.ConflictsKeepTheirsCount:
+		case MetricId.CustomXmlFileCount:
+		case MetricId.CustomXmlTotalFileSize:
+		case MetricId.DeletedHyperlinkCount:
+		case MetricId.DeletedRunCount:
+		case MetricId.DeletedSoftLineBreakCount:
+		case MetricId.DeletedTabCount:
+		case MetricId.DeletedTextRunCount:
+		case MetricId.DuplicateImageCount:
+		case MetricId.EndnoteAdjustedCount:
+		case MetricId.EndnoteDeletedCount:
+		case MetricId.EndnoteInsertedCount:
+		case MetricId.EndnotePreAdjustCount:
+		case MetricId.EndnoteReferenceTransformedCount:
+		case MetricId.EndnoteReferenceInsertedCount:
+		case MetricId.EndnoteTransformedCount:
+		case MetricId.EquationCount:
+		case MetricId.EquationParagraphCount:
+		case MetricId.EquationParagraphMultiEquationCount:
+		case MetricId.FirstLineIndentCount:
+		case MetricId.FootnoteAdjustedCount:
+		case MetricId.FootnoteDeletedCount:
+		case MetricId.FootnoteInsertedCount:
+		case MetricId.FootnotePreAdjustCount:
+		case MetricId.FootnoteReferenceTransformedCount:
+		case MetricId.FootnoteReferenceInsertedCount:
+		case MetricId.FootnoteTransformedCount:
+		case MetricId.FormControlCount:
+		case MetricId.GeneratedActivitiesCount:
+		case MetricId.GhostCellCount:
+		case MetricId.GroupAnchoredOjectWithRotation:
+		case MetricId.HangingIndentCount:
+		case MetricId.HorizontalLineCount:
+		case MetricId.HyperlinkCount:
+		case MetricId.ImagesAltTextLoadedCount:
+		case MetricId.ImagesAltTextUpdatedCount:
+		case MetricId.ImagesAnchoredCount:
+		case MetricId.ImagesInlineCount:
+		case MetricId.InapropriateHyperlinkCount:
+		case MetricId.InsertedEquationCount:
+		case MetricId.InsertedHyperlinkCount:
+		case MetricId.InsertedImageCount:
+		case MetricId.InsertedPageBreakCount:
+		case MetricId.InsertedParagraphCount:
+		case MetricId.InsertedRunCount:
+		case MetricId.InsertedSoftLineBreakCount:
+		case MetricId.InsertedTextCount:
+		case MetricId.InternalHyperlinkCount:
+		case MetricId.MergedCellCount:
+		case MetricId.NonDefaultHeadersFootersCount:
+		case MetricId.PageNumberFieldCount:
+		case MetricId.ParagraphBorderCount:
+		case MetricId.ParagraphCount:
+		case MetricId.ParagraphFormattingChangedCount:
+		case MetricId.ParagraphsWithOneAnchoredObjectCount:
+		case MetricId.ParagraphsWithMoreThanOneAnchoredObjectCount:
+		case MetricId.PicBulletCount:
+		case MetricId.RunFormattingChangedCount:
+		case MetricId.SdtBlockCount:
+		case MetricId.SdtCellCount:
+		case MetricId.SdtCommentCoexistenceCount:
+		case MetricId.SdtHyperlinkCoexistenceCount:
+		case MetricId.SdtRowCount:
+		case MetricId.SdtRunCount:
+		case MetricId.SectionCount:
+		case MetricId.SectionFormattingChangedCount:
+		case MetricId.SkippedCellCount:
+		case MetricId.ShapeCanvasCount:
+		case MetricId.ShapeGroupCount:
+		case MetricId.SoftLineBreakCount:
+		case MetricId.StartEndTagCoexistenceCount:
+		case MetricId.SynthesizedBookmarkRangeCount:
+		case MetricId.TabCount:
+		case MetricId.TabInTOCCount:
+		case MetricId.TableAltTextLoadedCount:
+		case MetricId.TableAltTextUpdatedCount:
+		case MetricId.TableCellBorderCount:
+		case MetricId.TableCellFormattingChangedCount:
+		case MetricId.TableCount:
+		case MetricId.TableFormattingChangedCount:
+		case MetricId.TablePositioningCount:
+		case MetricId.TaskpaneAppsCount:
+		case MetricId.TotalActivitiesDisplayedCount:
+		case MetricId.TotalActivityGroupsDisplayedCount:
+		case MetricId.TrackedDeletedHyperlinkCount:
+		case MetricId.TrackedDeletedRunCount:
+		case MetricId.TrackedDeletedSoftLineBreakCount:
+		case MetricId.TrackedDeletedTabCount:
+		case MetricId.TrackedDeletedTableCount:
+		case MetricId.TrackedDeletedTextRunCount:
+		case MetricId.TrackedDeletionsCount:
+		case MetricId.TrackedInsertedRunCount:
+		case MetricId.TrackedInsertionsCount:
+		case MetricId.TransformedTabCount:
+		case MetricId.UnsupportedBulletFormatCount:
+		case MetricId.UnsupportedListFeatureUsageCount:
+		case MetricId.UnsupportedNumFmtCount:
+		case MetricId.UnsupportedNumLvlTextCount:
+		case MetricId.VideoCount:
+		case MetricId.DocumentSize:
+			return new NumberMetric(metricId);
+		case MetricId.CustomXmlFileSizeAverage:
+		case MetricId.RunsInParagraphAverage:
+			return new AverageMetric(metricId);
+		case MetricId.CustomXmlFileSizeMax:
+		case MetricId.RunsInParagraphMax:
+			return new MaxMetric(metricId);
+		case MetricId.RunsInARandomParagraph:
+			return new RandomMetric(metricId);
+		case MetricId.TableColumnsAndRows:
+			return new ListMetric(metricId, 2u);
+		case MetricId.ActivityGroupTypeEnumeration:
+		case MetricId.AnchoredE2oObjectsEnumeration:
+		case MetricId.BreaksEnumeration:
+		case MetricId.DeletedBreaksEnumeration:
+		case MetricId.DeletedClassEnumeration:
+		case MetricId.DeletedPlaceholderEnumeration:
+		case MetricId.DrawingEscherVersionEnumeration:
+		case MetricId.DropCapTypeEnumeration:
+		case MetricId.HeaderFooterKindEnumeration:
+		case MetricId.ImageRenderingEnumeration:
+		case MetricId.ImageTypeEnumeration:
+		case MetricId.InkEscherVersionEnumeration:
+		case MetricId.InlineE2oObjectsEnumeration:
+		case MetricId.OleEscherVersionEnumeration:
+		case MetricId.PartialImageTransformStateEnumeration:
+		case MetricId.SectionType:
+		case MetricId.TabStopsEnumeration:
+		case MetricId.TrackedDeletedBreaksEnumeration:
+		case MetricId.TrackedDeletedClassEnumeration:
+		case MetricId.TrackedDeletedPlaceholderEnumeration:
+		case MetricId.UnsupportedObjectsEnumeration:
+			return new EnumCountMetric(metricId);
+		case MetricId.DoNotIncludeSubdocsInStats:
+		case MetricId.FontAsciiSameAsComplexScript:
+		case MetricId.FontAsciiSameAsEastAsia:
+		case MetricId.FontEastAsiaSameAsComplexScript:
+		case MetricId.FontThemeAllSetAscii:
+		case MetricId.FontThemeAllSetComplexScript:
+		case MetricId.FontThemeAllSetEastAsia:
+		case MetricId.HasCommaSeparatedFonts:
+		case MetricId.HasGraphChangesToSave:
+		case MetricId.HasFooter:
+		case MetricId.HasHeader:
+		case MetricId.HasIndentInChars:
+		case MetricId.HasMultiLevelLists:
+		case MetricId.HasPageBorder:
+		case MetricId.HasTableOfContents:
+		case MetricId.HasTrackedChanges:
+		case MetricId.HasTrackedInsertedOrDeletedChanges:
+		case MetricId.HasTrackedMoveChanges:
+		case MetricId.HasTrackedChangeWhenNotTrackingChanges:
+		case MetricId.HasWatermark:
+		case MetricId.IsConvertedDocument:
+		case MetricId.IsOrignialSpellStateClean:
+		case MetricId.IsSpellStateClean:
+		case MetricId.IsStrict:
+		case MetricId.IsTrackedChangesChanged:
+		case MetricId.IsTrackingChanges:
+		case MetricId.IsUserAlone:
+		case MetricId.IsWord11Compat:
+		case MetricId.MissingSectionProperties:
+		case MetricId.NeededNormalization:
+		case MetricId.NormalStyleAllSetAscii:
+		case MetricId.NormalStyleAllSetEastAsia:
+		case MetricId.NormalStyleAllSetComplexScript:
+			return new BoolMetric(metricId);
+		case MetricId.Extension:
+		case MetricId.FileSource:
+		case MetricId.LastModifiedApp:
+		case MetricId.LastModifiedAppVersion:
+		case MetricId.StatusCode:
+		case MetricId.TaskpaneAppIDs:
+			return new StringMetric(metricId);
+		default:
+			return new Metric(metricId);
+		}
+	}
+}

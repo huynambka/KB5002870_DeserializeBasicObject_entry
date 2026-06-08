@@ -1,0 +1,215 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<xs:schema targetNamespace="http://schemas.microsoft.com/office/services/ServiceInfo.xsd"
+                  elementFormDefault="qualified"
+                  xmlns="http://schemas.microsoft.com/office/services/ServiceInfo.xsd"
+                  xmlns:si="http://schemas.microsoft.com/office/services/ServiceInfo.xsd"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="ServiceInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="Configuration" minOccurs="0" maxOccurs="1">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Setting" minOccurs="1" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:attribute name="Name" type="NonEmptyString" use="required" />
+                  <xs:attribute name="Value" type="xs:string" use="required" />
+                  <xs:attribute name="Datacenter" type="NonEmptyString" use="optional" />
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Machine" type="si:Machine" minOccurs="0" maxOccurs="unbounded" />
+        <xs:element name="Role" type="si:RoleEntry" minOccurs="0" maxOccurs="unbounded" />
+      </xs:sequence>
+      <xs:attribute name="ServicePoolHostname" type="NonEmptyString" use="optional" />
+      <xs:attribute name="CdnHostname" type="xs:string" use="optional" />
+    </xs:complexType>
+  </xs:element>
+
+  <xs:complexType name="Machine">
+    <xs:sequence>
+      <xs:element name="Services" minOccurs="1" maxOccurs="1">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Service" minOccurs="1" maxOccurs="unbounded" >
+              <xs:complexType>
+                <xs:attribute name="Name" type="Identifier" use="required" />
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="Name" type="Identifier" use="required" />
+    <xs:attribute name="Id" type="NonEmptyString" use="required" />
+    <xs:attribute name="SqmMid" type="NonEmptyString" use="required" />
+    <xs:attribute name="SqmUid" type="NonEmptyString" use="required" />
+    <!-- TODO: This can be removed once Office14 is no longer being shipped -->
+    <xs:attribute name="SslCertificate" type="NonEmptyString" use="optional" />
+    <xs:attribute name="Role" type="NonEmptyString" use="required" />
+    <xs:attribute name="Datacenter" type="NonEmptyString" use="optional" />
+    <xs:attribute name="ScaleUnit" type="xs:positiveInteger" use="required" />
+    <!-- TODO: This can be made required after it is being written everywhere. -->
+    <xs:attribute name="ReleaseCandidateStagingHost" type="xs:boolean" use="optional" />
+    <xs:anyAttribute processContents="lax" />
+  </xs:complexType>
+
+  <xs:complexType name="RoleEntry">
+    <xs:sequence>
+      <xs:element name="Agents" minOccurs="1" maxOccurs="1">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:choice minOccurs="1" maxOccurs="unbounded">
+              <xs:element name="StartupAgent" type="StartupAgentEntry" />
+              <xs:element name="ConsoleAgent" type="ConsoleAgentEntry" />
+              <xs:element name="AdminAgent" type="AdminAgentEntry" />
+              <xs:element name="WebSiteAgent" type="WebSiteAgentEntry" />
+              <xs:element name="Watchdog" type="WatchdogEntry" />
+              <xs:element name="ObserverAgent" type="ObserverAgentEntry" />
+            </xs:choice>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Sites" minOccurs="0" maxOccurs="1">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Site" type="si:Site" minOccurs="0" maxOccurs="unbounded" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="Name" type="NonEmptyString" use="required" />
+  </xs:complexType>
+
+  <xs:complexType name="AgentEntry">
+    <xs:attribute name="Name" type="Identifier" use="required" />
+  </xs:complexType>
+
+  <xs:complexType name="StartupAgentEntry">
+    <xs:complexContent>
+      <xs:extension base="AgentEntry">
+        <xs:attribute name="Executable" type="FileName" use="optional" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="WebSiteAgentEntry">
+    <xs:complexContent>
+      <xs:extension base="AgentEntry">
+        <xs:sequence>
+          <!-- The minOccurs is set to 0 to keep this backwards compatible. -->
+          <xs:element name="IisApplicationRoot" minOccurs="0" maxOccurs="unbounded">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="StaticContent" minOccurs="0" maxOccurs="unbounded">
+                  <xs:complexType>
+                    <xs:attribute name="relativePath" type="xs:string" use="required"/>
+                    <xs:anyAttribute processContents="lax" />
+                  </xs:complexType>
+                </xs:element>
+              </xs:sequence>
+              <xs:attribute name="root" type="OptionalIdentifier" />
+              <xs:anyAttribute processContents="lax" />
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute name="InternalEndpoint" type="NonEmptyString" use="required" />
+        <xs:attribute name="EndpointRelativeUrl" type="xs:string" use="required" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="ConsoleAgentEntry">
+    <xs:complexContent>
+      <xs:extension base="AgentEntry">
+        <xs:sequence>
+          <xs:element name="Endpoint" minOccurs="0" maxOccurs="unbounded">
+            <xs:complexType>
+              <xs:attribute name="RequestedPort" type="PositiveUInt32" use="required" />
+              <xs:attribute name="InternalEndpoint" type="NonEmptyString" use="required" />
+              <xs:attribute name="ExternalEndpoint" type="NonEmptyString" use="optional" />
+              <xs:anyAttribute processContents="lax" />
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+        <xs:attribute name="RestartInterval" type="ThreadingResetInt" use="required" />
+        <xs:attribute name="Executable" type="FileName" use="optional" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="AdminAgentEntry">
+    <xs:complexContent>
+      <xs:extension base="ConsoleAgentEntry">
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="WatchdogEntry">
+    <xs:complexContent>
+      <xs:extension base="ConsoleAgentEntry">
+        <xs:attribute name="ShouldRunSettingName" type="NonEmptyString" use="required" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="ObserverAgentEntry">
+    <xs:complexContent>
+      <xs:extension base="WebSiteAgentEntry">
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="Site">
+    <xs:sequence>
+      <xs:element name="VirtualApplication" minOccurs="0" maxOccurs="unbounded">
+        <xs:complexType>
+          <xs:attribute name="Name" type="xs:string" use="required" />
+          <xs:attribute name="Agent" type="xs:string" use="required" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+    <xs:attribute name="Name" type="xs:string" use="required" />
+  </xs:complexType>
+
+  <xs:simpleType name="NonEmptyString">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PositiveUInt32">
+    <xs:restriction base="xs:unsignedInt">
+      <xs:minInclusive value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ThreadingResetInt">
+    <xs:restriction base="xs:int">
+      <xs:maxExclusive value="2147483" />
+      <xs:minInclusive value="-1" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Identifier">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z_][A-Z-a-z0-9_]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="OptionalIdentifier">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="|([A-Za-z_][A-Z-a-z0-9_]*)"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="FileName">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9_.-]+" />
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>

@@ -1,0 +1,37 @@
+namespace Microsoft.Office.Visio.Server.Model;
+
+internal enum ScriptTag : byte
+{
+	HANS = 0,
+	HANT = 1,
+	JPAN = 2,
+	HANG = 3,
+	ARAB = 4,
+	HEBR = 5,
+	THAI = 6,
+	ETHI = 7,
+	BENG = 8,
+	GUJR = 9,
+	KHMR = 10,
+	KNDA = 11,
+	GURU = 12,
+	CANS = 13,
+	CHER = 14,
+	YIII = 15,
+	TIBT = 16,
+	THAA = 17,
+	DEVA = 18,
+	TELU = 19,
+	TAML = 20,
+	SYRC = 21,
+	ORYA = 22,
+	MLYM = 23,
+	LAOO = 24,
+	SINH = 25,
+	MONG = 26,
+	VIET = 27,
+	UIGH = 28,
+	GEOR = 29,
+	TAGEND = 29,
+	INVALID = byte.MaxValue
+}

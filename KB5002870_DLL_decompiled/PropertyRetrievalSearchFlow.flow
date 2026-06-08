@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+    <Operator name="FlowInput" type="Microsoft.Ceres.Evaluation.Operators.Core.Input">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//InputTransformer" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="usePushAsOutputMode" value="True" />
+        <Property name="inputName" value="&quot;Input&quot;" />
+        <Property name="useDisk" value="False" />
+        <Property name="sortedPrefix" value="0" />
+      </Properties>
+      <OutputSchema>
+        <Field name="TenantId" type="Guid" canBeNull="false" />
+        <Field name="QueryType" type="Int32" canBeNull="false" />
+        <Field name="ClaimsIdentities" type="ClaimsIdentity" />
+        <Field name="docacl" type="String" expression="&quot;&quot;" />
+        <Field name="AuthenticationType" type="Int32" canBeNull="false" />
+        <Field name="Timeout" type="Int32" canBeNull="false" />
+        <Field name="Sid" type="String" canBeNull="false" />
+        <Field name="CorrelationId" type="Guid" canBeNull="false" />
+        <Field name="RefinerSpecs" type="String" canBeNull="false" />
+        <Field name="GenerationId" type="Int64" canBeNull="false" />
+        <Field name="SearchApplicationId" type="Guid" canBeNull="true" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="InputTransformer" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+       <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//PropertyQueryTreeCreator" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="fieldsToRemove" />
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="RefinerSpecsList" type="List&lt;String&gt;" canBeNull="false" expression="Matches(RefinerSpecs, &quot;[^,(]+(\(([^)]+)\))?&quot;)"/>
+      </OutputSchema>
+   </Operator>
+      
+    <Operator name="PropertyQueryTreeCreator" type="Microsoft.Ceres.InteractionEngine.Operators.BuiltIn.PropertyQueryTreeCreator">
+        <Targets>
+          <Target>
+            <operatorMoniker name="//TenantIndexSystemMapper" />
+          </Target>
+        </Targets>
+        <Properties>
+          <Property name="queryTypeFieldName" value="QueryType" />
+          <Property name="queryTreeFieldName" value="QueryTree" />
+          <Property name="tenantIdField" value="TenantId" />
+          <Property name="correlationIdFieldName" value="CorrelationId" />
+        </Properties>
+    </Operator>
+
+    <Operator name="TenantIndexSystemMapper" type="Microsoft.Office.Server.Search.Query.Pipeline.Operators.TenantIndexSystemQueryMapper">
+        <Targets>
+          <Target>
+            <operatorMoniker name="//SecurityTrimmerPre" />
+          </Target>
+        </Targets>
+        <Properties>
+          <Property name="tenantIdField" value="TenantId" />
+          <Property name="indexSystemField" value="IndexSystem" />
+        </Properties>
+    </Operator>
+
+    <Operator name="SecurityTrimmerPre" type="Microsoft.Office.Server.Search.Query.Ims.Security.SecurityTrimmerPre">
+        <Targets>
+          <Target>
+            <operatorMoniker name="//ClaimsConverter" />
+          </Target>
+        </Targets>
+        <Properties>
+          <Property name="tenantIdFieldName" value="TenantId" />
+          <Property name="outputFieldName" value="docacl" />
+        </Properties>
+    </Operator>
+    
+  	<Operator name="ClaimsConverter" type="Microsoft.Ceres.ContentEngine.Operators.Security.ClaimsConverter">
+        <Targets>
+          <Target>
+            <operatorMoniker name="//ClaimsHashing" />
+          </Target>
+        </Targets>
+        <Properties>
+          <Property name="inputFieldName" value="ClaimsIdentities" />
+          <Property name="outputFieldName" value="docacl" />
+          <Property name="fallbackAcl" value="true" />
+        </Properties>
+    </Operator>
+	
+    <Operator name="ClaimsHashing" type="Microsoft.Ceres.ContentEngine.Operators.Security.ClaimsHashing">
+        <Targets>
+          <Target>
+            <operatorMoniker name="//SecurityPreFilter" />
+          </Target>
+        </Targets>
+        <Properties>
+          <Property name="processedFieldName" value="docacl" />
+          <Property name="outputFieldName" value="docaclhash" />
+        </Properties>
+    </Operator>
+
+    <Operator name="SecurityPreFilter" type="Microsoft.Ceres.InteractionEngine.Operators.BuiltIn.SecurityPreFilter">
+        <Targets>
+          <Target>
+            <operatorMoniker name="//RefinementRetrieval" />
+          </Target>
+        </Targets>
+        <Properties>
+          <Property name="queryTreeFieldName" value="QueryTree" />
+          <Property name="securityFieldName" value="docacl" />
+		  <Property name="schemaTenantFieldName" value="HostingPartition" />
+        </Properties>
+    </Operator>
+	
+    <Operator name="RefinementRetrieval" type="Microsoft.Ceres.SearchCore.Query.MarsLookupComponent.Operators.RefinementRetrieval">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//MetadataMapper" />
+        </Target>
+        <Target>
+          <operatorMoniker name="//RefinerOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+        <Property name="tenantIdFieldName" value="&quot;TenantId&quot;" />
+        <Property name="queryRecordOutputLabel" value="&quot;MetadataMapper&quot;" />
+        <Property name="refinersOutputLabel" value="&quot;RefinerOutput&quot;" />
+        <Property name="refinersFieldName" value="&quot;RefinerSpecsList&quot;" />
+        <Property name="correlationIdFieldName" value="&quot;CorrelationId&quot;" />
+        <Property name="generationIdFieldName" value="&quot;GenerationId&quot;" />
+        <Property name="indexSystemFieldName" value="&quot;IndexSystem&quot;" />
+        <Property name="claimSetFieldName" value="&quot;docacl&quot;" />
+      </Properties>
+    </Operator>
+	
+    <Operator name="MetadataMapper" type="Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//DataMerger" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="Query" type="String" expression="ToString(QueryTree)" />
+      </OutputSchema>
+    </Operator>
+	
+    <Operator name="RefinerOutput" type="Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//DataMerger" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="RefinerName" type="String" expression="Name" />
+        <Field name="RefinementName" type="String" expression="EntryName" />
+        <Field name="RefinementValue" type="String" expression="EntryName" />
+        <Field name="RefinementToken" type="String" expression="EntryModifier" />
+        <Field name="RefinementCount" type="Int64" expression="EntryCount" />
+      </OutputSchema>
+    </Operator>
+	
+    <Operator name="DataMerger" type="Microsoft.Office.Server.Search.Query.SS14ImsLookup.ResultTableCollectionGenerator">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//FlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="metadataInputName" value="&quot;MetadataMapper&quot;" />
+        <Property name="resultTableCollectionFieldName" value="&quot;result&quot;" />
+        <Property name="inputToTableTypeMap" value="{&quot;RefinerOutput&quot;=&quot;RefinementResults&quot;}" />
+      </Properties>
+    </Operator>
+	
+    <Operator name="FlowOutput" type="Microsoft.Ceres.Evaluation.Operators.Core.Output">
+      <Properties>
+        <Property name="outputName" value="&quot;Primary&quot;" />
+        <Property name="useDisk" value="True" />
+      </Properties>
+    </Operator>
+
+  </Operators>
+  <Parameters>
+    <Parameter name="CorrelationIdField" value="CorrelationId" />
+    <Parameter name="TenantIdField" value="TenantId" />
+  </Parameters>
+</OperatorGraph>

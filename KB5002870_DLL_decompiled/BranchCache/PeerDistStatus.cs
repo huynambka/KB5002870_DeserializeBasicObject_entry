@@ -1,0 +1,8 @@
+namespace BranchCache;
+
+internal enum PeerDistStatus
+{
+	PEERDIST_STATUS_DISABLED,
+	PEERDIST_STATUS_UNAVAILABLE,
+	PEERDIST_STATUS_AVAILABLE
+}

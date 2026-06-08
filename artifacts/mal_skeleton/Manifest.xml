@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SPObjects xmlns="urn:deployment-manifest-schema">
+    <SPObject Id="c9bd85ca-83ef-4002-b630-969d4415b1d9" ObjectType="SPSite" ParentId="" ParentWebId="">
+        <Site Id="c9bd85ca-83ef-4002-b630-969d4415b1d9">
+            <UserCustomActions />
+        </Site>
+    </SPObject>
+    <SPObject Id="664782f3-e168-4fd0-b0f0-33676f7677f4" ObjectType="SPFolder" ParentId="f6f904c1-042f-4758-bd41-00cd3e5a1186" ParentWebId="a76acc23-48a7-4f89-9ecc-f5855a8d059a" ParentWebUrl="/" Url="/_cts/CodexExportCT_4d479179">
+        <Folder Id="664782f3-e168-4fd0-b0f0-33676f7677f4" Url="_cts/CodexExportCT_4d479179" Name="CodexExportCT_4d479179" ParentFolderId="f6f904c1-042f-4758-bd41-00cd3e5a1186" ParentWebId="a76acc23-48a7-4f89-9ecc-f5855a8d059a" ParentWebUrl="/" TimeCreated="2026-06-05T10:34:23" TimeLastModified="2026-06-05T10:34:23" SortBehavior="1" />
+    </SPObject>
+</SPObjects>

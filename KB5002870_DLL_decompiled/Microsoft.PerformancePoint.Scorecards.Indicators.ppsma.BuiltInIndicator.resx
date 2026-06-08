@@ -1,0 +1,268 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="Weather" xml:space="preserve"><value>Weather</value></data>
+  <data name="FourBarLarge" xml:space="preserve"><value>4 Bar - Large</value></data>
+  <data name="IndicatorImageToLarge" xml:space="preserve"><value>The indicator image is too large. The image cannot exceed 512 kilobytes.</value></data>
+  <data name="CheckALargeDescription" xml:space="preserve"><value>Check A indicator, qualitative - three distinct symbols, large.  This indicator style is used to show performance with a checkmark (favorable), exclamation point (could be of concern), or an x symbol (unsatisfactory).</value></data>
+  <data name="DownTrendBMediumDescription" xml:space="preserve"><value>Down Trend B indicator, qualitative - colored arrows pointing up, down, or sideways, medium.  This indicator type is used to show whether a given metric is approaching target, staying the same, or moving away from target with arrows in one of three directions (up, down, or sideways) and colors (green, yellow, and red).</value></data>
+  <data name="IndicatorsRetrivalFinished" xml:space="preserve"><value>Finished retrieving indicators...</value></data>
+  <data name="TenBarMedium" xml:space="preserve"><value>10 Bar - Medium</value></data>
+  <data name="Operators" xml:space="preserve"><value>Operators</value></data>
+  <data name="NineBarLarge" xml:space="preserve"><value>9 Bar - Large</value></data>
+  <data name="TwolightSmall" xml:space="preserve"><value>2 light - Small</value></data>
+  <data name="IndicatorWizardCreateHeadline" xml:space="preserve"><value>Specify a name for the indicator and a default location for the display folder.</value></data>
+  <data name="TwolightLarge" xml:space="preserve"><value>2 light - Large</value></data>
+  <data name="UpTrendMediumDescription" xml:space="preserve"><value>Up Trend indicator, qualitative - colored arrows pointing up, down, at an angle, or sideways, medium.  This indicator type is used to show whether performance for a given metric is on target (green arrow pointing up), slightly off target (yellow arrow pointing at an angle or sideways, depending on the trend), of off target (red arrow pointing down).</value></data>
+  <data name="IndicatorBandOffTarget" xml:space="preserve"><value>Off Target</value></data>
+  <data name="QuartersMediumDescription" xml:space="preserve"><value>Quarters indicator, quantitative - four circles with shaded portions, medium.  This indicator style is used to show progress towards a goal in intervals of 25%. No shading means less than 25% has been achieved; one-fourth shading means 25% (but less than 50%) has been achieved, and so on.</value></data>
+  <data name="DownTrendMedium" xml:space="preserve"><value>Down Trend - Medium</value></data>
+  <data name="IndicatorDelete" xml:space="preserve"><value>Delete indicator from server...</value></data>
+  <data name="IndicatorFolderStopLights" xml:space="preserve"><value>Stoplights</value></data>
+  <data name="TwolightLargeDescription" xml:space="preserve"><value>2 light indicator, qualitative - two traffic lights, large.  This indicator type is used to show whether a given metric is on or off target with a traffic light showing the top red light on (off target) or the bottom green light on (on target).</value></data>
+  <data name="VerticalBarLarge" xml:space="preserve"><value>Vertical Bar - Large</value></data>
+  <data name="VerticalBarSmall" xml:space="preserve"><value>Vertical Bar - Small</value></data>
+  <data name="TenBarLargeDescription" xml:space="preserve"><value>10 Bar indicator, quantitative - horizontal rectangle with ten bands and a border, large.  This indicator style is used to show how whether a given metric is on or off target by using ten bands (or intervals).</value></data>
+  <data name="Gauges" xml:space="preserve"><value>Gauges</value></data>
+  <data name="RedToBlackMedium" xml:space="preserve"><value>Red To Black - Medium</value></data>
+  <data name="IndicatorDeleteConfirm" xml:space="preserve"><value>Are you sure you want to delete the selected indicator from the server?</value></data>
+  <data name="IndicatorsWrkspcFactoryRootText" xml:space="preserve"><value>Indicators</value></data>
+  <data name="IndicatorHistory" xml:space="preserve"><value>View History of indicator...</value></data>
+  <data name="IndicatorsTaskListHistory" xml:space="preserve"><value>View history of selected indicators...</value></data>
+  <data name="Indicator3LightCenteredName" xml:space="preserve"><value>3 Lights - Centered</value></data>
+  <data name="IndicatorNoData" xml:space="preserve"><value>No Data</value></data>
+  <data name="UpTrendLargeDescription" xml:space="preserve"><value>Up Trend indicator, qualitative - colored arrows pointing up, down, at an angle, or sideways, large.  This indicator type is used to show whether performance for a given metric is on target (green arrow pointing up), slightly off target (yellow arrow pointing at an angle or sideways, depending on the trend), of off target (red arrow pointing down).</value></data>
+  <data name="HalfGaugeDescription" xml:space="preserve"><value>Half Gauge indicator, quantitative - three bands with favorable represented by green on the right and unsatisfactory by red on the left.  Used to show amounts or progress towards a goal.</value></data>
+  <data name="SixBarLargeDescription" xml:space="preserve"><value>6 Bar indicator, quantitative - horizontal rectangle with six bands and a border, large.  This indicator style is used to show whether a given metric is on or off target using six bands (or intervals).</value></data>
+  <data name="SmileyFaces" xml:space="preserve"><value>Smiley Faces</value></data>
+  <data name="StoplightAMediumDescription" xml:space="preserve"><value>Stoplight A indicator, qualitative - three horizontal symbols distinguished by color and shape, medium.  This indicator type shows performance for a given metric with a green circle (on target), yellow triangle (of concern), or a red diamond (off target).</value></data>
+  <data name="SmileySmall" xml:space="preserve"><value>Smiley - Small</value></data>
+  <data name="SmileyMediumDescription" xml:space="preserve"><value>Smiley indicator, qualitative - four different smiley faces, medium.  This indicator type is used to show performance for a given metric with facial expressions ranging from happy (representing good), to unhappy (representing unsatisfactory).</value></data>
+  <data name="SevenBarDescription1" xml:space="preserve"><value>7 Bar indicator, quantitative - horizontal rectangle with seven bands and no border.  This indicator style is used to show whether a given metric is on or off target using seven bands (or intervals).</value></data>
+  <data name="DownTrendSmall" xml:space="preserve"><value>Down Trend - Small</value></data>
+  <data name="DownTrendLarge" xml:space="preserve"><value>Down Trend - Large</value></data>
+  <data name="FlagsMedium" xml:space="preserve"><value>Flags - Medium</value></data>
+  <data name="SixBarMediumDescription" xml:space="preserve"><value>6 Bar indicator, quantitative - horizontal rectangle with six bands and a border, medium.  This indicator style is used to show whether a given metric is on or off target using six bands (or intervals).</value></data>
+  <data name="NineBar" xml:space="preserve"><value>9 Bar</value></data>
+  <data name="ThermometerDescription" xml:space="preserve"><value>Thermometer indicator, quantitative - vertical thermometer shapes with colors and varying fill levels.  This indicator type shows performance for a given metric with varying levels of fill (completely full means on target, and nearly empty means far off target) and colors (red indicates on target and blue indicates far off target).</value></data>
+  <data name="UpTrendMedium" xml:space="preserve"><value>Up Trend - Medium</value></data>
+  <data name="Thermometer" xml:space="preserve"><value>Thermometer</value></data>
+  <data name="StoplightBLargeDescription" xml:space="preserve"><value>Stoplight B indicator, qualitative - three symbols distinguished by color, large.  This indicator type shows performance for a given metric with a green (on target), yellow (of concern), or red (off target) circle inside a square.</value></data>
+  <data name="UpTrendSmallDescription" xml:space="preserve"><value>Up Trend indicator, qualitative - colored arrows pointing up, down, at an angle, or sideways, small.  This indicator type is used to show whether performance for a given metric is on target (green arrow pointing up), slightly off target (yellow arrow pointing at an angle or sideways, depending on the trend), of off target (red arrow pointing down).</value></data>
+  <data name="StoplightAMedium" xml:space="preserve"><value>Stoplight A - Medium</value></data>
+  <data name="GrayTrendBMedium" xml:space="preserve"><value>Gray Trend B - Medium</value></data>
+  <data name="OperatorsDescription" xml:space="preserve"><value>Operators indicator, qualitative - three mathematical symbols.  This indicator style is used to show whether performance is on target (plus sign or equals sign), or off target (minus sign).</value></data>
+  <data name="CheckAMedium" xml:space="preserve"><value>Check A - Medium</value></data>
+  <data name="QuartersSmallDescription" xml:space="preserve"><value>Quarters indicator, quantitative - four circles with shaded portions, small.  This indicator style is used to show progress towards a goal in intervals of 25%. No shading means less than 25% has been achieved; one-fourth shading means 25% (but less than 50%) has been achieved, and so on.</value></data>
+  <data name="CenteredIndicatorName" xml:space="preserve"><value>{0} (Centered)</value></data>
+  <data name="SmileyBLargeDescription" xml:space="preserve"><value>Smiley B indicator, qualitative - four different smiley faces, large.  This indicator type is used to show performance for a given metric with facial expressions ranging from happy (representing good), to unhappy (representing unsatisfactory).</value></data>
+  <data name="SixBarMediumDescription1" xml:space="preserve"><value>6 Bar indicator, quantitative - horizontal rectangle with six bands and a border, medium.  This indicator style is used to show whether a given metric is on or off target using six bands (or intervals).</value></data>
+  <data name="IndicatorRevert" xml:space="preserve"><value>Revert to previous version...</value></data>
+  <data name="Trends" xml:space="preserve"><value>Trends</value></data>
+  <data name="StoplightSmallDescription" xml:space="preserve"><value>Stoplight indicator, qualitative - vertical traffic light, small.  This indicator type is used to show whether a given metric is on or off target with a traffic light showing the top red light on (off target), the middle yellow light on (of concern), or the bottom green light on (on target).</value></data>
+  <data name="SixBar1" xml:space="preserve"><value>6 Bar</value></data>
+  <data name="UpTrendLarge" xml:space="preserve"><value>Up Trend - Large</value></data>
+  <data name="TenBar" xml:space="preserve"><value>10 Bar</value></data>
+  <data name="UpTrendSmall" xml:space="preserve"><value>Up Trend - Small</value></data>
+  <data name="FourBarDescription" xml:space="preserve"><value>4 Bar indicator, quantitative - horizontal rectangle with four bands and no border.  This indicator style is used to show whether a given metric is on or off target using four bands (or intervals).</value></data>
+  <data name="StoplightDSmallDescription" xml:space="preserve"><value>Stoplight D indicator, qualitative - three horizontal circles distinguished by color, small.  This indicator type shows performance for a given metric with a green (on target), yellow (of concern), or red (off target) circle.</value></data>
+  <data name="SixBar" xml:space="preserve"><value>6 Bar</value></data>
+  <data name="IndicatorImageInvalidSize" xml:space="preserve"><value>An indicator image cannot be larger than 256 x 256 pixels.</value></data>
+  <data name="StoplightASmallDescription" xml:space="preserve"><value>Stoplight A indicator, qualitative - three horizontal symbols distinguished by color and shape, small.  This indicator type shows performance for a given metric with a green circle (on target), yellow triangle (of concern), or a red diamond (off target).</value></data>
+  <data name="Cylinder" xml:space="preserve"><value>Cylinder</value></data>
+  <data name="VerticalBarLargeDescription" xml:space="preserve"><value>Vertical Bars indicator, quantitative - four ascending vertical bars with shading, large.  This indicator type is used to show how whether performance for a given metric is on or off target by the number of shaded bars, with one bar representing way off target, two or three bars slightly off target, and four bars on target.</value></data>
+  <data name="SevenBarMediumDescription" xml:space="preserve"><value>7 Bar indicator, quantitative - horizontal rectangle with seven bands and a border, medium.  This indicator style is used to show whether a given metric is on or off target using seven bands (or intervals).</value></data>
+  <data name="IndicatorsDeleteConfirm" xml:space="preserve"><value>Are you sure you want to delete the selected indicators from the server?</value></data>
+  <data name="IndicatorWizardCreateTitle" xml:space="preserve"><value>Create New Indicator</value></data>
+  <data name="EightBarMedium" xml:space="preserve"><value>8 Bar - Medium</value></data>
+  <data name="IndicatorBandUnder" xml:space="preserve"><value>(Under)</value></data>
+  <data name="FiveBarMedium1" xml:space="preserve"><value>5 Bar - Medium</value></data>
+  <data name="UpTrendBMedium" xml:space="preserve"><value>Up Trend B - Medium</value></data>
+  <data name="IndicatorImageInvalid" xml:space="preserve"><value>The indicator image is corrupted.</value></data>
+  <data name="HalfGauge" xml:space="preserve"><value>Half Gauge</value></data>
+  <data name="DownTrendLargeDescription" xml:space="preserve"><value>Down Trend indicator, qualitative - colored arrows pointing up, down, at an angle or sideways, large.  This indicator type is used to show whether a given metric is approaching target, staying the same, or moving away from target with arrows in one of four directions (up, down, at an angle, or sideways) and colors (green, yellow, and red).</value></data>
+  <data name="CheckASmallDescription" xml:space="preserve"><value>Check A indicator, qualitative - three distinct symbols, small.  This indicator style is used to show performance with a checkmark (favorable), exclamation point (could be of concern), or an x symbol (unsatisfactory).</value></data>
+  <data name="FiveBarDescription" xml:space="preserve"><value>5 Bar indicator, quantitative - horizontal rectangle with five bands and no border.  This indicator style is used to show whether a given metric is on or off target using five bands (or intervals).</value></data>
+  <data name="TenBarMediumDescription" xml:space="preserve"><value>10 Bar indicator, quantitative - horizontal rectangle with ten bands and a border, medium.  This indicator style is used to show whether a given metric is on or off target by using ten bands (or intervals).</value></data>
+  <data name="UpTrendBMediumDescription" xml:space="preserve"><value>Up Trend B indicator, qualitative - colored arrows pointing up, down, or sideways, medium.  This indicator type is used to show whether performance for a given metric is on target (green arrow pointing up), slightly off target (yellow arrow pointing sideways), or off target (red arrow pointing down).</value></data>
+  <data name="GrayTrendMediumDescription" xml:space="preserve"><value>Gray Trend indicator, qualitative - arrows pointing up, down, at an angle or sideways, medium.  This indicator type is used to show whether a given metric is approaching target, staying the same, or moving away from target with arrows in one of four directions (up, down, at an angle, or sideways).</value></data>
+  <data name="FlagsSmallDescription" xml:space="preserve"><value>Flags indicator, qualitative - three flags of the same size distinguished by color, medium.  This indicator style is used to show performance through the use of colors, including green (satisfactory), yellow (could be of concern), and red (unsatisfactory).</value></data>
+  <data name="IndicatorsTaskListDelete" xml:space="preserve"><value>Delete selected indicators...</value></data>
+  <data name="IndicatorsTaskListCreate" xml:space="preserve"><value>Create a new indicator...</value></data>
+  <data name="IndicatorPublish" xml:space="preserve"><value>Publish indicator to server...</value></data>
+  <data name="SevenBarLargeDescription" xml:space="preserve"><value>7 Bar indicator, quantitative - horizontal rectangle with seven bands and a border, large.  This indicator style is used to show whether a given metric is on or off target using seven bands (or intervals).</value></data>
+  <data name="IndicatorAvailableInWrkSpace" xml:space="preserve"><value>Indicators available in the workspace</value></data>
+  <data name="NineBarDescription" xml:space="preserve"><value>9 Bar indicator, quantitative - horizontal rectangle with nine bands and no border.  This indicator style is used to show whether a given metric is on or off target using nine bands (or intervals).</value></data>
+  <data name="SixBarDescription" xml:space="preserve"><value>6 Bar indicator, quantitative - horizontal rectangle with six bands and no border.  This indicator style is used to show whether a given metric is on or off target using six bands (or intervals).</value></data>
+  <data name="BuiltInIndicatorExceptionMessage" xml:space="preserve"><value>Built-in indicators may not be deleted or modified.</value></data>
+  <data name="CheckSmallDescription" xml:space="preserve"><value>Check indicator, qualitative - three symbols, small.  This indicator style is used to show performance with circular shapes containing a checkmark (favorable), exclamation point (could be of concern), or an x symbol (unsatisfactory).</value></data>
+  <data name="CheckLargeDescription" xml:space="preserve"><value>Check indicator, qualitative - three symbols, large.  This indicator style is used to show performance with circular shapes containing a checkmark (favorable), exclamation point (could be of concern), or an x symbol (unsatisfactory).</value></data>
+  <data name="NineBarLargeDescription" xml:space="preserve"><value>9 Bar indicator, quantitative - horizontal rectangle with nine bands and a border, large.  This indicator style is used to show whether a given metric is on or off target using nine bands (or intervals).</value></data>
+  <data name="IndicatorsTaskListRefresh" xml:space="preserve"><value>Refresh indicator list</value></data>
+  <data name="IndicatorFolderStopLight" xml:space="preserve"><value>Stoplight</value></data>
+  <data name="IndicatorWizardCreateTypeStep" xml:space="preserve"><value>Indicator type</value></data>
+  <data name="Indicator3LightName" xml:space="preserve"><value>3 Lights</value></data>
+  <data name="FiveBarMediumDescription" xml:space="preserve"><value>5 Bar indicator, quantitative - horizontal rectangle with five bands and a border, medium.  This indicator style is used to show whether a given metric is on or off target using five bands (or intervals).</value></data>
+  <data name="WeatherDescription" xml:space="preserve"><value>Weather indicator, qualitative - rectangular shape showing weather symbols.  This indicator style is used to show performance with weather symbols, such as sunshine (good), clouds (of concern), or rain (unsatisfactory).</value></data>
+  <data name="StoplightESmallDescription" xml:space="preserve"><value>Stoplight E indicator, qualitative - three horizontal circles distinguished by color, small.  This indicator type shows performance for a given metric with a green (on target), yellow (of concern), or red (off target) circle.</value></data>
+  <data name="CheckSmall" xml:space="preserve"><value>Check - Small</value></data>
+  <data name="CheckLarge" xml:space="preserve"><value>Check - Large</value></data>
+  <data name="IndicatorBandOnTarget" xml:space="preserve"><value>On Target</value></data>
+  <data name="RedToBlackLarge" xml:space="preserve"><value>Red To Black - Large</value></data>
+  <data name="StoplightBMediumDescription" xml:space="preserve"><value>Stoplight B indicator, qualitative - three horizontal symbols distinguished by color, medium.  This indicator type shows performance for a given metric with a green (on target), yellow (of concern), or red (off target) circle inside a square.</value></data>
+  <data name="RedToBlackSmall" xml:space="preserve"><value>Red To Black - Small</value></data>
+  <data name="FiveBarLargeDescription1" xml:space="preserve"><value>5 Bar indicator, quantitative - horizontal rectangle with five bands and a border, large.  This indicator style is used to show whether a given metric is on or off target using five bands (or intervals).</value></data>
+  <data name="DownTrendSmallDescription" xml:space="preserve"><value>Down Trend indicator, qualitative - colored arrows pointing up, down, at an angle, or sideways, small.  This indicator type is used to show whether a given metric is approaching target, staying the same, or moving away from target with arrows in one of four directions (up, down, at an angle, or sideways) and colors (green, yellow, and red).</value></data>
+  <data name="SmileySmallDescription" xml:space="preserve"><value>Smiley indicator, qualitative - three different smiley faces, small.  This indicator type is used to show performance for a given metric with facial expressions ranging from happy (representing good), to unhappy (representing unsatisfactory).</value></data>
+  <data name="SmileyBLarge" xml:space="preserve"><value>Smiley B - Large</value></data>
+  <data name="SmileyBSmall" xml:space="preserve"><value>Smiley B - Small</value></data>
+  <data name="GrayTrendLarge" xml:space="preserve"><value>Gray Trend - Large</value></data>
+  <data name="StoplightSmall" xml:space="preserve"><value>Stoplight - Small</value></data>
+  <data name="StoplightLarge" xml:space="preserve"><value>Stoplight - Large</value></data>
+  <data name="EightBarLargeDescription" xml:space="preserve"><value>8 Bar indicator, quantitative - horizontal rectangle with eight bands and a border, large.  This indicator style is used to show whether a given metric is on or off target using eight bands (or intervals).</value></data>
+  <data name="GrayTrendSmall" xml:space="preserve"><value>Gray Trend - Small</value></data>
+  <data name="StoplightBLarge" xml:space="preserve"><value>Stoplight B - Large</value></data>
+  <data name="SevenBarLarge" xml:space="preserve"><value>7 Bar - Large</value></data>
+  <data name="StoplightBSmall" xml:space="preserve"><value>Stoplight B - Small</value></data>
+  <data name="StoplightLargeDescription" xml:space="preserve"><value>Stoplight indicator, qualitative - vertical traffic light, large.  This indicator type is used to show whether a given metric is on or off target with a traffic light showing the top red light on (off target), the middle yellow light on (of concern), or the bottom green light on (on target).</value></data>
+  <data name="RedToBlackMediumDescription" xml:space="preserve"><value>Red to Black circles indicator, qualitative - four circles distinguished by color, medium.  This indicator style is used to show performance through the use of colors, including black (very good), gray (satisfactory), light red (of concern), and bright red (unsatisfactory).</value></data>
+  <data name="StoplightALarge" xml:space="preserve"><value>Stoplight A - Large</value></data>
+  <data name="CheckMediumDescription" xml:space="preserve"><value>Check indicator, qualitative - three round symbols, medium.  This indicator style is used to show performance with circular shapes containing a checkmark (favorable), exclamation point (could be of concern), or an x symbol (unsatisfactory).</value></data>
+  <data name="StoplightASmall" xml:space="preserve"><value>Stoplight A - Small</value></data>
+  <data name="VerticalBarMediumDescription" xml:space="preserve"><value>Vertical Bars indicator, quantitative - four ascending vertical bars with shading, medium.  This indicator type is used to show how whether performance is on target or how far off target by the number of shaded bars, with one bar representing way off target, two or three bars slightly off target, and four bars on target.</value></data>
+  <data name="NineBarMedium" xml:space="preserve"><value>9 Bar - Medium</value></data>
+  <data name="SmileyBSmallDescription" xml:space="preserve"><value>Smiley B indicator, qualitative - four different smiley faces, small.  This indicator type is used to show performance for a given metric with facial expressions ranging from happy (representing good), to unhappy (representing unsatisfactory).</value></data>
+  <data name="ReverseHalfGauge" xml:space="preserve"><value>Reverse Half Gauge</value></data>
+  <data name="FourBarMedium" xml:space="preserve"><value>4 Bar - Medium</value></data>
+  <data name="SixBarLargeDescription1" xml:space="preserve"><value>6 Bar indicator, quantitative - horizontal rectangle with six bands and a border, large.  This indicator style is used to show whether a given metric is on or off target using six bands (or intervals).</value></data>
+  <data name="FourBarLarge1" xml:space="preserve"><value>4 Bar - Large</value></data>
+  <data name="StoplightAMediumDescription1" xml:space="preserve"><value>Stoplight A indicator, qualitative - three symbols distinguished by color and shape.  This indicator type shows performance for a given metric with a green circle (on target), yellow triangle (of concern), or a red diamond (off target).</value></data>
+  <data name="StoplightESmall" xml:space="preserve"><value>Stoplight E - Small</value></data>
+  <data name="SevenBar1" xml:space="preserve"><value>7 Bar</value></data>
+  <data name="SevenBar" xml:space="preserve"><value>7 Bar</value></data>
+  <data name="FourBarMediumDescription" xml:space="preserve"><value>4 Bar indicator, quantitative - horizontal rectangle with four bands and a border, medium.  This indicator style is used to show whether a given metric is on or off target using four bands (or intervals).</value></data>
+  <data name="IndicatorBulkEditApply" xml:space="preserve"><value>Apply changes to indicators...</value></data>
+  <data name="TenBarLarge" xml:space="preserve"><value>10 Bar - Large</value></data>
+  <data name="RoadSign" xml:space="preserve"><value>Road Sign</value></data>
+  <data name="StoplightDSmall" xml:space="preserve"><value>Stoplight D - Small</value></data>
+  <data name="EightBar" xml:space="preserve"><value>8 Bar</value></data>
+  <data name="NineBarMediumDescription" xml:space="preserve"><value>9 Bar indicator, quantitative - horizontal rectangle with nine bands and a border, medium.  This indicator style is used to show whether a given metric is on or off target using nine bands (or intervals).</value></data>
+  <data name="FlagsSmall" xml:space="preserve"><value>Flags - Small</value></data>
+  <data name="FourBarDescription1" xml:space="preserve"><value>4 Bar indicator, quantitative - horizontal rectangle with four bands and no border.  This indicator style is used to show whether a given metric is on or off target using four bands (or intervals).</value></data>
+  <data name="FlagsLarge" xml:space="preserve"><value>Flags - Large</value></data>
+  <data name="SmileyBMedium" xml:space="preserve"><value>Smiley B - Medium</value></data>
+  <data name="CheckALarge" xml:space="preserve"><value>Check A - Large</value></data>
+  <data name="CheckASmall" xml:space="preserve"><value>Check A - Small</value></data>
+  <data name="StoplightMedium" xml:space="preserve"><value>Stoplight - Medium</value></data>
+  <data name="FourBar1" xml:space="preserve"><value>4 Bar</value></data>
+  <data name="SixBarMedium1" xml:space="preserve"><value>6 Bar - Medium</value></data>
+  <data name="CylinderDescription" xml:space="preserve"><value>Cylinder indicator, quantitative - three horizontal cylinders with colored fill levels.  This indicator type shows progress towards a goal with a green line at full (goal achieved), yellow line near the middle (goal not quite achieved), or a red line (goal less than half achieved). </value></data>
+  <data name="FiveBarMedium" xml:space="preserve"><value>5 Bar - Medium</value></data>
+  <data name="StoplightDescription" xml:space="preserve"><value>Stoplight indicator, qualitative – three horizontal symbols distinguished by color and shape.  This indicator type shows performance for a given metric with a green circle (on target), yellow triangle (of concern), or a red diamond (off target).</value></data>
+  <data name="CheckAMediumDescription" xml:space="preserve"><value>Check A indicator, qualitative - three distinct symbols, medium.  This indicator style is used to show performance with a checkmark (favorable), exclamation point (could be of concern), or an x symbol (unsatisfactory).</value></data>
+  <data name="FiveBarLarge1" xml:space="preserve"><value>5 Bar - Large</value></data>
+  <data name="SixBarMedium" xml:space="preserve"><value>6 Bar - Medium</value></data>
+  <data name="FiveBarLarge" xml:space="preserve"><value>5 Bar - Large</value></data>
+  <data name="Indicator" xml:space="preserve"><value>Indicator</value></data>
+  <data name="SmileyMedium" xml:space="preserve"><value>Smiley - Medium</value></data>
+  <data name="GrayTrendMedium" xml:space="preserve"><value>Gray Trend - Medium</value></data>
+  <data name="SixBarLarge1" xml:space="preserve"><value>6 Bar - Large</value></data>
+  <data name="StoplightMediumDescription" xml:space="preserve"><value>Stoplight indicator, qualitative - vertical traffic light, medium.  This indicator type is used to show whether a given metric is on or off target with a traffic light showing the top red light on (off target), the middle yellow light on (of concern), or the bottom green light on (on target).</value></data>
+  <data name="ReverseHalfGaugeDescription" xml:space="preserve"><value>Reverse Half Gauge indicator, quantitative - three bands with favorable represented by red on the right and unsatisfactory by green on the left.  Used to show amounts or progress towards a goal.</value></data>
+  <data name="FourBarMediumDescription1" xml:space="preserve"><value>4 Bar indicator, quantitative - horizontal rectangle with four bands and a border, medium.  This indicator style is used to show whether a given metric is on or off target using four bands (or intervals).</value></data>
+  <data name="Indicators" xml:space="preserve"><value>Indicators</value></data>
+  <data name="TenBarDescription" xml:space="preserve"><value>10 Bar indicator, quantitative – horizontal rectangle with ten bands and no border. This indicator style is used to show whether a given metric is on or off target by using ten bands (or intervals).</value></data>
+  <data name="IndicatorsSummaryTabDSAvaiableOnServer" xml:space="preserve"><value>Indicators available on the server</value></data>
+  <data name="IndicatorsTaskListBulkEdit" xml:space="preserve"><value>Bulk edit selected indicators...</value></data>
+  <data name="IndicatorTaskListOpenRefresh" xml:space="preserve"><value>Select Refresh to load indicators from the server.</value></data>
+  <data name="SevenBarDescription" xml:space="preserve"><value>7 Bar indicator, quantitative - horizontal rectangle with seven bands and no border.  This indicator style is used to show whether a given metric is on or off target using seven bands (or intervals).</value></data>
+  <data name="CheckMedium" xml:space="preserve"><value>Check - Medium</value></data>
+  <data name="QuartersMedium" xml:space="preserve"><value>Quarters - Medium</value></data>
+  <data name="TwolightSmallDescription" xml:space="preserve"><value>2 light indicator, qualitative - two horizontal symbols distinguished by color and shape, small.  This indicator type shows performance for a given metric with a green circle (on target) or a red diamond (off target).</value></data>
+  <data name="QuartersLarge" xml:space="preserve"><value>Quarters - Large</value></data>
+  <data name="QuartersSmall" xml:space="preserve"><value>Quarters - Small</value></data>
+  <data name="RoadSignDescription" xml:space="preserve"><value>Road Signs indicator, qualitative - three symbols in octagonal shapes.  This indicator style is used to show performance with octagonal shapes containing a checkmark (favorable), exclamation point (could be of concern), or a hand symbol (unsatisfactory). </value></data>
+  <data name="IndicatorBandNoData" xml:space="preserve"><value>No Data</value></data>
+  <data name="TwolightMediumDescription" xml:space="preserve"><value>2 light indicator, qualitative - two traffic lights, medium.  This indicator type is used to show whether a given metric is on or off target with a traffic light showing the top red light on (off target) or the bottom green light on (on target).</value></data>
+  <data name="FourBarLargeDescription1" xml:space="preserve"><value>4 Bar indicator, quantitative - horizontal rectangle with four bands and a border, large.  This indicator style is used to show whether a given metric is on or off target using four bands (or intervals).</value></data>
+  <data name="EightBarLarge" xml:space="preserve"><value>8 Bar - Large</value></data>
+  <data name="FourBarMedium1" xml:space="preserve"><value>4 Bar - Medium</value></data>
+  <data name="IndicatorsTaskListOpen" xml:space="preserve"><value>Open selected indicators</value></data>
+  <data name="IndicatorsRoot" xml:space="preserve"><value>All Indicators</value></data>
+  <data name="IndicatorWizardCreateTypeHeadline" xml:space="preserve"><value>Specify the type of indicator you want and the number of levels the indicator will have.</value></data>
+  <data name="StoplightDMedium" xml:space="preserve"><value>Stoplight D - Medium</value></data>
+  <data name="CenteredBaseFolderName" xml:space="preserve"><value>Centered</value></data>
+  <data name="IndicatorWizardCreateStep" xml:space="preserve"><value>Name the indicator</value></data>
+  <data name="FiveBarMediumDescription1" xml:space="preserve"><value>5 Bar indicator, quantitative - horizontal rectangle with five bands and a border, medium.  This indicator style is used to show whether a given metric is on or off target using five bands (or intervals).</value></data>
+  <data name="FlagsMediumDescription" xml:space="preserve"><value>Flags indicator, qualitative - three flags of the same size distinguished by color, medium.  This indicator style is used to show performance through the use of colors, including green (satisfactory), yellow (could be of concern), and red (unsatisfactory).</value></data>
+  <data name="Gradient" xml:space="preserve"><value>Gradient</value></data>
+  <data name="DownTrendMediumDescription" xml:space="preserve"><value>Down Trend indicator, qualitative - colored arrows pointing up, down, at an angle, or sideways, medium.  This indicator type is used to show whether a given metric is approaching target, staying the same, or moving away from target with arrows in one of four directions (up, down, at an angle, or sideways) and colors (green, yellow, and red).</value></data>
+  <data name="IndicatorsDeleteFromWSConfirm" xml:space="preserve"><value>Are you sure you want to delete the selected indicators from the workspace?</value></data>
+  <data name="IndicatorBandSlightlyOffTarget" xml:space="preserve"><value>Slightly Off Target</value></data>
+  <data name="GrayTrendSmallDescription" xml:space="preserve"><value>Gray Trend indicator, qualitative - arrows pointing up, down, at an angle or sideways, small.  This indicator type is used to show whether a given metric is approaching target, staying the same, or moving away from target with arrows in one of four directions (up, down, at an angle, or sideways).</value></data>
+  <data name="EightBarDescription" xml:space="preserve"><value>8 Bar indicator, quantitative - horizontal rectangle with eight bands and no border.  This indicator style is used to show whether a given metric is on or off target using eight bands (or intervals).</value></data>
+  <data name="StoplightBSmallDescription" xml:space="preserve"><value>Stoplight B indicator, qualitative - three horizontal symbols distinguished by color, small.  This indicator type shows performance for a given metric with a green (on target), yellow (of concern), or red (off target) circle inside a square.</value></data>
+  <data name="DownTrendBMedium" xml:space="preserve"><value>Down Trend B - Medium</value></data>
+  <data name="FourBarLargeDescription" xml:space="preserve"><value>4 Bar indicator, quantitative - horizontal rectangle with four bands and a border, large.  This indicator style is used to show whether a given metric is on or off target using four bands (or intervals).</value></data>
+  <data name="VerticalBarMedium" xml:space="preserve"><value>Vertical Bar - Medium</value></data>
+  <data name="StoplightBMedium" xml:space="preserve"><value>Stoplight B - Medium</value></data>
+  <data name="StoplightDMediumDescription" xml:space="preserve"><value>Stoplight D indicator, qualitative - three horizontal circles distinguished by color, medium.  This indicator type shows performance for a given metric with a green (on target), yellow (of concern), or red (off target) circle.</value></data>
+  <data name="QuartersLargeDescription" xml:space="preserve"><value>Quarters indicator, quantitative - four circles with shaded portions, large.  This indicator style is used to show progress towards a goal in intervals of 25%. No shading means less than 25% has been achieved; one-fourth shading means 25% (but less than 50%) has been achieved, and so on.</value></data>
+  <data name="GrayTrendBMediumDescription" xml:space="preserve"><value>Gray Trend B indicator, qualitative - arrows pointing up, down, at an angle or sideways.  This indicator type is used to show whether a given metric is approaching target, staying the same, or moving away from target with arrows in one of four directions.</value></data>
+  <data name="EightBarMediumDescription" xml:space="preserve"><value>8 Bar indicator, quantitative - horizontal rectangle with eight bands and a border, medium.  This indicator style is used to show whether a given metric is on or off target using eight bands (or intervals).</value></data>
+  <data name="SevenBarMedium" xml:space="preserve"><value>7 Bar - Medium</value></data>
+  <data name="IndicatorBulkEditCancel" xml:space="preserve"><value>Cancel bulk editing...</value></data>
+  <data name="IndicatorWizardCreateStepTitle" xml:space="preserve"><value>Name the Indicator</value></data>
+  <data name="SixBarDescription1" xml:space="preserve"><value>6 Bar indicator, quantitative - horizontal rectangle with six bands and no border.  This indicator style is used to show whether a given metric is on or off target using six bands (or intervals).</value></data>
+  <data name="IndicatorWizardCreateTypeStepTitle" xml:space="preserve"><value>Indicator Type</value></data>
+  <data name="FiveBar" xml:space="preserve"><value>5 Bar</value></data>
+  <data name="GradientDescription" xml:space="preserve"><value>Gradient indicator, quantitative - horizontal meter with colors and notches.  This indicator type shows performance for a given metric with colors ranging from red (unsatisfactory) to yellow (of concern) to green (good).</value></data>
+  <data name="SmileyBMediumDescription" xml:space="preserve"><value>Smiley B indicator, qualitative - four different smiley faces, medium.  This indicator type is used to show performance for a given metric with facial expressions ranging from happy (representing good), to unhappy (representing unsatisfactory).</value></data>
+  <data name="IndicatorsRefreshInfo" xml:space="preserve"><value>Refresh to load indicators</value></data>
+  <data name="VerticalBarSmallDescription" xml:space="preserve"><value>Vertical Bars indicator, quantitative - four ascending vertical bars with shading, small.  This indicator type is used to show how whether performance is on or off target by the number of shaded bars, with one bar representing way off target, two or three bars slightly off target, and four bars on target.</value></data>
+  <data name="IndicatorCompare" xml:space="preserve"><value>Compare indicator with server...</value></data>
+  <data name="IndicatorDeleteFromWSConfirm" xml:space="preserve"><value>Are you sure you want to delete the selected indicator from the workspace?</value></data>
+  <data name="TwolightMedium" xml:space="preserve"><value>2 light - Medium</value></data>
+  <data name="GrayTrendLargeDescription" xml:space="preserve"><value>Gray Trend indicator, qualitative - arrows pointing up, down, at an angle or sideways, large.  This indicator type is used to show whether a given metric is approaching target, staying the same, or moving away from target with arrows in one of four directions (up, down, at an angle, or sideways).</value></data>
+  <data name="RedToBlackLargeDescription" xml:space="preserve"><value>Red to Black circles indicator, qualitative - four circles distinguished by color, large.  This indicator style is used to show performance through the use of colors, including black (very good), gray (satisfactory), light red (of concern), and bright red (unsatisfactory).</value></data>
+  <data name="IndicatorsRetrival" xml:space="preserve"><value>Retrieving indicators...</value></data>
+  <data name="ProgressBars" xml:space="preserve"><value>Progress Bars</value></data>
+  <data name="RedToBlackSmallDescription" xml:space="preserve"><value>Red to Black circles indicator, qualitative - four circles distinguished by color, small.  This indicator style is used to show performance through the use of colors, including black (very good), gray (satisfactory), light red (of concern), and bright red (unsatisfactory).</value></data>
+  <data name="IndicatorImageFiles" xml:space="preserve"><value>Image Files</value></data>
+  <data name="FourBar" xml:space="preserve"><value>4 Bar</value></data>
+  <data name="SixBarLarge" xml:space="preserve"><value>6 Bar - Large</value></data>
+  <data name="FiveBarDescription1" xml:space="preserve"><value>5 Bar indicator, quantitative - horizontal rectangle with five bands and no border.  This indicator style is used to show whether a given metric is on or off target using five bands (or intervals).</value></data>
+  <data name="StandardBaseFolderName" xml:space="preserve"><value>Standard</value></data>
+  <data name="IndicatorBandOver" xml:space="preserve"><value>(Over)</value></data>
+  <data name="Miscellaneous" xml:space="preserve"><value>Miscellaneous</value></data>
+  <data name="FiveBarLargeDescription" xml:space="preserve"><value>5 Bar indicator, quantitative - horizontal rectangle with five bands and a border, large.  This indicator style is used to show whether a given metric is on or off target using five bands (or intervals).</value></data>
+  <data name="FlagsLargeDescription" xml:space="preserve"><value>Flags indicator, qualitative - three flags of the same size distinguished by color, large.  This indicator style is used to show performance through the use of colors, including green (satisfactory), yellow (could be of concern), and red (unsatisfactory).</value></data>
+  <data name="IndicatorDescriptionHtmlTemplate" xml:space="preserve"><value>&lt;span style='font-size:8.0pt;font-family:"MS Reference Sans Serif","sans-serif"'&gt;{0}&lt;hr&gt;{1}&lt;/span&gt;</value></data>
+  <data name="FiveBar1" xml:space="preserve"><value>5 Bar</value></data>
+  </root>

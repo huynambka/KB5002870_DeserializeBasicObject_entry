@@ -1,0 +1,448 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="ErrorDuplicatedLabels" xml:space="preserve"><value>Cannot create a duplicated label '{0}' .</value></data>
+  <data name="ContentTypesFromSharePointOnline" xml:space="preserve"><value>Content Types from SharePoint Online</value></data>
+  <data name="ErrorTryingToEditReadOnlyItem" xml:space="preserve"><value>Trying to update a cached version of a shared item. </value></data>
+  <data name="ErrorTermSetDescriptionInvalidForImport" xml:space="preserve"><value>The input file does not contain a valid term set description.</value></data>
+  <data name="TermSetNotAvailableOrOpenForTermCreation" xml:space="preserve"><value>Term set not available or open for term creation</value></data>
+  <data name="ErrorCannotMoveSystemTermSet" xml:space="preserve"><value>Moving a system term set is disallowed.</value></data>
+  <data name="TermPropertyToolPart_Path" xml:space="preserve"><value>Path</value></data>
+  <data name="TermPropertyToolPart_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="ErrorCannotCreateTermSetInSystemGroup" xml:space="preserve"><value>Creating a term set in system Group is disallowed.</value></data>
+  <data name="AuditEventSourceHub" xml:space="preserve"><value>Content type syndication hub site.</value></data>
+  <data name="AuditEventSourceSubscriber" xml:space="preserve"><value>Content type syndication subscriber site.</value></data>
+  <data name="ContentTypeReplicationTimerJobName" xml:space="preserve"><value>Content Type Replication</value></data>
+  <data name="SubscribedContentTypeHeader" xml:space="preserve"><value>Subscribed Content Type</value></data>
+  <data name="ErrorUnknownStakeholderName" xml:space="preserve"><value>A stakeholder with the given name was not found.</value></data>
+  <data name="Untitled" xml:space="preserve"><value>Untitled</value></data>
+  <data name="ErrorArrayNotLargeEnough" xml:space="preserve"><value>The array is not large enough to hold the copied data.</value></data>
+  <data name="HiddenListFullSyncTimerJob_Description" xml:space="preserve"><value>Updates all Site Collections after a language pack addition or an Enterprise Metadata Service application restore.</value></data>
+  <data name="ContentTypeMigrationFinish" xml:space="preserve"><value>Finished migrating content types.</value></data>
+  <data name="HubUrlChangeConfirmation" xml:space="preserve"><value>Hub uri will be changed to {0}. By default, all published packages will become unpublished, and all subscriber sites will redo syndication. This is a very costly operation.
+    And packages have to be republished on the new hub site.</value></data>
+  <data name="TSMTDataCorruption" xml:space="preserve"><value>The submit data from the client is corrupted.</value></data>
+  <data name="TSMTGuidNotExist" xml:space="preserve"><value>The item with given id does not exist in the term store.</value></data>
+  <data name="ContentTypeMigrationBeginCheck" xml:space="preserve"><value>Begin checking the selected content types.</value></data>
+  <data name="TermPropertyToolPart_Category" xml:space="preserve"><value>Term Properties</value></data>
+  <data name="ErrorInvalidApplicationPool" xml:space="preserve"><value>The application pool specified does not exist.</value></data>
+  <data name="BackEndFullPermissionsName" xml:space="preserve"><value>Full Access to Term Store</value></data>
+  <data name="ErrorPreCheckContentTypeNameConflict" xml:space="preserve"><value>Content type name '{0}' conflict </value></data>
+  <data name="DescriptionHubTimerJob" xml:space="preserve"><value>Tracks content type log maintenance and manages unpublished content types.</value></data>
+  <data name="UpdateHiddenListTimerJob_Description" xml:space="preserve"><value>Updates Site Collections with the latest term changes made to the Enterprise Metadata Service.</value></data>
+  <data name="ErrorMetadataServiceNotInstalled" xml:space="preserve"><value>The Metadata service is not installed.</value></data>
+  <data name="ErrorNoTermWithTheGuidValidForTagging" xml:space="preserve"><value>There are no terms which are valid for tagging for the id.</value></data>
+  <data name="InvalidClientObjectFactoryID" xml:space="preserve"><value>Taxonomy item instantiation failed.  Unable to create a client object with ID '{0}')</value></data>
+  <data name="ErrorXmlAttributeInvalidCastDateTime" xml:space="preserve"><value>The value '{0}' of XML attribute '{1}' cannot be casted to DateTime type.</value></data>
+  <data name="ErrorInvalidCustomSortOrder" xml:space="preserve"><value>Invalid GUID for custom sort order.</value></data>
+  <data name="ErrorTermSetNotConfiguredForNavigation" xml:space="preserve"><value>The term set is not configured for navigation.</value></data>
+  <data name="ServiceName" xml:space="preserve"><value>Managed Metadata Web Service</value></data>
+  <data name="InvalidParameterObject" xml:space="preserve"><value>The parameter is invalid.</value></data>
+  <data name="ErrorCannotReassignSourceToSelf" xml:space="preserve"><value>Cannot reassign source Term to itself.</value></data>
+  <data name="ContentTypeStopReplicationIdMappingFailure" xml:space="preserve"><value>There are users cannot be mapped to the users in local. Continue by ignoring this error. For more information please see the trace log.</value></data>
+  <data name="ErrorSourceMustBeAssignedToReusedTerm" xml:space="preserve"><value>The reusedTerm must be a member of the ReusedTerms collection for this Term.</value></data>
+  <data name="TaxonomyReplicationItemOperationFailure" xml:space="preserve"><value>Encountered some unexpected items in local term store.</value></data>
+  <data name="ErrorSyndicationEnabledWithoutHub" xml:space="preserve"><value>Content type syndication cannot be enabled on the proxy when the hub url on the service application has not been set.</value></data>
+  <data name="ErrorNonexistingServiceProxy" xml:space="preserve"><value>The service proxy specified does not exist.</value></data>
+  <data name="ErrorCannotDeleteSystemGroup" xml:space="preserve"><value>Deleting a system Group is disallowed.</value></data>
+  <data name="WarningSyndicationEnabledInPartitionMode" xml:space="preserve"><value>Content type syndication is always enabled in partitioned mode.</value></data>
+  <data name="ErrorInvalidProxyIdQueryString" xml:space="preserve"><value>Unknown Metadata service proxy identifier.  No Metadata service proxy could be found matching this ID.</value></data>
+  <data name="ErrorCantModifyDeletedItem" xml:space="preserve"><value>No further updates can be performed on this item since it has been deleted</value></data>
+  <data name="TaxonomyFieldNull" xml:space="preserve"><value>The taxonomy field object was null</value></data>
+  <data name="TermPropertyToolPart_TermSectionHeading" xml:space="preserve"><value>Term</value></data>
+  <data name="TermPropertyToolPart_Description" xml:space="preserve"><value>Description</value></data>
+  <data name="TaxonomyOnlineServiceUnavailable" xml:space="preserve"><value>The SharePoint Online taxonomy service is unavailable at the moment. Please wait for next run of Taxonomy Groups Replication timer job or adjust schedule time of this job. </value></data>
+  <data name="ErrorPreCheckFeatureNotExisting" xml:space="preserve"><value>Content type '{0}' cannot be published to this site because feature '{1}' is not enabled.</value></data>
+  <data name="ErrorLogTrimming" xml:space="preserve"><value>Failed to trim the syndication error log.</value></data>
+  <data name="ContentTypeIDMappingFailure" xml:space="preserve"><value>Some user identities cannot be mapped between cloud and on-premises</value></data>
+  <data name="ContentTypeReplicationTimerJobDescription" xml:space="preserve"><value>Replicate Content Types from a remote SharePoint installation (SharePoint Online) to your local SharePoint installation (on-premises).&lt;br&gt;Remote site Url: {0}&lt;br&gt;Local term store name: {1}&lt;br&gt;Replicate all content types: {2}&lt;br&gt;Last full replication time: {3}&lt;br&gt;Last successful replication time: {4}</value></data>
+  <data name="SystemGroupName" xml:space="preserve"><value>System</value></data>
+  <data name="HashtagsTermSetName" xml:space="preserve"><value>Hashtags</value></data>
+  <data name="CreateNewKeywordDescription" xml:space="preserve"><value>Create a new term in the default keywords term set</value></data>
+  <data name="ErrorTermSetNameEmpty" xml:space="preserve"><value>The input file does not contain a valid term set name.</value></data>
+  <data name="ErrorTermSetNameInUse" xml:space="preserve"><value>The input file does not contain a valid term set name. The term set name may already be in use.</value></data>
+  <data name="SubscribedNoContentTypes" xml:space="preserve"><value>No content types have been subscribed.</value></data>
+  <data name="GroupIdInvalid" xml:space="preserve"><value>The given guid does not exist in the term store for the given Group Id.</value></data>
+  <data name="LabelRootName" xml:space="preserve"><value>Managed Metadata</value></data>
+  <data name="SqlError_28_Label" xml:space="preserve"><value>Term store quota is exceeded. Please reduce the number of labels.</value></data>
+  <data name="SqlError_28_Group" xml:space="preserve"><value>Term store quota is exceeded. Please reduce the number of groups.</value></data>
+  <data name="AllFieldsNotFetched" xml:space="preserve"><value>The SPListItem being updated was not retrieved with all taxonomy fields.</value></data>
+  <data name="ErrorCannotMergeReusedTerms" xml:space="preserve"><value>Cannot merge a Term to its reused Term.</value></data>
+  <data name="ErrorHierarchyNotAllowedInKeywordTermSet" xml:space="preserve"><value>This term set only allows a flat list of Terms.</value></data>
+  <data name="ErrorCannotReuseDeprecatedTerm" xml:space="preserve"><value>Reusing a deprecated Term is disallowed.</value></data>
+  <data name="ErrorCannotDeleteLastLabel" xml:space="preserve"><value>Deleting the last Label of a Term is disallowed. Please delete the Term instead.</value></data>
+  <data name="TermPropertyToolPart_CustomProperty" xml:space="preserve"><value>Custom property:</value></data>
+  <data name="ErrorDuplicateSharedApplicationName" xml:space="preserve"><value>A service application with this name already exists. Please select another name.</value></data>
+  <data name="TermPropertyToolPartError_WrongWebpart" xml:space="preserve"><value>The selected Web Part is not a Term Property Web Part.</value></data>
+  <data name="TaxonomyContextErrorCannotModifyContext" xml:space="preserve"><value>Cannot modify the TaxonomyContext object once its value has been set.</value></data>
+  <data name="DatabaseMapperContentDatabaseNotFound" xml:space="preserve"><value>The requested content database could not be found.</value></data>
+  <data name="TermSetIdInvalid" xml:space="preserve"><value>The given guid does not exist in the term store for the given term set id.</value></data>
+  <data name="ContentTypeStopReplicationFinish" xml:space="preserve"><value>Finished deleting content type replication timer job.</value></data>
+  <data name="ErrorDuplicatedUnavailableTerm" xml:space="preserve"><value>The term used is unavailable for tagging.  Please select a new term</value></data>
+  <data name="SqlError_28_Property" xml:space="preserve"><value>Term store quota is exceeded. Please reduce the number of custom properties.</value></data>
+  <data name="MigrationDifferentLanguageError" xml:space="preserve"><value>Language exists in local Term Store but not in remote Term Store: {0}, for more information please see the online documentation (https://go.microsoft.com/fwlink/?LinkId=798624).</value></data>
+  <data name="TermPropertyToolPart_CustomPropertyToolTip" xml:space="preserve"><value>Type the key of the custom property to render. If the custom property isn't defined, nothing will be rendered.</value></data>
+  <data name="ErrorStageSucceeded" xml:space="preserve"><value>Succeeded</value></data>
+  <data name="ReplicationDifferentLanguageError" xml:space="preserve"><value>Language exists in remote term store but not in local term store: {0}.</value></data>
+  <data name="GroupDoesNotExist" xml:space="preserve"><value>Group doesn't exist: {0}</value></data>
+  <data name="TermOrKeyword" xml:space="preserve"><value>Choose from the existing term or add a new keyword</value></data>
+  <data name="ErrorNoGuids" xml:space="preserve"><value>No Term Ids given to find.</value></data>
+  <data name="TermStoreDefaultNotSet" xml:space="preserve"><value>The default termstore for this site cannot be identified</value></data>
+  <data name="FieldsObjectNull" xml:space="preserve"><value>A taxonomy field is trying to be instantiated with a null fields object.</value></data>
+  <data name="ErrorStageTimeStampUpdating" xml:space="preserve"><value>Updating the timestamp of the subscriber site</value></data>
+  <data name="HashtagsTermSetDescription" xml:space="preserve"><value>This term set contains all of the terms that have been used as hashtags.</value></data>
+  <data name="ReaderRoleName" xml:space="preserve"><value>Taxonomy Reader</value></data>
+  <data name="SuggestionsHeader" xml:space="preserve"><value>Suggestions</value></data>
+  <data name="ErrorModifyOrphanedTermSet" xml:space="preserve"><value>Modifying tagging related properties of the Orphaned Terms term set is disallowed.</value></data>
+  <data name="ErrorMustBeSourceToReassignSource" xml:space="preserve"><value>The current Term must be the source term in order to reassign this setting to another Term.</value></data>
+  <data name="AuditEventNamePackageImported" xml:space="preserve"><value>Content type imported.</value></data>
+  <data name="ErrorNoMetadataServiceFound" xml:space="preserve"><value>No Metadata web service can be found.</value></data>
+  <data name="ErrorMissingDocIdFeature" xml:space="preserve"><value>The content type cannot be published to this site because this site has Document Id Service feature enabled but the content type hub site does not. Please contact the administrator.</value></data>
+  <data name="AAnotherSampleVariationSuccessfulSiteCreationHtmlText" xml:space="preserve"><value>A new site &lt;a href="{0}"&gt;{1}&lt;/a&gt; has been created under &lt;a href="{2}"&gt;{3}&lt;/a&gt; by the variation system.&lt;br&gt;&lt;br&gt;</value></data>
+  <data name="ErrorInvalidSiteUrl" xml:space="preserve"><value>Invalid Site Collection Url {0}.</value></data>
+  <data name="ServiceApplicationOrProxyChangeParent" xml:space="preserve"><value>The {0} is pointing to a new parent.</value></data>
+  <data name="HiddenListDesc" xml:space="preserve"><value>The description for the hidden list for the taxonomy feature.</value></data>
+  <data name="ErrorNotAllTermsInTheTermSet" xml:space="preserve"><value>Not all Terms are in the provided term set.</value></data>
+  <data name="ErrorInvalidUrlList" xml:space="preserve"><value>You entered a URL with an invalid format in the Site Collection Acces field. Properly formatted URLs begin with http:// or https://. Correct this error and try again.</value></data>
+  <data name="ContentTypeGroupHeader" xml:space="preserve"><value>Content Type Group</value></data>
+  <data name="FieldDisplayNameStoreId" xml:space="preserve"><value>Taxonomy Service Store Id</value></data>
+  <data name="ErrorCannotModifyAfterDelete" xml:space="preserve"><value>No further modifications can be performed on this item because it has been deleted.</value></data>
+  <data name="PathDoesNotExist" xml:space="preserve"><value>The path '{0}' does not exist.</value></data>
+  <data name="ErrorInvalidOperationInOrphanedTermsTermSet" xml:space="preserve"><value>This operation is invalid in the Orphaned Terms term set.  The operation failed.</value></data>
+  <data name="ValueNotAGuid" xml:space="preserve"><value>The given value will not parse as a GUID.</value></data>
+  <data name="TermSets_JobTitle" xml:space="preserve"><value>Job Title</value></data>
+  <data name="ErrorCannotRenameSystemTermSet" xml:space="preserve"><value>Renaming a system term set is disallowed.</value></data>
+  <data name="FieldDisplayNamePackageType" xml:space="preserve"><value>Published Package Type</value></data>
+  <data name="SyndicationCheckboxTextDisabled" xml:space="preserve"><value>Consumes content types from the Content Type Gallery.</value></data>
+  <data name="OrphanedTermsTermSetDescription" xml:space="preserve"><value>This term set contains terms that were being shared in other term sets, and the owning Term was deleted.  You should assign ownership of the term to one of its shared terms.</value></data>
+  <data name="TaxonomyTimerJobName" xml:space="preserve"><value>Taxonomy Update Scheduler</value></data>
+  <data name="ContentTypeMigrationInvalidInput" xml:space="preserve"><value>Found the invalid content type name: {0}</value></data>
+  <data name="ErrorStagePreCheck" xml:space="preserve"><value>Pre-import check</value></data>
+  <data name="ErrorTermStoreNotInitialized" xml:space="preserve"><value>Cannot complete the operation because the data is not available when the term store is offline.</value></data>
+  <data name="ErrorTermStoreNotFound" xml:space="preserve"><value>The term store could not be accessed.</value></data>
+  <data name="ErrorCannotMoveToDescendentTerm" xml:space="preserve"><value>Cannot move a Term to its descendent Terms.</value></data>
+  <data name="TermSetNotInTermStore" xml:space="preserve"><value>Term set not in site group</value></data>
+  <data name="ErrorNoHubFound" xml:space="preserve"><value>No hub site can be found on the metdata web service application.</value></data>
+  <data name="ErrorCannotMoveToTermSelf" xml:space="preserve"><value>Cannot move a Term to itself</value></data>
+  <data name="ErrorTermStoreNotInWebContext" xml:space="preserve"><value>The operation is not valid because it does not have a web context.</value></data>
+  <data name="HubUrlConfirmation" xml:space="preserve"><value>Enable content type syndication from the Content Type Gallery at {0}.</value></data>
+  <data name="TSMTDuplicatedLabel" xml:space="preserve"><value>The Label '{0}' is duplicated.</value></data>
+  <data name="ContentTypeMigrationSameNameOrIdError" xml:space="preserve"><value>Content type with same name or Id already exists in remote term store. Content Type name: {0}</value></data>
+  <data name="TaxonomyMigrationIDMappingFailure" xml:space="preserve"><value>The above users cannot be mapped to the users in cloud. For more information please see the trace log.\nDo you want to continue the migration?[Y/N]</value></data>
+  <data name="SubscriberTimerJobTitle" xml:space="preserve"><value>Content Type Subscriber</value></data>
+  <data name="ErrorParentNotFound" xml:space="preserve"><value>The specified parent term set or parent Term does not exist.</value></data>
+  <data name="ContentTypeStopReplicationBegin" xml:space="preserve"><value>Begin full replication before deleting content type replication timer job.</value></data>
+  <data name="ContentTypeFullReplicationFailure" xml:space="preserve"><value>The full replication has failed: {0}</value></data>
+  <data name="CabListTitle" xml:space="preserve"><value>Shared Packages</value></data>
+  <data name="ErrorGuidForTermDidNotResolve" xml:space="preserve"><value>The given guid does not exist in the term store</value></data>
+  <data name="ErrorStageTimeStampRetrieving" xml:space="preserve"><value>Geting the timestamp of the subscriber site</value></data>
+  <data name="ErrorFailedToReadOrWriteDatabase" xml:space="preserve"><value>Failed to read from or write to database. Refresh and try again. If the problem persists, please contact the administrator.</value></data>
+  <data name="TermSetNotAvailable" xml:space="preserve"><value>A term set that is not available for tagging was selected.</value></data>
+  <data name="ErrorNonexistingServiceApplication" xml:space="preserve"><value>The Metadata web service application does not exist.</value></data>
+  <data name="ErrorCantReuseInSystemGroup" xml:space="preserve"><value>The target term set can not be the Keywords term set or the orphaned terms term set.</value></data>
+  <data name="ErrorUnknownUserForTermStoreAdminDelete" xml:space="preserve"><value>The specified user is not a term store administrator.  Deletion of this user as a term store administrator failed.</value></data>
+  <data name="ErrorNoRestoredDatabase" xml:space="preserve"><value>The restored metadata web service application database cannot be found.</value></data>
+  <data name="ManageCTPublishPageTitle" xml:space="preserve"><value>Content Type Publishing: {0}</value></data>
+  <data name="InvalidLanguageException" xml:space="preserve"><value>The selected language is not supported by .Net</value></data>
+  <data name="TaxonomyItemPickerNotAvailableForTagging" xml:space="preserve"><value>This object cannot be selected because it was not marked as Available for Tagging.</value></data>
+  <data name="ErrorCantReuseKeywords" xml:space="preserve"><value>Keywords are not allowed to be reused.</value></data>
+  <data name="SubscriberLogListDescription" xml:space="preserve"><value>This list stores content type publishing error information for this site.</value></data>
+  <data name="Import_Dialog_WaitMessage" xml:space="preserve"><value>Please wait while the import operation completes</value></data>
+  <data name="ServiceOrProxyBRDescription" xml:space="preserve"><value>Settings for the {0}. </value></data>
+  <data name="SqlError_28_Term" xml:space="preserve"><value>Term store quota is exceeded. Please reduce the number of terms.</value></data>
+  <data name="TaxonomyUnexpectedState" xml:space="preserve"><value>An unexpected state was encountered.</value></data>
+  <data name="InvalidOperationOnPinnedNonRoot" xml:space="preserve"><value>The operation is not valid on the pinned term '{0}' when its parent term is pinned as well.</value></data>
+  <data name="TSMTWebServiceInvalidTermId" xml:space="preserve"><value>The specified term does not exist in the tree. Please enter another term</value></data>
+  <data name="ErrorPropertyValueTooLong" xml:space="preserve"><value>The custom property value '{0}' exceeds the maximum allowed length {1}.</value></data>
+  <data name="ErrorAppPermissionFailed" xml:space="preserve"><value>The persisted Taxonomy application authentication permissions are corrupt.</value></data>
+  <data name="AuditEventNamePublishContentType" xml:space="preserve"><value>Content type published</value></data>
+  <data name="ErrorTermStoreNotOnline" xml:space="preserve"><value>The operation is not valid because term store is not online.</value></data>
+  <data name="TSMTInvalidSiteCollectionUrl" xml:space="preserve"><value>The URL list contains an invalid Url: {0}.</value></data>
+  <data name="ErrorCannotMoveToSystemGroup" xml:space="preserve"><value>Moving a term set to system Group is disallowed.</value></data>
+  <data name="ServiceApplicationProxyName" xml:space="preserve"><value>Managed Metadata Service Connection</value></data>
+  <data name="ErrorDatabaseInvalidSchema" xml:space="preserve"><value>The database specified contains incompatible tables.  Please select another database.</value></data>
+  <data name="ErrorInvalidAllNames" xml:space="preserve"><value>The term set name is invalid.</value></data>
+  <data name="DefaultValueName" xml:space="preserve"><value>Default</value></data>
+  <data name="NotMultipleValueType" xml:space="preserve"><value>This field does not allow multiple values</value></data>
+  <data name="ErrorInsufficientPermissions" xml:space="preserve"><value>The current user has insufficient permissions to perform this operation.</value></data>
+  <data name="ErrorNotHubSite" xml:space="preserve"><value>The site is not a valid hub site. It does not have MetadataHubFeature enabled.</value></data>
+  <data name="ErrorXmlAttributeInvalidCastGuid" xml:space="preserve"><value>The value '{0}' of XML attribute '{1}' cannot be casted to Guid type.</value></data>
+  <data name="ErrorTooManyStakeholders" xml:space="preserve"><value>The value for stakeholders is too long: {0} .</value></data>
+  <data name="KeywordsTermSetName" xml:space="preserve"><value>Keywords</value></data>
+  <data name="Import_Dialog_Title" xml:space="preserve"><value>Term set import</value></data>
+  <data name="ErrorCannotCopySystemTermSet" xml:space="preserve"><value>Copying a system term set is disallowed.</value></data>
+  <data name="ErrorPreCheckFieldNameConflict" xml:space="preserve"><value>Field internal name '{0}' conflict</value></data>
+  <data name="RestoreJobDefinitionUpdatingLiveObject" xml:space="preserve"><value>Updating the content type hub timer job definition.</value></data>
+  <data name="ErrorAppPermissionNoAccess" xml:space="preserve"><value>The current principal does not have permission to access the termstore.</value></data>
+  <data name="TermPropertyToolPart_Id" xml:space="preserve"><value>Id</value></data>
+  <data name="ErrorInvalidDescription" xml:space="preserve"><value>The description '{0}' is invalid. It probably contains invalid characters or is too long.</value></data>
+  <data name="ServiceApplicationProxyDescription" xml:space="preserve"><value>Proxy for Managed Metadata, Keywords and Content Type Publishing service</value></data>
+  <data name="ErrorInvalidTaxonomyItem" xml:space="preserve"><value>The object with Id '{0}' is no longer valid.</value></data>
+  <data name="ErrorXmlAttributeInvalidCastBoolean" xml:space="preserve"><value>The value '{0}' of XML attribute '{1}' cannot be casted to Boolean type.</value></data>
+  <data name="KeywordColumnName" xml:space="preserve"><value>Managed Keywords</value></data>
+  <data name="ContentTypeIncrementalReplicationFailure" xml:space="preserve"><value>The incremental replication has failed: {0}</value></data>
+  <data name="ErrorDefaultLanguageCannotBeDeleted" xml:space="preserve"><value>The default language cannot be deleted.</value></data>
+  <data name="TaxonomyReplicationExpectedFailureMessage" xml:space="preserve"><value>Taxonomy replication have been performed but get some errors: {0} Please see the trace log for more information</value></data>
+  <data name="OrphanedTermsTermSetName" xml:space="preserve"><value>Orphaned Terms</value></data>
+  <data name="CopyOfName" xml:space="preserve"><value>Copy of {0}({1})</value></data>
+  <data name="ServiceApplicationName" xml:space="preserve"><value>Managed Metadata Service</value></data>
+  <data name="TermSets_Department" xml:space="preserve"><value>Department</value></data>
+  <data name="ServiceProxyName" xml:space="preserve"><value>Managed Metadata Web Service Proxy</value></data>
+  <data name="ErrorPreCheckServiceApplicationConflict" xml:space="preserve"><value>Content type '{0}' has been published from service application '{1}' and '{2}'. '{1}' was used.</value></data>
+  <data name="InlineEditNotSupportedWithMultipleTermSets" xml:space="preserve"><value>Inline adding not supported with multiple term sets</value></data>
+  <data name="TermSetNotPicked" xml:space="preserve"><value>A term set or anchor point was not selected</value></data>
+  <data name="ErrorDuplicatedKeyword" xml:space="preserve"><value>Cannot create a duplicated keyword '{0}' .</value></data>
+  <data name="ErrorInvalidHubUrl" xml:space="preserve"><value>The hub URL '{0}' is not a valid URL. </value></data>
+  <data name="DisambiguationNoneOfAbove" xml:space="preserve"><value>None of the above.</value></data>
+  <data name="TunnelToTermStore" xml:space="preserve"><value>You have not saved your changes to the column.  Select OK to save the changes and open the term management tool, or Cancel to continue to make changes to the column.</value></data>
+  <data name="DescriptionSubscriberTimerJob" xml:space="preserve"><value>Retrieves content types packages from the hub and applies them to the local content type gallery.</value></data>
+  <data name="SqlError_19" xml:space="preserve"><value>There is already a term with the same default label and parent term.</value></data>
+  <data name="SqlError_18" xml:space="preserve"><value>The current user has insufficient permissions to add a term to a closed term set.</value></data>
+  <data name="SqlError_15" xml:space="preserve"><value>Setting permissions on the group failed because the group does not exist.</value></data>
+  <data name="SqlError_14" xml:space="preserve"><value>Term set deletion failed because of save conflict. The term set in Term store contains at least one Term that has become a reused source Term.</value></data>
+  <data name="SqlError_17" xml:space="preserve"><value>Cannot create duplicated keyword.</value></data>
+  <data name="SqlError_16" xml:space="preserve"><value>Deleting permissions from the group failed because the group does not exist.</value></data>
+  <data name="SqlError_11" xml:space="preserve"><value>Term update failed because of save conflict.</value></data>
+  <data name="SqlError_10" xml:space="preserve"><value>Term update failed because the Term does not exist.</value></data>
+  <data name="SqlError_13" xml:space="preserve"><value>Term set deletion failed because of save conflict.</value></data>
+  <data name="SqlError_12" xml:space="preserve"><value>Term deletion failed because of save conflict. At least one of its descendent Terms in the Term store has become a reused source Term. </value></data>
+  <data name="SqlError_30" xml:space="preserve"><value>The specified partition does not exist.</value></data>
+  <data name="SqlError_29" xml:space="preserve"><value>The operation could not be performed because the service is currently read-only for this site subscription.</value></data>
+  <data name="SqlError_26" xml:space="preserve"><value>A termset Id is not valid.</value></data>
+  <data name="SqlError_27" xml:space="preserve"><value>Cannot add a language that already exists.</value></data>
+  <data name="SqlError_24" xml:space="preserve"><value>The current user has insufficient permissions to perform this operation.</value></data>
+  <data name="SqlError_25" xml:space="preserve"><value>A term Id is not valid.</value></data>
+  <data name="SqlError_22" xml:space="preserve"><value>Some termsets will become homograph siblings after this default language change. Check logs to find out what they are and fix them before trying to switch the default language.</value></data>
+  <data name="SqlError_23" xml:space="preserve"><value>Some terms will become homograph siblings after this default language change. Check logs to find out what they are and fix them before trying to switch the default language.</value></data>
+  <data name="SqlError_20" xml:space="preserve"><value>The current user has insufficient permissions to add additional labels to terms.</value></data>
+  <data name="SqlError_21" xml:space="preserve"><value>A term set already exists with the name specified.</value></data>
+  <data name="ErrorInvalidObject" xml:space="preserve"><value>The object is in an invalid state.</value></data>
+  <data name="BackEndRestricedPermissionsName" xml:space="preserve"><value>Read and Restricted Write Access to Term Store</value></data>
+  <data name="FieldToolTip" xml:space="preserve"><value>Add Terms</value></data>
+  <data name="ErrorInvalidHashtagName" xml:space="preserve"><value>The value '{0}' is invalid. Hashtags must start with a # and not contain spaces or punctuation.</value></data>
+  <data name="UnsupportedDeploymentSchemaVersion" xml:space="preserve"><value>The version of the package {0}.0.0.0 is different from the current version this program supports: {1}.0.0.0. .</value></data>
+  <data name="ErrorKeywordTermSetNoHierarchy" xml:space="preserve"><value>A Term cannot be added under another Term in Keyword term set because Keyword term set does not have hierarchy.</value></data>
+  <data name="PermModifyTermStore" xml:space="preserve"><value>Allow this app to access or modify the Enterprise Managed Metadata service.</value></data>
+  <data name="MetadataServiceApplicationDescription" xml:space="preserve"><value>This service provides access to managed taxonomy hierarchies, keywords and social tagging infrastructure as well as Content Type publishing across site collections.</value></data>
+  <data name="TMTGenericException" xml:space="preserve"><value>This operation cannot be completed. The term store may be unavailable.</value></data>
+  <data name="CompanyExclusionsTermSetName" xml:space="preserve"><value>Company Exclusions</value></data>
+  <data name="SqlError_8" xml:space="preserve"><value>Term set update failed because the term set does not exist.</value></data>
+  <data name="SqlError_9" xml:space="preserve"><value>Term set update failed because of save conflict.</value></data>
+  <data name="SqlError_4" xml:space="preserve"><value>Group update failed because the group does not exist.</value></data>
+  <data name="SqlError_5" xml:space="preserve"><value>Group update failed because of save conflict.</value></data>
+  <data name="SqlError_6" xml:space="preserve"><value>The Group cannot be deleted because the Group is not empty.</value></data>
+  <data name="SqlError_7" xml:space="preserve"><value>The Group cannot be deleted because of save conflict.</value></data>
+  <data name="SqlError_1" xml:space="preserve"><value>Cannot create an orphan term.</value></data>
+  <data name="SqlError_2" xml:space="preserve"><value>The language to update does not exist.</value></data>
+  <data name="SqlError_3" xml:space="preserve"><value>Cannot delete default language.</value></data>
+  <data name="AmbiguousTerm" xml:space="preserve"><value>There is more than one match for your term. Please disambiguate which term you would like to use.</value></data>
+  <data name="ErrorCannotDeleteDefaultLabel" xml:space="preserve"><value>The default Label for a Term in the default language cannot be deleted.</value></data>
+  <data name="NoUnpublishAllConfirmation" xml:space="preserve"><value>If packages are not to be unpublished, the subscriber sites could have out of sync data if the new hub is different from the old hub.</value></data>
+  <data name="ErrorCmdletCannotFindContentDatabase" xml:space="preserve"><value>The specified content database could not be found.</value></data>
+  <data name="ErrorXmlAttributeInvalidCastInteger" xml:space="preserve"><value>The value '{0}' of XML attribute '{1}' cannot be casted to Integer type.</value></data>
+  <data name="ErrorCannotModifyPersistedData" xml:space="preserve"><value>The object cannot be modified because it was loaded from persisted data.  Refresh and try again.</value></data>
+  <data name="MigrationSameGroupNameOrIdError" xml:space="preserve"><value>Group with same name or id already exists in remote Term Store: {0}, for more information please see the online documentation (https://go.microsoft.com/fwlink/?LinkId=798625).</value></data>
+  <data name="QuerySpellingInclusionsTermSetName" xml:space="preserve"><value>Query Spelling Inclusions</value></data>
+  <data name="ErrorEnumeratorOutsideBounds" xml:space="preserve"><value>The enumerator must be positioned after the first element of the collection or before the last element.</value></data>
+  <data name="ErrorInvalidName" xml:space="preserve"><value>The value '{0}' is invalid. It probably contains invalid characters or is too long.</value></data>
+  <data name="ErrorInvalidCast" xml:space="preserve"><value>The array is not large enough to hold the copied data.</value></data>
+  <data name="ErrorInvalidSite" xml:space="preserve"><value>The site parameter is not a valid SPSite.</value></data>
+  <data name="ErrorStageWorkflowImporting" xml:space="preserve"><value>Importing the workflow associations.</value></data>
+  <data name="FieldDisplayNameUnpublished" xml:space="preserve"><value>Unpublished</value></data>
+  <data name="ErrorFailedOnProxy" xml:space="preserve"><value>The operation failed on one or more Metadata web service application proxies: {0}. Please contact your administrator and check the log files for more error details.</value></data>
+  <data name="ServiceDescription" xml:space="preserve"><value>Uses managed metadata and content types across site collections and web applications, and publishes a term store. The term store is consumed by managed metadata connections.</value></data>
+  <data name="TSMTUnknownType" xml:space="preserve"><value>The taxonomy item type '{0}' is unknown.</value></data>
+  <data name="NotSingleValueType" xml:space="preserve"><value>Taxonomy field is not set to allow single values but it is being set with a single value object</value></data>
+  <data name="CreateNewKeyword" xml:space="preserve"><value>Create new</value></data>
+  <data name="WarningHubIgnoredInPartitionMode" xml:space="preserve"><value>HubUri is ignored. Please specify HubUri for each site subscription via Set-SPSiteSubscriptionMetadataConfig cmdlet.</value></data>
+  <data name="ErrorDuplicatedTermSetName" xml:space="preserve"><value>Term set names must be unique within a group.</value></data>
+  <data name="MigrationFailureMessage" xml:space="preserve"><value>Migration failed: {0}</value></data>
+  <data name="TermStoreDefaultKeywordsNotSet" xml:space="preserve"><value>The site does not contain a default keywords termstore</value></data>
+  <data name="BackEndReadonlyPermissionsName" xml:space="preserve"><value>Read Access to Term Store</value></data>
+  <data name="ErrorInvalidCharsInSharedApplicationName" xml:space="preserve"><value>This service application name contains invalid characters. Please select another name.</value></data>
+  <data name="CompanyInclusionsTermSetName" xml:space="preserve"><value>Company Inclusions</value></data>
+  <data name="SubscribedNoHubDefined" xml:space="preserve"><value>No hub defined</value></data>
+  <data name="GroupContainsSpecialTermSet" xml:space="preserve"><value>The group {0} contains a special Term Set {1}, special term sets cannot be replicated, for more information please see the online documentation (https://go.microsoft.com/fwlink/?LinkId=798627).</value></data>
+  <data name="CopyOfNameFirst" xml:space="preserve"><value>Copy of {0}</value></data>
+  <data name="ErrorLastLanguageCannotBeDeleted" xml:space="preserve"><value>The last language cannot be deleted.</value></data>
+  <data name="ContentTypeMigrationFailure" xml:space="preserve"><value>Content type migration failed: {0}</value></data>
+  <data name="ErrorExistingPartition" xml:space="preserve"><value>Data for this site subscription exists. Please clear the existing data or set OverwriteExisting to be true.</value></data>
+  <data name="ErrorInvalidOperationInHashTagsTermSet" xml:space="preserve"><value>This operation is invalid in the HashTags term set.  The operation failed.</value></data>
+  <data name="ErrorFailedToCreateTermSet" xml:space="preserve"><value>Unable to create new term set.</value></data>
+  <data name="ErrorNonSiteCollectionGroup" xml:space="preserve"><value>This operation is only valid on a site collection group.</value></data>
+  <data name="KeywordsTermSetDescription" xml:space="preserve"><value>This term set contains all of the terms that have been used as keywords that are not in existing term sets.</value></data>
+  <data name="ErrorFailedToProvisionHub" xml:space="preserve"><value>Failed to activate the ContentTypeHub feature on the hub site. Please manually activate the feature to ensure the Metadata Web Service Application can work properly.</value></data>
+  <data name="ErrorTermAreadyValidated" xml:space="preserve"><value>This term has already been validated</value></data>
+  <data name="QuerySpellingExclusionsTermSetName" xml:space="preserve"><value>Query Spelling Exclusions</value></data>
+  <data name="ContentTypesFromLocalSharedServiceProxy" xml:space="preserve"><value>Content Types from local SharePoint farm: [{0}]</value></data>
+  <data name="ErrorUnknownUserForContributorDelete" xml:space="preserve"><value>The specified user is not a contributor on this group.  Deletion of this user as a contributor failed.</value></data>
+  <data name="ReplicationSameGroupNameButNotId" xml:space="preserve"><value>Both local term store and remote term store have group: {0}, but GUID is different.</value></data>
+  <data name="ErrorTermSetImportFailed" xml:space="preserve"><value>An error was encountered while attempting to import the term set at line {0} of the submitted file. Please ensure that this file is a valid csv file and adheres to the correct format as in the sample file ImportTermSet.csv.</value></data>
+  <data name="ErrorNonExistingProperty" xml:space="preserve"><value>The property '{0}' does not exist.</value></data>
+  <data name="SiteCollectionGroupPrefix" xml:space="preserve"><value>Site Collection</value></data>
+  <data name="TaxonomyGroupsReplicationTimerjobDescription" xml:space="preserve"><value>Replicate Taxonomy groups from a remote SharePoint installation (SharePoint Online) to your local SharePoint installation (on-premises).&lt;br&gt;Remote site Url: {0}&lt;br&gt;Local site Url: {1}&lt;br&gt;Local Term Store name: {2}&lt;br&gt;Replicated groups: {3}&lt;br&gt;Replicate all groups: {4}&lt;br&gt;Last full replication time: {5}</value></data>
+  <data name="ErrorTermSetImportFailedAndCleanupFailed" xml:space="preserve"><value>An error was encountered while attempting to import the term set at line {0} of the submitted file and some data may not have been cleaned up.  Please ensure that this file is a valid csv file and adheres to the correct format as in the sample file ImportTermSet.csv.</value></data>
+  <data name="ErrorStageLogSynchronizing" xml:space="preserve"><value>Synchronizing the service application log</value></data>
+  <data name="ErrorCantReuseInSameTermset" xml:space="preserve"><value>Terms can not be shared multiple times in the same term set</value></data>
+  <data name="ErrorStageUnpublishing" xml:space="preserve"><value>Unpublishing the content type on the hub site</value></data>
+  <data name="AAASampleWarningPageCheckedOutWhileScheduled" xml:space="preserve"><value>This page has been checked out by {1} {0}.  This could affect its current publishing schedule.</value></data>
+  <data name="CabListDescription" xml:space="preserve"><value>The list was created by metadata hub feature to store the packages of shared content.</value></data>
+  <data name="ReaderRoleDescription" xml:space="preserve"><value>Role for accessing taxonomy lookup list</value></data>
+  <data name="WT_Dialog_Title" xml:space="preserve"><value>Select : </value></data>
+  <data name="BadDataFromTaggingUI" xml:space="preserve"><value>The data returned from the tagging UI was not formatted correctly</value></data>
+  <data name="ErrorNoWorkflowTemplate" xml:space="preserve"><value>The workflow association {0} for content type {1} is not imported because the workflow with id {2} cannot be found.</value></data>
+  <data name="ServiceApplicationDatabaseDescription" xml:space="preserve"><value>Content for the service application</value></data>
+  <data name="ContentTypeMigrationTermStoreDoesNotExist" xml:space="preserve"><value>Failed to connect to remote term store: {0}</value></data>
+  <data name="ErrorInsufficientPermissionsToMerge" xml:space="preserve"><value>The current user has insufficient permissions to perform merge. The current user needs to have access to all reused instances of both source Term and target Term.</value></data>
+  <data name="ApplicationLogListDescription" xml:space="preserve"><value>This list stores content type publishing error information for all subscriber sites.</value></data>
+  <data name="ClosedTermSetError" xml:space="preserve"><value>Creating a new value is not allowed in this field, please select from the existing terms.</value></data>
+  <data name="ServiceApplicationProvisioning" xml:space="preserve"><value>Provisioning the restored {0}.</value></data>
+  <data name="FilterMenueExcludeDescendants" xml:space="preserve"><value>Exclude Descendants</value></data>
+  <data name="ErrorInvalidOrOutdatedObject" xml:space="preserve"><value>The object is invalid or outdated. Please re-fetch the object.</value></data>
+  <data name="ErrorGroupMustBeEmptyForDelete" xml:space="preserve"><value>A Group cannot be deleted unless it is empty.</value></data>
+  <data name="ContentTypeReplicationUnpublishFailure" xml:space="preserve"><value>Failed to unpublish content types: {0}</value></data>
+  <data name="ErrorMetadataServiceNotAvailable" xml:space="preserve"><value>Metadata web service is not available.</value></data>
+  <data name="ConfirmPublishingContentTypeSet" xml:space="preserve"><value>Publishing this document set content type will result in all dependant content types used in the document set to also be published. Click OK to publish.</value></data>
+  <data name="TermPropertyToolPart_Title" xml:space="preserve"><value>Term Properties</value></data>
+  <data name="ErrorCannotChangeDefaultLabelLanguage" xml:space="preserve"><value>The language of a default Label cannot be changed.</value></data>
+  <data name="ErrorCannotDeleteNonLastDefaultLabel" xml:space="preserve"><value>The default Label of a Term cannot be deleted because there are other non-default Labels in the same language.</value></data>
+  <data name="ErrorLabelDoesNotExist" xml:space="preserve"><value>The Label '{0}' does not exist for lcid '{1}'.</value></data>
+  <data name="ErrorStageUnseal" xml:space="preserve"><value>Making the content type not read-only.</value></data>
+  <data name="ErrorEnumeratorStale" xml:space="preserve"><value>The collection was modified after the enumerator was created.</value></data>
+  <data name="ErrorUserNameTooLong" xml:space="preserve"><value>The user name '{0}' is too long.</value></data>
+  <data name="AuditEventNameUnpublishContentType" xml:space="preserve"><value>Content type unpublished</value></data>
+  <data name="ContentTypeMigrationIDMappingFailure" xml:space="preserve"><value>There are users cannot be mapped to the users in cloud. For more information please see the trace log.\nDo you want to continue the migration?[Y/N]</value></data>
+  <data name="TaxonomyObjectTypeIsRequired" xml:space="preserve"><value>The object type must be a TermStore, Group, TermSet, or Term.</value></data>
+  <data name="ErrorCmdletUnknownIdentity" xml:space="preserve"><value>An item with this Identity could not be found.  Please provide a valid Identity.</value></data>
+  <data name="DatabaseMapperTooManyMappedDatabases" xml:space="preserve"><value>The Managed Metadata Service was unable to resolve the database mapping for this site subscription.</value></data>
+  <data name="ContentTypeMigrationBegin" xml:space="preserve"><value>Finished checking the selected content types. Begin migrating.</value></data>
+  <data name="DoNotEditTaxonomyInSPD" xml:space="preserve"><value>Please edit on server</value></data>
+  <data name="ErrorInvalidHubSite" xml:space="preserve"><value>The hub site on the metdata web service application is invalid.</value></data>
+  <data name="Groups_PeopleGroup" xml:space="preserve"><value>People</value></data>
+  <data name="ErrorValueNotFormatted" xml:space="preserve"><value>The given value for a taxonomy field was not formatted in the required &lt;int&gt;;#&lt;label&gt;|&lt;guid&gt; format.</value></data>
+  <data name="TaxonomyFullReplicationFailure" xml:space="preserve"><value>The full replication has failed: {0}. An incremental replication has been performed.</value></data>
+  <data name="ErrorStageNone" xml:space="preserve"><value>Initializing.</value></data>
+  <data name="ErrorPropertyNameTooLong" xml:space="preserve"><value>The custom property name '{0}' exceeds the maximum allowed length 255.</value></data>
+  <data name="ReplicationTargetGroupIdsEmptyError" xml:space="preserve"><value>No global group is specified or exists in online term store for replication.</value></data>
+  <data name="ErrorStageImport" xml:space="preserve"><value>Importing</value></data>
+  <data name="ErrorCannotDeleteSystemTermSet" xml:space="preserve"><value>Deleting a system term set is disallowed.</value></data>
+  <data name="SqlError_28_TermSet" xml:space="preserve"><value>Term store quota is exceeded. Please reduce the number of term sets.</value></data>
+  <data name="ErrorServicePartitionSettingsMustMatch" xml:space="preserve"><value>Proxy creation failed.  The partition settings of the service application and proxy must match.</value></data>
+  <data name="NoMatchesFound" xml:space="preserve"><value>No matches found for {0}</value></data>
+  <data name="ErrorProxyNotExisting" xml:space="preserve"><value>Metadata web service proxy does not exist in the current Farm.</value></data>
+  <data name="ErrorForProxy" xml:space="preserve"><value>Proxy {0} error.</value></data>
+  <data name="ServiceApplicationDatabaseName" xml:space="preserve"><value>Service Application Database</value></data>
+  <data name="ErrorDuplicateApplicationPool" xml:space="preserve"><value>An application pool already exists with the name specified.  Please provide a different name.</value></data>
+  <data name="TermPropertyToolPart_ConfigureShortcut" xml:space="preserve"><value>This web part is configured to render the context term. To change this, {0}open the tool pane{1}.</value></data>
+  <data name="FieldDisplayNamePackageId" xml:space="preserve"><value>Published Package Id</value></data>
+  <data name="ReplicationTargetGroupIdsContainSpecialGroupError" xml:space="preserve"><value>The target groups for replication contain special group. Special group id: {0}.</value></data>
+  <data name="ErrorStagePublishing" xml:space="preserve"><value>Publishing the content type on the hub site.</value></data>
+  <data name="ContentTypeContainsLocalTermSets" xml:space="preserve"><value>The current content type contains a managed metadata column that uses a customized term set that is not available outside the current site collection. Please change the column settings or remove the column and publish the content type again.</value></data>
+  <data name="ErrorInvalidBackendDataXML" xml:space="preserve"><value>Invalid XML data. Please contact your administrator and check the log files for more error details. </value></data>
+  <data name="ErrorUnknownUserForGroupManagerDelete" xml:space="preserve"><value>The specified user is not a group manager on this group.  Deletion of this user as a group manager failed.</value></data>
+  <data name="ErrorCannotRenameSystemGroup" xml:space="preserve"><value>Renaming a system Group is disallowed.</value></data>
+  <data name="ErrorUserNameNotFound" xml:space="preserve"><value>The user name '{0}' can not be found.</value></data>
+  <data name="CannotFindLocalTermStoreError" xml:space="preserve"><value>Can't find term store named: {0} in site: {1}.</value></data>
+  <data name="ErrorServiceSettingsNotAvailable" xml:space="preserve"><value>The service settings is not available for the Metdata web service application {0}. Please contact the administrator.</value></data>
+  <data name="ManageCTPublishPageLabelLastDate" xml:space="preserve"><value>Last successful published date: {0}</value></data>
+  <data name="TaxonomyItemPickerNoSelection" xml:space="preserve"><value>You must select an object.</value></data>
+  <data name="TaxonomyGroupsReplicationTimerJobName" xml:space="preserve"><value>Taxonomy Groups Replication</value></data>
+  <data name="SiteNotFound" xml:space="preserve"><value>Site not found</value></data>
+  <data name="SyndicationStageInitializing" xml:space="preserve"><value>Initializing</value></data>
+  <data name="ErrorCmdletSpecifiedBothDatabaseParams" xml:space="preserve"><value>The 'ToServiceDatabase' and 'ToContentDatabase' parameters cannot both be specified.</value></data>
+  <data name="TermSets_Location" xml:space="preserve"><value>Location</value></data>
+  <data name="ErrorStageSiteRefreshing" xml:space="preserve"><value>Updating the subscriber site</value></data>
+  <data name="ErrorStageNoInfo" xml:space="preserve"><value>No information available</value></data>
+  <data name="ContentTypeStopReplicationBeginDelete" xml:space="preserve"><value>Finished full repllicaiton. Begin deleting the content type replication timer job.</value></data>
+  <data name="HiddenListTitle" xml:space="preserve"><value>TaxonomyHiddenList</value></data>
+  <data name="InvalidOperationOnPinned" xml:space="preserve"><value>The operation is not valid on the pinned term: '{0}'.</value></data>
+  <data name="PermAccessTermStore" xml:space="preserve"><value>Allow this app to access the Enterprise Managed Metadata service.</value></data>
+  <data name="ErrorInvalidMerge" xml:space="preserve"><value>Merge is not allowed for those two Terms. The source Term and the target Term of merge are reused in the same term set. They have to be siblings in that term set to be able to merge.</value></data>
+  <data name="ErrorInvalidEmail" xml:space="preserve"><value>The term set contact property contains an invalid email address.</value></data>
+  <data name="TaxonomyGroup" xml:space="preserve"><value>Taxonomy Columns</value></data>
+  <data name="TaxonomyFullReplicationAndIncrementalReplicationFailure" xml:space="preserve"><value>The full replication has failed: {0}. An incremental replication has been performed but also failed: {1}</value></data>
+  <data name="ErrorInvalidTaxField" xml:space="preserve"><value>The content type contains an invalid taxonomy field {0}.</value></data>
+  <data name="SynonymHeader" xml:space="preserve"><value>Synonyms</value></data>
+  <data name="ErrorServiceApplicationNameUsed" xml:space="preserve"><value>The specified Metadata web service application name has been used already.</value></data>
+  <data name="InvalidJsonFormat" xml:space="preserve"><value>Invalid JSON string.</value></data>
+  <data name="ErrorStageSealing" xml:space="preserve"><value>Making the content type read-only.</value></data>
+  <data name="ErrorInvalidPackage" xml:space="preserve"><value>The package has invalid data.</value></data>
+  <data name="TermPropertyToolPart_PropertySelectionHeading" xml:space="preserve"><value>Render Property</value></data>
+  <data name="CatchAllColumnName" xml:space="preserve"><value>Taxonomy Catch All Column</value></data>
+  <data name="ErrorCmdletMissingSharedApp" xml:space="preserve"><value>ServiceApplication or URI must be specified when creating a proxy.</value></data>
+  <data name="DatabaseMapperNoServiceDatabase" xml:space="preserve"><value>The operation failed because the Managed Metadata Service database is missing.</value></data>
+  <data name="RestoreJobDefinitionUpdatingRestoredObject" xml:space="preserve"><value>Content type hub timer job definition not found, creating a new one.</value></data>
+  <data name="ErrorInvalidOperationForServerConfiguration" xml:space="preserve"><value>This property cannot be enabled for the current server configuration.</value></data>
+  <data name="GroupIdNotSet" xml:space="preserve"><value>The group Id must be set before a term set Id can be set on a taxonomy field.</value></data>
+  <data name="ErrorResultOnProxy" xml:space="preserve"><value>The operation succeeded on {0}; but failed on one or more Metadata web service application proxies: {1}. Please contact your administrator and check the log files for more error details.</value></data>
+  <data name="ErrorNameTooLong" xml:space="preserve"><value>The name cannot exceed {0} characters.</value></data>
+  <data name="HiddenListFullSyncTimerJobTitle" xml:space="preserve"><value>Enterprise Metadata site data update</value></data>
+  <data name="ErrorCannotMoveToReusedTermSet" xml:space="preserve"><value>Moving to a term set which has other reused instance of this Term is disallowed.</value></data>
+  <data name="ErrorInvalidPackageId" xml:space="preserve"><value>The package Id contains invalid character.</value></data>
+  <data name="ErrorIncompatibleHub" xml:space="preserve"><value>A tenanted site cannot be used as the hub for a non-partitioned service application.</value></data>
+  <data name="ErrorStageFailed" xml:space="preserve"><value>Failed</value></data>
+  <data name="TaxonomyItemPickerDisallowedSelection" xml:space="preserve"><value>The wrong type of object was selected.</value></data>
+  <data name="ErrorTaxFieldDoesNotAllowingMultipleValues" xml:space="preserve"><value>Invalid operation.  This TaxonomyField does not allow multiple values.</value></data>
+  <data name="ErrorUnknownUserForPermissionDelete" xml:space="preserve"><value>The specified user does not have permissions on this object.  Permission deletion failed.</value></data>
+  <data name="SyndicationCheckboxTextEnabled" xml:space="preserve"><value>Consumes content types from the Content Type Gallery at {0}.</value></data>
+  <data name="FilterMenueIncludeDescendants" xml:space="preserve"><value>Include Descendants</value></data>
+  <data name="ErrorInvalidPagingLimit" xml:space="preserve"><value>The paging limit must be greater than zero.</value></data>
+  <data name="TermPropertyToolPart_NewTopic" xml:space="preserve"><value>Select a different term:</value></data>
+  <data name="ServiceApplicationOrProxyRenamed" xml:space="preserve"><value>The {0} will be renamed during restore.</value></data>
+  <data name="HubTimerJobTitle" xml:space="preserve"><value>Content Type Hub</value></data>
+  <data name="ErrorStagePackageRetrieving" xml:space="preserve"><value>Retrieving the packages</value></data>
+  <data name="FieldDisplayNameStoreName" xml:space="preserve"><value>Taxonomy Service Name</value></data>
+  <data name="ErrorInvalidApplicationIdQueryString" xml:space="preserve"><value>Unknown Metadata service application identifier.  No Metadata service application could be found matching this ID.</value></data>
+  <data name="TermPropertyToolPart_UseContext" xml:space="preserve"><value>Use the page context term</value></data>
+  <data name="TSMTNullCustomPropertyKey" xml:space="preserve"><value>A null or empty custom property key was specified.</value></data>
+  <data name="TaxonomyIDMappingFailure" xml:space="preserve"><value>Some user identities cannot be mapped between cloud and on-premises.</value></data>
+  <data name="ReplicationSomeChangesHappenedError" xml:space="preserve"><value>There were some changes in remote term store while fetching remote taxonomy items.</value></data>
+  <data name="ErrorCannotMergeNonsourceTerms" xml:space="preserve"><value>Only a source Term can be merged into another source Term.</value></data>
+  <data name="ErrorDatabaseCannotBeShared" xml:space="preserve"><value>This database is already in use by service application '{0}'.  Please select another database.</value></data>
+  <data name="FullReplicationFailureMessage" xml:space="preserve"><value>Full replication failed: {0}</value></data>
+  <data name="ConfirmUnpublishingContentTypeSet" xml:space="preserve"><value>Unpublishing a document set content type will only unpublish this specific document set content type. Any dependant content types that were originally published along with this document set content type will remain published and will require to be individually unpublished. Click OK to unpublish this document content type.</value></data>
+  <data name="BRGetDatabaseId" xml:space="preserve"><value>The database Id of restored metadata service  database is {0}.</value></data>
+  <data name="TermNotValid" xml:space="preserve"><value>The given term is not valid</value></data>
+  <data name="ErrorOfflineTermStore" xml:space="preserve"><value>The term store is offline.</value></data>
+  <data name="Import_Dialog_Instructions" xml:space="preserve"><value>Select a CSV file from which to import term set data</value></data>
+  <data name="FindingEmptyStrings" xml:space="preserve"><value>Must search for non empty terms</value></data>
+  <data name="ErrorCannotDeleteReusedTermInOrphanTermSet" xml:space="preserve"><value>A reused Term in Orphaned Terms term set cannot be deleted if it is the source. Please re-assign the ownership or delete all reused instances of this Term before deleting the source Term.</value></data>
+  <data name="CannotFindLocalTermStoreByIdError" xml:space="preserve"><value>Can't find term store with Id: {0} in site: {1}</value></data>
+  <data name="ContentTypesFromPrimaryTenant" xml:space="preserve"><value>Content Types from default location</value></data>
+  <data name="ErrorNoValidProxy" xml:space="preserve"><value>No valid proxy can be found to do this operation.</value></data>
+  <data name="SystemGroupDescription" xml:space="preserve"><value>These term sets are used by the system itself.</value></data>
+  <data name="TSMTWebServiceInvalidParam" xml:space="preserve"><value>Invalid function parameter '{0}' in the web service call.</value></data>
+  <data name="ErrorFeatureNotActivated" xml:space="preserve"><value>The Taxonomy feature (Feature ID "73EF14B1-13A9-416b-A9B5-ECECA2B0604C") has not been activated.</value></data>
+  <data name="ErrorInvalidImportCsvFormat" xml:space="preserve"><value>The term set csv import file does not adhere to the correct format.</value></data>
+  <data name="UnsupportedDeploymentSiteVersion" xml:space="preserve"><value>The compatibility level {0} of the content type hub site is different from the compatibility level of this site {1}.</value></data>
+  <data name="TermSetNotOpen" xml:space="preserve"><value>New terms can only be added to an open field</value></data>
+  <data name="ErrorNoRestoredApplication" xml:space="preserve"><value>The restored metadata web service application cannot be found.</value></data>
+  <data name="ErrorDuplicatedGroupName" xml:space="preserve"><value>Group names must be unique.</value></data>
+  <data name="TMTInvalidServiceID" xml:space="preserve"><value>The Service Application ID is not a valid Guid.</value></data>
+  </root>

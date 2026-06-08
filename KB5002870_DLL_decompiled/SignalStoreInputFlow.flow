@@ -1,0 +1,92 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph name="SignalStoreInputFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Parameters />
+  <Operators>
+
+    <Operator name="FlowStarter" type="Microsoft.Ceres.Evaluation.Operators.BuiltIn.Utility.RangeGenerator">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SignalStoreInputFlow/MultipleDatabaseParameters" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="count" value="1" />
+        <Property name="fieldName" value="&quot;Counter&quot;" />
+        <Property name="increment" value="1" />
+        <Property name="start" value="1" />
+      </Properties>
+    </Operator>
+
+    <Operator name="MultipleDatabaseParameters" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SignalStoreInputFlow/UnpivotParameters" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="False" />
+      </Properties>
+      <OutputSchema sortedPrefix="0">
+        <Field name="connectionStrings" type="String" canBeNull="true" expression="&quot;${ConnectionStrings}&quot;" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="UnpivotParameters" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Unpivot">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SignalStoreInputFlow/EmbeddedReaderResults" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="delimiter" value="&quot;\n&quot;" />
+        <Property name="inputField" value="&quot;connectionStrings&quot;" />
+        <Property name="pivotMode" value="&quot;SingleField&quot;" />
+        <Property name="valueField" value="&quot;connectionString&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="DatabaseReaderResults" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.DatabaseReader">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SignalStoreInputFlow/EmbeddedReaderResults" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="automaticPreview" value="False" />
+        <Property name="connectionString" value="&quot;tobereplaced&quot;" />
+        <Property name="connectionType" value="&quot;System.Data.SqlClient&quot;" />
+        <Property name="query" value="&quot;EXEC proc_MSS_ReadSignals_v${apiVersion} @Mode=${dumpMode}&quot;" />
+      </Properties>
+      <OutputSchema sortedPrefix="0">
+        <Field name="TenantID" type="String" canBeNull="false" />
+        <Field name="FromNodeExternalId" type="String" canBeNull="false" />
+        <Field name="FromNodeHash" type="Int64" canBeNull="false" />
+        <Field name="ToNodeExternalId" type="String" canBeNull="false" />
+        <Field name="ToNodeHash" type="Int64" canBeNull="false" />
+        <Field name="EdgeType" type="String" canBeNull="false" />
+        <Field name="Source" type="String" canBeNull="false" />
+        <Field name="InsertionTime" type="DateTime" canBeNull="false" />
+        <Field name="ExternalTime" type="DateTime" canBeNull="false" />
+        <Field name="Expires" type="DateTime" canBeNull="false" />
+        <Field name="FromNodeProperties" type="String" canBeNull="true" />
+        <Field name="EdgeProperties" type="String" canBeNull="true" />
+        <Field name="ToNodeProperties" type="String" canBeNull="true" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="EmbeddedReaderResults" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.EmbeddedReader">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SignalStoreInputFlow/signals" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="forwardInputFields" value="False" />
+        <Property name="readerOperator" value="&quot;DatabaseReaderResults&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="signals" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

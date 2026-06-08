@@ -1,0 +1,137 @@
+using System;
+using System.CodeDom.Compiler;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Web.Services.Protocols;
+using System.Xml.Serialization;
+
+namespace Microsoft.SharePoint.Portal.WebControls;
+
+[DebuggerStepThrough]
+[DesignerCategory("code")]
+[GeneratedCode("System.Xml", "2.0.50727.42")]
+[Serializable]
+[XmlRoot(Namespace = "http://schemas.microsoft.com/exchange/services/2006/types", IsNullable = false)]
+[XmlType(AnonymousType = true)]
+public class ServerVersionInfo : SoapHeader
+{
+	private int majorVersionField;
+
+	private bool majorVersionFieldSpecified;
+
+	private int minorVersionField;
+
+	private bool minorVersionFieldSpecified;
+
+	private int majorBuildNumberField;
+
+	private bool majorBuildNumberFieldSpecified;
+
+	private int minorBuildNumberField;
+
+	private bool minorBuildNumberFieldSpecified;
+
+	[XmlAttribute]
+	public int MajorVersion
+	{
+		get
+		{
+			return majorVersionField;
+		}
+		set
+		{
+			majorVersionField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool MajorVersionSpecified
+	{
+		get
+		{
+			return majorVersionFieldSpecified;
+		}
+		set
+		{
+			majorVersionFieldSpecified = value;
+		}
+	}
+
+	[XmlAttribute]
+	public int MinorVersion
+	{
+		get
+		{
+			return minorVersionField;
+		}
+		set
+		{
+			minorVersionField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool MinorVersionSpecified
+	{
+		get
+		{
+			return minorVersionFieldSpecified;
+		}
+		set
+		{
+			minorVersionFieldSpecified = value;
+		}
+	}
+
+	[XmlAttribute]
+	public int MajorBuildNumber
+	{
+		get
+		{
+			return majorBuildNumberField;
+		}
+		set
+		{
+			majorBuildNumberField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool MajorBuildNumberSpecified
+	{
+		get
+		{
+			return majorBuildNumberFieldSpecified;
+		}
+		set
+		{
+			majorBuildNumberFieldSpecified = value;
+		}
+	}
+
+	[XmlAttribute]
+	public int MinorBuildNumber
+	{
+		get
+		{
+			return minorBuildNumberField;
+		}
+		set
+		{
+			minorBuildNumberField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool MinorBuildNumberSpecified
+	{
+		get
+		{
+			return minorBuildNumberFieldSpecified;
+		}
+		set
+		{
+			minorBuildNumberFieldSpecified = value;
+		}
+	}
+}

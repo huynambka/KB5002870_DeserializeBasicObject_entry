@@ -1,0 +1,40 @@
+<OperatorGraph name="Microsoft.SearchAnalyticsGraphIndexFeederFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Parameters />
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsGraphIndexFeederFlow/PUFeeder" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema sortedPrefix="0">
+        <Field name="ID" type="Int64" canBeNull="false" />
+        <Field name="EDGES" type="String" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="PUFeeder" type="Microsoft.Ceres.SearchAnalytics.Operators.PUFeeder">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsGraphIndexFeederFlow/SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="SearchAnalyticsMode" value="False" />
+        <Property name="GraphIndexFeederMode" value="True" />
+        <Property name="IdFieldName" value="ID" />
+        <Property name="FlowName" value="Microsoft.ExplorerFlow" />
+      </Properties>
+    </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput">
+      <OutputSchema sortedPrefix="0">
+        <Field name="ID" type="Int64" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+  </Operators>
+</OperatorGraph>

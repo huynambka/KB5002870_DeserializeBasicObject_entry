@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+    <Operator name="DatabaseReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.DatabaseReader">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//AddSSA" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="query" value="&quot;exec proc_MSS_GetTaxonomyDictionariesForCompilation&quot;" />
+        <Property name="preQueryCommand" />
+        <Property name="postQueryCommand" />
+        <Property name="connectionType" value="&quot;System.Data.SqlClient&quot;" />
+        <Property name="connection" />
+        <Property name="connectionString" value="&quot;${ConnectionString}&quot;" />
+        <Property name="bucketFieldName" />
+        <Property name="automaticPreview" value="False" />
+      </Properties>
+      <OutputSchema>
+        <Field name="TenantId" type="Guid" />
+        <Field name="TermSetId" type="Guid" canBeNull="false" />
+        <Field name="TermId" type="Guid" />
+        <Field name="DictionaryId" type="Int32" canBeNull="false"/>
+      </OutputSchema>
+    </Operator>
+    <Operator name="AddSSA" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//TermStoreLookup" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="fieldsToRemove" />
+        <Property name="adaptableType" value="False" />
+      </Properties>
+      <OutputSchema>
+        <Field name="SSA" type="Guid" canBeNull="true" expression="ToGuid(&quot;${SearchServiceApplicationId}&quot;)"/>
+        <Field name="Tenant" type="Guid" expression="TenantId" />
+        <Field name="TermSet" type="Guid" canBeNull="false" expression="TermSetId"/>
+        <Field name="ParentTerm" type="Guid" expression="TermId"/>
+        <Field name="LogicalDictionary" type="Int32" canBeNull="false" expression="DictionaryId"/>
+      </OutputSchema>
+    </Operator>
+    <Operator name="TermStoreLookup" type="Microsoft.Office.Server.Search.TermStore.Operators.TermStoreLookup">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//Filter" />
+        </Target>
+      </Targets>
+	  <Properties>
+        <Property name="dictionaryName" value="&quot;QueryClassificationDictionary&quot;" />
+		    <Property name="correlationId" value="&quot;${Correlation}&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="Filter" type="Microsoft.Ceres.Evaluation.Operators.BuiltIn.Basic.Select">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//UpdateSizeInDB" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="filter" value="&quot;isAvailableForTagging&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="UpdateSizeInDB" type="Microsoft.Office.Server.Search.TermStore.Operators.TaxonomyDictionarySizeDBWriter">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//Mapper" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="connectionString" value="&quot;${ConnectionString}&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="Mapper" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DictionaryCompiler" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="expressions" value="{&quot;Key&quot;=&quot;Trim(Label)&quot;,&quot;PartitionId&quot;=&quot;Tenant&quot;,&quot;T&quot;=&quot;Term&quot;,&quot;D&quot;=&quot;LogicalDictionary&quot;}" />
+        <Property name="fieldsToRemove" />
+        <Property name="adaptableType" value="False" />
+      </Properties>
+      <OutputSchema>
+        <Field name="Key" type="String" canBeNull="false" expression="Trim(Label)" />
+        <Field name="PartitionId" type="Guid" canBeNull="false" expression="Tenant" />
+        <Field name="T" type="Guid" canBeNull="false" expression="Term" />
+        <Field name="D" type="Int32" canBeNull="false" expression="LogicalDictionary" />
+      </OutputSchema>
+    </Operator>
+    <Operator name="DictionaryCompiler" type="Microsoft.Ceres.ContentEngine.NlpOperators.CompileDictionary">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DictionaryRepositoryWriter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="keyField" value="&quot;Key&quot;" />
+        <Property name="secondaryKeyFields" value="[&quot;PartitionId&quot;]" />
+        <Property name="transformation" value="UnicodeTransformationsAndLowercase" />
+        <Property name="outputField" value="&quot;Dictionary&quot;" />
+        <Property name="filename" />
+        <Property name="makeFastTraversable" value="False" />
+        <Property name="dictionaryOutputFormat" value="Xml" />
+        <Property name="correlationId" value="&quot;${Correlation}&quot;" />
+        <Property name="dictionarySizeLimit" value="1073741824" />
+      </Properties>
+    </Operator>
+    <Operator name="DictionaryRepositoryWriter" type="Microsoft.Ceres.ContentEngine.NlpOperators.Dictionary.Deployment.DictionaryRepositoryWriter">
+      <Properties>
+        <Property name="assemblyName" value="&quot;QueryClassificationDictionary&quot;" />
+        <Property name="assemblyMajorVersion" value="15" />
+        <Property name="assemblyMinorVersion" value="0" />
+        <Property name="provideCallbacks" value="False" />
+        <Property name="correlationId" value="&quot;${Correlation}&quot;" />
+      </Properties>
+    </Operator>
+  </Operators>
+  <Parameters>
+  </Parameters>
+</OperatorGraph>

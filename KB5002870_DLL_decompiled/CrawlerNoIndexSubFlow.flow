@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//Delete Code" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+
+    <!-- All records going to both analytics and index, changing operation code to "Delete"
+         No synchronization between LinkDBAdd and IndexWriter.
+    -->
+
+    <Operator name="Delete Code" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.OperationCode">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//NoIndexRouter" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DeleteDocumentConverter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="expression" value="&quot;Delete&quot;" />
+      </Properties>
+    </Operator>
+
+    <!-- Analytics branch -->
+    <Operator name="NoIndexRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//NoIndexLinkBlobMaker" />
+        </Target>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//NoIndexWriter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="routerGroups" value="[
+            (0,
+                &quot;default&quot;,
+                &quot;&quot;,
+                &quot;NoIndexLinkBlobMaker&quot;
+            ),
+            (1,
+                &quot;NullWriter&quot;,
+                &quot;IsNull(toAnchor) AND IsNull(redirects) AND IsNull(followerId)&quot;,
+                &quot;NoIndexWriter&quot;
+            )]" />
+      </Properties>
+    </Operator>
+
+    <Operator name="NoIndexLinkBlobMaker" type="Microsoft.Ceres.SearchAnalytics.Operators.SearchAnalyticsBlobMaker">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//NoIndexFieldRemoval" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="OutputPayloadField" value="payload" />
+        <Property name="InputAnchorField" value="toAnchor" />
+        <Property name="InputSocialDistanceField" value="socialDistance" />
+        <Property name="InputSocialTagField" value="socialTag" />
+        <Property name="InputNoIndexField" value="noindex" />
+        <Property name="InputRedirectsField" value="redirects" />
+        <Property name="InputSiteIdField" value="SiteID" />
+        <Property name="InputUsageAnalyticsIDField" value="UsageAnalyticsId" />
+        <Property name="InputFollowedSiteField" value="followedSite" />
+        <Property name="InputFollowerIdField" value="followerId" />
+        <Property name="CompressPayload" value="true" />
+        <Property name="PidMode" value="1" />
+      </Properties>
+    </Operator>
+
+    <Operator name="NoIndexFieldRemoval" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//NoIndexLinkDBWriter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="fieldsToRemove" />
+        <Property name="adaptableType" value="False" />
+      </Properties>
+      <OutputSchema>
+        <Field name="fromUrl" type="String" />
+        <Field name="tenantId" type="Guid" />
+        <Field name="externalId" type="Int64" />
+        <Field name="payload" type="Blob" />
+        <Field name="pid" type="Int32" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="NoIndexLinkDBWriter" type="Microsoft.Ceres.SearchAnalytics.Operators.LinkDBAdd">
+      <Properties>
+        <Property name="inputFromUrlField" value="fromUrl" />
+        <Property name="inputTenantIdField" value="tenantId" />
+        <Property name="inputIdField" value="externalId" />
+        <Property name="inputPayloadField" value="payload" />
+        <Property name="inputPidField" value="pid" />
+        <Property name="provideCallbacks" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="NoIndexWriter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.NullWriter">
+      <Properties>
+        <Property name="callbackInterval" value="1" />
+        <Property name="provideCallbacks" value="True" />
+      </Properties>
+    </Operator>
+
+    <!-- Indexing branch -->
+    <Operator name="DeleteDocumentConverter" type="Microsoft.Ceres.ContentEngine.Operators.Mars.MarsDocumentConverter">
+      <Targets>
+       <Target>
+        <operatorMoniker name="//NoIndex Delete Writer" />
+      </Target>
+     </Targets>
+     <Properties>
+       <Property name="defaultMaxIndexSize" value="524288" />
+       <Property name="defaultMaxResultSize" value="16384" />
+       <Property name="documentDataField" value="&quot;documentData&quot;" />
+       <Property name="idField" value="&quot;externalId&quot;" />
+       <Property name="indexSystemField" value="&quot;indexSystem&quot;" />
+       <Property name="maxUniqueTokensPerField" value="10000" />
+       <Property name="tenantIdField" value="&quot;tenantId&quot;" />
+       <Property name="clearOnTruncationFields" value="[]" /> <!-- Delete documents regardless of truncation -->
+     </Properties>
+    </Operator>
+
+    <Operator name="NoIndex Delete Writer" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlow">
+      <Properties>
+        <Property name="subFlowName" value="Microsoft.IndexingSubFlow" />
+      </Properties>
+    </Operator>
+
+  </Operators>
+</OperatorGraph>

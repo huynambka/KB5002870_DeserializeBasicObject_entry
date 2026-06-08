@@ -1,0 +1,147 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+   <Operator name="FlowStarter" type="Microsoft.Ceres.Evaluation.Operators.BuiltIn.Utility.RangeGenerator">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//MultipleDatabaseParameters" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="start" value="1" />
+        <Property name="count" value="1" />
+        <Property name="increment" value="1" />
+        <Property name="fieldName" value="Counter" />
+      </Properties>
+    </Operator>
+
+    <Operator name="MultipleDatabaseParameters" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//UnpivotParameters" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="False" />
+      </Properties>
+      <OutputSchema sortedPrefix="0">
+        <Field name="connectionStrings" type="String" expression="&quot;${ConnectionStrings}&quot;" />
+      </OutputSchema>
+    </Operator>
+
+     <Operator name="UnpivotParameters" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Unpivot">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//EmbeddedReaderResults" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="delimiter" value="&#10;" />
+        <Property name="inputField" value="connectionStrings" />
+        <Property name="valueField" value="connectionString" />
+      </Properties>
+      <OutputSchema>
+        <Field name="connectionString" type="String" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="DatabaseReaderResults" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.DatabaseReader">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//EmbeddedReaderResults" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="query" value="
+DECLARE @numrows INT
+DECLARE @idx INT
+DECLARE @dumptablename SYSNAME
+DECLARE @dumpQuery NVARCHAR(MAX)
+DECLARE @selectCols NVARCHAR(MAX)
+
+DECLARE @dumplist TABLE (
+  Id INT NOT NULL PRIMARY KEY IDENTITY(1,1),
+  tablename SYSNAME NOT NULL
+);
+SET @selectCols = 'SELECT CAST([TenantId] as varchar(100)) as TenantId, Actor as Actor, Data as Payload FROM '
+SET @dumpQuery = @selectCols + '[dbo].[MSSFollows] WHERE 1 = 0'
+INSERT INTO @dumplist(tablename)
+SELECT name FROM dbo.sysobjects WHERE name LIKE 'MSSFollows_TenantMoveTemp_%_Processing'
+SET @numrows=@@ROWCOUNT
+
+SET @idx=0
+WHILE @idx &lt; @numrows
+  BEGIN
+    SET @idx = @idx + 1
+    SELECT @dumptablename=tablename FROM @dumplist WHERE Id=@idx
+    IF @idx &gt; 1
+      SET @dumpQuery = @dumpQuery + ' UNION ALL ' + @selectCols + @dumptablename
+    ELSE
+      SET @dumpQuery = @selectCols + @dumptablename
+  END
+EXEC (@dumpQuery)
+        " />
+        <Property name="preQueryCommand" />
+        <Property name="postQueryCommand" />
+        <Property name="connectionType" value="System.Data.SqlClient" />
+        <Property name="connection" />
+        <Property name="bucketFieldName" />
+        <Property name="automaticPreview" value="False" />
+        <Property name="connectionString" value="&quot;tobereplaced&quot;" />
+      </Properties>
+      <OutputSchema>
+        <Field name="TenantId"  type="String" canBeNull="false" />
+        <Field name="Actor"     type="String" canBeNull="false" />
+        <Field name="Payload"     type="Blob" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="EmbeddedReaderResults" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.EmbeddedReader">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//FollowsBlobExpander" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="forwardInputFields" value="False" />
+        <Property name="readerOperator" value="DatabaseReaderResults" />
+      </Properties>
+    </Operator>
+
+    <Operator name="FollowsBlobExpander" type="Microsoft.Ceres.SearchAnalytics.Operators.FollowsBlobExpander">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//followsDBTable" />
+        </Target>
+        <Target>
+          <operatorMoniker name="//checksumsDBTable" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="InputTenantIdField" value="TenantId" />
+        <Property name="InputActorField" value="Actor" />
+        <Property name="InputPayloadField" value="Payload" />
+      </Properties>
+    </Operator>
+
+    <Operator name="followsDBTable" type="Microsoft.Ceres.Evaluation.Operators.Core.NoOp">
+        <Targets>
+            <Target breakpointEnabled="false">
+                <operatorMoniker name="//importedfollowsDBTable" />
+            </Target>
+        </Targets>
+    </Operator>
+
+    <Operator name="checksumsDBTable" type="Microsoft.Ceres.Evaluation.Operators.Core.NoOp">
+        <Targets>
+            <Target breakpointEnabled="false">
+                <operatorMoniker name="//importedchecksumsDBTable" />
+            </Target>
+        </Targets>
+    </Operator>
+
+    <Operator name="importedfollowsDBTable"      type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    <Operator name="importedchecksumsDBTable" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

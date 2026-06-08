@@ -1,0 +1,6 @@
+namespace Microsoft.Spatial;
+
+internal class XmlConstants
+{
+	internal const string XmlnsNamespace = "http://www.w3.org/2000/xmlns/";
+}

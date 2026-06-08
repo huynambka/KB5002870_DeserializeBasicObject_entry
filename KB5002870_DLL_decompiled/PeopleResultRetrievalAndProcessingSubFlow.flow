@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+    <Operators>
+
+        <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+            <Targets>
+                <Target>
+                    <operatorMoniker name="//IndexLookup" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="adaptableType" value="True" />
+            </Properties>
+        </Operator>
+
+    <Operator name="IndexLookup" type="MarsLookup">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//MetadataCopier" />
+        </Target>
+        <Target>
+          <operatorMoniker name="//HitsOutput" />
+        </Target>
+        <Target>
+          <operatorMoniker name="//RefinerOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+        <Property name="tenantIdFieldName" value="&quot;PartitionId&quot;" />
+        <Property name="trimHitsFieldName" value="&quot;TrimHits&quot;" />
+        <Property name="trimOffsetFieldName" value="&quot;TrimOffset&quot;" />
+        <Property name="rankingModelIdFieldName" value="&quot;RankingModelId&quot;" />
+        <Property name="metadataOutputFieldName" value="&quot;Metadata&quot;" />
+        <Property name="queryRecordOutputLabel" value="&quot;GetMetadataOutput&quot;" />
+        <Property name="resultOutputLabel" value="&quot;HitsOutput&quot;" />
+        <Property name="refinerOutputLabel" value="&quot;RefinerOutput&quot;" />
+        <Property name="extraFieldsFieldName" value="&quot;SelectProperties&quot;" />
+        <Property name="extraRefinersFieldName" value="&quot;RefinersList&quot;" />
+        <Property name="correlationIdFieldName" value="&quot;CorrelationId&quot;" />
+        <Property name="generationIdFieldName" value="&quot;GenerationId&quot;" />
+        <Property name="claimSetFieldName" value="&quot;docacl&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="MetadataCopier" type="Copy">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//GetMetadataOutput" />
+        </Target>
+        <Target>
+          <operatorMoniker name="//HitsResultTypeCalculator" />
+        </Target>
+      </Targets>
+    </Operator>
+    <Operator name="HitsOutput" type="Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//HitsResultTypeCalculator" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+    <Operator name="HitsResultTypeCalculator" type="ResultTypeCalculator">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//DataMerger" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="correlationIdFieldName"    value="&quot;CorrelationId&quot;" />
+        <Property name="sourceIdFieldName"         value="&quot;SourceId&quot;" />
+        <Property name="metadataInputFieldName"    value="&quot;MetadataCopier&quot;" />
+        <Property name="searchApplicationIdFieldName" value="&quot;SearchApplicationId&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="RefinerOutput" type="Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//DataMerger" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="RefinerName" type="String" expression="Name" />
+        <Field name="RefinementName" type="String" expression="EntryName" />
+        <Field name="RefinementValue" type="String" expression="EntryName" />
+        <Field name="RefinementToken" type="String" expression="EntryModifier" />
+        <Field name="RefinementCount" type="Int64" expression="EntryCount" />
+      </OutputSchema>
+    </Operator>
+    <Operator name="GetMetadataOutput" type="Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//DataMerger" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema>
+        <Field name="Query" type="String" expression="ToString(QueryTree)" />
+        <Field name="Metadata" type="Bucket" />
+      </OutputSchema>
+    </Operator>
+    <Operator name="DataMerger" type="Microsoft.Office.Server.Search.Query.SS14ImsLookup.ResultTableCollectionGenerator">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="metadataInputName" value="&quot;GetMetadataOutput&quot;" />
+        <Property name="resultTableCollectionFieldName" value="&quot;result&quot;" />
+        <Property name="inputToTableTypeMap" value="{&quot;HitsOutput&quot;=&quot;RelevantResults&quot;,&quot;RefinerOutput&quot;=&quot;RefinementResults&quot;}" />
+        <property name="searchTermsFieldName" value="&quot;SearchTerms&quot;" />
+      </Properties>
+    </Operator>
+
+
+        <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+    </Operators>
+</OperatorGraph>

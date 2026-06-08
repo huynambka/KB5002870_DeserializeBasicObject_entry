@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DynamicOperator name="CompanyExtractor">
+<!-- compound operator to extract company names -->
+  <ExecutionGraph name="Subflow">
+    <Operators>
+    
+    <Operator name="SubFlowInput" type="SubFlowInput"/>
+
+
+    <Operator name="Company_Inclusions" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="dictionaryPackage" value="&quot;Microsoft.UserDictionaries.EntityExtraction.Companies.Inclusions&quot;"/>
+        <Property name="outputAnnotationName" value="&quot;company&quot;" />
+        <Property name="matchingInput" value="Tokens" />
+        <Property name="anchoring" value="Anywhere" /> 
+    </Operator>
+
+    <Operator name="Company_Exclusions" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="dictionaryPackage" value="&quot;Microsoft.UserDictionaries.EntityExtraction.Companies.Exclusions&quot;"/>
+        <Property name="outputAnnotationName" value="&quot;company_exclusion&quot;" />
+        <Property name="matchingInput" value="Tokens" />
+        <Property name="anchoring" value="Anywhere" /> 
+    </Operator>
+
+    <Operator name="CompanyANY" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="dictionaryPackage" value="&quot;Microsoft.EEDict_companies&quot;" />
+        <Property name="outputAnnotationName" value="&quot;company&quot;" />
+        <Property name="matchingInput" value="Tokens" />
+        <Property name="anchoring" value="Anywhere" /> 
+        <Property name="MaximumInputLength" value="100000" /> 
+        <Property name="OutputAnnotationCount" value="50" />
+    </Operator>
+
+    <Operator name="Selector" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Selector">
+      <Property name="routerGroups" value="[(0,&quot;default&quot;,&quot;&quot;,&quot;CompanyEN&quot;),(1,&quot;CompanyAR&quot;,&quot;language == \&quot;ar\&quot;&quot;,&quot;CompanyAR&quot;),(2,&quot;CompanyDE&quot;,&quot;language == \&quot;de\&quot;&quot;,&quot;CompanyDE&quot;),(3,&quot;CompanyES&quot;,&quot;language == \&quot;es\&quot;&quot;,&quot;CompanyES&quot;),(4,&quot;CompanyFR&quot;,&quot;language == \&quot;fr\&quot;&quot;,&quot;CompanyFR&quot;),(5,&quot;CompanyIT&quot;,&quot;language == \&quot;it\&quot;&quot;,&quot;CompanyIT&quot;),(6,&quot;CompanyJA&quot;,&quot;language == \&quot;ja\&quot;&quot;,&quot;CompanyJA&quot;),(7,&quot;CompanyNL&quot;,&quot;language == \&quot;nl\&quot;&quot;,&quot;CompanyNL&quot;),(8,&quot;CompanyNO&quot;,&quot;( (language == \&quot;nb\&quot;) OR (language == \&quot;nn\&quot;) )&quot;,&quot;CompanyNO&quot;),(9,&quot;CompanyPT&quot;,&quot;language == \&quot;pt\&quot;&quot;,&quot;CompanyPT&quot;),(10,&quot;CompanyRU&quot;,&quot;language == \&quot;ru\&quot;&quot;,&quot;CompanyRU&quot;)]" />
+    </Operator>
+
+    <Operator name="CompanyEN" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="dictionaryPackage" value="&quot;Microsoft.EEDict_companies.en&quot;" />
+        <Property name="outputAnnotationName" value="&quot;company&quot;" />
+        <Property name="matchingInput" value="Tokens" />
+        <Property name="anchoring" value="Anywhere" /> 
+        <Property name="MaximumInputLength" value="100000" /> 
+        <Property name="OutputAnnotationCount" value="50" />
+    </Operator>
+
+     <Operator name="CompanyEN_End" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator">
+     </Operator>
+
+    <Operator name="CompanyDE" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="dictionaryPackage" value="&quot;Microsoft.EEDict_companies.de&quot;" />
+        <Property name="outputAnnotationName" value="&quot;company&quot;" />
+        <Property name="matchingInput" value="Tokens" />
+        <Property name="anchoring" value="Anywhere" /> 
+        <Property name="MaximumInputLength" value="100000" /> 
+        <Property name="OutputAnnotationCount" value="50" /> 
+    </Operator>
+     
+     <Operator name="CompanyDE_End" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator">
+     </Operator>
+     
+    <Operator name="CompanyAR" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="dictionaryPackage" value="&quot;Microsoft.EEDict_companies_acceptor.ar&quot;" />
+        <Property name="outputAnnotationName" value="&quot;company&quot;" />
+        <Property name="matchingInput" value="Tokens" />
+        <Property name="anchoring" value="Anywhere" /> 
+        <Property name="MaximumInputLength" value="100000" /> 
+        <Property name="OutputAnnotationCount" value="50" /> 
+    </Operator>
+     
+     <Operator name="CompanyAR_End" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator">
+     </Operator>
+     
+    <Operator name="CompanyES" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="dictionaryPackage" value="&quot;Microsoft.EEDict_companies.es&quot;" />
+        <Property name="outputAnnotationName" value="&quot;company&quot;" />
+        <Property name="matchingInput" value="Tokens" />
+        <Property name="anchoring" value="Anywhere" /> 
+        <Property name="MaximumInputLength" value="100000" /> 
+        <Property name="OutputAnnotationCount" value="50" /> 
+    </Operator>
+     
+     <Operator name="CompanyES_End" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator">
+     </Operator>
+     
+    <Operator name="CompanyFR" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="dictionaryPackage" value="&quot;Microsoft.EEDict_companies.fr&quot;" />
+        <Property name="outputAnnotationName" value="&quot;company&quot;" />
+        <Property name="matchingInput" value="Tokens" />
+        <Property name="anchoring" value="Anywhere" /> 
+        <Property name="MaximumInputLength" value="100000" /> 
+        <Property name="OutputAnnotationCount" value="50" /> 
+    </Operator>
+     
+     <Operator name="CompanyFR_End" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator">
+     </Operator>
+
+    <Operator name="CompanyIT" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="dictionaryPackage" value="&quot;Microsoft.EEDict_companies.it&quot;" />
+        <Property name="outputAnnotationName" value="&quot;company&quot;" />
+        <Property name="matchingInput" value="Tokens" />
+        <Property name="anchoring" value="Anywhere" /> 
+        <Property name="MaximumInputLength" value="100000" /> 
+        <Property name="OutputAnnotationCount" value="50" /> 
+    </Operator>
+     
+     <Operator name="CompanyIT_End" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator">
+     </Operator>
+
+    <Operator name="CompanyJA" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="dictionaryPackage" value="&quot;Microsoft.EEDict_companies.ja&quot;" />
+        <Property name="outputAnnotationName" value="&quot;company&quot;" />
+        <Property name="matchingInput" value="Tokens" />
+        <Property name="anchoring" value="Anywhere" /> 
+        <Property name="MaximumInputLength" value="100000" /> 
+        <Property name="OutputAnnotationCount" value="50" /> 
+    </Operator>
+     
+     <Operator name="CompanyJA_End" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator">
+     </Operator>
+
+    <Operator name="CompanyNL" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="dictionaryPackage" value="&quot;Microsoft.EEDict_companies.nl&quot;" />
+        <Property name="outputAnnotationName" value="&quot;company&quot;" />
+        <Property name="matchingInput" value="Tokens" />
+        <Property name="anchoring" value="Anywhere" /> 
+        <Property name="MaximumInputLength" value="100000" /> 
+        <Property name="OutputAnnotationCount" value="50" /> 
+    </Operator>
+     
+     <Operator name="CompanyNL_End" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator">
+     </Operator>
+
+    <Operator name="CompanyNO" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="dictionaryPackage" value="&quot;Microsoft.EEDict_companies.no&quot;" />
+        <Property name="outputAnnotationName" value="&quot;company&quot;" />
+        <Property name="matchingInput" value="Tokens" />
+        <Property name="anchoring" value="Anywhere" /> 
+        <Property name="MaximumInputLength" value="100000" /> 
+        <Property name="OutputAnnotationCount" value="50" /> 
+    </Operator>
+     
+     <Operator name="CompanyNO_End" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator">
+     </Operator>
+
+    <Operator name="CompanyPT" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="dictionaryPackage" value="&quot;Microsoft.EEDict_companies.pt&quot;" />
+        <Property name="outputAnnotationName" value="&quot;company&quot;" />
+        <Property name="matchingInput" value="Tokens" />
+        <Property name="anchoring" value="Anywhere" /> 
+        <Property name="MaximumInputLength" value="100000" /> 
+        <Property name="OutputAnnotationCount" value="50" /> 
+    </Operator>
+     
+     <Operator name="CompanyPT_End" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator">
+     </Operator>
+
+    <Operator name="CompanyRU" type="Microsoft.Ceres.ContentEngine.NlpOperators.DictionaryLookup">
+        <Property name="inputField" value="&quot;nextField&quot;" />
+        <Property name="dictionaryPackage" value="&quot;Microsoft.EEDict_companies.ru&quot;" />
+        <Property name="outputAnnotationName" value="&quot;company&quot;" />
+        <Property name="matchingInput" value="Tokens" />
+        <Property name="anchoring" value="Anywhere" /> 
+        <Property name="MaximumInputLength" value="100000" /> 
+        <Property name="OutputAnnotationCount" value="50" /> 
+    </Operator>
+     
+     <Operator name="CompanyRU_End" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator">
+     </Operator>
+     
+    <Operator name="Filter_Exclusions" type="Microsoft.Ceres.ContentEngine.NlpOperators.AnnotationResolver.AnnotationResolver">
+        <Property name="entity" value="&quot;company&quot;" />
+        <Property name="rules" value="[(&quot;company_exclusion&quot;,&quot;equals&quot;)]" />
+    </Operator>
+
+    <Operator name="SubFlowOutput" type="SubFlowOutput"/>
+
+  </Operators>
+   
+    <Connectors>
+      <Connector from="SubFlowInput" to="Company_Inclusions"/>
+      <Connector from="Company_Inclusions" to="Company_Exclusions"/>   
+<!--
+      <Connector from="Company_Exclusions" to="LanguageMapper"/>    
+      <Connector from="LanguageMapper" to="CompanyANY"/>
+-->
+      <Connector from="Company_Exclusions" to="CompanyANY"/>    
+      <Connector from="CompanyANY" to="Selector"/>    
+      <Connector from="Selector" to="CompanyAR"/>
+      <Connector from="Selector" to="CompanyDE"/>
+      <Connector from="Selector" to="CompanyEN"/>
+      <Connector from="Selector" to="CompanyES"/>
+      <Connector from="Selector" to="CompanyFR"/>
+      <Connector from="Selector" to="CompanyIT"/>
+      <Connector from="Selector" to="CompanyJA"/>
+      <Connector from="Selector" to="CompanyNL"/>
+      <Connector from="Selector" to="CompanyNO"/>
+      <Connector from="Selector" to="CompanyPT"/>
+      <Connector from="Selector" to="CompanyRU"/>
+      <Connector from="CompanyAR" to="CompanyAR_End"/>
+      <Connector from="CompanyDE" to="CompanyDE_End"/>
+      <Connector from="CompanyEN" to="CompanyEN_End"/>
+      <Connector from="CompanyES" to="CompanyES_End"/>
+      <Connector from="CompanyFR" to="CompanyFR_End"/>
+      <Connector from="CompanyIT" to="CompanyIT_End"/>
+      <Connector from="CompanyJA" to="CompanyJA_End"/>
+      <Connector from="CompanyNL" to="CompanyNL_End"/>
+      <Connector from="CompanyNO" to="CompanyNO_End"/>
+      <Connector from="CompanyPT" to="CompanyPT_End"/>
+      <Connector from="CompanyRU" to="CompanyRU_End"/>
+      <Connector from="Selector" to="Filter_Exclusions"/>         
+      <Connector from="Filter_Exclusions" to="SubFlowOutput"/>   
+    </Connectors>
+
+  </ExecutionGraph>
+  
+  <ExposedProperties>
+    <ExposedProperty
+      operator="CompanyEN"
+      name="inputField"
+      exposedName="inputField"
+      description="Field that contains the input" 
+	    displayName="Input Field"
+      additionalOperatorProperties="(CompanyANY,inputField),(CompanyAR,inputField),(CompanyDE,inputField),(CompanyES,inputField),(CompanyFR,inputField),(CompanyIT,inputField),(CompanyJA,inputField),(CompanyNL,inputField),(CompanyNO,inputField),(CompanyPT,inputField),(CompanyRU,inputField),(Company_Inclusions,inputField),(Company_Exclusions,inputField),(Filter_Exclusions,inputField)"/>
+   
+  </ExposedProperties>
+            
+            
+</DynamicOperator>
+

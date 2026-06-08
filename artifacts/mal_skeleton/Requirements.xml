@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Requirements xmlns="urn:deployment-requirements-schema">
+    <Requirement Type="FeatureDefinition" Id="695b6570-a48b-4a8e-8ea5-26ea7fc1d162" Name="CTypes" Data="15.0.6.0" />
+</Requirements>

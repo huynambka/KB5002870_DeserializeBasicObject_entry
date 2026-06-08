@@ -1,0 +1,276 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="GeneratedCalcTableName" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="FailToLoadFilterData" xml:space="preserve"><value>Failed to load filter data.</value></data>
+  <data name="Error_UpgradePastedTables" xml:space="preserve"><value>Could not import the pasted tables from PowerPivot. Reason: {0}.</value></data>
+  <data name="TargetServerPlatform_Warning_UnsupportedImpersonationMode" xml:space="preserve"><value>The impersonation mode for data source '{0}' is not supported. The impersonation mode has been changed automatically.</value></data>
+  <data name="FormatGeneral" xml:space="preserve"><value>General</value></data>
+  <data name="KPIObjectType" xml:space="preserve"><value>KPI</value></data>
+  <data name="UpgradeStageTableFormats" xml:space="preserve"><value>table formats</value></data>
+  <data name="DuplicateHierarchyName" xml:space="preserve"><value>Another 'Hierarchy' object has the '{0}' name.</value></data>
+  <data name="RealTime_SwitchFailed" xml:space="preserve"><value>Could not switch the model to DirectQuery mode. Correct the DirectQuery errors described in the Error List and try again.</value></data>
+  <data name="PasteFromGeminiNoColumnInfo" xml:space="preserve"><value>Pasting from PowerPivot, there is no column information.</value></data>
+  <data name="Execution_Mode_Low_Privilege" xml:space="preserve"><value>Low privilege User</value></data>
+  <data name="Translation_Skipped" xml:space="preserve"><value>{0} : Skipped</value></data>
+  <data name="RealTime_CopyPastedDataNotSupported" xml:space="preserve"><value>The model cannot be changed to DirectQuery mode because table {0} is a calculated table. Delete table {0} from the model, and then change the model to DirectQuery mode.</value></data>
+  <data name="RealTime_MultipleSourcesNotSupported" xml:space="preserve"><value>The model cannot be changed to DirectQuery mode because it has multiple data sources. Delete all but one data source and then change the model to DirectQuery mode.</value></data>
+  <data name="Error_CannotPasteToTableWithSource" xml:space="preserve"><value>Cannot paste to table that has other data sources.</value></data>
+  <data name="TableObjectType" xml:space="preserve"><value>Table</value></data>
+  <data name="Implicit_Measure_Average" xml:space="preserve"><value>Average of {0}</value></data>
+  <data name="Error_Msg_IMBIMode" xml:space="preserve"><value>The {1} database server '{0}' is not running in tabular mode.</value></data>
+  <data name="FiscalYearColumnName" xml:space="preserve"><value>Fiscal Year</value></data>
+  <data name="InMemory_SwitchFailedSamplePartitions" xml:space="preserve"><value>This model can't be switched to VertiPaq mode because it contains at least one table that has a sample partition. Do you want us to remove the sample partition for you?</value></data>
+  <data name="DataConnectionCannotbeNull" xml:space="preserve"><value>The PowerPivot object cannot be empty or null.</value></data>
+  <data name="InvalidRelationship_CrossFilterDirectionBoth" xml:space="preserve"><value>(String Review)Relationship between '{0}'{1} and '{2}'{3} has a cross filter in both directions which is not supported in the current version of Office. Please upgrade to Office 2016 or newer.</value></data>
+  <data name="DuplicateColumnName" xml:space="preserve"><value>A column named {0} already exists in table {1}.</value></data>
+  <data name="Error_Msg_ServerAdministrator" xml:space="preserve"><value>You are not an Administrator on the {1} database server '{0}'.</value></data>
+  <data name="InMemorySamplePartitions" xml:space="preserve"><value>Table {0} contains a sample partition, which is not supported for a model in VertiPaq mode.  Please remove the sample partitions.</value></data>
+  <data name="Failed" xml:space="preserve"><value>Failed</value></data>
+  <data name="NestedTransactionsAreNotSupported" xml:space="preserve"><value>The operation cannot be performed because another operation is in progress. Please wait for the other operation to complete and try again.</value></data>
+  <data name="InvalidRelationship_OneToOneRequiresUpgrade" xml:space="preserve"><value>(String Review)This data model is compatible with Excel 2013 and does not support One-to-One relationships.  You can upgrade the data model to support additional features using an Office 365 subscription (Excel 2016 or newer) to add a feature (One-to-One Relationship, Calculated Table, or Relationship Filter Direction,) that will trigger the upgrade, and by confirming your intention to break compatibility with Excel 2013.</value></data>
+  <data name="FailedToActivateRelationship_AnotherExists" xml:space="preserve"><value>An active relationship already exists between {0} and {1}. Deactivate or delete the existing relationship to create another one.</value></data>
+  <data name="FailToDetermineServerNameVersion" xml:space="preserve"><value>Failed to determine the server name or version.</value></data>
+  <data name="RealTime_UnsupportedSQLVersion" xml:space="preserve"><value>The model cannot be changed to DirectQuery mode because the version of SQL Server used by data source {0} is not supported. Data sources must use SQL Server 2005 or later.</value></data>
+  <data name="Error_Msg_BackupFileAlreadyExists" xml:space="preserve"><value>The back up file already exists.</value></data>
+  <data name="BasicDataTypeBinary" xml:space="preserve"><value>Binary</value></data>
+  <data name="RenameDeleteRowNumberColumnNotAllowed" xml:space="preserve"><value>Renaming or deleting RowNumber column is not allowed.</value></data>
+  <data name="DataFeedCollectionNotExist" xml:space="preserve"><value>Unable to obtain schema for data feed '{0}'. Please make sure this feed exists.</value></data>
+  <data name="InvalidRelationship_NotManyToOne" xml:space="preserve"><value>(String Review)Relationship between '{0}'{1} and '{2}'{3} is not a many-to-one relationship which is not supported in the current version of Office. Please upgrade to Office 2016 or newer.</value></data>
+  <data name="PartitionNeverProcessedText" xml:space="preserve"><value>Never</value></data>
+  <data name="Error_Msg_UnableToReadFile" xml:space="preserve"><value>Unable to read the XMLA script.</value></data>
+  <data name="ServerModifierType_Deployment" xml:space="preserve"><value>deployment</value></data>
+  <data name="Kpi_GoalMeasureMissing" xml:space="preserve"><value>The goal measure for this KPI does not exist.</value></data>
+  <data name="FailToDeleteRelationship" xml:space="preserve"><value>Failed to delete relationship from column {0} to column {1}.</value></data>
+  <data name="RoleLeveSecurity_DAXExpression_ShouldBe_Boolean" xml:space="preserve"><value>The DAX expression must return a Boolean value.</value></data>
+  <data name="Translation_InvalidObject" xml:space="preserve"><value>{0} is on an object that cannot be found in the model.</value></data>
+  <data name="DefaultTableName" xml:space="preserve"><value>PastedTable</value></data>
+  <data name="Canceled" xml:space="preserve"><value>Canceled</value></data>
+  <data name="BasicDataTypeDateTime" xml:space="preserve"><value>Date</value></data>
+  <data name="Translation_InvalidObjectErrorMessageNoLogFile" xml:space="preserve"><value>Invalid Objects detected during translation import.  </value></data>
+  <data name="HierarchyObjectType" xml:space="preserve"><value>Hierarchy</value></data>
+  <data name="PrimaryKeyNotDefined" xml:space="preserve"><value>The primary key in table {0} is not defined.</value></data>
+  <data name="UnableToCreateSandbox" xml:space="preserve"><value>Failed to open the PowerPivot window. Reason: {0}</value></data>
+  <data name="FiscalQuarterNumberColumnName" xml:space="preserve"><value>Fiscal Quarter Number</value></data>
+  <data name="Starting" xml:space="preserve"><value>Starting</value></data>
+  <data name="ExpectedASProvider" xml:space="preserve"><value>Connection to Analysis Services Provider is expected. Please select Analysis Services Provider.</value></data>
+  <data name="BasicDataTypeNumberDecimal" xml:space="preserve"><value>Decimal Number</value></data>
+  <data name="SortNonUniqueByUnique" xml:space="preserve"><value>Cannot sort {0} by {1} because at least one value in {0} has multiple distinct values in {1}. For example, you can sort [City] by [Region] because there is only one region for each city, but you cannot sort [Region] by [City] because there are multiple cities for each region.</value></data>
+  <data name="Translation_InvalidObjectErrorMessage" xml:space="preserve"><value>Invalid Objects detected during translation import. See log file at {0} </value></data>
+  <data name="CalculatedColumnName" xml:space="preserve"><value>Calculated Column {0}</value></data>
+  <data name="PushingDataToTableFailed" xml:space="preserve"><value>Importing data to table failed, most likely due to a data type mis-match.</value></data>
+  <data name="FiscalMonthColumnName" xml:space="preserve"><value>Fiscal Month</value></data>
+  <data name="Totals" xml:space="preserve"><value>Totals</value></data>
+  <data name="InvalidConnectionString" xml:space="preserve"><value>Invalid connection string.</value></data>
+  <data name="Error_Msg_ErrorDetachingCatalog" xml:space="preserve"><value>An error occurred while detaching from the catalog.</value></data>
+  <data name="FailedToCreateRelationship_MultiplePath" xml:space="preserve"><value>The relationship you’re creating lets you filter {0} by {1}, but Excel {2} allows only one filtering path between tables in a Data Model. Deactivate existing relationships between the tables or change their filter direction. This relationship can be added as inactive.</value></data>
+  <data name="ProviderNotFound" xml:space="preserve"><value>Failed to find the provider specified. Verify that the provider is installed and try again.</value></data>
+  <data name="FailToConnectToServerExceptionMessage_Advanced" xml:space="preserve"><value>Sorry, PowerPivot couldn't connect to server {0}.</value></data>
+  <data name="ConnectionHelper_ProcessStartFailed" xml:space="preserve"><value>Could not start the process that loads the data provider.</value></data>
+  <data name="FailToDeleteTable" xml:space="preserve"><value>Failed to delete table {0}.</value></data>
+  <data name="FailToLoadFilterDataWithReason" xml:space="preserve"><value>Failed to load filter data. Reason: {0}.</value></data>
+  <data name="TableImportNotMatchCubeDataSource" xml:space="preserve"><value>The table import connection string does not match the cube's data source.</value></data>
+  <data name="FailToDeleteColumns" xml:space="preserve"><value>Failed to delete columns.</value></data>
+  <data name="GeneratedColumnName" xml:space="preserve"><value>{0}{1}</value></data>
+  <data name="FormatNumberWhole" xml:space="preserve"><value>Whole Number</value></data>
+  <data name="Translation_InvalidObjectLogMessage" xml:space="preserve"><value>Cancelling import translations for culture {0} because the translation metadata doesn't match the model.</value></data>
+  <data name="TransactionDescription_DetectingRelationships" xml:space="preserve"><value>Detecting relationships...</value></data>
+  <data name="CategoryBoolean" xml:space="preserve"><value>TRUE/FALSE</value></data>
+  <data name="DataSourceNameContainsInvalidCharactersError" xml:space="preserve"><value>The friendly connection name, "{0}", is not valid. The name cannot contain the following characters: {1}.</value></data>
+  <data name="BasicDataTypeNumberNatural" xml:space="preserve"><value>Whole Number</value></data>
+  <data name="DataSourceNameIsReservedWordError" xml:space="preserve"><value>The friendly connection name, "{0}", is not valid. The name cannot be a reserved keyword.</value></data>
+  <data name="Error_Msg_DenaliServerOrHigher" xml:space="preserve"><value>The {1} database server '{0}' is not Microsoft SQL Server 2012  or later.</value></data>
+  <data name="DefaultNoMeasuresDefinedMeasureName" xml:space="preserve"><value>No measures defined</value></data>
+  <data name="DayOfWeekNumberColumnName" xml:space="preserve"><value>Day Of Week Number</value></data>
+  <data name="PastingData" xml:space="preserve"><value>Adding data ...</value></data>
+  <data name="FiscalQuarterColumnName" xml:space="preserve"><value>Fiscal Quarter</value></data>
+  <data name="FailedToActivateRelationship_MultiplePath" xml:space="preserve"><value>The relationship you’re activating lets you filter {0} by {1}, but Excel {2} allows only one filtering path between tables in a Data Model. Deactivate existing relationships between the tables or change their filter direction. This relationship can be added as inactive.</value></data>
+  <data name="ColumnAlreadyAddedToTable" xml:space="preserve"><value>The column {0} was already added to table {1}.</value></data>
+  <data name="CreatingEmptyTable" xml:space="preserve"><value>Creating new table ...</value></data>
+  <data name="Translation_Added" xml:space="preserve"><value>{0} : Added</value></data>
+  <data name="CompositeNotSupported" xml:space="preserve"><value>A composite key is used in table {0}. Composite keys are not supported. </value></data>
+  <data name="FiscalMonthNumberColumnName" xml:space="preserve"><value>Fiscal Month Number</value></data>
+  <data name="Error_Msg_CatalogAlreadyExists" xml:space="preserve"><value>The catalog already exists.</value></data>
+  <data name="Kpi_GoalMeasureMissing_Advanced" xml:space="preserve"><value>The goal measure for this KPI does not exist.</value></data>
+  <data name="DefaultCountOfModelsMeasure" xml:space="preserve"><value>Count of Models</value></data>
+  <data name="DefaultColumnName" xml:space="preserve"><value>Column</value></data>
+  <data name="InMemorySamplePartitionsNotSupported" xml:space="preserve"><value>This model can't be switched to VertiPaq mode because it contains at least one table that has a sample partition. Try checking the Error List to get more information.</value></data>
+  <data name="FailedToCreateRelationship_SelfReferential" xml:space="preserve"><value>A relationship cannot be created between table {0} and itself. Self-referential relationships are not supported.</value></data>
+  <data name="InitialCatalogNotFoundExceptionMessage" xml:space="preserve"><value>The default database specified for InitialCatalog cannot be found in server {0}.</value></data>
+  <data name="DuplicatePath" xml:space="preserve"><value>A duplicate path was found in one of the relationships.</value></data>
+  <data name="FailToRenameRole" xml:space="preserve"><value>Failed to change role name from {0} to {1} in the model. Reason : {2}</value></data>
+  <data name="InMemory_SwitchEngineError" xml:space="preserve"><value>Could not change the model to VertiPaq mode.  Reason:{0}</value></data>
+  <data name="MonthNumberColumnName" xml:space="preserve"><value>Month Number</value></data>
+  <data name="Error_Msg_ErrorExecutingXMLA" xml:space="preserve"><value>An error occurred while running XMLA script.</value></data>
+  <data name="PerspectiveObjectType" xml:space="preserve"><value>Perspective</value></data>
+  <data name="Critical_CannotBeginTransaction_Advanced" xml:space="preserve"><value>Sorry, PowerPivot can’t save these changes back to the Data Model.</value></data>
+  <data name="CategoryGeneral" xml:space="preserve"><value>General</value></data>
+  <data name="FormatCurrency" xml:space="preserve"><value>Currency</value></data>
+  <data name="Critical_CannotBeginTransaction" xml:space="preserve"><value>Could not complete the operation because the changes could not be committed to the VertiPaq engine. </value></data>
+  <data name="DataRefresh_OtherIssues" xml:space="preserve"><value>The operation failed because the source database does not exist, the source table does not exist, or because you do not have access to the data source.</value></data>
+  <data name="UpdatingTableStructure" xml:space="preserve"><value>Updating table structure ...</value></data>
+  <data name="DayOfWeekColumnName" xml:space="preserve"><value>Day Of Week</value></data>
+  <data name="Error_Msg_ErrorAttachingCatalog" xml:space="preserve"><value>An error occurred while attaching to the catalog.</value></data>
+  <data name="FiscalYearEndMonthMeasureName" xml:space="preserve"><value>Fiscal Year End Month</value></data>
+  <data name="Error_Msg_ErrorSavingCatalog" xml:space="preserve"><value>An error occurred while saving the catalog. {0}</value></data>
+  <data name="UpgradeStageMeasures" xml:space="preserve"><value>measures to Office 15 format</value></data>
+  <data name="FiscalDateHierarchy" xml:space="preserve"><value>Fiscal Date Hierarchy</value></data>
+  <data name="RealTime_SwitchEngineError" xml:space="preserve"><value>Could not change the model to DirectQuery mode.  Reason:{0}</value></data>
+  <data name="UpgradeStageStart" xml:space="preserve"><value>starting</value></data>
+  <data name="OperationCancelled" xml:space="preserve"><value>The operation has been cancelled. </value></data>
+  <data name="RealTime_UnsupportedProvider" xml:space="preserve"><value>The model cannot be changed to DirectQuery mode because data source {0} is of an unsupported type. Delete all tables that use data source {0}, delete the data source from the model, and then change the model to DirectQuery mode.</value></data>
+  <data name="DuplicateTableName" xml:space="preserve"><value>A table named {0} already exists.</value></data>
+  <data name="FormatBoolean" xml:space="preserve"><value>TRUE/FALSE</value></data>
+  <data name="RelationshipNotFound" xml:space="preserve"><value>(String Review)Relationship from column {0}'{1}' to {2}'{3}' not found.</value></data>
+  <data name="YYYY_QQColName" xml:space="preserve"><value>YYYY-QQ</value></data>
+  <data name="ConnectionIsNotOpened" xml:space="preserve"><value>The connection is not open.</value></data>
+  <data name="Error_Msg_ErrorConnectingToServer" xml:space="preserve"><value>An error occurred while connecting to the server.</value></data>
+  <data name="PastingDataCanceled" xml:space="preserve"><value>Pasting data canceled.</value></data>
+  <data name="InitialCatalogNotExistExceptionMessage" xml:space="preserve"><value>A value for InitialCatalog (the default database) does not exist in the connection string.</value></data>
+  <data name="ConnectionHelper_InitializationTimeout" xml:space="preserve"><value>The process that loads the data provider timed out.</value></data>
+  <data name="UnableToCreateCube" xml:space="preserve"><value>Failed to create the cube object. Reason: {0}</value></data>
+  <data name="MMM_YYYYColName" xml:space="preserve"><value>MMM-YYYY</value></data>
+  <data name="Measure_No_Table_Name" xml:space="preserve"><value>We’re unable to open this model because some measures are not associated with a table.</value></data>
+  <data name="ColumnNotUnique" xml:space="preserve"><value>The column you selected to be the Row Identifier does not contain unique values. Select a column that contains unique values for each row.</value></data>
+  <data name="Error_FailToModifyTableStructure" xml:space="preserve"><value>Failed to modify the table structure.</value></data>
+  <data name="FailedToRetrieveData" xml:space="preserve"><value>Failed to retrieve data from {0}. Reason: {1}</value></data>
+  <data name="Error_Msg_InvalidXmla" xml:space="preserve"><value>Invalid XMLA script cannot be run.</value></data>
+  <data name="BasicDataTypeCurrency" xml:space="preserve"><value>Currency</value></data>
+  <data name="PrimaryKey_CannotBe_Removed" xml:space="preserve"><value>You cannot remove the primary key on the table.</value></data>
+  <data name="DataSourceNameIsEmpty" xml:space="preserve"><value>You must specify a friendly connection name.</value></data>
+  <data name="RealTime_MultiplePartitionsNotSupported" xml:space="preserve"><value>This model can't be switched to DirectQuery mode because it contains at least one table that has two or more partitions. Try checking the Error List to get more information.</value></data>
+  <data name="FormatText" xml:space="preserve"><value>Text</value></data>
+  <data name="Implicit_Measure_Unknown" xml:space="preserve"><value>{0}</value></data>
+  <data name="TransactionDescription_Upgrading" xml:space="preserve"><value>Upgrading document...</value></data>
+  <data name="BasicDataTypeBoolean" xml:space="preserve"><value>TRUE/FALSE</value></data>
+  <data name="HtmlContentNotHaveTable" xml:space="preserve"><value>Clipboard does not contain data in table format.</value></data>
+  <data name="NotIMBISandbox" xml:space="preserve"><value>The data is in an unexpected format.</value></data>
+  <data name="InvalidRelationship_ManyToManyNotSupported" xml:space="preserve"><value>(String Review)Relationship between '{0}'{1} and '{2}'{3} is a many-to-many relationship which is not currently supported.</value></data>
+  <data name="FailedToHideTable" xml:space="preserve"><value>Failed to hide table.</value></data>
+  <data name="PrimaryKeyColumnCannotBeDeleted" xml:space="preserve"><value>Column '{0}' cannot be deleted because it is a primary key column.</value></data>
+  <data name="FormulaContainsInvalidCharacter" xml:space="preserve"><value>The formula contains an invalid character '{0}'.</value></data>
+  <data name="SystemTypeNotSupported" xml:space="preserve"><value>The '{0}' system type is not supported.</value></data>
+  <data name="ClipboardTableDifferentRowLength" xml:space="preserve"><value>Clipboard table has rows with a different number of items.</value></data>
+  <data name="Translation_Overwritten" xml:space="preserve"><value>{0} : Overwritten</value></data>
+  <data name="ColumnNotPartOfTable" xml:space="preserve"><value>The column {0} is not part of the table {1}.</value></data>
+  <data name="DuplicateNameInDSV" xml:space="preserve"><value>A table with the same name already exists in the data source view.</value></data>
+  <data name="FormatNumberDecimal" xml:space="preserve"><value>Decimal Number</value></data>
+  <data name="UpgradeStageRelations" xml:space="preserve"><value>model to PowerPivot v2 format</value></data>
+  <data name="DataRefresh_MoreDetails" xml:space="preserve"><value>More Details:</value></data>
+  <data name="FormatCustom" xml:space="preserve"><value>Custom</value></data>
+  <data name="UpgradeStageKpis" xml:space="preserve"><value>KPIs to the Office 15 format</value></data>
+  <data name="InvalidRelationship_SingleCrossFilterOnOneToOne" xml:space="preserve"><value>(String Review)Relationship between '{0}'{1} and '{2}'{3} is a one-to-one relationship and must have cross filtering in both ways.</value></data>
+  <data name="FormatPercentage" xml:space="preserve"><value>Percentage</value></data>
+  <data name="InProgress" xml:space="preserve"><value>In progress</value></data>
+  <data name="FailedToCreateDataSourceConnection" xml:space="preserve"><value>Failed to create the data source connection. Reason: {0}</value></data>
+  <data name="FailedToCreateRelationship_MultiplePathDueToBidirectional" xml:space="preserve"><value>The relationship you’re creating lets you filter {0} by {1}, but Excel {2} allows only one filtering path between tables in a Data Model. Deactivate existing relationships between the tables or change their filter direction. This relationship can be added as one-way filtering.</value></data>
+  <data name="PastingDataSucceeded" xml:space="preserve"><value>Pasting data succeeded.</value></data>
+  <data name="FailedToCreateTableSchema" xml:space="preserve"><value>Creating the table failed.</value></data>
+  <data name="NoDBInConnectionString" xml:space="preserve"><value>The database was not specified in the connection string.</value></data>
+  <data name="FilterAlreadyAddedToColumn" xml:space="preserve"><value>A filter has already been added to column {0}. Please remove it before adding a new one.</value></data>
+  <data name="InvalidRelationship_OneEndNotUnique" xml:space="preserve"><value>(String Review)Relationship end '{0}'{1} cannot be marked with cardinality one because the corresponding column is not unique.</value></data>
+  <data name="Implicit_Measure_Sum" xml:space="preserve"><value>Sum of {0}</value></data>
+  <data name="DataSourceNameIsSingleDotError" xml:space="preserve"><value>The friendly connection name cannot be a single dot.</value></data>
+  <data name="FailedToCreateADOMDConnection" xml:space="preserve"><value>Failed to create the ADOMD Connection. Reason: {0}</value></data>
+  <data name="ProviderInformationMissing" xml:space="preserve"><value>Provider information is missing from the connection string. Add the provider information and try again. If you are trying to connect using a Managed provider then choose the appropriate data source in the data source selection page, and click Advanced to pick the appropriate managed provider.</value></data>
+  <data name="Implicit_Measure_Minimum" xml:space="preserve"><value>Minimum of {0}</value></data>
+  <data name="CartridgeDirectoryDoesntExists" xml:space="preserve"><value>The cartridge directory could not be found. Use the Windows Installer to repair the application. </value></data>
+  <data name="InvalidDsvID" xml:space="preserve"><value>No such DSV exists with ID = {0}.</value></data>
+  <data name="NoServerInConnectionString" xml:space="preserve"><value>The server name  is not specified in the connection string.</value></data>
+  <data name="FailedToChangeColumnDataType" xml:space="preserve"><value>Failed to change column data type.</value></data>
+  <data name="MonthColumnName" xml:space="preserve"><value>Month</value></data>
+  <data name="FormulaContainsInvalidCharacterSequence" xml:space="preserve"><value>The formula contains an invalid character sequence '{0}{1}'.</value></data>
+  <data name="SandboxTransactionImpactUnknown" xml:space="preserve"><value>This operation is not supported on the SandboxTransactionImpact.Unknown object. When receiving this object, please conservatively assume any possible impact.</value></data>
+  <data name="HierarchyLevelObjectType" xml:space="preserve"><value>Hierarchy Level</value></data>
+  <data name="MeasureDescriptionInvalidException_Message" xml:space="preserve"><value>Could not construct a valid measure object for the given description.</value></data>
+  <data name="Execution_Mode_High_Privilege" xml:space="preserve"><value>Regular privilege user</value></data>
+  <data name="RealTime_CalculatedColumnNotSupported" xml:space="preserve"><value>The DAX formula for calculated column {1} in table {0} contains functions that are not supported for a model in DirectQuery mode. </value></data>
+  <data name="CartridgeDirectoryNotFound" xml:space="preserve"><value>The cartridge directory is missing from the registry key. Use the Windows Installer to repair the application.</value></data>
+  <data name="Error_Msg_RestoringCatalog" xml:space="preserve"><value>An error occurred while restoring the catalog.</value></data>
+  <data name="Canceling" xml:space="preserve"><value>Canceling</value></data>
+  <data name="OleDbDataProvider" xml:space="preserve"><value>.Net Providers for OleDb</value></data>
+  <data name="QuarterNumberColumnName" xml:space="preserve"><value>Quarter Number</value></data>
+  <data name="Implicit_Measure_Maximum" xml:space="preserve"><value>Maximum of {0}</value></data>
+  <data name="FailedToHideColumn" xml:space="preserve"><value>Failed to hide or unhide the column.</value></data>
+  <data name="DataRefresh_ColumnMissing" xml:space="preserve"><value>The operation failed because the source does not contain the requested column. You can fix this problem by updating the column mappings.</value></data>
+  <data name="UpgradeStageHierarchies" xml:space="preserve"><value>hierarchies</value></data>
+  <data name="SimpleMessage" xml:space="preserve"><value>This is a simple test message.</value></data>
+  <data name="BasicDataTypeText" xml:space="preserve"><value>Text</value></data>
+  <data name="RelationshipLost" xml:space="preserve"><value>The relationship between {0} ({1}) and {2} ({3}) was lost because the ({4}) in {5} could not be detected.</value></data>
+  <data name="BasicDataTypeAuto" xml:space="preserve"><value>Auto</value></data>
+  <data name="TransactionAlreadyInProgress" xml:space="preserve"><value>The operation cannot be performed because another operation is in progress. Please wait for the other operation to complete and try again.</value></data>
+  <data name="PartitionSourceTypeNotCalulated" xml:space="preserve"><value>Partition Source type is not of calculated partition source type.</value></data>
+  <data name="Implicit_Measure_Count" xml:space="preserve"><value>Count of {0}</value></data>
+  <data name="ServerModifierType_Workspace" xml:space="preserve"><value>workspace</value></data>
+  <data name="Execution_Mode_Not_Available" xml:space="preserve"><value>N/A</value></data>
+  <data name="RealTime_MultiplePartitions" xml:space="preserve"><value>Table {0} contains more than one partition, which is not supported for a model in DirectQuery mode.  Please reduce the number of partitions to one per table and try again.</value></data>
+  <data name="Critical_Deadlock_EngineLock" xml:space="preserve"><value>Could not complete the operation because another operation is in progress. Please wait for the other operation to finish and try again.</value></data>
+  <data name="PerspectiveCollectionObjectType" xml:space="preserve"><value>Perspectives</value></data>
+  <data name="ColumnObjectType" xml:space="preserve"><value>Column</value></data>
+  <data name="FailedToCreateRelationship_Engine" xml:space="preserve"><value>Failed to create a relationship between tables {0} and {1}. {2}</value></data>
+  <data name="DefaultCalendarTableName" xml:space="preserve"><value>Calendar</value></data>
+  <data name="FailToConnectToServer" xml:space="preserve"><value>Failed to connect to the server. Reason: {0}</value></data>
+  <data name="Error_Msg_ErrorSavingCatalogWithoutAccess" xml:space="preserve"><value>Could not save the backup of the model. The Data Backup property of the model has to be changed to “Do not backup to disk”. 
+ Before you can take backups, you must ensure that the user running the default workspace server has sufficient privileges to access the location of the model on disk</value></data>
+  <data name="AutoDetectedDataType" xml:space="preserve"><value>Auto ({0})</value></data>
+  <data name="DefaultCalcTableName" xml:space="preserve"><value>(string review)Calculated Table</value></data>
+  <data name="InvalidRelationship_KJInactive" xml:space="preserve"><value>(String Review)Inactive relationships are not supported in Office 14.</value></data>
+  <data name="FailedToCreateDSV" xml:space="preserve"><value>Failed to create the data source view. Reason: {0</value></data>
+  <data name="CategoryCurrency" xml:space="preserve"><value>Currency</value></data>
+  <data name="NativeOleDb" xml:space="preserve"><value>Native OLE DB</value></data>
+  <data name="YYYY_MMColName" xml:space="preserve"><value>YYYY-MM</value></data>
+  <data name="PreviewBinaryColumnText" xml:space="preserve"><value>Binary Data</value></data>
+  <data name="FailedToCreateRelationship_DuplicateRelationship" xml:space="preserve"><value>You cannot create a relationship between '{0}'{1} and '{2}'{3} because a relationship already exists between these columns.</value></data>
+  <data name="UpgradeStageFinishing" xml:space="preserve"><value>finishing</value></data>
+  <data name="YearColName" xml:space="preserve"><value>Year</value></data>
+  <data name="PartitionSourceTypeNotQuery" xml:space="preserve"><value>Partition Source type is not of query partition source type.</value></data>
+  <data name="CategoryNumber" xml:space="preserve"><value>Number</value></data>
+  <data name="Error_Msg_ErrorSerializingCatalog" xml:space="preserve"><value>An error occurred while scripting the catalog. {0}</value></data>
+  <data name="FailedToCreateRelationships" xml:space="preserve"><value>Failed to create relationships.</value></data>
+  <data name="Implicit_Measure_DistinctCount" xml:space="preserve"><value>Distinct Count of {0}</value></data>
+  <data name="SyntaxErrorFromParser" xml:space="preserve"><value>The expression is not valid or appears to be incomplete. Please review and correct the expression.</value></data>
+  <data name="FailToSetUniquenessOnColumn" xml:space="preserve"><value>Failed to set uniqueness on column {0}.</value></data>
+  <data name="PartitionProcessedNotApplicable" xml:space="preserve"><value>N/A</value></data>
+  <data name="InvalidDataSourceID" xml:space="preserve"><value>No such data source exists with ID = {0}.</value></data>
+  <data name="Error_Msg_ErrorDroppingCatalog" xml:space="preserve"><value>An error occurred while dropping the catalog.</value></data>
+  <data name="CategoryDate" xml:space="preserve"><value>Date</value></data>
+  <data name="MeasureObjectType" xml:space="preserve"><value>Measure</value></data>
+  <data name="PastingDataFailed" xml:space="preserve"><value>Pasting data failed.</value></data>
+  <data name="FailToConnectToServerExceptionMessage" xml:space="preserve"><value>Failed to connect to server {0}.</value></data>
+  <data name="NumberOfRowsOverLimitWarning" xml:space="preserve"><value>You cannot paste more than {0} rows of data.</value></data>
+  <data name="InvalidRelationship_RelationshipReversalRequired" xml:space="preserve"><value>(String Review)A relationship from '{0}'{1}  to '{2}'{3} isn't valid. The PrimaryKeyColumn must have unique values. The ForeignKeyColumn may contain duplicate values. Reverse the direction of the relationship and try again.</value></data>
+  <data name="TargetServerPlatform_Warning_UnsupportedConnectionStringAuthentication" xml:space="preserve"><value>Unsupported authentication for Data source '{0}'</value></data>
+  <data name="FileOpenError" xml:space="preserve"><value>Unable to open {0} : {1}</value></data>
+  <data name="DefaultMeasureInMeasureGroupName" xml:space="preserve"><value>Count {0}</value></data>
+  <data name="Done" xml:space="preserve"><value>Done</value></data>
+  <data name="ServerModifierType_Source" xml:space="preserve"><value>source</value></data>
+  <data name="ModifyServerObjectOutsideTransaction" xml:space="preserve"><value>Attempting to modify server objects outside a transaction.</value></data>
+  <data name="FormatScientific" xml:space="preserve"><value>Scientific</value></data>
+  <data name="DateHierarchyName" xml:space="preserve"><value>Date Hierarchy</value></data>
+  </root>

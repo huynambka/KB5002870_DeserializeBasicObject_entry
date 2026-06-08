@@ -1,0 +1,121 @@
+<OperatorGraph name="Microsoft.OOTBEntityExtractionSubFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+    <Parameters />
+    <Operators>
+    
+        <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+            <Targets>
+                <Target>
+                    <operatorMoniker name="//CompanyEELookupJoin" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema sortedPrefix="0">
+                <Field name="companies" type="List&lt;String&gt;" canBeNull="true" expression="CreateEmptyList(&quot;String&quot;)" />
+                <Field name="tenantId" type="Guid" canBeNull="true" />
+                <Field name="TenantId" type="Guid" canBeNull="true" expression="tenantId" />
+            </OutputSchema>
+        </Operator>
+        
+        <Operator name="CompanyEELookupJoin" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.LookupJoin">
+            <Targets>
+                <Target>
+                    <operatorMoniker name="//CompanyEEFieldIterator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="cacheMode" value="&quot;NonCaching&quot;" />
+                <Property name="lookupSource" value="&quot;CompanyEESchemaReader&quot;" />
+                <Property name="maxFailedToRemember" value="1024" />
+                <Property name="rememberFailedLookups" value="False" />
+                <Property name="returnMode" value="&quot;First&quot;" />
+            </Properties>
+        </Operator>
+        
+        <Operator name="CompanyEESchemaReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Schema.SchemaReader">
+            <Targets>
+                <Target>
+                    <operatorMoniker name="//CompanyEELookupJoin" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="automaticPreview" value="True" />
+                <Property name="filterPredicate" value="&quot;CompanyExtraction&quot;" />
+                <Property name="siteCollectionIdentifierField" value="&quot;sitecollectionid&quot;" />
+                <Property name="tenantIdentifierField" value="&quot;tenantId&quot;" />
+                <Property name="indexSystemField" value="&quot;indexSystem&quot;" />
+            </Properties>
+        </Operator>     
+          
+        <Operator name="CompanyEEFieldIterator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.FieldIterator">
+            <Targets>
+                <Target>
+                    <operatorMoniker name="//CompanyEECleanUpMapper" />
+                </Target>
+                <Target>
+                    <operatorMoniker name="//CompanyExtractor" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="fieldName" value="&quot;nextField&quot;" />
+                <Property name="fieldTypeName" value="&quot;Textual&quot;" />
+                <Property name="inputFieldList" value="&quot;FieldList&quot;" />
+                <Property name="inspectBuckets" value="True" />
+                <Property name="inspectCollections" value="True" />
+                <Property name="iteratorEdge" value="&quot;CompanyExtractor&quot;" />
+                <Property name="nameFieldName" value="&quot;originalFieldName&quot;" />
+            </Properties>
+        </Operator>
+     
+        <Operator name="CompanyExtractor" type="Microsoft.Ceres.DynamicOperator.CompanyExtractor">
+            <Targets>
+                <Target>
+                    <operatorMoniker name="//ValueCopy" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="inputField" value="&quot;nextField&quot;" />
+            </Properties>
+        </Operator>
+        
+        <Operator name="ValueCopy" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target>
+                    <operatorMoniker name="//CompanyEEIteratorTerminator" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="adaptableType" value="True" />
+            </Properties>
+            <OutputSchema sortedPrefix="0">
+                <Field name="nextField" type="Textual" canBeNull="true" />
+                <Field name="originalFieldName" type="String" canBeNull="false" />
+                <Field name="companies" type="List&lt;String&gt;" canBeNull="true" expression="AppendAnnotationAttributeValues(companies, nextField, &quot;Name==\&quot;company\&quot;&quot;, &quot;baseform&quot;, true)" />
+                <Field name="tenantId" type="Guid" canBeNull="true" />
+                <Field name="TenantId" type="Guid" canBeNull="true" />
+                <Field name="FieldList" type="List&lt;String&gt;" canBeNull="true" /> 
+            </OutputSchema>
+        </Operator>
+        
+        <Operator name="CompanyEEIteratorTerminator" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Iterators.IteratorTerminator" />
+        
+        <Operator name="CompanyEECleanUpMapper" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+            <Targets>
+                <Target>
+                    <operatorMoniker name="//SubFlowOutput" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="adaptableType" value="True" />
+                <Property name="fieldsToRemove" value="[&quot;FieldList&quot;,&quot;TenantId&quot;]" />
+            </Properties>
+            <OutputSchema sortedPrefix="0">
+                <Field name="companies" type="List&lt;String&gt;" canBeNull="true" expression="Distinct(companies)"/>
+                <Field name="tenantId" type="Guid" canBeNull="true" />
+            </OutputSchema>
+        </Operator>        
+
+        <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    </Operators>
+</OperatorGraph>

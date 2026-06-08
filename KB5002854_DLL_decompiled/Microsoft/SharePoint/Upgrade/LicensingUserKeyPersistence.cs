@@ -1,0 +1,23 @@
+using System.Globalization;
+
+namespace Microsoft.SharePoint.Upgrade;
+
+[TargetSchemaVersion("15.0.17.0")]
+internal class LicensingUserKeyPersistence : AppManagementServiceDatabaseAction
+{
+	private static string EnsureChangesSql = "\r\n\r\n            ALTER TABLE [dbo].[AM_Licenses] \r\n                ADD\r\n                    [PurchaserSPKey] nvarchar(255) NULL\r\n\r\n            ALTER TABLE [dbo].[AM_UserAssignments] \r\n                ADD\r\n                    [UserKey] nvarchar(255) NULL\r\n\r\n            ALTER TABLE [dbo].[AM_LicenseDirectors] \r\n                ADD\r\n                    [LicenseDirectorKey] nvarchar(255) NULL\r\n            ";
+
+	private static string EnsureChangesSql2 = "\r\n\r\n            UPDATE AM_Licenses\r\n            SET PurchaserSPKey = PurchaserSPIdentity;\r\n\r\n            UPDATE AM_UserAssignments\r\n            SET UserKey = UserIdentity;\r\n\r\n            UPDATE AM_LicenseDirectors\r\n            SET LicenseDirectorKey = LicenseDirectorIdentity;\r\n\r\n            ALTER TABLE [dbo].[AM_Licenses] \r\n                ALTER COLUMN [PurchaserSPKey] nvarchar(255) NOT NULL\r\n\r\n            ALTER TABLE [dbo].[AM_UserAssignments] \r\n                ALTER COLUMN [UserKey] nvarchar(255) NOT NULL\r\n\r\n            ALTER TABLE [dbo].[AM_LicenseDirectors] \r\n                ALTER COLUMN [LicenseDirectorKey] nvarchar(255) NOT NULL";
+
+	private static string EnsureChangesSql3 = "\r\n\r\n            IF EXISTS (SELECT TOP 1 1 FROM sys.key_constraints WHERE object_id = object_id(N'[dbo].[AM_UserAssignments_CompositePartitionKey_LicenseId_UserIdentity]'))\r\n            BEGIN\r\n                ALTER TABLE [dbo].[AM_UserAssignments] DROP CONSTRAINT [AM_UserAssignments_CompositePartitionKey_LicenseId_UserIdentity]\r\n            END\r\n\r\n            IF EXISTS (SELECT TOP 1 1 FROM sys.key_constraints WHERE object_id = object_id(N'[dbo].[AM_LicenseDirectors_LicenseDirectorIdentity_CompositePartitionKey_LicenseId]'))\r\n            BEGIN\r\n               ALTER TABLE [dbo].[AM_LicenseDirectors] DROP CONSTRAINT [AM_LicenseDirectors_LicenseDirectorIdentity_CompositePartitionKey_LicenseId]\r\n            END\r\n\r\n            IF NOT EXISTS (SELECT TOP 1 1 FROM sys.key_constraints WHERE object_id = object_id(N'[dbo].[AM_UserAssignments_CompositePartitionKey_LicenseId_UserKey]'))\r\n            BEGIN\r\n                ALTER TABLE [dbo].[AM_UserAssignments] ADD CONSTRAINT [AM_UserAssignments_CompositePartitionKey_LicenseId_UserKey] PRIMARY KEY CLUSTERED ([CompositePartitionKey], [LicenseId], [UserKey])\r\n            END\r\n\r\n            IF NOT EXISTS (SELECT TOP 1 1 FROM sys.key_constraints WHERE object_id = object_id(N'[dbo].[AM_LicenseDirectors_LicenseDirectorKey_CompositePartitionKey_LicenseId]'))\r\n            BEGIN\r\n                ALTER TABLE [dbo].[AM_LicenseDirectors] ADD CONSTRAINT [AM_LicenseDirectors_LicenseDirectorKey_CompositePartitionKey_LicenseId] PRIMARY KEY CLUSTERED ([LicenseDirectorKey], [CompositePartitionKey], [LicenseId])\r\n            END\r\n\r\n            IF EXISTS (SELECT TOP 1 1 FROM sys.objects WHERE object_id = object_id(N'[dbo].[TVF_AM_UserAssignments_CompositePartitionKey_LicenseId_UserIdentity]') AND type = 'IF')\r\n            BEGIN\r\n                DROP FUNCTION [dbo].[TVF_AM_UserAssignments_CompositePartitionKey_LicenseId_UserIdentity]\r\n            END\r\n\r\n            IF EXISTS (SELECT TOP 1 1 FROM sys.objects WHERE object_id = object_id(N'[dbo].[TVF_AM_LicenseDirectors_LicenseDirectorIdentity_CompositePartitionKey_LicenseId]') AND type = 'IF')\r\n            BEGIN\r\n                DROP FUNCTION [dbo].[TVF_AM_LicenseDirectors_LicenseDirectorIdentity_CompositePartitionKey_LicenseId]\r\n            END\r\n\r\n            IF EXISTS (SELECT TOP 1 1 FROM sys.objects WHERE object_id = object_id(N'[dbo].[TVF_AM_LicenseDirectors_LicenseDirectorIdentity_Range_CompositePartitionKey]') AND type = 'IF')\r\n            BEGIN\r\n                DROP FUNCTION [dbo].[TVF_AM_LicenseDirectors_LicenseDirectorIdentity_Range_CompositePartitionKey]\r\n            END\r\n            ";
+
+	public override string Description => "Schema changes introduced for using user key claims token for user comparison for app licensing.";
+
+	public override void Upgrade()
+	{
+		base.Log.DebugTag(2458205u, string.Format(CultureInfo.InvariantCulture, "Adding the necessary columns to support user keys and changing the indexes accordingly."));
+		ExecuteDataDefinitionMethod(SqlSession, EnsureChangesSql);
+		ExecuteDataDefinitionMethod(SqlSession, EnsureChangesSql2);
+		ExecuteDataDefinitionMethod(SqlSession, EnsureChangesSql3);
+	}
+}

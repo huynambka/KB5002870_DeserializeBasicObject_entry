@@ -1,0 +1,36 @@
+namespace Microsoft.SharePoint.Diagnostics.Denali.ExtendedEvents;
+
+internal enum SqlserverHadrMessageType
+{
+	HadrMsgTypeBackupInfoMsg = 25,
+	HadrMsgTypeBackupSyncMsg = 24,
+	HadrMsgTypeConfigAck = 3,
+	HadrMsgTypeConfigFail = 4,
+	HadrMsgTypeConfigSyn = 1,
+	HadrMsgTypeConfigSynAck = 2,
+	HadrMsgTypeCount = 30,
+	HadrMsgTypeDBReplicaStatusChange = 19,
+	HadrMsgTypeEstablishDB = 8,
+	HadrMsgTypeExtendedRecoveryForksMsg = 28,
+	HadrMsgTypeExtendedRecoveryForksRequestMsg = 27,
+	HadrMsgTypeFileMetadataMsg = 16,
+	HadrMsgTypeFileMetadataRequestMsg = 15,
+	HadrMsgTypeFsBlockEndMsg = 20,
+	HadrMsgTypeFsDirCreateMsg = 21,
+	HadrMsgTypeFsFileDataMsg = 23,
+	HadrMsgTypeFsFileRequestMsg = 22,
+	HadrMsgTypeInvalid = 0,
+	HadrMsgTypeLogBlockMsg = 9,
+	HadrMsgTypeLogFileMetadataMsg = 18,
+	HadrMsgTypeLogFileMetadataRequestMsg = 17,
+	HadrMsgTypeLogProgressMsg = 11,
+	HadrMsgTypePageCopyMsg = 14,
+	HadrMsgTypePageRequestMsg = 13,
+	HadrMsgTypePing = 6,
+	HadrMsgTypePrimaryProgressMsg = 12,
+	HadrMsgTypePrimarySync = 7,
+	HadrMsgTypeReset = 5,
+	HadrMsgTypeSyncLogProgressMsg = 26,
+	HadrMsgTypeTestConfigMsg = 29,
+	HadrMsgTypeVLFHeaderMsg = 10
+}

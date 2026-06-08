@@ -1,0 +1,16 @@
+using Microsoft.SharePoint.Upgrade;
+
+namespace Microsoft.SharePoint.Taxonomy.Upgrade;
+
+[TargetSchemaVersion("16.0.4.0")]
+internal class TaxonomyDatabaseAction_16_0_4_0 : TaxonomyDatabaseAction
+{
+	public override string Description => "This upgrade adds new indexes to ECMTermSetMembership to improve performance.";
+
+	public override void Upgrade()
+	{
+		((SPAction)this).Log.InfoTag(6846681u, "Updating database with new SQL indexes.");
+		((SPDatabaseAction)this).ExecuteSql("\r\n-- IX_ECMTermSetMembership_ParentTermId\r\n\r\nIF NOT EXISTS (SELECT TOP 1 1 FROM sys.indexes WHERE object_id = object_id(N'[dbo].[ECMTermSetMembership]') AND name = 'IX_ECMTermSetMembership_ParentTermId')\r\nBEGIN\r\n\r\n    CREATE NONCLUSTERED INDEX [IX_ECMTermSetMembership_ParentTermId] ON [dbo].[ECMTermSetMembership] ([ParentTermId]) \r\n\r\nEND\r\nGO\r\n\r\n\r\nIF (EXISTS (SELECT TOP 1 1 FROM sys.indexes WHERE fill_factor <> 100 AND name='IX_ECMTermSetMembership_ParentTermId' AND object_id=object_id(N'[dbo].[ECMTermSetMembership]'))\r\nOR EXISTS (SELECT TOP 1 1 FROM sys.stats WHERE no_recompute = 0 AND name='IX_ECMTermSetMembership_ParentTermId' AND object_id=object_id(N'[dbo].[ECMTermSetMembership]')))\r\nBEGIN\r\nALTER INDEX [IX_ECMTermSetMembership_ParentTermId] ON [dbo].[ECMTermSetMembership] REBUILD WITH (ONLINE=OFF,STATISTICS_NORECOMPUTE=ON\r\n    ,FILLFACTOR=100 --DELETE_SQL_AZURE\r\n    )\r\nEND\r\nGO\r\n\r\n-- IX_ECMTermSetMembership_TermId\r\n\r\nIF NOT EXISTS (SELECT TOP 1 1 FROM sys.indexes WHERE object_id = object_id(N'[dbo].[ECMTermSetMembership]') AND name = 'IX_ECMTermSetMembership_TermId')\r\nBEGIN\r\n\r\n    CREATE NONCLUSTERED INDEX [IX_ECMTermSetMembership_TermId] ON [dbo].[ECMTermSetMembership] ([TermId]) \r\n\r\nEND\r\nGO\r\n\r\nIF (EXISTS (SELECT TOP 1 1 FROM sys.indexes WHERE fill_factor <> 100 AND name='IX_ECMTermSetMembership_TermId' AND object_id=object_id(N'[dbo].[ECMTermSetMembership]'))\r\nOR EXISTS (SELECT TOP 1 1 FROM sys.stats WHERE no_recompute = 0 AND name='IX_ECMTermSetMembership_TermId' AND object_id=object_id(N'[dbo].[ECMTermSetMembership]')))\r\nBEGIN\r\nALTER INDEX [IX_ECMTermSetMembership_TermId] ON [dbo].[ECMTermSetMembership] REBUILD WITH (ONLINE=OFF,STATISTICS_NORECOMPUTE=ON\r\n    ,FILLFACTOR=100 --DELETE_SQL_AZURE\r\n    )\r\nEND\r\nGO\r\n\r\n-- IX_ECMTermSetMembership_TermSetId\r\n\r\nIF NOT EXISTS (SELECT TOP 1 1 FROM sys.indexes WHERE object_id = object_id(N'[dbo].[ECMTermSetMembership]') AND name = 'IX_ECMTermSetMembership_TermSetId')\r\nBEGIN\r\n\r\n    CREATE NONCLUSTERED INDEX [IX_ECMTermSetMembership_TermSetId] ON [dbo].[ECMTermSetMembership] ([TermSetId]) \r\n\r\nEND\r\nGO\r\n\r\nIF (EXISTS (SELECT TOP 1 1 FROM sys.indexes WHERE fill_factor <> 100 AND name='IX_ECMTermSetMembership_TermSetId' AND object_id=object_id(N'[dbo].[ECMTermSetMembership]'))\r\nOR EXISTS (SELECT TOP 1 1 FROM sys.stats WHERE no_recompute = 0 AND name='IX_ECMTermSetMembership_TermSetId' AND object_id=object_id(N'[dbo].[ECMTermSetMembership]')))\r\nBEGIN\r\nALTER INDEX [IX_ECMTermSetMembership_TermSetId] ON [dbo].[ECMTermSetMembership] REBUILD WITH (ONLINE=OFF,STATISTICS_NORECOMPUTE=ON\r\n    ,FILLFACTOR=100 --DELETE_SQL_AZURE\r\n    )\r\nEND\r\nGO\r\n");
+		((SPAction)this).Log.InfoTag(6846682u, "Updated database with new SQL indexes.");
+	}
+}

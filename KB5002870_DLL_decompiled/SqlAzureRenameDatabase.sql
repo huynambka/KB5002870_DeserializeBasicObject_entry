@@ -1,0 +1,3 @@
+ALTER DATABASE {0} MODIFY Name={1};
+GO
+

@@ -1,0 +1,344 @@
+<?xml version="1.0"?>
+<xs:schema targetNamespace="urn:Microsoft.Search.Ranking.Model.2NN" xmlns:rm="urn:Microsoft.Search.Ranking.Model.2NN" xmlns:xs="http://www.w3.org/2001/XMLSchema" attributeFormDefault="unqualified" elementFormDefault="qualified">
+  <xs:simpleType name="GUIDType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Fa-f0-9]{8}-([A-Fa-f0-9]{4}-){3}[A-Fa-f0-9]{12}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="pidType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="HiddenNodesCountType">
+    <xs:restriction base="xs:unsignedInt">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="8"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="KType">
+    <xs:restriction base="xs:float">
+      <xs:minExclusive value="0" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CombineTypeType">
+    <xs:restriction base = "xs:string">
+      <xs:enumeration value = "Max"/>
+      <xs:enumeration value = "Sum"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TransformTypeType">
+    <xs:restriction base = "xs:string">
+      <xs:enumeration value = "Rational"/>
+      <xs:enumeration value = "InvRational"/>
+      <xs:enumeration value = "Linear"/>
+      <xs:enumeration value = "Logarithmic"/>
+      <xs:enumeration value = "Boolean"/>
+      <xs:enumeration value = "DatetimeBoost"/>
+      <xs:enumeration value = "Freshness"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RawValueTransformType">
+    <xs:restriction base = "xs:string">
+      <xs:enumeration value = "compare"/>
+      <xs:enumeration value = "equal"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="proximityType">
+    <xs:restriction base = "xs:string">
+      <xs:enumeration value = "exact"/>
+      <xs:enumeration value = "minspan"/>
+      <xs:enumeration value = "firstocc"/>
+      <xs:enumeration value = "perfect"/>
+      <xs:enumeration value = "complete"/>
+      <xs:enumeration value = "doubles"/>
+      <xs:enumeration value = "inorder doubles"/>
+      <xs:enumeration value = "near doubles"/>
+      <xs:enumeration value = "near inorder doubles"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="CombineType">
+    <xs:attribute name="type" type="rm:CombineTypeType" />
+  </xs:complexType>
+
+  <xs:complexType name="TransformType">
+    <xs:attribute name="type" type="rm:TransformTypeType" />
+    <xs:attribute name="k" type="xs:float" use="optional" />
+    <xs:attribute name="a" type="xs:float" use="optional" />
+    <xs:attribute name="b" type="xs:float" use="optional" />
+    <xs:attribute name="maxx" type="xs:float" use="optional" />
+    <xs:attribute name="maxy" type="xs:float" use="optional" />
+    <xs:attribute name="futureValue" type="xs:float" use="optional" />
+    <xs:attribute name="constant" type="xs:float" use="optional" />
+    <xs:attribute name="expiredBoost" type="xs:float" use="optional" />
+  </xs:complexType>
+
+  <xs:complexType name="PrecomputeForRangeType">
+    <xs:attribute name="from" type="xs:unsignedInt" />
+    <xs:attribute name="to" type="xs:unsignedInt" />
+  </xs:complexType>
+
+  <xs:complexType name="NormalizeType">
+    <xs:attribute name="SDev" type="xs:float" />
+    <xs:attribute name="Mean" type="xs:float" />
+  </xs:complexType>
+
+  <xs:complexType name="WeightsType">
+    <xs:sequence>
+      <xs:element name="Weight" minOccurs="1" maxOccurs="8" type="xs:float" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ThresholdsType">
+    <xs:sequence>
+      <xs:element name="Threshold" minOccurs="1" maxOccurs="8" type="xs:float" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AddsType">
+    <xs:sequence>
+      <xs:element name="Add" minOccurs="1" maxOccurs="8" type="xs:float" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="BucketType" >
+    <xs:sequence>
+      <xs:element name="HiddenNodesAdds" type="rm:AddsType" />
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string" use="optional" />
+    <xs:attribute name="value" type="xs:unsignedInt" use="required" />
+  </xs:complexType>
+
+  <xs:complexType name="MinSpanType">
+    <xs:all>
+      <xs:element name="Transform" type="rm:TransformType" />
+      <xs:element name="Transform2" type="rm:TransformType" minOccurs="0" />
+      <xs:element name="Normalize" type="rm:NormalizeType" minOccurs="0" />
+      <xs:element name="Layer1Weights" type="rm:WeightsType" />
+    </xs:all>
+    <xs:attribute name="name" type="xs:string" use="optional" />
+    <xs:attribute name="propertyName" type="rm:pidType" use="required" />
+    <xs:attribute name="default" type="xs:float" use="required" />
+    <xs:attribute name="maxMinSpan" type="xs:unsignedInt" use="required" />
+    <xs:attribute name="isExact" type ="xs:boolean" use = "optional" />
+    <xs:attribute name="isDiscounted" type ="xs:boolean" use = "optional" />
+    <xs:attribute name="proximity" type="rm:proximityType" use="optional" />
+    <xs:attribute name="maxWordPos" type="xs:unsignedInt" use="optional" />
+  </xs:complexType>
+
+  <xs:complexType name="StaticType">
+    <xs:all>
+      <xs:element name="Transform" type="rm:TransformType" />
+      <xs:element name="Normalize" type="rm:NormalizeType" minOccurs="0" />
+      <xs:element name="Layer1Weights" type="rm:WeightsType" />
+      <xs:element name="PrecomputeForRange" type="rm:PrecomputeForRangeType" minOccurs="0" />
+    </xs:all>
+    <xs:attribute name="name" type="xs:string" use="optional" />
+    <xs:attribute name="propertyName" type="rm:pidType" use="required" />
+    <xs:attribute name="default" type="xs:float" use="required" />
+    <xs:attribute name="convertPropertyToDatetime" type="xs:boolean" use="optional" />
+    <xs:attribute name="rawValueTransform" type="rm:RawValueTransformType" use="optional" />
+    <xs:attribute name="property" type="xs:string" use="optional" />
+  </xs:complexType>
+
+  <xs:complexType name="DynamicType">
+    <xs:all>
+      <xs:element name="Transform" type="rm:TransformType" />
+      <xs:element name="Normalize" type="rm:NormalizeType" minOccurs="0" />
+      <xs:element name="Layer1Weights" type="rm:WeightsType" />
+      <xs:element name="PrecomputeForRange" type="rm:PrecomputeForRangeType" minOccurs="0" />
+    </xs:all>
+    <xs:attribute name="name" type="xs:string" use="optional" />
+    <xs:attribute name="propertyName" type="rm:pidType" use="required" />
+    <xs:attribute name="default" type="xs:unsignedInt" use="required" />
+    <xs:attribute name="property" type="xs:string" use="optional" />
+  </xs:complexType>
+
+  <xs:complexType name="SocialDistanceType" >
+    <xs:sequence>
+      <xs:element name="Bucket" type="rm:BucketType" minOccurs="1" maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string" use="optional" />
+  </xs:complexType>
+
+  <xs:complexType name="BucketedStaticType" >
+    <xs:sequence>
+      <xs:element name="Bucket" type="rm:BucketType" minOccurs="1" maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string" use="optional" />
+    <xs:attribute name="propertyName" type="rm:pidType" use="required" />
+    <xs:attribute name="default" type="xs:unsignedInt" use="required" />
+    <xs:attribute name="rawValueTransform" type="rm:RawValueTransformType" use="optional" />
+    <xs:attribute name="property" type="xs:string" use="optional" />
+    <xs:attribute name="convertPropertyToDatetime" type="xs:boolean" use="optional" />
+  </xs:complexType>
+
+  <xs:complexType name="GraphType">
+    <xs:all>
+      <xs:element name="Transform" type="rm:TransformType" />
+      <xs:element name="Normalize" type="rm:NormalizeType" minOccurs="0" />
+      <xs:element name="Layer1Weights" type="rm:WeightsType" />
+    </xs:all>
+    <xs:attribute name="name" type="xs:string" use="optional" />
+    <xs:attribute name="default" type="xs:unsignedInt" use="required" />
+  </xs:complexType>
+
+  <xs:complexType name="BucketedDynamicType" >
+    <xs:sequence>
+      <xs:element name="Bucket" type="rm:BucketType" minOccurs="1" maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string" use="optional" />
+    <xs:attribute name="propertyName" type="rm:pidType" use="required" />
+    <xs:attribute name="default" type="xs:unsignedInt" use="required" />
+    <xs:attribute name="property" type="xs:string" use="optional" />
+  </xs:complexType>
+
+  <xs:simpleType name="BM25WType">
+    <xs:restriction base="xs:float">
+      <xs:minInclusive value="0" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="BM25BType">
+    <xs:restriction base="xs:float">
+      <xs:minInclusive value="0" />
+      <xs:maxInclusive value="1" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="BM25PropertyType">
+    <xs:attribute name="name" type="xs:string" use="optional" />
+    <xs:attribute name="propertyName" type="rm:pidType" use="required" />
+    <xs:attribute name="w" type="rm:BM25WType" use="required" />
+    <xs:attribute name="b" type="rm:BM25BType" use="required" />
+    <xs:attribute name="inanchor" type="xs:boolean" use="optional" /><!-- TODO: remove-->
+    <xs:attribute name="extractOccurrence" type="xs:boolean" use="optional" /><!-- TODO: remove-->
+  </xs:complexType>
+
+  <xs:complexType name="BM25PropertiesType">
+    <xs:sequence>
+      <xs:element name="Property" type="rm:BM25PropertyType" minOccurs="1" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="BM25Type">
+    <xs:all>
+      <xs:element name="Normalize" type="rm:NormalizeType" minOccurs="0" />
+      <xs:element name="Layer1Weights" type="rm:WeightsType" minOccurs="0" />
+      <xs:element name="Properties" type="rm:BM25PropertiesType" />
+    </xs:all>
+    <xs:attribute name="name" type="xs:string" use="optional" />
+    <xs:attribute name="k1" type="rm:KType" use="required" />
+  </xs:complexType>
+
+  <xs:complexType name="CombineTransformType">
+    <xs:all>
+      <xs:element name="Transform" type="rm:TransformType" minOccurs="0" />
+      <xs:element name="Combine" type="rm:CombineType" minOccurs="0" />
+    </xs:all>
+  </xs:complexType>
+
+  <xs:complexType name="DynamicContextPropertyType">
+    <xs:attribute name="name" type="xs:string" use="optional" />
+    <xs:attribute name="propertyName" type="rm:pidType" use="required" />
+    <xs:attribute name="w" type="xs:float" use="optional" />
+  </xs:complexType>
+
+  <xs:complexType name="DynamicContextPropertiesType">
+    <xs:sequence>
+      <xs:element name="Property" type="rm:DynamicContextPropertyType" minOccurs="1" maxOccurs="unbounded" />
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="DynamicContextType">
+    <xs:sequence>
+      <xs:element name="Properties" type="rm:DynamicContextPropertiesType" minOccurs="1" />
+      <xs:element name="EntryScore" type="rm:CombineTransformType" minOccurs="0" />
+      <xs:element name="ContextScore" type="rm:CombineTransformType" minOccurs="0" />
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string" use="optional" />
+    <xs:attribute name="contextlist" type="xs:string" />
+    <xs:attribute name="w" type="xs:string" use="optional" />
+  </xs:complexType>
+
+  <xs:complexType name="DynamicContextSetType">
+    <xs:sequence>
+      <xs:element name="Layer1Weights" type="rm:WeightsType" minOccurs="1" />
+      <xs:element name="ContextSetScore" type="rm:CombineTransformType" minOccurs="1" />
+      <xs:element name="Normalize" type="rm:NormalizeType" minOccurs="1" />
+      <xs:element name="DynamicContext" type="rm:DynamicContextType" minOccurs="1" maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:attribute name="name" type="xs:string" use="optional" />
+  </xs:complexType>
+
+  <xs:complexType name="RankingFeaturesType">
+    <xs:sequence>
+      <xs:element name="BM25Main" type="rm:BM25Type" minOccurs="0" />
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="BucketedStatic" type="rm:BucketedStaticType" />
+        <xs:element name="BucketedDynamic" type="rm:BucketedDynamicType" />
+        <xs:element name="Static" type="rm:StaticType" />
+        <xs:element name="Dynamic" type="rm:DynamicType" />
+        <xs:element name="SocialDistance" type="rm:SocialDistanceType" />
+        <xs:element name="MinSpan" type="rm:MinSpanType" />
+        <xs:element name="Graph" type="rm:GraphType" />
+        <xs:element name="DynamicContextSet" type="rm:DynamicContextSetType" />
+      </xs:choice>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="HiddenNodesType">
+    <xs:all>
+      <xs:element name="Thresholds" type="rm:ThresholdsType" />
+      <xs:element name="Layer2Weights" type="rm:WeightsType" />
+    </xs:all>
+    <xs:attribute name="count" type="rm:HiddenNodesCountType" use="required" />
+  </xs:complexType>
+
+  <xs:complexType name="RankingModel2NNType">
+    <xs:sequence>
+      <xs:element name="HiddenNodes" type="rm:HiddenNodesType" />
+      <xs:element name="RankingFeatures" type="rm:RankingFeaturesType" />
+    </xs:sequence>
+    <xs:attribute name="id" type="rm:GUIDType" use="required" />
+    <xs:attribute name="maxStageWidCount" type="xs:unsignedInt" use="optional" />
+    <xs:attribute name="precalcEnabled" type="xs:boolean" use ="optional" />
+  </xs:complexType>
+
+  <xs:complexType name="TlcIniModelType">
+    <xs:simpleContent>
+      <xs:extension base='xs:string'/>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="ExternalRankingModelType">
+    <xs:sequence>
+      <xs:element name="TlcIniModel" type="rm:TlcIniModelType" minOccurs="0" maxOccurs="1" />
+    </xs:sequence>
+    <xs:attribute name="id" type="rm:GUIDType" use="required" />
+    <xs:attribute name="maxStageWidCount" type="xs:unsignedInt" use="optional" />
+    <xs:attribute name="precalcEnabled" type="xs:boolean" use ="optional" />
+  </xs:complexType>
+
+  <xs:complexType name="RankingModel2StageType">
+    <xs:sequence>
+      <xs:element name="RankingModel2NN" type="rm:RankingModel2NNType" minOccurs="1" maxOccurs="2" />
+      <xs:element name="ExternalRankingModel" type="rm:ExternalRankingModelType" minOccurs="0" maxOccurs="2" />
+      <xs:any namespace="##other" processContents="skip" minOccurs="0" maxOccurs="unbounded" />
+    </xs:sequence>
+    <xs:attribute name="id" type="rm:GUIDType" use="required" />
+    <xs:attribute name="name" type="xs:string" use="optional" />
+    <xs:attribute name="description" type="xs:string" use="optional" />
+  </xs:complexType>
+
+  <xs:element name="RankingModel2Stage" type="rm:RankingModel2StageType" />
+
+</xs:schema>

@@ -1,0 +1,7 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<AdapterSettings>
+  <AdapterSetting adapterInterface="ICacheStorage" allowNonPublicConstructorToMatch="true" typeName="Microsoft.Office.Web.Common.EnvironmentAdapters.CacheStorageAdapterBase" assemblyName="Microsoft.Office.Web.Common, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c"/>
+  <AdapterSetting adapterInterface="IMainStorage" allowNonPublicConstructorToMatch="true" typeName="Microsoft.Office.Web.Common.EnvironmentAdapters.MainStorageAdapterBase" assemblyName="Microsoft.Office.Web.Common, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c"/>
+  <AdapterSetting adapterInterface="IPublishAdapter" allowNonPublicConstructorToMatch="true" typeName="Microsoft.Office.Web.Common.EnvironmentAdapters.PublishAdapterBase" assemblyName="Microsoft.Office.Web.Common, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c"/>
+  <AdapterSetting adapterInterface="IImagingAdapter" allowNonPublicConstructorToMatch="true" typeName="Microsoft.Office.Web.Common.EnvironmentAdapters.ImageAdapterBase" assemblyName="Microsoft.Office.Web.Common, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c"/>
+</AdapterSettings>

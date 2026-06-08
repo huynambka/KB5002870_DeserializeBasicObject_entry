@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+  <xs:schema id="SearchTopology"
+    targetNamespace="http://schemas.microsoft.com/office/2012/search/topology"
+    elementFormDefault="qualified"
+    xmlns="http://schemas.microsoft.com/office/2012/search/topology"
+    xmlns:mstns="http://schemas.microsoft.com/office/2012/search/topology"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+>
+  <xs:element name="Topology" type="Topology" />
+    
+  <xs:complexType id="Microsoft.Office.Server.Search.Administration.Topology" name="Topology">
+    <xs:sequence>
+      <xs:element name="SearchServiceApplicationId" type="xs:string" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="SearchServiceApplicationObjectId" type="xs:string" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="CreationDate" type="xs:dateTime" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="QueryGraph" type="xs:string" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="ConstellationName" type="xs:string" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="ConstellationType" type="xs:string" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="Components" type="Components" minOccurs="0" maxOccurs="1"/>
+      <xs:element name="Stores" type="Stores" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType id="Microsoft.Office.Server.Search.Administration.Topology.Components" name="Components">
+    <xs:sequence>
+      <xs:element name="Component" type="Component" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+    
+  <xs:complexType id="Microsoft.Office.Server.Search.Administration.Topology.Component" name="Component">
+    <xs:sequence>
+      <xs:element name="Type" type="xs:token" minOccurs="1" maxOccurs="1" nillable="false"/>
+      <xs:element name="Name" type="xs:string" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="Server" type="xs:string" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="Property" type="Property" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType id="Microsoft.Office.Server.Search.Administration.Topology.Stores" name="Stores">
+    <xs:sequence>
+      <xs:element name="Databases" type="Databases" minOccurs="0" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType id="Microsoft.Office.Server.Search.Administration.Topology.Databases" name="Databases">
+    <xs:sequence>
+      <xs:element name="Database" type="Database" minOccurs="1" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+    
+  <xs:complexType id="Microsoft.Office.Server.Search.Administration.Topology.Database" name="Database">
+    <xs:sequence>
+      <xs:element name="Type" type="xs:string" minOccurs="1" maxOccurs="1" nillable="false"/>
+      <xs:element name="Name" type="xs:string" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="Server" type="xs:string" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="Id" type="xs:string" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="Property" type="Property" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+    
+  <xs:complexType id="Microsoft.Office.Server.Search.Administration.Topology.Component.Property" name="Property">
+    <xs:sequence>
+      <xs:element name="Key" type="xs:string" nillable="false" minOccurs="1" maxOccurs="1"/>
+      <xs:element name="Value" type="xs:string" nillable="false" minOccurs="1" maxOccurs="1"/>
+    </xs:sequence>
+  </xs:complexType>
+</xs:schema>

@@ -1,0 +1,38 @@
+namespace Microsoft.SharePoint.Linq.Provider;
+
+internal enum SPDataFieldType
+{
+	Invalid,
+	Integer,
+	Text,
+	Note,
+	DateTime,
+	Counter,
+	Choice,
+	Lookup,
+	Boolean,
+	Number,
+	Currency,
+	Url,
+	Computed,
+	Threading,
+	Guid,
+	MultiChoice,
+	GridChoice,
+	Calculated,
+	File,
+	Attachments,
+	User,
+	Recurrence,
+	CrossProjectLink,
+	ModStat,
+	Error,
+	ContentTypeId,
+	PageSeparator,
+	ThreadIndex,
+	WorkflowStatus,
+	AllDayEvent,
+	WorkflowEventType,
+	Geolocation,
+	MaxItems
+}

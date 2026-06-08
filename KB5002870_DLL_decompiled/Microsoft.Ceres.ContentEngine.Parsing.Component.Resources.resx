@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="SF_FailedToDeployConfig" xml:space="preserve"><value>Failed to deploy document parsing configuration: {0}</value></data>
+  <data name="SF_PackageNotFountInClientView" xml:space="preserve"><value>Client view '{0}' does not contain a reference for '{1}'.</value></data>
+  <data name="SF_EnableParsingNotSupported" xml:space="preserve"><value>Could not enable/disable parsing of format '{0}'. Parsing of '{0}' is not supported by the system.</value></data>
+  <data name="SF_DocumentParserError" xml:space="preserve"><value>Error parsing document {0}. {1}</value></data>
+  <data name="SF_FailedToLoadClientView" xml:space="preserve"><value>Could not load client view ({0}).</value></data>
+  <data name="SF_DocumentParserErrorInvalidEncodingName" xml:space="preserve"><value>Error parsing document {0}. '{1}'  is an invalid encoding name.</value></data>
+  <data name="SF_ComponentNotOnPrimaryAdminNode" xml:space="preserve"><value>This instance of the parsing admin service is not running on a primary admin node.</value></data>
+  <data name="SF_CannotUpdateBuiltInFomatHandler" xml:space="preserve"><value>The format has a built-in format handler bind and cannot be changed.</value></data>
+  <data name="SF_EndlessParsingError" xml:space="preserve"><value>Error parsing document {0}. The parsing operation timed out and the format handler thread stopped to respond.</value></data>
+  <data name="SF_TimeOut" xml:space="preserve"><value>Error parsing document {0}. The parsing operation timed out.</value></data>
+  <data name="SF_TooMuchInvalidCodePoint" xml:space="preserve"><value>Error parsing document {0}. Parsed content contains too much invalid code point characters ({1} of {2} characters)</value></data>
+  <data name="SF_CannotRemoveBuiltInFormat" xml:space="preserve"><value>Cannot remove a built-in format.</value></data>
+  <data name="SF_CannotRemoveFormatBindToBuiltInFormatHandler" xml:space="preserve"><value>Cannot remove a format with a built-in format handler bind.</value></data>
+  <data name="SF_ComponentNotConfigured" xml:space="preserve"><value>Parsing component not configured. Check if configuration file exists.</value></data>
+  <data name="SF_UnknownFormat" xml:space="preserve"><value>The format '{0}'  is unknown to the system.</value></data>
+  </root>

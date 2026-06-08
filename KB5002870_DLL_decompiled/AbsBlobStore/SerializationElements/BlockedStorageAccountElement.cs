@@ -1,0 +1,34 @@
+using AbsBlobStore.BinarySerialization;
+
+namespace AbsBlobStore.SerializationElements;
+
+[SerializationElement("BlockedStorageAccountElement")]
+public class BlockedStorageAccountElement : SerializationElementBaseX<BlockedStorageAccountElement>
+{
+	[SerializationAttribute(0)]
+	public string Name { get; set; }
+
+	protected override void ReadItemGroup(AbsBinaryReader reader, int itemGroupId, long positionEndOfItems)
+	{
+		if (itemGroupId == 0 && reader.Position < positionEndOfItems)
+		{
+			Name = Primitives.ReadString(reader);
+		}
+	}
+
+	public override void BinaryWriteElementData(AbsBinaryWriter writer)
+	{
+		SerializationHeaderFooters.WriteItemGroupId(writer, 0, SizeItemGroup(0));
+		Primitives.WriteString(writer, Name);
+	}
+
+	private ulong SizeItemGroup(int itemGroupId)
+	{
+		if (itemGroupId == 0)
+		{
+			ulong num = 0uL;
+			return checked(num + Primitives.SerializedSizeOfString(Name));
+		}
+		throw new ErrorException(ErrorCodes.InvalidSerialization);
+	}
+}

@@ -1,0 +1,15 @@
+namespace Microsoft.Office.Project.Server.Utilities;
+
+internal enum DS_NAME_FORMAT : uint
+{
+	DS_UNKNOWN_NAME = 0u,
+	DS_FQDN_1779_NAME = 1u,
+	DS_NT4_ACCOUNT_NAME = 2u,
+	DS_DISPLAY_NAME = 3u,
+	DS_UNIQUE_ID_NAME = 6u,
+	DS_CANONICAL_NAME = 7u,
+	DS_USER_PRINCIPAL_NAME = 8u,
+	DS_CANONICAL_NAME_EX = 9u,
+	DS_SERVICE_PRINCIPAL_NAME = 10u,
+	DS_SID_OR_SID_HISTORY_NAME = 11u
+}

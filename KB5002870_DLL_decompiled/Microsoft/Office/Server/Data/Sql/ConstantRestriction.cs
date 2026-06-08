@@ -1,0 +1,33 @@
+using System;
+using System.Globalization;
+
+namespace Microsoft.Office.Server.Data.Sql;
+
+[Serializable]
+internal class ConstantRestriction : Restriction
+{
+	private string m_constant;
+
+	public string Constant => m_constant;
+
+	public ConstantRestriction(string column, string constant)
+		: base(column)
+	{
+		m_constant = constant;
+	}
+
+	public override string GetParameter(Table table)
+	{
+		return null;
+	}
+
+	public override string GetWhere(Table table)
+	{
+		Column column = table.LookupLogicalColumns(base.ParamName);
+		if (column == null || column.Nullable)
+		{
+			throw new InvalidOperationException(GetType().Name + " " + table.Name + base.ParamName);
+		}
+		return string.Format(CultureInfo.InvariantCulture, "{0} = {1}", new object[2] { base.ParamName, Constant });
+	}
+}

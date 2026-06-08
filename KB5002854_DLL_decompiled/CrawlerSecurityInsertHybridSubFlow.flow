@@ -1,0 +1,98 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="Microsoft.CrawlerSecurityInsertHybridSubFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+    
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//HybridMsPermission" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>    
+
+    <Operator name="HybridMsPermission" type="Microsoft.Office.Server.Search.ContentProcessing.Operators.HybridMsPermission">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SpAclHeaderExtractor" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputFieldName" value="&quot;docaclms&quot;" />
+        <Property name="tenantIdFieldName" value="&quot;tenantId&quot;" />
+        <Property name="isExternalContentFieldName" value="&quot;IsExternalContent&quot;" />
+        <Property name="outputFieldName" value="&quot;docacl&quot;" />
+        <Property name="allowEmptyAcl" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="SpAclHeaderExtractor" type="Microsoft.Ceres.ContentEngine.Operators.Security.SpAclHeaderExtractor">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//HybridClaimsConverter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputFieldName" value="&quot;docaclsp&quot;" />
+        <Property name="viewableByExternalUsersFieldName" value="&quot;ViewableByExternalUsers&quot;" />
+        <Property name="viewableByAnonymousUsersFieldName" value="&quot;ViewableByAnonymousUsers&quot;" />
+        <Property name="tenantIdFieldName" value="&quot;tenantId&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="HybridClaimsConverter" type="Microsoft.Office.Server.Search.ContentProcessing.Operators.HybridClaimsConverter">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DenyAceDiscovery" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputFieldName" value="&quot;docaclsp&quot;" />
+        <Property name="tenantIdFieldName" value="&quot;tenantId&quot;" />
+        <Property name="isExternalContentFieldName" value="&quot;IsExternalContent&quot;" />
+        <Property name="outputFieldName" value="&quot;docacl&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="DenyAceDiscovery" type="Microsoft.Ceres.ContentEngine.Operators.Security.DenyAceDiscovery">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//DomainPolicyConverter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="fieldToProcess" value="&quot;docacl&quot;" />
+      </Properties>
+    </Operator>
+    
+    <Operator name="DomainPolicyConverter" type="Microsoft.Ceres.ContentEngine.Operators.Security.DomainPolicyConverter">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//GuestPolicyConverter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputFieldName" value="&quot;sprestricteddomains&quot;" />
+        <Property name="outputFieldName" value="&quot;policyacl&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="GuestPolicyConverter" type="Microsoft.Ceres.ContentEngine.Operators.Security.GuestPolicyConverter">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputFieldName" value="&quot;accesspolicy&quot;" />
+        <Property name="outputFieldName" value="&quot;policyacl2&quot;" />
+      </Properties>
+    </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+    
+  </Operators>
+  <Parameters/>    
+</OperatorGraph>

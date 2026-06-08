@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph name="Microsoft.dbflow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+<Operators>
+    <Operator name="ArdbDumper" type="Microsoft.Ceres.UsageAnalytics.Operators.ArdbDumper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//ardbDump" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="startDump" value="${StartDump}" />
+        <Property name="endDump" value="${EndDump}" />
+      </Properties>
+    </Operator>
+    <Operator name="ardbDump" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+</Operators>
+</OperatorGraph>

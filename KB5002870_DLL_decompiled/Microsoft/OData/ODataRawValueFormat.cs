@@ -1,0 +1,61 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+namespace Microsoft.OData;
+
+internal sealed class ODataRawValueFormat : ODataFormat
+{
+	public override string ToString()
+	{
+		return "RawValue";
+	}
+
+	public override IEnumerable<ODataPayloadKind> DetectPayloadKind(ODataMessageInfo messageInfo, ODataMessageReaderSettings settings)
+	{
+		ExceptionUtils.CheckArgumentNotNull(messageInfo, "messageInfo");
+		return DetectPayloadKindImplementation(messageInfo.MediaType);
+	}
+
+	public override ODataInputContext CreateInputContext(ODataMessageInfo messageInfo, ODataMessageReaderSettings messageReaderSettings)
+	{
+		ExceptionUtils.CheckArgumentNotNull(messageInfo, "messageInfo");
+		ExceptionUtils.CheckArgumentNotNull(messageReaderSettings, "messageReaderSettings");
+		return new ODataRawInputContext(this, messageInfo, messageReaderSettings);
+	}
+
+	public override ODataOutputContext CreateOutputContext(ODataMessageInfo messageInfo, ODataMessageWriterSettings messageWriterSettings)
+	{
+		ExceptionUtils.CheckArgumentNotNull(messageInfo, "messageInfo");
+		ExceptionUtils.CheckArgumentNotNull(messageWriterSettings, "messageWriterSettings");
+		return new ODataRawOutputContext(this, messageInfo, messageWriterSettings);
+	}
+
+	public override Task<IEnumerable<ODataPayloadKind>> DetectPayloadKindAsync(ODataMessageInfo messageInfo, ODataMessageReaderSettings settings)
+	{
+		ExceptionUtils.CheckArgumentNotNull(messageInfo, "messageInfo");
+		return TaskUtils.GetTaskForSynchronousOperation(() => DetectPayloadKindImplementation(messageInfo.MediaType));
+	}
+
+	public override Task<ODataInputContext> CreateInputContextAsync(ODataMessageInfo messageInfo, ODataMessageReaderSettings messageReaderSettings)
+	{
+		ExceptionUtils.CheckArgumentNotNull(messageInfo, "messageInfo");
+		ExceptionUtils.CheckArgumentNotNull(messageReaderSettings, "messageReaderSettings");
+		return Task.FromResult((ODataInputContext)new ODataRawInputContext(this, messageInfo, messageReaderSettings));
+	}
+
+	public override Task<ODataOutputContext> CreateOutputContextAsync(ODataMessageInfo messageInfo, ODataMessageWriterSettings messageWriterSettings)
+	{
+		ExceptionUtils.CheckArgumentNotNull(messageInfo, "message");
+		ExceptionUtils.CheckArgumentNotNull(messageWriterSettings, "messageWriterSettings");
+		return Task.FromResult((ODataOutputContext)new ODataRawOutputContext(this, messageInfo, messageWriterSettings));
+	}
+
+	private static IEnumerable<ODataPayloadKind> DetectPayloadKindImplementation(ODataMediaType contentType)
+	{
+		if (HttpUtils.CompareMediaTypeNames("text", contentType.Type) && HttpUtils.CompareMediaTypeNames("text/plain", contentType.SubType))
+		{
+			return new ODataPayloadKind[1] { ODataPayloadKind.Value };
+		}
+		return new ODataPayloadKind[1] { ODataPayloadKind.BinaryValue };
+	}
+}

@@ -1,0 +1,9 @@
+using System.Collections.ObjectModel;
+using System.Net.Http;
+
+namespace System.Web.Http.Controllers;
+
+public interface IActionHttpMethodProvider
+{
+	Collection<HttpMethod> HttpMethods { get; }
+}

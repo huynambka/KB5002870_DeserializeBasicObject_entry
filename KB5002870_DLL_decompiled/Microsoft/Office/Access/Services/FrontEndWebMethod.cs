@@ -1,0 +1,35 @@
+namespace Microsoft.Office.Access.Services;
+
+internal enum FrontEndWebMethod
+{
+	Unknown,
+	GetSubForm,
+	UpdateRecords,
+	DeleteRecords,
+	InsertRecords,
+	GetData,
+	CloseSession,
+	CloseResultSet,
+	FixupRow,
+	GetSearchData,
+	GetFormattedValue,
+	GetDistinctValues,
+	RunDataMacro,
+	GetOfficeAppSettings,
+	SetOfficeAppSettings,
+	KeepAlive,
+	DeleteAllRecords,
+	GetNounData,
+	CreateNoun,
+	GetRecordSources,
+	UpdateFormDefinition,
+	GetApplicationNotifications,
+	InsertAppForOfficeInForm,
+	CreateView,
+	CreateSchemaAndView,
+	GetRules,
+	ViewInExcel,
+	GetNumberOfActiveApprovals,
+	StoreAuthCodeInTokenManagerForODataCall,
+	StartExportToSharePointList
+}

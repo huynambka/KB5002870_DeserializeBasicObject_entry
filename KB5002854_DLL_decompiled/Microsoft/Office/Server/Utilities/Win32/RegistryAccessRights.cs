@@ -1,0 +1,18 @@
+namespace Microsoft.Office.Server.Utilities.Win32;
+
+internal enum RegistryAccessRights
+{
+	KEY_QUERY_VALUE = 1,
+	KEY_SET_VALUE = 2,
+	KEY_CREATE_SUB_KEY = 4,
+	KEY_ENUMERATE_SUB_KEYS = 8,
+	KEY_NOTIFY = 16,
+	KEY_CREATE_LINK = 32,
+	KEY_WOW64_32KEY = 512,
+	KEY_WOW64_64KEY = 256,
+	KEY_WOW64_RES = 768,
+	KEY_READ = 131097,
+	KEY_WRITE = 131078,
+	KEY_EXECUTE = 131097,
+	KEY_ALL_ACCESS = 983103
+}

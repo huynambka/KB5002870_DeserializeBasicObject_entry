@@ -1,0 +1,38 @@
+namespace Microsoft.SharePoint.WebPartPages;
+
+internal enum VirtualFieldType
+{
+	None,
+	MapToAll,
+	MapToControl,
+	MapToIcon,
+	MapToOverlay,
+	MapToApp,
+	ProgID,
+	HandleUrl,
+	IfNew,
+	NewGroup,
+	Group,
+	Group2,
+	ECB,
+	ContentType,
+	OriginalValue,
+	UserTitle,
+	UserID,
+	UserVanilla,
+	UserPicture,
+	UserEmail,
+	UserSip,
+	JobTitle,
+	Department,
+	Aggregate,
+	GroupIndex,
+	GroupIndex2,
+	DateOnly,
+	TimeOnly,
+	ISO8601,
+	MonthDayOnly,
+	MonthYearOnly,
+	LongDate,
+	FriendlyDisplay
+}

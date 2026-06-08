@@ -1,0 +1,37 @@
+namespace Microsoft.Office.InfoPath.Server.DocumentLifetime;
+
+internal enum EventType
+{
+	Change = 0,
+	Click = 1,
+	XCollectionInsertBefore = 2,
+	XCollectionInsertAfter = 3,
+	XCollectionRemove = 4,
+	XCollectionRemoveAll = 5,
+	XOptionalInsert = 6,
+	XOptionalRemove = 7,
+	StartEventLog = 8,
+	Submit = 9,
+	EndSessionAndRefresh = 10,
+	SwitchView = 11,
+	RichTextChange = 12,
+	ShowDialog = 13,
+	Save = 14,
+	Close = 15,
+	CancelClose = 16,
+	DeleteSignature = 17,
+	Deprecated = 18,
+	Print = 19,
+	FileAttachment = 20,
+	TextListInsert = 21,
+	TextListMergeDelete = 22,
+	CustomControlValue = 23,
+	XReplaceReplace = 24,
+	XCollectionRefreshFilter = 29,
+	BaseListFilter = 30,
+	SharePointFileAttachmentAdd = 31,
+	SharePointFileAttachmentDelete = 32,
+	InlinePicture = 33,
+	DeleteListItem = 34,
+	DualBoundChange = 35
+}

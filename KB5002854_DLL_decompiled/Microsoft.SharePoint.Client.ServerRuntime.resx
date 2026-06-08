@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="ArgumentNullExceptionText" xml:space="preserve"><value>No value was specified for the {0} parameter.</value></data>
+  <data name="NotSupportedHttpMethodMediaResource" xml:space="preserve"><value>The HTTP {0} method cannot be used for media resource. The media resource could only be accessed by HTTP GET or updated by HTTP PUT.</value></data>
+  <data name="JsonUnknownData" xml:space="preserve"><value>Cannot handle the data at position {0}.</value></data>
+  <data name="CannotDeserializeDictionaryEntry" xml:space="preserve"><value>Cannot deserialize data for type {0} in dictionary entry.</value></data>
+  <data name="MimeReaderResetCalledBeforeEOF" xml:space="preserve"><value>Reset called on MIME header reader before end of file.</value></data>
+  <data name="MimeWriterInvalidStateForHeader" xml:space="preserve"><value>MIME writer cannot write MIME header in state '{0}'.</value></data>
+  <data name="MimeReaderMalformedHeader" xml:space="preserve"><value>Malformed header.</value></data>
+  <data name="MimeWriterInvalidStateForStartPreface" xml:space="preserve"><value>MIME writer cannot start preface in '{0}' state.</value></data>
+  <data name="TypeNotMatch" xml:space="preserve"><value>The type '{0}' does not match the expected type '{1}'.</value></data>
+  <data name="MissingRequiredQueryString" xml:space="preserve"><value>Missing required query string: {0}.</value></data>
+  <data name="ClientRequestCannotConvertNullToValue" xml:space="preserve"><value>Cannot convert null to another value.</value></data>
+  <data name="StreamNotExist" xml:space="preserve"><value>The stream with id {0} does not exist.</value></data>
+  <data name="ClientRequestNotSupportedRequestSchema" xml:space="preserve"><value>The version of the request is {0} and it is not supported by the server. The server supports the following versions: {1}.</value></data>
+  <data name="DuplicatedParameterValue" xml:space="preserve"><value>The value for parameter "{0}" has been specified more than once.</value></data>
+  <data name="ContentLengthHeaderNotExist" xml:space="preserve"><value>There is no MIME content-length header.</value></data>
+  <data name="MimeWriterInvalidStateForContent" xml:space="preserve"><value>MIME writer cannot write content in state '{0}'.</value></data>
+  <data name="MimeHeaderInvalidCharacter" xml:space="preserve"><value>Character '{0}' (hexadecimal value 0x{1}) not valid in MIME header.</value></data>
+  <data name="MimeWriterInvalidStateForStartPart" xml:space="preserve"><value>MIME writer cannot start new MIME part in state '{0}'.</value></data>
+  <data name="MimeReaderHeaderAlreadyExists" xml:space="preserve"><value>'{0}' MIME header is specified multiple times.</value></data>
+  <data name="ClientRequestNullObject" xml:space="preserve"><value>Cannot invoke method or retrieve property from null object. Object returned by the following call stack is null. "{0}"</value></data>
+  <data name="FileNotFound" xml:space="preserve"><value>File Not Found.</value></data>
+  <data name="InvalidQueryExpression" xml:space="preserve"><value>The expression "{0}" is not valid.</value></data>
+  <data name="InvalidContentIdInMimeMessage" xml:space="preserve"><value>Invalid MIME content-id header.</value></data>
+  <data name="JsonReachTheEndOfStream" xml:space="preserve"><value>Unable to read data. The end of input stream is encountered.</value></data>
+  <data name="ExclusiveParameters" xml:space="preserve"><value>The {0} and {1} cannot be specified at the same time.</value></data>
+  <data name="InvalidRequestUnknownEdmType" xml:space="preserve"><value>Invalid request. The type '{0}' is invalid or unknown.</value></data>
+  <data name="WriteBufferOverflow" xml:space="preserve"><value>An internal error has occurred. Overflow on MIME writer buffer.</value></data>
+  <data name="MimeContentLengthHeaderInvalid" xml:space="preserve"><value>Invalid MIME content-length header encountered on read.</value></data>
+  <data name="InvalidQueryString" xml:space="preserve"><value>The query string "{0}" is missing or invalid.</value></data>
+  <data name="ClientRequestCannotSerializeToJson" xml:space="preserve"><value>Cannot serialize the object to JSON string.</value></data>
+  <data name="MissRequiredProperty" xml:space="preserve"><value>The required property '{0}' does not exist in the message.</value></data>
+  <data name="JsonNotWellFormated" xml:space="preserve"><value>Not well formatted JSON stream.</value></data>
+  <data name="MissedTypeName" xml:space="preserve"><value>The message does not contains type name.</value></data>
+  <data name="ClientRequestInvalidRequestVoidMethod" xml:space="preserve"><value>Invalid request. Cannot retrieve data from a method that returns nothing.</value></data>
+  <data name="ClientRequestConstructorNotExist" xml:space="preserve"><value>There is no constructor for type with id "{0}".</value></data>
+  <data name="UnknownError" xml:space="preserve"><value>Unknown Error</value></data>
+  <data name="HttpMethodNotMeetResourceRequirement" xml:space="preserve"><value>The HTTP method '{0}' cannot be used to access the resource '{1}'. The operation type of the resource is specified as '{2}'. Please use correct HTTP method to invoke the resource.</value></data>
+  <data name="ClientRequestMethodNotExist" xml:space="preserve"><value>Method "{0}" does not exist.</value></data>
+  <data name="MimeVersionHeaderInvalid" xml:space="preserve"><value>Invalid mime-version header encountered on read.</value></data>
+  <data name="ClientRequestInvalidRequestExceedMaxDepth" xml:space="preserve"><value>Invalid request. The request XML is too complex and its depth exceeds the maximum depth {0}.</value></data>
+  <data name="InvalidRequestValue" xml:space="preserve"><value>Invalid request value.</value></data>
+  <data name="AccessDenied" xml:space="preserve"><value>Access denied. You do not have permission to perform this action or access this resource.</value></data>
+  <data name="NotSupportedQuery" xml:space="preserve"><value>The query '{0}' is not supported.</value></data>
+  <data name="ClientRequestObjectVersionNotMatch" xml:space="preserve"><value>Version conflict.</value></data>
+  <data name="ResourceNotSupportHttpMethod" xml:space="preserve"><value>The resource {0} does not support HTTP {1} method.</value></data>
+  <data name="BlockedGetProperty" xml:space="preserve"><value>The property "{0}" of the type "{1}" with id "{2}" is blocked by the administrator on the server.</value></data>
+  <data name="REST_GenericInvalidFunction" xml:space="preserve"><value>The function operator '{0}' is not supported or its usage is invalid.</value></data>
+  <data name="ErrorCorrelationId" xml:space="preserve"><value>Correlation ID: {0}.</value></data>
+  <data name="CannotFindResourceGeneric" xml:space="preserve"><value>Cannot find resource for the request.</value></data>
+  <data name="CannotDeserializeData" xml:space="preserve"><value>Cannot deserialize data for type {0}.</value></data>
+  <data name="InvalidContentType" xml:space="preserve"><value>The content type '{0}' is invalid.</value></data>
+  <data name="REST_InvalidTypeOf" xml:space="preserve"><value>The type '{0}' is not a sub type of the expected type.</value></data>
+  <data name="GenericNotSupportedType" xml:space="preserve"><value>The type '{0}' is not supported.</value></data>
+  <data name="ETagNotMatch" xml:space="preserve"><value>The request ETag value '{0}' does not match the object's ETag value '{1}'.</value></data>
+  <data name="CannotFindResource" xml:space="preserve"><value>Cannot find resource for the request {0}.</value></data>
+  <data name="DuplicatedEdmMethodParameterName" xml:space="preserve"><value>There are two or more parameters with name '{0}'.</value></data>
+  <data name="ParameterNotExitsInMethod" xml:space="preserve"><value>The parameter {0} does not exist in method {1}.</value></data>
+  <data name="ClientRequestInvalidRequestGenericError" xml:space="preserve"><value>Invalid request.</value></data>
+  <data name="REST_GenericInvalidExpression" xml:space="preserve"><value>The expression '{0}' is not supported or its usage is invalid.</value></data>
+  <data name="NotSupportedHttpMethod" xml:space="preserve"><value>The type {0} does not support HTTP {1} method.</value></data>
+  <data name="UnknownEdmMethodParameterName" xml:space="preserve"><value>The parameter name {0} is not valid.</value></data>
+  <data name="BlockedSetProperty" xml:space="preserve"><value>The property "{0}" of the type "{1}" with id "{2}" is blocked by the administrator on the server.</value></data>
+  <data name="JsonDataTypeNotMatch" xml:space="preserve"><value>The type of data at position {0} is different than the one expected.</value></data>
+  <data name="MimeWriterInvalidStateForClose" xml:space="preserve"><value>Cannot call Close on MIME writer in state '{0}'.</value></data>
+  <data name="NotSupportedMethodWithMultipleStreamParameters" xml:space="preserve"><value>The method {0} cannot be invoked as it has more than one stream parameter.</value></data>
+  <data name="MtomBufferQuotaExceeded" xml:space="preserve"><value>The maximum buffer size ({0}) has been exceeded while reading MTOM data. This quota may be increased by changing the maxBufferSize setting used when creating the MTOM reader.</value></data>
+  <data name="NotSupportedReturnTypeInMethod" xml:space="preserve"><value>The method {0} cannot be invoked as its return type is not supported.</value></data>
+  <data name="InvalidEdmValue" xml:space="preserve"><value>The value "{0}" is not valid.</value></data>
+  <data name="ClientRequestFieldNotExist" xml:space="preserve"><value>Field or property "{0}" does not exist.</value></data>
+  <data name="MethodHasNoParameter" xml:space="preserve"><value>The method {0} does not have parameters.</value></data>
+  <data name="CannotSerializeData" xml:space="preserve"><value>Cannot serialize data for type {0}.</value></data>
+  <data name="InvalidQueryExpressionWithName" xml:space="preserve"><value>The {0} expression "{1}" is not valid.</value></data>
+  <data name="WcfDataServicesMissing" xml:space="preserve"><value>The required version of WcfDataServices is missing. Please refer to {0} for more information.</value></data>
+  <data name="MimeContentTypeHeaderInvalid" xml:space="preserve"><value>Invalid MIME content-type header encountered on read.</value></data>
+  <data name="ODataLibMissing" xml:space="preserve"><value>It looks like the required version of OData Library is missing. To learn how to resolve this error, see {0}.</value></data>
+  <data name="ClientRequestNoProxyForTypeId" xml:space="preserve"><value>Cannot find stub for type with id "{0}". The specified server may not support APIs used in this operation.</value></data>
+  <data name="InvalidHttpHeader" xml:space="preserve"><value>The HTTP header {0} is missing or its value is invalid.</value></data>
+  <data name="BlockedMethod" xml:space="preserve"><value>The method "{0}" of the type "{1}" with id "{2}" is blocked by the administrator on the server.</value></data>
+  <data name="NotSupportedMethodParameterInQueryString" xml:space="preserve"><value>The parameter {0} of method {1} cannot be used in query string.</value></data>
+  <data name="RequestMessageSizeTooBig" xml:space="preserve"><value>The request message is too big. The server does not allow messages larger than {0} bytes.</value></data>
+  <data name="NotSupportedParameterInMethod" xml:space="preserve"><value>The method {0} cannot be invoked as its parameter {1} is not supported.</value></data>
+  <data name="ArgumentExceptionText" xml:space="preserve"><value>Specified value is not supported for the {0} parameter.</value></data>
+  <data name="MimeMessageGetContentStreamCalledAlready" xml:space="preserve"><value>Content stream can be retrieved from MIME message only once.</value></data>
+  <data name="ClientRequestNoProxyForEdmType" xml:space="preserve"><value>Cannot find stub for type "{0}". The specified server may not support APIs used in this operation.</value></data>
+  <data name="InvalidObjectIdentity" xml:space="preserve"><value>The object identity "{0}" is invalid.</value></data>
+  <data name="ClientRequestExceedMaxResources" xml:space="preserve"><value>The request uses too many resources.</value></data>
+  <data name="MtomExceededMaxSizeInBytes" xml:space="preserve"><value>The 'maximum size in bytes' quota ({0}) has been exceeded while writing MTOM data. This quota may be increased by changing the maxSizeInBytes setting used when creating the MTOM writer.</value></data>
+  <data name="ClientRequestNoProxyForType" xml:space="preserve"><value>Cannot find stub for type "{0}". The specified server may not support APIs used in this operation.</value></data>
+  <data name="MimeReaderTruncated" xml:space="preserve"><value>Unexpected end of file.</value></data>
+  <data name="ClientRequestRedirect" xml:space="preserve"><value>The request was redirected to {0}.</value></data>
+  </root>

@@ -1,0 +1,37 @@
+namespace Microsoft.SharePoint.Publishing.Internal;
+
+public enum SpellerOptionBit
+{
+	SuggestFromUserLex = 1,
+	IgnoreAllCaps = 2,
+	IgnoreMixedDigits = 4,
+	IgnoreRomanNumerals = 8,
+	FindRepeatWord = 64,
+	RateSuggestions = 1024,
+	FindInitialNumerals = 2048,
+	SglStepSugg = 65536,
+	IgnoreSingleLetter = 131072,
+	IgnoreInitialCap = 262144,
+	LangMode = -268435456,
+	HebrewFullScript = 0,
+	HebrewPartialScript = 268435456,
+	HebrewMixedScript = 536870912,
+	HebrewMixedAuthorizedScript = 805306368,
+	FrenchDialectDefault = 0,
+	FrenchUnaccentedUppercase = 268435456,
+	FrenchAccentedUppercase = 536870912,
+	RussianDialectDefault = 0,
+	RussianIE = 268435456,
+	RussianIO = 536870912,
+	KoreanNoAuxCombine = 268435456,
+	KoreanNoMissSpellDictSearch = 536870912,
+	KoreanNoCompoundNounProc = 1073741824,
+	KoreanDefault = 0,
+	GermanUsePrereform = 268435456,
+	ArabicNone = 0,
+	ArabicStrictAlefHamza = 268435456,
+	ArabicStrictFinalYaa = 536870912,
+	ArabicBothStrict = 805306368,
+	PortugueseUsePrereform = 268435456,
+	PortugueseUsePostreform = 536870912
+}

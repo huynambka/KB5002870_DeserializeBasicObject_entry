@@ -1,0 +1,20 @@
+using System;
+using System.CodeDom.Compiler;
+using System.Runtime.Serialization;
+
+namespace Microsoft.SharePoint.RemoteApp;
+
+[DataContract(Name = "SPRemoteEventServiceStatus", Namespace = "http://schemas.datacontract.org/2004/07/Microsoft.SharePoint.Test")]
+[GeneratedCode("System.Runtime.Serialization", "3.0.0.0")]
+public enum SPRemoteEventServiceStatus
+{
+	[EnumMember]
+	Continue,
+	[EnumMember]
+	CancelNoError,
+	[EnumMember]
+	CancelWithError,
+	[EnumMember]
+	[Obsolete("Default list forms are committed through asynchronous XmlHttpRequests, so redirect urls specified in this way aren't followed by default.  In order to force a list form to follow a cancelation redirect url, set the list form web part's CSRRenderMode property to CSRRenderMode.ServerRender")]
+	CancelWithRedirectUrl
+}

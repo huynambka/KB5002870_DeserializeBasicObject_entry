@@ -1,0 +1,14 @@
+namespace Microsoft.Office.Server.Diagnostics.ULSEventTemplates;
+
+internal sealed class ULSEvent_sslss : ULSEvent
+{
+	public ULSEvent_sslss(uint value)
+		: base(value)
+	{
+	}
+
+	public void Send(string string0, string string1, long long2, string string3, string string4)
+	{
+		Send((object)string0, (object)string1, (object)long2, (object)string3, (object)string4);
+	}
+}

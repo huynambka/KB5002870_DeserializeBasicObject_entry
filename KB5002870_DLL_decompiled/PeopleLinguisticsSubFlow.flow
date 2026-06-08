@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+    <Operators>
+
+        <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+            <Targets>
+                <Target>
+                    <operatorMoniker name="//StringToToken" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="adaptableType" value="True" />
+            </Properties>
+        </Operator>
+
+        <Operator name="StringToToken" type="Microsoft.Ceres.ContentEngine.NlpOperators.StringToToken">
+          <Targets>
+            <Target>
+              <operatorMoniker name="//WordBreaker" />
+            </Target>
+          </Targets>
+          <Properties>
+            <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+            <Property name="scopesProvider" value="&quot;Schema&quot;" />
+            <Property name="schemaProviderArguments" value="{&quot;ScopeFilter&quot;=&quot;NoWordBreaker OR Name == \&quot;AuthorOWSUSER\&quot; OR Name == \&quot;EditorOWSUSER\&quot;&quot;,&quot;TenantIdFieldName&quot;=&quot;TenantId&quot;,&quot;IndexSystemFieldName&quot;=&quot;IndexSystem&quot;}" />
+            <Property name="scopeFunctions" value="{&quot;AuthorOWSUSER&quot;=&quot;SetAndMode&quot;,&quot;EditorOWSUSER&quot;=&quot;SetAndMode&quot;}" />
+          </Properties>
+        </Operator>
+        
+        <Operator name="WordBreaker" type="Microsoft.Ceres.ContentEngine.NlpOperators.WordBreaker">
+            <Targets>
+                <Target>
+                    <operatorMoniker name="//SubFlowOutput" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="languageField" value="&quot;language&quot;" />
+                <Property name="inputField" value="&quot;QueryTree&quot;" />
+                <Property name="annotateTokenSegments" value="False" />
+                <Property name="annotateNGramsForTokenSegments" value="False" />
+                <Property name="outputMode" value="Annotate" />
+                <Property name="queryTokenWeight" value="0.2" />
+            </Properties>
+        </Operator>
+        
+        <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+    </Operators>
+</OperatorGraph>

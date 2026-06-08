@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+    <Operator name="FlowInput" type="Microsoft.Ceres.Evaluation.Operators.Core.Input">
+        <Targets>
+            <Target breakpointEnabled="false">
+                <operatorMoniker name="//PersonalFavoritesOperator" />
+            </Target>
+        </Targets>
+        <Properties>
+            <Property name="usePushAsOutputMode" value="True" />   
+            <Property name="inputName" value="&quot;Input&quot;" />
+            <Property name="useDisk" value="False" />
+            <Property name="sortedPrefix" value="0" />
+        </Properties>
+        <OutputSchema>
+            <Field name="Query" type="String" />
+            <Field name="TenantId" type="Guid" />
+            <Field name="TrimHits" type="Int32" />
+            <Field name="TrimOffset" type="Int32" />
+            <Field name="ClaimsIdentities" type="ClaimsIdentity" />
+            <Field name="docacl" type="String" expression="&quot;&quot;" />
+            <Field name="UseFql" type="Boolean" />
+            <Field name="language" type="String" />
+            <Field name="QueryProperties" type="String" canBeNull="false" />
+            <Field name="SearchApplicationId" type="Guid" canBeNull="false" />
+            <Field name="HitHighlightedProperties" type="List&lt;String&gt;" canBeNull="false" />
+            <Field name="UrlZone" type="Int32" canBeNull="false" />
+            <Field name="AuthenticationType" type="Int32" canBeNull="false" />
+            <Field name="QueryText" type="String" canBeNull="false"/>
+            <Field name="EnableStemming" type="Boolean" canBeNull="false" />
+            <Field name="EnablePhonetic" type="Boolean" canBeNull="false" />
+            <Field name="EnableNicknames" type="Boolean" canBeNull="false" />
+            <Field name="IgnoreAllNoiseQuery" type="Boolean" canBeNull="false" />
+            <Field name="TrimDuplicates" type="Boolean" canBeNull="false" />
+            <Field name="StartRow" type="Int32" canBeNull="false" />
+            <Field name="RowLimit" type="Int32" canBeNull="false" />
+            <Field name="RowsPerPage" type="Int32" canBeNull="false" />
+            <Field name="TotalRowsExactMinimum" type="Int32" canBeNull="false" />
+            <Field name="SummaryLength" type="Int32" canBeNull="false" />
+            <Field name="Timeout" type="Int32" canBeNull="false" />
+            <Field name="KeywordInclusion" type="Int32" canBeNull="false" />
+            <Field name="Culture" type="String" canBeNull="false" />
+            <Field name="RankingModelId" type="String" canBeNull="false" />
+            <Field name="ResultTypes" type="Int32" canBeNull="false" />
+            <Field name="Hint" type="Int32" canBeNull="true" />
+            <Field name="SiteId" type="Guid" canBeNull="false" />
+            <Field name="WebId" type="Guid" canBeNull="false" />
+            <Field name="Sid" type="String" canBeNull="false" />
+            <Field name="CorrelationId" type="Guid" canBeNull="false" />
+            <Field name="ParentCorrelationId" type="Guid" canBeNull="true" />
+            <Field name="PersonalizationData" type="String" canBeNull="false" />
+            <Field name="PartitionId" type="Guid" canBeNull="false" />
+            <Field name="MergeWithDefaultPartition" type="Boolean" canBeNull="false" />
+            <Field name="Id" type="String" canBeNull="false" />
+            <Field name="SourceId" type="Guid" canBeNull="false" />
+            <Field name="TimeZoneID" type="Int32" canBeNull="false" />
+            <Field name="Locale" type="Int32" canBeNull="false" />
+            <Field name="QueryTextMaxLength" type="Int32" canBeNull="false" />
+            <Field name="SelectProperties" type="List&lt;String&gt;" canBeNull="false" />
+            <Field name="SortList" type="List&lt;String&gt;" canBeNull="false" />
+            <Field name="HiddenConstraints" type="String" canBeNull="false" />
+            <Field name="EnableUrlSmashing" type="Boolean" canBeNull="false" />
+            <Field name="RefinementFilters" type="List&lt;String&gt;" canBeNull="true" />
+            <Field name="HiddenConstraintInterpretted" type="Boolean" canBeNull="false" />
+            <Field name="QueryTree" type="TreeNode" canBeNull="false" />
+            <Field name="TextualQueryText" type="Textual"/>
+            <Field name="RefinersFromSharePoint" type="String" canBeNull="true"/>
+        </OutputSchema>
+    </Operator>
+
+    <Operator name="PersonalFavoritesOperator" type="Microsoft.Office.Server.Search.Query.Pipeline.Operators.PersonalFavoritesOperator">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//FlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="true" />
+        <Property name="resultCollectionFieldName" value="&quot;result&quot;" />
+        <Property name="searchApplicationIdFieldName" value="&quot;SearchApplicationId&quot;" />
+        <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+        <Property name="partitionIdFieldName" value="&quot;PartitionId&quot;" />
+        <Property name="siteIdFieldName" value="&quot;SiteId&quot;" />
+        <Property name="webIdFieldName" value="&quot;WebId&quot;" />
+        <Property name="parentCorrelationIdFieldName" value="&quot;ParentCorrelationId&quot;" />
+        <Property name="timeZoneIDFieldName" value="&quot;TimeZoneID&quot;" />
+        <Property name="resultTypesFieldName" value="&quot;ResultTypes&quot;" />
+      </Properties>
+    </Operator>
+    <Operator name="FlowOutput" type="Microsoft.Ceres.Evaluation.Operators.Core.Output">
+      <Properties>
+        <Property name="outputName" value="&quot;Primary&quot;" />
+        <Property name="useDisk" value="True" />
+      </Properties>
+    </Operator>
+  </Operators>
+</OperatorGraph>

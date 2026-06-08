@@ -1,0 +1,38 @@
+namespace Microsoft.Office.Visio.Server.Render;
+
+internal enum LinePatterns
+{
+	BaseIndex = 0,
+	NoneIndex = 0,
+	SolidIndex = 1,
+	DashIndex = 2,
+	DotIndex = 3,
+	DashDotIndex = 4,
+	DashDotDotIndex = 5,
+	DashDashDotIndex = 6,
+	LongDashShortDashIndex = 7,
+	LongDashShortDashShortDashIndex = 8,
+	HalfDashIndex = 9,
+	HalfDotIndex = 10,
+	HalfDashDotIndex = 11,
+	HalfDashDotDotIndex = 12,
+	HalfDashDashDotIndex = 13,
+	HalfLongDashShortDashIndex = 14,
+	HalfLongDashShortDashShortDashIndex = 15,
+	DoubleDashIndex = 16,
+	DoubleDotIndex = 17,
+	DoubleDashDotIndex = 18,
+	DoubleDashDotDotIndex = 19,
+	DoubleDashDashDotIndex = 20,
+	DoubleLongDashShortDashIndex = 21,
+	DoubleLongDashShortDashShortDashIndex = 22,
+	HalfHalfDashIndex = 23,
+	LastCustomDashIndex = 23,
+	GridBaseIndex = 24,
+	GridFirstIndex = 25,
+	GridSecondIndex = 26,
+	GridThirdIndex = 27,
+	GridFourthIndex = 28,
+	FirstGridIndex = 24,
+	LastGridIndex = 28
+}

@@ -1,0 +1,38 @@
+<OperatorGraph name="Microsoft.SearchAnalyticsExternalContentMapFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Parameters />
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsExternalContentMapFlow/ExternalContentMap" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema sortedPrefix="0">
+        <Field name="ContentId" type="Int64" canBeNull="false" />
+        <Field name="TenantTagUrl" type="String" canBeNull="false" />
+        <Field name="State" type="Int64" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="ExternalContentMap" type="Microsoft.Ceres.SearchAnalytics.Operators.ExternalContentMap">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsExternalContentMapFlow/SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties/>
+      <OutputSchema sortedPrefix="0">
+        <Field name="ContentId" type="Int64" canBeNull="false" />
+        <Field name="TenantTagUrl" type="String" canBeNull="false" />
+        <Field name="State" type="Int64" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput">
+    </Operator>
+  </Operators>
+</OperatorGraph>

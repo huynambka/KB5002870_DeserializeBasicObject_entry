@@ -1,0 +1,367 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema targetNamespace="http://schemas.microsoft.com/sharepoint/2012/app/manifest"
+           elementFormDefault="qualified"
+           xmlns="http://schemas.microsoft.com/sharepoint/2012/app/manifest"
+           xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- App Element -->
+  <xs:element name="App"
+              type="AppDefinition">
+    <xs:annotation>
+      <xs:documentation>The top level node of a SharePoint App Manifest.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+
+  <!-- ComplexType Definitions-->
+  <xs:complexType name="AppDefinition">
+    <xs:all>
+      <xs:element name="AppPrincipal"
+                  type="AppPrincipalDefinition"
+                  minOccurs="1"
+                  maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The app principal information.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="AppPermissionRequests"
+                  type="AppPermissionRequestsDefinition"
+                  minOccurs="1"
+                  maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>A list of resources that a SharePoint App needs access to.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Properties"
+                  type="PropertiesDefinition"
+                  minOccurs="1"
+                  maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>Contains information that is global to the app.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="AppPrerequisites"
+                  type="AppPrerequisiteCollection"
+                  minOccurs="1"
+                  maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>A list of prerequisites that a SharePoint App depends on.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:all>
+    <xs:attribute name="ProductID"
+                  type="GUID"
+                  use="required">
+      <xs:annotation>
+        <xs:documentation>The unique identifier of the SharePoint App. ProductID does not change between versions.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="Type"
+                  type="AccessTypeDefinition"
+                  use="optional">
+      <xs:annotation>
+        <xs:documentation>The type of the SharePoint App.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="Version"
+                  type="VersionDefinition"
+                  use="required">
+      <xs:annotation>
+        <xs:documentation>The Version of the SharePoint App.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="SharePointMinVersion"
+                  type="VersionDefinition"
+                  use="required">
+      <xs:annotation>
+        <xs:documentation>The minimum version of SharePoint that the app is compatible with.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="Name"
+                  type="NameDefinition"
+                  use="required">
+      <xs:annotation>
+        <xs:documentation>The name of the SharePoint App. Name is not localized, and is used in Urls that address App artifacts.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="AppPrincipalDefinition">
+    <xs:annotation>
+      <xs:documentation>
+        The app principal definition.
+      </xs:documentation>
+    </xs:annotation>
+    <xs:all>
+      <xs:element name="Internal">
+        <xs:complexType>
+          <xs:annotation>
+            <xs:documentation>The app principal only use SharePoint internal resources.</xs:documentation>
+          </xs:annotation>
+          <xs:attribute name="RedirectUrl"
+                        type="ManifestUri"
+                        use="required">
+            <xs:annotation>
+              <xs:documentation>The redirect URL of the app principal.</xs:documentation>
+            </xs:annotation>
+          </xs:attribute>
+        </xs:complexType>
+      </xs:element>
+    </xs:all>
+  </xs:complexType>
+  
+  <xs:complexType name="PropertiesDefinition">
+    <xs:all>
+      <xs:element name="StartPage"
+                  type="UrlElementDefinition"
+                  minOccurs="1"
+                  maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The Url of the page visited when the SharePoint App is launched.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+     <xs:element name="SupportedLanguages" type="SupportedLanguagesDefinition" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>
+            The semi-colon delimited list of language culture combinations that this App supports. E.g. en-US;ja-JP;
+            This is deprecated. SupportedLocales is the supported element.
+            If both SupportedLanguages and SupportedLocales are specified, SupportedLocales will be used.
+          </xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="SupportedLocales" type="SupportedLocalesDefinition" minOccurs="0" maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>List of locales that this App supports.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="Title"
+                  type="TitleDefinition"
+                  minOccurs="1"
+                  maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The title of the SharePoint App.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+      <xs:element name="WebTemplate"
+                  type="WebTemplateDefinition"
+                  minOccurs="1"
+                  maxOccurs="1">
+        <xs:annotation>
+          <xs:documentation>The web template to use when creating an App web.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:all>
+  </xs:complexType>
+
+  <xs:complexType name="UrlElementDefinition">
+    <xs:simpleContent>
+      <xs:extension base="ManifestUri">
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+
+  <xs:complexType name="AppPermissionRequestsDefinition">
+    <xs:sequence>
+      <xs:element name="AppPermissionRequest"
+                  type="xs:string"
+                  minOccurs="0"
+                  maxOccurs="0">
+        <xs:annotation>
+          <xs:documentation>The app permission requests. Must NOT be present for Access apps.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AppPermissionPropertyDefinition">
+    <xs:attribute name="Name"
+                  type="xs:string" >
+      <xs:annotation>
+        <xs:documentation>The property name.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="Value"
+                  type="xs:string" >
+      <xs:annotation>
+        <xs:documentation>The property value.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="WebTemplateDefinition">
+    <xs:attribute name="Id"
+                  fixed="ACCSVC#1"
+                  type="xs:string"
+                  use="required">
+      <xs:annotation>
+        <xs:documentation>The Id of the WebTemplate that should be used when creating the App Web.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="SupportedLocalesDefinition">
+    <xs:sequence>
+      <xs:element name="SupportedLocale" type="SupportedLocaleDefinition" minOccurs="1" maxOccurs="256">
+        <xs:annotation>
+          <xs:documentation>Declares an individual locale that the app supports.</xs:documentation>
+        </xs:annotation>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="SupportedLocaleDefinition">
+    <xs:attribute name="CultureName" type="CultureNameDefinition" use="required">
+      <xs:annotation>
+        <xs:documentation>The Culture Name for the locale that the app supports. Ex: en-us</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+
+  <!-- Prerequisites Definition-->
+  <xs:complexType name="AppPrerequisiteCollection">
+    <xs:sequence>
+      <xs:element name="AppPrerequisite"
+                  minOccurs="2"
+                  maxOccurs="2"
+                  type="AppPrerequisiteDefinition"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="AppPrerequisiteDefinition">
+    <xs:attribute name="Type"
+                  type="AppPrerequisiteTypeDefinition"
+                  use="required">
+    </xs:attribute>
+    <xs:attribute name="ID"
+                  type="AppPrerequisiteIdDefinition"
+                  use="required">
+    </xs:attribute>
+  </xs:complexType>
+
+  <!-- SimpleType Definitions-->
+  <xs:simpleType name="ManifestUri">
+    <xs:restriction base="xs:anyURI">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="2083"/>
+      <xs:whiteSpace value="collapse"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="AccessTypeDefinition">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Access" >
+        <xs:annotation>
+          <xs:documentation>An editable Access app.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="AccessLocked" >
+        <xs:annotation>
+          <xs:documentation>A locked Access app.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Alchemy" >
+        <xs:annotation>
+          <xs:documentation>An Alchemy Access app.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SupportedLanguagesDefinition">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1" />
+      <xs:maxLength value="2048"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CultureNameDefinition">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1" />
+      <xs:maxLength value="256"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TitleDefinition">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1" />
+      <xs:maxLength value="256"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="WebTemplateIdDefinition">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="128"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="AppPermissionRightDefinition">
+    <xs:annotation>
+      <xs:documentation>The permission to be requested by the app.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1" />
+      <xs:maxLength value="256" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="NameDefinition">
+    <xs:restriction base="xs:token">
+      <xs:minLength value="1" />
+      <xs:maxLength value="64" />
+      <xs:whiteSpace value="collapse"/>
+      <xs:pattern value="[A-Za-z0-9][A-Za-z0-9\s-_]*" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="VersionDefinition">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="\d{1,4}\.\d{1,4}\.\d{1,4}\.\d{1,4}" />
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="GUID">
+    <xs:annotation>
+      <xs:documentation>A Guid in the form of XXXXXXXX-XXXX-XXXX-XXXXXXXXXXXX. It may be surrounded by {}'s.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="(\{[a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12}\})|([a-fA-F0-9]{8}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{4}-[a-fA-F0-9]{12})"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="AppPrerequisiteTypeDefinition">
+    <xs:annotation>
+      <xs:documentation>The app prerequisite type.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="AutoProvisioning" >
+        <xs:annotation>
+          <xs:documentation>A SharePoint AutoProvisioning capability.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Capability" >
+        <xs:annotation>
+          <xs:documentation>A general capability.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="AppPrerequisiteIdDefinition">
+    <xs:annotation>
+      <xs:documentation>The app prerequisite ID.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Database">
+        <xs:annotation>
+          <xs:documentation>An Access app AutoProvisioning capability ID.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="{7CC11180-92E4-49F4-AF68-A55CA440E761}" >
+        <xs:annotation>
+          <xs:documentation>An Access app capability ID.</xs:documentation>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+ 
+</xs:schema>

@@ -1,0 +1,32 @@
+using System;
+using System.Runtime.Serialization;
+using System.Security.Permissions;
+using Microsoft.Office.RecordsManagement.Internal;
+using Microsoft.SharePoint.Security;
+
+namespace Microsoft.Office.RecordsManagement.PolicyFeatures;
+
+[Serializable]
+[SharePointPermission(SecurityAction.InheritanceDemand, ObjectModel = true)]
+[SharePointPermission(SecurityAction.LinkDemand, ObjectModel = true)]
+public class PolicyResourceNotEnabledException : Exception
+{
+	public PolicyResourceNotEnabledException()
+	{
+	}
+
+	public PolicyResourceNotEnabledException(string message)
+		: base(Utility.GetResourceString(PolicyResourceManager.Ids.ExceptionPolicyResourceNA, message))
+	{
+	}
+
+	public PolicyResourceNotEnabledException(string message, Exception inner)
+		: base(Utility.GetResourceString(PolicyResourceManager.Ids.ExceptionPolicyResourceNA, message), inner)
+	{
+	}
+
+	public PolicyResourceNotEnabledException(SerializationInfo si, StreamingContext sc)
+		: base(si, sc)
+	{
+	}
+}

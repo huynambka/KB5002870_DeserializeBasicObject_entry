@@ -1,0 +1,53 @@
+<OperatorGraph name="Microsoft.SearchAnalyticsFeederFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Parameters />
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsFeederFlow/PUFeeder" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+      <OutputSchema sortedPrefix="0">
+        <Field name="ID" type="Int64" canBeNull="false" />
+        <Field name="CHECKSUM" type="Int64" canBeNull="false" />
+        <Field name="ANCHORS" type="String" canBeNull="true" />
+        <Field name="CLICKSNUMCLICKS" type="Int64" canBeNull="true" />
+        <Field name="CLICKSNUMSKIPS" type="Int64" canBeNull="true" />
+        <Field name="CLICKSNUMLASTCLICK" type="Int64" canBeNull="true" />
+        <Field name="QUERY" type="String" canBeNull="true" />
+        <Field name="RESULTCD" type="Int64" canBeNull="true" />
+        <Field name="TEXT" type="String" canBeNull="true" />
+        <Field name="TERMID" type="String" canBeNull="true" />
+        <Field name="POPTAG" type="String" canBeNull="true" />
+        <Field name="SITERECOMMENDEDTO" type="String" canBeNull="true" />
+        <Field name="SITENUMFOLLOWERS" type="Int64" canBeNull="true" />
+        <Field name="TENANTID" type="String" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="PUFeeder" type="Microsoft.Ceres.SearchAnalytics.Operators.PUFeeder">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsFeederFlow/SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="SearchAnalyticsMode" value="True" />
+        <Property name="IdFieldName" value="ID" />
+        <Property name="TenantIdFieldName" value="TENANTID" />
+        <Property name="ChecksumFieldName" value="CHECKSUM" />
+        <Property name="FlowName" value="Microsoft.SearchAnalyticsOutputFlow" />
+      </Properties>
+    </Operator>
+
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput">
+      <OutputSchema sortedPrefix="0">
+        <Field name="ID" type="Int64" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+  </Operators>
+</OperatorGraph>

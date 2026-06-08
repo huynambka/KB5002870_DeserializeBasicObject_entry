@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+    <Operator name="DatabaseReader" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.DatabaseReader">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="authority" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="query" value="SELECT DisplayURL as 'URL', cast(AuthorityLevel/100 as bigint) as AUTHORITYLEVEL FROM MSSClickDistanceSeeds WHERE IsDemoted = 0" />
+        <Property name="preQueryCommand" />
+        <Property name="postQueryCommand" />
+        <Property name="connectionType" value="System.Data.SqlClient" />
+        <Property name="connection" />
+        <Property name="connectionString" value="${ConnectionString}" />
+        <Property name="bucketFieldName" />
+        <Property name="automaticPreview" value="False" />
+      </Properties>
+      <OutputSchema>
+        <Field name="URL"  type="String" canBeNull="false" />
+        <Field name="AUTHORITYLEVEL"      type="Int64" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="authority"      type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

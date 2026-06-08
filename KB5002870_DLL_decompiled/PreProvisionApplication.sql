@@ -1,0 +1,7 @@
+SET NOCOUNT ON;
+
+GO
+
+CREATE DATABASE {0} {1} {2}
+GO
+

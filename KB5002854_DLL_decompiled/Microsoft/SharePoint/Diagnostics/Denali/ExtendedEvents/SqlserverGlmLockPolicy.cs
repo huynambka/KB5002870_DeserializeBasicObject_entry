@@ -1,0 +1,11 @@
+namespace Microsoft.SharePoint.Diagnostics.Denali.ExtendedEvents;
+
+internal enum SqlserverGlmLockPolicy
+{
+	GLMPOLICYALLDBSEGMENTS = 2,
+	GLMPOLICYALLONLINEDBSEGMENTS = 4,
+	GLMPOLICYINVALID = 0,
+	GLMPOLICYLOCAL = 1,
+	GLMPOLICYMASTERDBSEGMENTS = 8,
+	GLMPOLICYPRIMARYDBSEGMENT = 16
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<AuthenticationInformations>
+	<AuthenticationInformation>
+		<DomainPostfix>asazure.windows.net</DomainPostfix>
+		<Authority>https://login.windows.net/common</Authority>
+		<ApplicationId>cf710c6e-dfcc-4fa8-a093-d47294e44c66</ApplicationId>
+	</AuthenticationInformation>
+	<AuthenticationInformation>
+		<DomainPostfix>asazure-int.windows.net</DomainPostfix>
+		<Authority>https://login.windows-ppe.net/common</Authority>
+		<ApplicationId>cf710c6e-dfcc-4fa8-a093-d47294e44c66</ApplicationId>
+	</AuthenticationInformation>
+</AuthenticationInformations>

@@ -1,0 +1,18 @@
+using System;
+
+namespace Microsoft.SharePoint.FileStore;
+
+[Flags]
+public enum STGConstants
+{
+	STG_E_READFAULT = -2147287010,
+	STG_E_WRITEFAULT = -2147287011,
+	STG_E_INVALIDFUNCTION = -2147287039,
+	S_OK = 0,
+	STGM_DELETEONRELEASE = 0x4000000,
+	STGM_SHARE_DENY_NONE = 0x40,
+	STGM_READ = 0,
+	STGM_WRITE = 1,
+	STGM_READWRITE = 2,
+	STGY_LOCKBYTES = 3
+}

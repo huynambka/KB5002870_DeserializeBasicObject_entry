@@ -1,0 +1,180 @@
+using System;
+using System.CodeDom.Compiler;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Xml.Serialization;
+
+namespace Microsoft.Office.Project.Server.Interfaces;
+
+[DebuggerStepThrough]
+[DesignerCategory("code")]
+[GeneratedCode("svcutil", "3.0.4506.2152")]
+[Serializable]
+[XmlType(Namespace = "http://schemas.microsoft.com/exchange/services/2006/types")]
+public class ArrayOfResolutionType
+{
+	private ResolutionType[] resolutionField;
+
+	private int indexedPagingOffsetField;
+
+	private bool indexedPagingOffsetFieldSpecified;
+
+	private int numeratorOffsetField;
+
+	private bool numeratorOffsetFieldSpecified;
+
+	private int absoluteDenominatorField;
+
+	private bool absoluteDenominatorFieldSpecified;
+
+	private bool includesLastItemInRangeField;
+
+	private bool includesLastItemInRangeFieldSpecified;
+
+	private int totalItemsInViewField;
+
+	private bool totalItemsInViewFieldSpecified;
+
+	[XmlElement("Resolution", Order = 0)]
+	public ResolutionType[] Resolution
+	{
+		get
+		{
+			return resolutionField;
+		}
+		set
+		{
+			resolutionField = value;
+		}
+	}
+
+	[XmlAttribute]
+	public int IndexedPagingOffset
+	{
+		get
+		{
+			return indexedPagingOffsetField;
+		}
+		set
+		{
+			indexedPagingOffsetField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool IndexedPagingOffsetSpecified
+	{
+		get
+		{
+			return indexedPagingOffsetFieldSpecified;
+		}
+		set
+		{
+			indexedPagingOffsetFieldSpecified = value;
+		}
+	}
+
+	[XmlAttribute]
+	public int NumeratorOffset
+	{
+		get
+		{
+			return numeratorOffsetField;
+		}
+		set
+		{
+			numeratorOffsetField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool NumeratorOffsetSpecified
+	{
+		get
+		{
+			return numeratorOffsetFieldSpecified;
+		}
+		set
+		{
+			numeratorOffsetFieldSpecified = value;
+		}
+	}
+
+	[XmlAttribute]
+	public int AbsoluteDenominator
+	{
+		get
+		{
+			return absoluteDenominatorField;
+		}
+		set
+		{
+			absoluteDenominatorField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool AbsoluteDenominatorSpecified
+	{
+		get
+		{
+			return absoluteDenominatorFieldSpecified;
+		}
+		set
+		{
+			absoluteDenominatorFieldSpecified = value;
+		}
+	}
+
+	[XmlAttribute]
+	public bool IncludesLastItemInRange
+	{
+		get
+		{
+			return includesLastItemInRangeField;
+		}
+		set
+		{
+			includesLastItemInRangeField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool IncludesLastItemInRangeSpecified
+	{
+		get
+		{
+			return includesLastItemInRangeFieldSpecified;
+		}
+		set
+		{
+			includesLastItemInRangeFieldSpecified = value;
+		}
+	}
+
+	[XmlAttribute]
+	public int TotalItemsInView
+	{
+		get
+		{
+			return totalItemsInViewField;
+		}
+		set
+		{
+			totalItemsInViewField = value;
+		}
+	}
+
+	[XmlIgnore]
+	public bool TotalItemsInViewSpecified
+	{
+		get
+		{
+			return totalItemsInViewFieldSpecified;
+		}
+		set
+		{
+			totalItemsInViewFieldSpecified = value;
+		}
+	}
+}

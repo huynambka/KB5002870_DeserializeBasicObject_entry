@@ -1,0 +1,3 @@
+ALTER DATABASE {0} SET {1};
+GO
+

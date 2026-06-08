@@ -1,0 +1,119 @@
+<OperatorGraph name="Microsoft.SearchAnalyticsOutputFlow" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Parameters />
+  <Operators>
+
+<Operator name="FlowInput" type="Microsoft.Ceres.Evaluation.Operators.Core.Input">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsOutputFlow/Mapper" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputName" value="&quot;CSS&quot;" />
+        <Property name="maxMemoryInBytes" value="2097152L" />
+        <Property name="sortedPrefix" value="0" />
+        <Property name="useDisk" value="False" />
+      </Properties>
+      <OutputSchema sortedPrefix="0">
+        <Field name="ID" type="Int64" canBeNull="false" />
+        <Field name="CHECKSUM" type="Int64" canBeNull="false" />
+        <Field name="ANCHORS" type="String" canBeNull="true" />
+        <Field name="CLICKSNUMCLICKS" type="Int64" canBeNull="true" />
+        <Field name="CLICKSNUMSKIPS" type="Int64" canBeNull="true" />
+        <Field name="CLICKSNUMLASTCLICK" type="Int64" canBeNull="true" />
+        <Field name="CLICKSSITENUMCLICKS" type="Int64" canBeNull="true" />
+        <Field name="CLICKSSITENUMSKIPS" type="Int64" canBeNull="true" />
+        <Field name="CLICKSSITENUMLASTCLICK" type="Int64" canBeNull="true" />
+        <Field name="QUERY" type="String" canBeNull="true" />
+        <Field name="IMPORTANCE" type="Int64" canBeNull="true" />
+        <Field name="DEEPLINKS" type="String" canBeNull="true" />
+        <Field name="RESULTCD" type="Int64" canBeNull="true" />
+        <Field name="TEXT" type="String" canBeNull="true" />
+        <Field name="TERMID" type="String" canBeNull="true" />
+        <Field name="POPTAG" type="String" canBeNull="true" />
+        <Field name="SITERECOMMENDEDTO" type="String" canBeNull="true" />
+        <Field name="SITENUMFOLLOWERS" type="Int64" canBeNull="true" />
+        <Field name="TENANTID" type="String" canBeNull="false" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="Mapper" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Mapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsOutputFlow/PULinguistics" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="False" />
+      </Properties>
+      <OutputSchema sortedPrefix="0">
+        <Field name="externalId" type="Int64" canBeNull="false" expression="ID" />
+        <Field name="Checksum" type="Int64" canBeNull="false" expression="CHECKSUM" />
+        <Field name="AnchorText" type="String" canBeNull="true" expression="ANCHORS" />
+        <Field name="QLogClicks" type="Int64" canBeNull="true" expression="CLICKSNUMCLICKS" />
+        <Field name="QLogSkips" type="Int64" canBeNull="true" expression="CLICKSNUMSKIPS" />
+        <Field name="QLogLastClicks" type="Int64" canBeNull="true" expression="CLICKSNUMLASTCLICK" />
+        <Field name="QLogSiteClicks" type="Int64" canBeNull="true" expression="CLICKSSITENUMCLICKS" />
+        <Field name="QLogSiteSkips" type="Int64" canBeNull="true" expression="CLICKSSITENUMSKIPS" />
+        <Field name="QLogSiteLastClicks" type="Int64" canBeNull="true" expression="CLICKSSITENUMLASTCLICK" />
+        <Field name="QLogClickedText" type="String" canBeNull="true" expression="QUERY" />
+        <Field name="importance" type="Int64" canBeNull="true" expression="IMPORTANCE" />
+        <Field name="deeplinks" type="String" canBeNull="true" expression="DEEPLINKS" />
+        <Field name="clickdistance" type="Int64" canBeNull="true" expression="RESULTCD" />
+        <Field name="SocialTag" type="String" canBeNull="true" expression="TEXT" />
+        <Field name="SocialTagId" type="String" canBeNull="true" expression="TERMID" />
+        <Field name="PopularSocialTags" type="String" canBeNull="true" expression="POPTAG" />
+        <Field name="FollowRecommendedFor" type="String" canBeNull="true" expression="SITERECOMMENDEDTO" />
+        <Field name="SiteNumFollowers" type="Int64" canBeNull="true" expression="SITENUMFOLLOWERS" />
+        <Field name="tenantId" type="Guid" canBeNull="true" expression="ToGuid(TENANTID)" />
+      </OutputSchema>
+    </Operator>
+
+    <Operator name="PULinguistics" type="Microsoft.Ceres.SearchAnalytics.Operators.PULinguistics">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsOutputFlow/TenantIndexSystemMapper" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="InputFieldsFLT" value="[&quot;AnchorText&quot;,&quot;FollowRecommendedFor&quot;]" />
+        <Property name="InputFieldsFT" value="[&quot;SocialTag&quot;]" />
+      </Properties>
+    </Operator>
+
+    <Operator name="TenantIndexSystemMapper" type="Microsoft.Office.Server.Search.TenantMapping.CTS.TenantIndexSystemFeedMapper">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsOutputFlow/MarsDocumentConverter" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="tenantIdField" value="tenantId" />
+        <Property name="indexSystemField" value="indexSystem" />
+        <Property name="scratchIndexSystemField" value="scratchIndexSystem" />
+      </Properties>
+    </Operator>
+    
+    <Operator name="MarsDocumentConverter" type="Microsoft.Ceres.ContentEngine.Operators.Mars.MarsDocumentConverter">
+      <Targets>
+        <Target>
+          <operatorMoniker name="/Microsoft.SearchAnalyticsOutputFlow/IndexingSubFlow" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="idField" value="externalId" />
+        <Property name="tenantIdField" value="tenantId" />
+        <Property name="indexSystemField" value="indexSystem" />
+        <Property name="documentDataField" value="documentData" />
+        <Property name="schemaServiceEnabled" value="True" />
+        <Property name="clearOnTruncationFields" value="[&quot;docacl&quot;,&quot;policyacl&quot;,&quot;policyacl2&quot;]" />
+      </Properties>
+    </Operator>
+    
+    <Operator name="IndexingSubFlow" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlow">
+      <Properties>
+        <Property name="subFlowName" value="Microsoft.IndexingSubFlow" />
+      </Properties>
+    </Operator>
+  </Operators>
+</OperatorGraph>

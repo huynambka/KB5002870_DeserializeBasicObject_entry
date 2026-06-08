@@ -1,0 +1,497 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<Providers>
+  <Provider Name="System.Data.SqlClient">
+    <DatabaseCollectionName>Databases</DatabaseCollectionName>
+    <DatabaseRestrictionName>database_name</DatabaseRestrictionName>
+    <TableCollectionName>Tables</TableCollectionName>
+    <TableRestrictionTableName>TABLE_NAME</TableRestrictionTableName>
+    <TableRestrictionSchemaName>TABLE_SCHEMA</TableRestrictionSchemaName>
+    <TableRestrictionColumnName>TABLE_SCHEMA</TableRestrictionColumnName>
+    <TableRestrictionColumnValue></TableRestrictionColumnValue>
+    <ViewCollectionName>Views</ViewCollectionName>
+    <ViewRestrictionViewName>TABLE_NAME</ViewRestrictionViewName>
+    <ViewRestrictionSchemaName>TABLE_SCHEMA</ViewRestrictionSchemaName>
+    <ForeignKeyQuery>
+      <![CDATA[
+			SELECT
+			CAST (fkTable.TABLE_SCHEMA as nvarchar) as FK_Schema_Name
+			, CAST(SysC.name as  nvarchar) as FK_Table_Name
+			, CAST (SysFKCol.name as nvarchar) as FK_Column_Name_1
+			, CAST (SysFKCol2.name as nvarchar) as FK_Column_Name_2
+			,  CAST (pkTable.TABLE_SCHEMA as nvarchar) as PK_Schema_Name
+			, CAST(SysP.name as  nvarchar) as PK_Table_Name
+			, CAST (SysPKCol.name as nvarchar) as PK_Column_Name_1
+			, CAST (SysPKCol2.name as nvarchar) as PK_Column_Name_2
+
+			FROM sysobjects Syso
+			inner join sysobjects SysC on  Syso.parent_obj = SysC.id
+			inner join sysreferences SysRef on Syso.id =  SysRef.constid
+			inner join sysobjects SysP on SysRef.rkeyid = SysP.id
+			inner  join syscolumns SysPKCol on SysRef.rkeyid = SysPKCol.id and SysRef.rkey1 = SysPKCol.colid
+			inner  join syscolumns SysFKCol on SysRef.fkeyid = SysFKCol.id and SysRef.fkey1 = SysFKCol.colid
+			left join  syscolumns SysPKCol2 on SysRef.rkeyid = SysPKCol2.id and SysRef.rkey2 = SysPKCol.colid
+			left join  syscolumns SysFKCol2 on SysRef.fkeyid = SysFKCol2.id and SysRef.fkey2 = SysFKCol.colid
+			inner join INFORMATION_SCHEMA.TABLES fkTable on SysC.name = fkTable.TABLE_NAME
+			inner join INFORMATION_SCHEMA.TABLES pkTable on SysC.name = pkTable.TABLE_NAME
+			where Syso.type =  'F' and SysRef.keycnt=1
+			]]>
+    </ForeignKeyQuery>
+    <ForeignKeySchemaName>FK_Schema_Name</ForeignKeySchemaName>
+    <ForeignKeyTableName>FK_Table_Name</ForeignKeyTableName>
+    <ForeignKeyColumn1Name>FK_Column_Name_1</ForeignKeyColumn1Name>
+    <PrimaryKeySchemaName>PK_Schema_Name</PrimaryKeySchemaName>
+    <PrimaryKeyTableName>PK_Table_Name</PrimaryKeyTableName>
+    <PrimaryKeyColumn1Name>PK_Column_Name_1</PrimaryKeyColumn1Name>
+    <!--
+    long	smallint, int,tinyint,bigint
+    double	real,float,decimal,numeric
+    Currency money,smallmoney
+    bool	bit
+    date	datetime,smalldatetime,date,time,datetime2,datetimeoffset
+    string	text,ntext,sql_variant,xml,varchar,char,nchar,nvarchar,uniqueidentifier
+    not supported	timestamp,binary,image,varbinary
+    -->
+    <DataTypeMapping>
+      <DataType value=""></DataType>
+      <!--Long Data Type Mapping-->
+      <DataType value="smallint">LONG</DataType>
+      <DataType value="int">LONG</DataType>
+      <DataType value="tinyint">LONG</DataType>
+      <DataType value="bigint">LONG</DataType>
+      <!--Double Data Type Mapping-->
+      <DataType value="real">DOUBLE</DataType>
+      <DataType value="float">DOUBLE</DataType>
+      <DataType value="decimal">DOUBLE</DataType>
+      <DataType value="numeric">DOUBLE</DataType>
+      <!--Currency Data Type Mappint-->
+      <DataType value="money">CURRENCY</DataType>
+      <DataType value="smallmoney">CURRENCY</DataType>
+      <!--Boolean Data Type Mapping-->
+      <DataType value="bit">BOOLEAN</DataType>
+      <!--Date Data Type Mapping-->
+      <DataType value="datetime">DATETIME</DataType>
+      <DataType value="smalldatetime">DATETIME</DataType>
+      <DataType value="date">DATETIME</DataType>
+      <DataType value="time">DATETIME</DataType>
+      <DataType value="datetime2">DATETIME</DataType>
+      <DataType value="datetimeoffset">DATETIME</DataType>
+      <!--String Data Type Mapping-->
+      <DataType value="text">STRING</DataType>
+      <DataType value="ntext">STRING</DataType>
+      <DataType value="sql_variant">STRING</DataType>
+      <DataType value="xml">STRING</DataType>
+      <DataType value="varchar">STRING</DataType>
+      <DataType value="char">STRING</DataType>
+      <DataType value="nchar">STRING</DataType>
+      <DataType value="nvarchar">STRING</DataType>
+      <DataType value="uniqueidentifier">STRING</DataType>
+      <!--Binary Mapping-->
+      <DataType value="binary">BINARY</DataType>
+      <DataType value="geometry">BINARY</DataType>
+      <DataType value="image">BINARY</DataType>
+      <DataType value="varbinary">BINARY</DataType>
+      <!--Unsupported Data Type Mapping-->
+      <DataType value="timestamp">OBJECT</DataType>
+      <DataType value="hierarchyid">OBJECT</DataType>
+      <DataType value="geography">OBJECT</DataType>
+    </DataTypeMapping>
+    <!--The Below Query will retrieve the list of primary key for a given table-->
+    <PrimaryKeyQuery>
+      <![CDATA[
+                SELECT Constraints.CONSTRAINT_SCHEMA as SCHEMA_NAME, Constraints.TABLE_NAME as TABLE_NAME, COLUMN_NAME
+                FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS AS Constraints
+                INNER JOIN INFORMATION_SCHEMA.KEY_COLUMN_USAGE AS Keys 
+                ON Constraints.CONSTRAINT_CATALOG = Keys.CONSTRAINT_CATALOG AND
+                Constraints.CONSTRAINT_SCHEMA = Keys.CONSTRAINT_SCHEMA AND
+                Constraints.CONSTRAINT_NAME = Keys.CONSTRAINT_NAME 
+                WHERE CONSTRAINT_TYPE = 'PRIMARY KEY'
+      ]]>
+    </PrimaryKeyQuery>
+    <PrimaryKeyCollectionSchemaName>SCHEMA_NAME</PrimaryKeyCollectionSchemaName>
+    <PrimaryKeyCollectionTableName>TABLE_NAME</PrimaryKeyCollectionTableName>
+    <PrimaryKeyCollectionColumnName>COLUMN_NAME</PrimaryKeyCollectionColumnName>
+  </Provider>
+  <Provider Name="System.Data.OracleClient">
+    <TableCollectionName>Tables</TableCollectionName>
+    <TableRestrictionTableName>TABLE_NAME</TableRestrictionTableName>
+    <TableRestrictionSchemaName>OWNER</TableRestrictionSchemaName>
+    <TableRestrictionColumnName>OWNER</TableRestrictionColumnName>
+    <TableRestrictionColumnValue>SYS,SYSTEM,WMSYS</TableRestrictionColumnValue>
+    <ViewCollectionName>Views</ViewCollectionName>
+    <ViewRestrictionViewName>VIEW_NAME</ViewRestrictionViewName>
+    <ViewRestrictionSchemaName>OWNER</ViewRestrictionSchemaName>
+    <ViewRestrictionColumnName>OWNER</ViewRestrictionColumnName>
+    <ViewRestrictionColumnValue>SYS,SYSTEM,WMSYS</ViewRestrictionColumnValue>
+    <ForeignKeyQuery>
+      <![CDATA[
+			SELECT PK.Owner PK_SCHEMA_NAME,
+				   PK.table_name PK_TABLE_NAME,
+				   PK.column_name PK_COLUMN_NAME,
+				   FK.Owner FK_SCHEMA_NAME,
+				   FK.table_name FK_TABLE_NAME,
+				   FK.column_name FK_TABLE_NAME
+
+			FROM	user_cons_columns PK,user_constraints UC, user_cons_columns FK
+			WHERE 
+					FK.constraint_name=UC.Constraint_name
+					and UC.constraint_type='R'
+					and PK.constraint_name=UC.r_constraint_name
+					and PK.position=FK.position
+
+			]]>
+    </ForeignKeyQuery>
+    <ForeignKeySchemaName>FK_SCHEMA_NAME</ForeignKeySchemaName>
+    <ForeignKeyTableName>FK_TABLE_NAME</ForeignKeyTableName>
+    <ForeignKeyColumn1Name>FK_TABLE_NAME</ForeignKeyColumn1Name>
+    <PrimaryKeySchemaName>PK_SCHEMA_NAME</PrimaryKeySchemaName>
+    <PrimaryKeyTableName>PK_TABLE_NAME</PrimaryKeyTableName>
+    <PrimaryKeyColumn1Name>PK_COLUMN_NAME</PrimaryKeyColumn1Name>
+    <!--Data Type Mappings-->
+    <!--
+      long	INTERVAL YEAR TO MONTH
+      double	FLOAT,NUMBER
+      bool	
+      date	DATE,TIMESTAMP,TIMESTAMP WITH LOCAL TIME ZONE,TIMESTAMP WITH TIME ZONE
+      string	CHAR,CLOB,LONG,NCHAR,NCLOB,NVARCHAR2,ROWID,VARCHAR2,XMLTYPE
+      Binary	BFILE,BLOB,LONG RAW,RAW,
+      Timespan	INTERVAL DAY TO SECOND
+    -->
+    <DataTypeMapping>
+      <DataType value=""></DataType>
+      <!--Long Data Type Mapping-->
+      <DataType value="interval year to month">LONG</DataType>
+      <!--Double Data Type Mapping-->
+      <DataType value="float">DOUBLE</DataType>
+      <DataType value="number">DOUBLE</DataType>
+      <!--Date Data Type Mapping-->
+      <DataType value="date">DATETIME</DataType>
+      <DataType value="timestamp">DATETIME</DataType>
+      <DataType value="timestamp with local time zone">DATETIME</DataType>
+      <DataType value="timestamp with time zone">DATETIME</DataType>
+      <!--String Data Type Mapping-->
+      <DataType value="char">STRING</DataType>
+      <DataType value="clob">STRING</DataType>
+      <DataType value="long">STRING</DataType>
+      <DataType value="nchar">STRING</DataType>
+      <DataType value="nclob">STRING</DataType>
+      <DataType value="nvarchar2">STRING</DataType>
+      <DataType value="rowid">STRING</DataType>
+      <DataType value="varchar2">STRING</DataType>
+      <DataType value="xmltype">STRING</DataType>
+      <!--Binary Mapping-->
+      <DataType value="bfile">BINARY</DataType>
+      <DataType value="blob">BINARY</DataType>
+      <DataType value="long raw">BINARY</DataType>
+      <DataType value="raw">BINARY</DataType>
+      <!--Db time data type mapping-->
+      <DataType value="interval day to second">TIMESPAN</DataType>
+    </DataTypeMapping>
+    <!--The Below Query will retrieve the list of primary key for a given table-->
+    <PrimaryKeyQuery>
+      <![CDATA[
+              SELECT PK.Owner  SCHEMA_NAME,
+                     PK.table_name as TABLE_NAME,
+                     PK.column_name as COLUMN_NAME
+
+              FROM  user_cons_columns PK, user_constraints UC
+              WHERE UC.constraint_type='P'
+              AND   PK.constraint_name=UC.constraint_name     
+     ]]>
+    </PrimaryKeyQuery>
+    <PrimaryKeyCollectionSchemaName>SCHEMA_NAME</PrimaryKeyCollectionSchemaName>
+    <PrimaryKeyCollectionTableName>TABLE_NAME</PrimaryKeyCollectionTableName>
+    <PrimaryKeyCollectionColumnName>COLUMN_NAME</PrimaryKeyCollectionColumnName>
+  </Provider>
+  <Provider Name="Oracle.DataAccess.Client">
+    <TableCollectionName>Tables</TableCollectionName>
+    <TableRestrictionTableName>TABLE_NAME</TableRestrictionTableName>
+    <TableRestrictionSchemaName>OWNER</TableRestrictionSchemaName>
+    <TableRestrictionColumnName>OWNER</TableRestrictionColumnName>
+    <TableRestrictionColumnValue>SYS,SYSTEM,WMSYS</TableRestrictionColumnValue>
+    <ViewCollectionName>Views</ViewCollectionName>
+    <ViewRestrictionViewName>VIEW_NAME</ViewRestrictionViewName>
+    <ViewRestrictionSchemaName>OWNER</ViewRestrictionSchemaName>
+    <ViewRestrictionColumnName>OWNER</ViewRestrictionColumnName>
+    <ViewRestrictionColumnValue>SYS,SYSTEM,WMSYS</ViewRestrictionColumnValue>
+    <ForeignKeyQuery>
+      <![CDATA[
+			SELECT PK.Owner PK_SCHEMA_NAME,
+				   PK.table_name PK_TABLE_NAME,
+				   PK.column_name PK_COLUMN_NAME,
+				   FK.Owner FK_SCHEMA_NAME,
+				   FK.table_name FK_TABLE_NAME,
+				   FK.column_name FK_COLUMN_NAME
+
+			FROM	user_cons_columns PK,user_constraints UC, user_cons_columns FK
+			WHERE 
+					FK.constraint_name=UC.Constraint_name
+					and UC.constraint_type='R'
+					and PK.constraint_name=UC.r_constraint_name
+					and PK.position=FK.position
+
+			]]>
+    </ForeignKeyQuery>
+    <ForeignKeySchemaName>FK_SCHEMA_NAME</ForeignKeySchemaName>
+    <ForeignKeyTableName>FK_TABLE_NAME</ForeignKeyTableName>
+    <ForeignKeyColumn1Name>FK_COLUMN_NAME</ForeignKeyColumn1Name>
+    <PrimaryKeySchemaName>PK_SCHEMA_NAME</PrimaryKeySchemaName>
+    <PrimaryKeyTableName>PK_TABLE_NAME</PrimaryKeyTableName>
+    <PrimaryKeyColumn1Name>PK_COLUMN_NAME</PrimaryKeyColumn1Name>
+    <!--Data Type Mappings-->
+    <!--
+      long	INTERVAL YEAR TO MONTH
+      double	
+      decimal	FLOAT,NUMBER
+      bool	
+      date	DATE,TIMESTAMP,TIMESTAMP WITH LOCAL TIME ZONE,TIMESTAMP WITH TIME ZONE
+      string	CHAR,CLOB,LONG,NCHAR,NCLOB,NVARCHAR2,ROWID,VARCHAR2,XMLTYPE
+      not supported	BFILE,BLOB,LONG RAW,RAW,
+      Timespan	INTERVAL DAY TO SECOND
+    -->
+    <DataTypeMapping>
+      <DataType value=""></DataType>
+      <!--Long Data Type Mapping-->
+      <DataType value="interval year to month">LONG</DataType>
+      <!--Double Data Type Mapping-->
+      <DataType value="float">DOUBLE</DataType>
+      <DataType value="number">DOUBLE</DataType>
+      <!--Date Data Type Mapping-->
+      <DataType value="date">DATETIME</DataType>
+      <DataType value="timestamp">DATETIME</DataType>
+      <DataType value="timestamp with local time zone">DATETIME</DataType>
+      <DataType value="timestamp with time zone">DATETIME</DataType>
+      <!--String Data Type Mapping-->
+      <DataType value="char">STRING</DataType>
+      <DataType value="clob">STRING</DataType>
+      <DataType value="long">STRING</DataType>
+      <DataType value="nchar">STRING</DataType>
+      <DataType value="nclob">STRING</DataType>
+      <DataType value="nvarchar2">STRING</DataType>
+      <DataType value="rowid">STRING</DataType>
+      <DataType value="varchar2">STRING</DataType>
+      <DataType value="xmltype">STRING</DataType>
+      <!--Unsupported Data Type Mapping-->
+      <DataType value="bfile">BINARY</DataType>
+      <DataType value="blob">BINARY</DataType>
+      <DataType value="long raw">BINARY</DataType>
+      <DataType value="raw">BINARY</DataType>
+      <!--Db time data type mapping-->
+      <DataType value="interval day to second">TIMESPAN</DataType>
+    </DataTypeMapping>
+    <!--The Below Query will retrieve the list of primary key for a given table-->
+    <PrimaryKeyQuery>
+      <![CDATA[
+              SELECT PK.Owner  SCHEMA_NAME,
+                     PK.table_name as TABLE_NAME,
+                     PK.column_name as COLUMN_NAME
+
+              FROM  user_cons_columns PK, user_constraints UC
+              WHERE UC.constraint_type='P'
+              AND   PK.constraint_name=UC.constraint_name     
+     ]]>
+      <PrimaryKeyCollectionSchemaName>SCHEMA_NAME</PrimaryKeyCollectionSchemaName>
+      <PrimaryKeyCollectionTableName>TABLE_NAME</PrimaryKeyCollectionTableName>
+      <PrimaryKeyCollectionColumnName>COLUMN_NAME</PrimaryKeyCollectionColumnName>
+    </PrimaryKeyQuery>
+  </Provider>
+  <Provider Name="Teradata.Client.Provider">
+    <TableCollectionName>Tables</TableCollectionName>
+    <TableRestrictionTableName>TABLE_NAME</TableRestrictionTableName>
+    <TableRestrictionSchemaName>TABLE_SCHEMA</TableRestrictionSchemaName>
+    <ForeignKeyCollectionName>ForeignKeys</ForeignKeyCollectionName>
+    <ForeignKeySchemaName>FK_TABLE_SCHEMA</ForeignKeySchemaName>
+    <ForeignKeyTableName>FK_TABLE_NAME</ForeignKeyTableName>
+    <ForeignKeyColumn1Name>FK_COLUMN_NAME</ForeignKeyColumn1Name>
+    <PrimaryKeySchemaName>PK_TABLE_SCHEMA</PrimaryKeySchemaName>
+    <PrimaryKeyTableName>PK_TABLE_NAME</PrimaryKeyTableName>
+    <PrimaryKeyColumn1Name>PK_COLUMN_NAME</PrimaryKeyColumn1Name>
+    <PrimaryKeyCollectionName>PrimaryKeys</PrimaryKeyCollectionName>
+    <PrimaryKeyCollectionSchemaName>TABLE_SCHEMA</PrimaryKeyCollectionSchemaName>
+    <PrimaryKeyCollectionTableName>TABLE_NAME</PrimaryKeyCollectionTableName>
+    <PrimaryKeyCollectionColumnName>COLUMN_NAME</PrimaryKeyCollectionColumnName>
+    <!--Data Type Mappings-->
+    <!--
+      long	bigint,byteint,integer,smallint
+      double	double, decimal
+      bool	
+      date	date,timestamp
+      string	char,clob,graphic,timeWithzone,timestampwithzone,varchar,vargraphic
+      Binary	blob,byte,varbyte
+      Timespan timespan
+    -->
+    <!--Long/Big Int Mapping-->
+    <DataType value="bigint">LONG</DataType>
+    <DataType value="byteint">LONG</DataType>
+    <DataType value="integer">LONG</DataType>
+    <DataType value="smallint">LONG</DataType>
+    <!--Double Mapping-->
+    <DataType value="double">DOUBLE</DataType>
+    <DataType value="decimal">DOUBLE</DataType>
+    <!--Date Time Mapping-->
+    <DataType value="date">DATETIME</DataType>
+    <DataType value="timestamp">DATETIME</DataType>
+    <!--Time Span Mapping-->
+    <DataType value="timespan">TIMESPAN</DataType>
+    <!--Binarry Mapping-->
+    <DataType value="blob">BINARY</DataType>
+    <DataType value="byte">BINARY</DataType>
+    <DataType value="varbyte">BINARY</DataType>
+    <!--String Mapping-->
+    <DataType value="char">STRING</DataType>
+    <DataType value="clob">STRING</DataType>
+    <DataType value="graphic">STRING</DataType>
+    <DataType value="timewithzone">STRING</DataType>
+    <DataType value="timestampwithzone">STRING</DataType>
+    <DataType value="varchar">STRING</DataType>
+    <DataType value="vargraphic">STRING</DataType>
+ 
+</Provider>
+  <Provider Name="System.Data.OleDb">
+    <DataTypeMapping>
+      <!--String Objects
+      /// BigInt	long	2,3,20,17,16
+      /// Double	double	4,5,14,131,139
+      /// Currency 6
+      /// Boolean	bool	11
+      /// Date	date	7,135,133,146
+      /// VarChar	string	12,13,72,129,201,200,202,130,203,141
+      /// Binary 128,204,205
+      /// Unsupported 132
+      /// TimeSpan	DbTime	134
+      /// For Information: OledbType Metadata will provide you the number       
+      -->
+      <!--Long/Big Int Mapping-->
+      <DataType value="2">LONG</DataType>
+      <DataType value="3">LONG</DataType>
+      <DataType value="16">LONG</DataType>
+      <DataType value="17">LONG</DataType>
+      <DataType value="20">LONG</DataType>
+      <!--Double Mapping-->
+      <DataType value="4">DOUBLE</DataType>
+      <DataType value="5">DOUBLE</DataType>
+      <DataType value="14">DOUBLE</DataType>
+      <DataType value="131">DOUBLE</DataType>
+      <DataType value="139">DOUBLE</DataType>
+      <!--Currency Mapping-->
+      <DataType value="6">CURRENCY</DataType>
+      <!--Boolean Mapping-->
+      <DataType value="11">BOOLEAN</DataType>
+      <!--Date Time Mapping-->
+      <DataType value="7">DATETIME</DataType>
+      <DataType value="133">DATETIME</DataType>
+      <DataType value="135">DATETIME</DataType>
+      <DataType value="145">DATETIME</DataType>
+      <DataType value="146">DATETIME</DataType>
+      <!--Time Span Mapping-->
+      <DataType value="134">TIMESPAN</DataType>
+      <!--Binary Mapping-->
+      <DataType value="128">BINARY</DataType>
+      <DataType value="204">BINARY</DataType>
+      <DataType value="205">BINARY</DataType>
+      <!--Unsupported Type-->
+      <DataType value="132">OBJECT</DataType>
+      <!--String Mapping-->
+      <DataType value="12">STRING</DataType>
+      <DataType value="13">STRING</DataType>
+      <DataType value="72">STRING</DataType>
+      <DataType value="129">STRING</DataType>
+      <DataType value="130">STRING</DataType>
+      <DataType value="141">STRING</DataType>
+      <DataType value="200">STRING</DataType>
+      <DataType value="201">STRING</DataType>
+      <DataType value="202">STRING</DataType>
+      <DataType value="203">STRING</DataType>
+    </DataTypeMapping>
+  </Provider>
+  <Provider Name="System.Data.ODBC">
+    <DataTypeMapping>
+      <!--
+        long	bigint,bigint identity,int,int identity,smallint,smallint identity,tinyint,tinyint identity
+        double	float,real,decimal,decimal() identity,numeric,numeric() identity
+        CURRENCY	money,smallmoney
+        bool	bit,Flag,NameStyle
+        date	datetime2,datetime,smalldatetime,date,datetimeoffset,time,timestamp
+        string	nchar,ntext,nvarchar,sysname,AccountNumber,Name,OrderNumber,Phone,uniqueidentifier,xml,text,varchar
+        binary binary,image,varbinary
+        not supported	sql_variant
+      -->
+      <!--Long Data Type Mapping-->
+      <DataType value="integer">LONG</DataType>
+      <DataType value="bigint">LONG</DataType>
+      <DataType value="bigint identity">LONG</DataType>
+      <DataType value="int">LONG</DataType>
+      <DataType value="int identity">LONG</DataType>
+      <DataType value="smallint">LONG</DataType>
+      <DataType value="smallint identity">LONG</DataType>
+      <DataType value="tinyint">LONG</DataType>
+      <DataType value="tinyint identity">LONG</DataType>
+
+      <!--Double Type Mapping-->
+      <DataType value="float">DOUBLE</DataType>
+      <DataType value="real">DOUBLE</DataType>
+      <DataType value="decimal">DOUBLE</DataType>
+      <DataType value="decimal() identity">DOUBLE</DataType>
+      <DataType value="numeric">DOUBLE</DataType>
+      <DataType value="numeric() identity">DOUBLE</DataType>
+
+      <!--Currency Type Mapping-->
+      <DataType value="money">CURRENCY</DataType>
+      <DataType value="smallmoney">CURRENCY</DataType>
+
+      <!--Boolean Type Mapping-->
+      <DataType value="bit">BOOLEAN</DataType>
+      <DataType value="flag">BOOLEAN</DataType>
+      <DataType value="namestyle">BOOLEAN</DataType>
+
+      <!--Date Type Mapping-->
+      <DataType value="datetime2">DATETIME</DataType>
+      <DataType value="datetime">DATETIME</DataType>
+      <DataType value="smalldatetime">DATETIME</DataType>
+      <DataType value="date">DATETIME</DataType>
+      <DataType value="datetimeoffset">DATETIME</DataType>
+      <DataType value="time">DATETIME</DataType>
+      <DataType value="timestamp">DATETIME</DataType>
+
+      <!--String Type Mapping-->
+      <DataType value="nchar">STRING</DataType>
+      <DataType value="char">STRING</DataType>
+      <DataType value="ntext">STRING</DataType>
+      <DataType value="nvarchar">STRING</DataType>
+      <DataType value="varchar">STRING</DataType>
+      <DataType value="sysname">STRING</DataType>
+      <DataType value="accountnumber">STRING</DataType>
+      <DataType value="name">STRING</DataType>
+      <DataType value="ordernumber">STRING</DataType>
+      <DataType value="phone">STRING</DataType>
+      <DataType value="uniqueidentifier">STRING</DataType>
+      <DataType value="xml">STRING</DataType>
+      <DataType value="text">STRING</DataType>
+      <DataType value="longchar">STRING</DataType>
+      
+      <!--Binary Type Mapping-->
+      <DataType value="binary">BINARY</DataType>
+      <DataType value="geometry">BINARY</DataType>
+      <DataType value="image">BINARY</DataType>
+      <DataType value="varbinary">BINARY</DataType>
+
+      <!--Object Type Mapping-->
+      <DataType value="sql_variant">OBJECT</DataType>
+      <DataType value="hierarchyid">OBJECT</DataType>
+      <DataType value="geography">OBJECT</DataType>
+
+    </DataTypeMapping>
+  </Provider>
+	<Provider Name="Microsoft.Data.DataFeedClient">
+		<DatabaseCollectionName>Databases</DatabaseCollectionName>
+		<DatabaseRestrictionName>database_name</DatabaseRestrictionName>
+		<TableCollectionName>Tables</TableCollectionName>
+		<TableRestrictionTableName>TABLE_NAME</TableRestrictionTableName>
+		<TableRestrictionSchemaName>TABLE_SCHEMA</TableRestrictionSchemaName>
+		<TableRestrictionColumnName>TABLE_SCHEMA</TableRestrictionColumnName>
+		<TableRestrictionColumnValue></TableRestrictionColumnValue>
+		<ViewCollectionName>Views</ViewCollectionName>
+		<ViewRestrictionViewName>TABLE_NAME</ViewRestrictionViewName>
+		<ViewRestrictionSchemaName>TABLE_SCHEMA</ViewRestrictionSchemaName>
+	</Provider>
+
+</Providers>

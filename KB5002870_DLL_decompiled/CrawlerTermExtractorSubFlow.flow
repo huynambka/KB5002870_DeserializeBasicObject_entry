@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+  <Operators>
+
+    <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+      <Targets>
+        <Target>
+          <operatorMoniker name="//TermExtractorSub" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="adaptableType" value="True" />
+      </Properties>
+    </Operator>
+
+    <Operator name="TermExtractorSub" type="Microsoft.Ceres.ContentEngine.NlpOperators.TermExtractor">
+      <Targets>
+        <Target breakpointEnabled="false">
+          <operatorMoniker name="//SubFlowOutput" />
+        </Target>
+      </Targets>
+      <Properties>
+        <Property name="inputFields" value="[Title,body]" />
+        <Property name="termField" value="SpellingTerms" />
+        <!-- the following regex should be kept in sync with FilterTerms in ContentAlignmentFlow.flow (see there for details on the ranges in the regex) -->
+        <Property name="filterRegex" value="[aeiouy]{7,}|[bcdfghjklmnpqrtsvwxz]{7,}|[\u0020-\u002c\u002f-\u0040\u005b-\u005d\u005f\u007b-\u00b3\u00b6-\u00b7\u00b9-\u00bf\u00d7\u00f7\u1d00-\u1dff\u2000-\ufaff\ufe00-\ufe6f\uff00-\uffff]" />
+        <Property name="maxTokenLength" value="30" />
+        <Property name="minTokenLength" value="3" />
+        <Property name="maxTokenCount" value="5000" />
+      </Properties>
+    </Operator>
+           
+    <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+  </Operators>
+</OperatorGraph>

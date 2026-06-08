@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<OperatorGraph xmlns:dm0="http://schemas.microsoft.com/VisualStudio/2008/DslTools/Core" dslVersion="1.0.0.0" name="" xmlns="http://schemas.microsoft.com/ceres/studio/2009/10/flow">
+    <Operators>
+
+        <Operator name="SubFlowInput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowInput">
+            <Targets>
+                <Target>
+                    <operatorMoniker name="//ParserRouter" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="adaptableType" value="True" />
+            </Properties>
+        </Operator>
+
+        <Operator name="ParserRouter" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.Router">
+            <Targets>
+                <Target>
+                    <operatorMoniker name="//ParseFql" />
+                </Target>
+                <Target>
+                    <operatorMoniker name="//ParseKql" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="routerGroups" value="[(0,&quot;fql&quot;,&quot;UseFql&quot;,&quot;ParseFql&quot;),(1,&quot;DEFAULT&quot;,&quot;&quot;,&quot;ParseKql&quot;)]" />
+            </Properties>
+        </Operator>
+        <Operator name="ParseFql" type="Mapper">
+            <Targets>
+                <Target>
+                    <operatorMoniker name="//ParserMerger" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="adaptableType" value="true" />
+            </Properties>
+            <OutputSchema>
+                <Field name="RankingModelId" type="String" />
+                <Field name="QueryTree" type="TreeNode" expression="ParseFql(Query)" />
+                <Field name="SelectProperties" type="List&lt;String&gt;"/>
+                <Field name="SearchTerms" type="String" expression="&quot;&quot;"/>
+            </OutputSchema>
+        </Operator>
+        <Operator name="ParseKql" type="Microsoft.Office.Server.Search.Query.Pipeline.Operators.KeywordQueryParser">
+            <Targets>
+                <Target>
+                    <operatorMoniker name="//ParserMerger" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="adaptableType" value="true" />
+                <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+                <Property name="queryTextFieldName" value="&quot;Query&quot;" />
+                <Property name="searchApplicationIdFieldName" value="&quot;SearchApplicationId&quot;" />
+                <property name="searchTermsFieldName" value="&quot;SearchTerms&quot;" />
+            </Properties>
+        </Operator>
+        <Operator name="ParserMerger" type="Microsoft.Ceres.Evaluation.Operators.BuiltIn.Search.Or">
+            <Targets>
+                <Target>
+                    <operatorMoniker name="//ParseHiddenConstraints" />
+                </Target>
+            </Targets>
+        </Operator>
+        <Operator name="ParseHiddenConstraints" type="Microsoft.Office.Server.Search.Query.Pipeline.Operators.KeywordQueryParser">
+            <Targets>
+                <Target>
+                    <operatorMoniker name="//SubFlowOutput" />
+                </Target>
+            </Targets>
+            <Properties>
+                <Property name="adaptableType" value="true" />
+                <Property name="queryTreeFieldName" value="&quot;QueryTree&quot;" />
+                <Property name="queryTextFieldName" value="&quot;HiddenConstraints&quot;" />
+                <Property name="searchApplicationIdFieldName" value="&quot;SearchApplicationId&quot;" />
+                <property name="searchTermsFieldName" value="&quot;SearchTerms&quot;" />
+                <Property name="parseKqlStringNodes" value="true" />                     
+            </Properties>
+        </Operator>
+
+        <Operator name="SubFlowOutput" type="Microsoft.Ceres.ContentEngine.Operators.BuiltIn.SubFlow.SubFlowOutput" />
+
+    </Operators>
+</OperatorGraph>

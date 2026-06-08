@@ -1,0 +1,273 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+<resheader name="resmimetype"><value>text/microsoft-resx</value></resheader><resheader name="version"><value>1.3</value></resheader><resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader><data name="Exception_JsonCommandNotAllowedInsideSequence" xml:space="preserve"><value>{0} command cannot be part of Sequence command.</value></data>
+  <data name="Exception_JsonScriptCannotExecuteWhenPendingChanges" xml:space="preserve"><value>Cannot execute a JSON script when any database has pending changes.</value></data>
+  <data name="ObjectType_Table" xml:space="preserve"><value>Table</value></data>
+  <data name="ObjectPath_Partition_1Arg" xml:space="preserve"><value>partition '{0}'</value></data>
+  <data name="ObjectPath_LinguisticMetadata_0Args" xml:space="preserve"><value>linguistic metadata</value></data>
+  <data name="ObjectType_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="ObjectType_Level" xml:space="preserve"><value>Level</value></data>
+  <data name="Exception_Json_GenerateSchemaWithTranslatablePropertiesNotSupported" xml:space="preserve"><value>Generating a JSON schema with the flag IncludeTranslatablePropertiesOnly is not supported.</value></data>
+  <data name="DefaultNameForObject_ExtendedMetadata" xml:space="preserve"><value>ExtendedMetadata</value></data>
+  <data name="ObjectPath_Level_3Args" xml:space="preserve"><value>level '{0}' in hierarchy '{1}' in table '{2}'</value></data>
+  <data name="ObjectPath_Level_2Args" xml:space="preserve"><value>level '{0}' in hierarchy '{1}'</value></data>
+  <data name="Exception_CompatLevelIsNotSupported" xml:space="preserve"><value>The database compatibility level of {0} is below the minimal compatability level of {1} needed for {2}.</value></data>
+  <data name="ObjectPath_Table_1Arg" xml:space="preserve"><value>table '{0}'</value></data>
+  <data name="Exception_ObjectRemovedCannotBeModifiedAttachedToModel" xml:space="preserve"><value>An object that has been removed from the Model tree cannot be modified or reattached to the Model tree.</value></data>
+  <data name="ObjectPath_Measure_2Args" xml:space="preserve"><value>measure '{0}' in table '{1}'</value></data>
+  <data name="DefaultNameForObject_Relationship" xml:space="preserve"><value>Relationship</value></data>
+  <data name="Exception_CannotSyncModelModified" xml:space="preserve"><value>A model with pending changes cannot be synced with the server. Save or discard the changes and retry the operation.</value></data>
+  <data name="ObjectPath_AttributeHierarchy_0Args" xml:space="preserve"><value>attribute hierarchy</value></data>
+  <data name="ObjectPath_AttributeHierarchy_2Args" xml:space="preserve"><value>attribute hierarchy in column '{0} in table '{1}'</value></data>
+  <data name="Exception_ModelCannotBeModifiedAnotherModelInActiveTransaction" xml:space="preserve"><value>Only one model can be modified per transaction.</value></data>
+  <data name="ObjectPath_Role_1Arg" xml:space="preserve"><value>role '{0}'</value></data>
+  <data name="Exception_CannotGenerateSchemaForUnknownType" xml:space="preserve"><value>Cannot generate JSON schema for unknown type '{0}'</value></data>
+  <data name="DefaultNameForObject_Column" xml:space="preserve"><value>Column</value></data>
+  <data name="ObjectPath_PerspectiveTable_2Args" xml:space="preserve"><value>perspective table '{0}' in perspective '{1}'</value></data>
+  <data name="ObjectPath_PerspectiveTable_1Args" xml:space="preserve"><value>perspective table '{0}'</value></data>
+  <data name="ObjectPath_PerspectiveTable_0Args" xml:space="preserve"><value>perspective table</value></data>
+  <data name="ObjectType_DataSource" xml:space="preserve"><value>Data Source</value></data>
+  <data name="ObjectPath_Column_1Arg" xml:space="preserve"><value>column '{0}'</value></data>
+  <data name="Exception_UnexpectedJsonProperty" xml:space="preserve"><value>Unrecognized JSON property: {0}.</value></data>
+  <data name="ObjectType_Hierarchy" xml:space="preserve"><value>Hierarchy</value></data>
+  <data name="ObjectType_ModelRole" xml:space="preserve"><value>Model Role</value></data>
+  <data name="Exception_CannotDeserializeObject" xml:space="preserve"><value>Cannot de-serialize {0}.</value></data>
+  <data name="ObjectType_Partition" xml:space="preserve"><value>Partition</value></data>
+  <data name="Exception_CompatLevelOutOfRange" xml:space="preserve"><value>The compatibility level of {0} is below the minimal supported level of {1}.</value></data>
+  <data name="ObjectType_LinguisticMetadata" xml:space="preserve"><value>Linguistic Metadata</value></data>
+  <data name="Exception_JsonCommandNonTabularDatabase" xml:space="preserve"><value>Cannot execute the {0} command: database '{1}' does not contain a tabular model. Verify that the database is in Tabular mode of 1200 compatibility level or higher.</value></data>
+  <data name="ObjectType_Database" xml:space="preserve"><value>Database</value></data>
+  <data name="Exception_OverridesIncompatibleWithRefreshType" xml:space="preserve"><value>Tabular objects with overrides can only be used with the following types of refresh: DataOnly, Full, Add, Automatic.</value></data>
+  <data name="Exception_DatabaseModelHasLocalChanges" xml:space="preserve"><value>A database with name '{0}' has local unsaved model changes. Submit or discard the changes and retry the operation.</value></data>
+  <data name="Exception_UnknownLinkType" xml:space="preserve"><value>Unknown link type: '{0}'.</value></data>
+  <data name="Exception_JsonCommandObjectReferenceAndDefinitionMismatch" xml:space="preserve"><value>Cannot execute the {0} command: the object definition provided does not match the object being modified.</value></data>
+  <data name="Exception_JsonCommandInvalidObjectSpecified" xml:space="preserve"><value>Cannot execute the {0} command: an invalid object was specified.</value></data>
+  <data name="Exception_CannotSerializeObject" xml:space="preserve"><value>Cannot serialize {0}.</value></data>
+  <data name="DefaultNameForObject_Variation" xml:space="preserve"><value>Variation</value></data>
+  <data name="Exception_JsonCommandSequenceFinishedExecuting" xml:space="preserve"><value>The Sequence command has finished executing.</value></data>
+  <data name="ObjectPath_PerspectiveHierarchy_3Args" xml:space="preserve"><value>perspective hierarchy '{0}' in table '{1}' in perspective '{2}'</value></data>
+  <data name="ObjectPath_PerspectiveHierarchy_0Args" xml:space="preserve"><value>perspective hierarchy</value></data>
+  <data name="ObjectPath_PerspectiveHierarchy_2Args" xml:space="preserve"><value>perspective hierarchy '{0}' in table '{1}'</value></data>
+  <data name="ObjectPath_PerspectiveHierarchy_1Args" xml:space="preserve"><value>perspective hierarchy '{0}'</value></data>
+  <data name="Exception_RemovedDatabaseCannotBeAttached" xml:space="preserve"><value>A Database removed from the Server cannot be added again to same or different Server.</value></data>
+  <data name="Exception_JsonCommandScriptOutMultipleDbsNotSupported" xml:space="preserve"><value>Scripting out objects belonging to different databases is not supported.</value></data>
+  <data name="Exception_JsonCommandCreateNotSupportedForObjectType" xml:space="preserve"><value>Object '{0}' cannot be created using a JSON command - this operation is not supported for this type of objects.</value></data>
+  <data name="DefaultNameForObject_PerspectiveTable" xml:space="preserve"><value>Perspective Table</value></data>
+  <data name="Exception_Json_MissingRequiredProperty" xml:space="preserve"><value>Required property '{0}' is missing from the JSON object.</value></data>
+  <data name="Exception_NameCannotBeSetForReferencedObjects" xml:space="preserve"><value>Cannot set the name of this object because its name is derived from a referenced object.</value></data>
+  <data name="Exception_ValidationFlagsSimultaneousUse" xml:space="preserve"><value>DelayValidation and ForceValidation flags cannot be used simultaneously.</value></data>
+  <data name="ObjectPath_ObjectTranslation_1Arg" xml:space="preserve"><value>object translation in culture '{0}'</value></data>
+  <data name="Exception_ValidationFlagsOutsideTransaction" xml:space="preserve"><value>DelayValidation and ForceValidation flags cannot be used outside a transaction.</value></data>
+  <data name="Exception_DiscoverModelFailedBadDb" xml:space="preserve"><value>Failed to discover the state of the model from the server. Check that tabular database with name '{0}' and compatibility level 1200 or higher exists on the server. </value></data>
+  <data name="DefaultNameForObject_DataSource" xml:space="preserve"><value>Data Source</value></data>
+  <data name="Exception_CannotDeserializeObjectWrongType" xml:space="preserve"><value>Object de-serialized from JSON has type '{0}' and cannot be converted to required type '{1}'.</value></data>
+  <data name="Exception_ObjectWithNameNotExistInCollection" xml:space="preserve"><value>An object with name '{0}' does not exist in the collection.</value></data>
+  <data name="Exception_JsonScriptCannotScriptOutMergePartitionsNotSameTable" xml:space="preserve"><value>Cannot script out the MergePartitions command: the target partition and source partition '{0}' don't belong to same table.</value></data>
+  <data name="Exception_CannotExecuteXmlaDisconnectedModel" xml:space="preserve"><value>Cannot execute the XMLA command when the model is in disconnected state.</value></data>
+  <data name="Exception_CannotDeserializeObjectPathMalformedInput" xml:space="preserve"><value>Cannot de-serialize the object path. The JSON input is not properly formed.</value></data>
+  <data name="Exception_JsonCommandObjectDefinitionNotSpecified" xml:space="preserve"><value>Cannot execute the {0} command: object definition is not specified.</value></data>
+  <data name="ObjectType_Measure" xml:space="preserve"><value>Measure</value></data>
+  <data name="Validation_LinkToRemovedObject" xml:space="preserve"><value>Property '{0}' of object '{1}' refers to an object which was removed.</value></data>
+  <data name="Exception_RemovedModelCannotBeAttached" xml:space="preserve"><value>A Model removed from the Server cannot be added again to same or different Server.</value></data>
+  <data name="ObjectPath_Relationship_1Arg" xml:space="preserve"><value>relationship '{0}'</value></data>
+  <data name="ObjectType_Annotation" xml:space="preserve"><value>Annotation</value></data>
+  <data name="Exception_CannotExecuteXmlaAnotherModelInTransaction" xml:space="preserve"><value>Cannot execute the XMLA command on the server because another database has a pending transaction.</value></data>
+  <data name="ObjectPath_Column_2Args" xml:space="preserve"><value>column '{0}' in table '{1}'</value></data>
+  <data name="DefaultNameForObject_PerspectiveMeasure" xml:space="preserve"><value>Perspective Measure</value></data>
+  <data name="ObjectType_PerspectiveTable" xml:space="preserve"><value>Perspective Table</value></data>
+  <data name="ObjectPath_Set_1Arg" xml:space="preserve"><value>set '{0}'</value></data>
+  <data name="Exception_JsonCommandRefreshNotSupportedForObjectType" xml:space="preserve"><value>Object '{0}' cannot be refreshed using a JSON command - this operation is not supported for this type of object.</value></data>
+  <data name="ObjectType_Perspective" xml:space="preserve"><value>Perspective</value></data>
+  <data name="Exception_ModelCannotBeMotified_MergePartitionsRequested" xml:space="preserve"><value>A model cannot be modified when a merge partitions request is pending. Save the model before making any more changes.</value></data>
+  <data name="Exception_UnrecognizedJsonCommand" xml:space="preserve"><value>Unrecognized command: {0}.</value></data>
+  <data name="Exception_CannotSyncModelAnotherModelInTransaction" xml:space="preserve"><value>Cannot sync the model because another model was modified in the same transaction. Please commit or rollback the transaction and then retry the operation.</value></data>
+  <data name="ObjectPath_LinguisticMetadata_1Arg" xml:space="preserve"><value>linguistic metadata in culture '{0}'</value></data>
+  <data name="Exception_CantChangeImmutableProperty" xml:space="preserve"><value>Property '{0}' of object '{1}' is immutable and can't be changed once set.</value></data>
+  <data name="ObjectType_ObjectTranslation" xml:space="preserve"><value>Object Translation</value></data>
+  <data name="Exception_JsonCommandDeleteNotSupportedForObjectType" xml:space="preserve"><value>Object '{0}' cannot be deleted using a JSON command - this operation is not supported for this type of objects.</value></data>
+  <data name="Exception_JsonCommandMergePartitionsNoSourcePartitions" xml:space="preserve"><value>Cannot execute the {0} command: the source partitions are not specified.</value></data>
+  <data name="Exception_ModelAlreadyBelongsToAnotherDatabase" xml:space="preserve"><value>This Model already belongs to another database.</value></data>
+  <data name="Exception_DatabaseDoesNotExist" xml:space="preserve"><value>A database with name '{0}' doesn't exist.</value></data>
+  <data name="ObjectPath_Variation_2Args" xml:space="preserve"><value>variation '{0}' in column '{1}'</value></data>
+  <data name="ObjectPath_Variation_3Args" xml:space="preserve"><value>variation '{0}' in column '{1}' in table '{2}'</value></data>
+  <data name="ObjectPath_Set_2Args" xml:space="preserve"><value>set '{0}' in table '{1}'</value></data>
+  <data name="Exception_JsonCommandSequenceMultipleDatabasesNotSupported" xml:space="preserve"><value>The Sequence command cannot modify multiple databases.</value></data>
+  <data name="Exception_JsonCommandObjectNotSpecified" xml:space="preserve"><value>Cannot execute the {0} command: object is not specified.</value></data>
+  <data name="Exception_ErrorWithPathAndLineInfo" xml:space="preserve"><value>{0} Check path '{1}', line {2}, position {3}.</value></data>
+  <data name="ObjectType_PerspectiveColumn" xml:space="preserve"><value>Perspective Column</value></data>
+  <data name="ObjectPath_Level_1Arg" xml:space="preserve"><value>level '{0}'</value></data>
+  <data name="Exception_JsonCommandMergePartitionsCantFindTargetPartition" xml:space="preserve"><value>Cannot execute the {0} command: the target partition cannot be located.</value></data>
+  <data name="Exception_Json_TableMustHaveSinglePartitionForMergedMode" xml:space="preserve"><value>Table '{0}' must have exactly one partition in order to be serialized with the PartitionsMergedWithTable flag.</value></data>
+  <data name="ObjectType_TablePermission" xml:space="preserve"><value>Table Permission</value></data>
+  <data name="Exception_CannotUpdateCultureCollation" xml:space="preserve"><value>Update failed on the Culture/Collation specified in the model.</value></data>
+  <data name="ObjectType_Culture" xml:space="preserve"><value>Culture</value></data>
+  <data name="DefaultNameForObject_Perspective" xml:space="preserve"><value>Perspective</value></data>
+  <data name="DefaultNameForObject_Annotation" xml:space="preserve"><value>Annotation</value></data>
+  <data name="ObjectPath_Measure_1Arg" xml:space="preserve"><value>measure '{0}'</value></data>
+  <data name="Exception_CollectionAlreadyContainsObjectWithKey" xml:space="preserve"><value>An object with key '{0}' already exists in the collection.</value></data>
+  <data name="DefaultNameForObject_TablePermission" xml:space="preserve"><value>Table Permission</value></data>
+  <data name="Exception_CannotSaveChangeAnotherModelInTransaction" xml:space="preserve"><value>Cannot submit changes to the server because another database has a pending transaction.</value></data>
+  <data name="Exception_CannotUpdateCultureInfoOfChildCollection" xml:space="preserve"><value>The Culture of the child collection could not be updated.</value></data>
+  <data name="Exception_UnrecognizedValueOfType" xml:space="preserve"><value>The value '{1}' is unexpected for type '{0}'.</value></data>
+  <data name="ObjectPath_PerspectiveSet_3Args" xml:space="preserve"><value>perspective set '{0}' in table '{1}' in perspective '{2}'</value></data>
+  <data name="ObjectPath_PerspectiveSet_0Args" xml:space="preserve"><value>perspective set</value></data>
+  <data name="ObjectPath_PerspectiveSet_2Args" xml:space="preserve"><value>perspective set '{0}' in table '{1}'</value></data>
+  <data name="ObjectPath_PerspectiveSet_1Args" xml:space="preserve"><value>perspective set '{0}'</value></data>
+  <data name="Exception_JsonCommandParentObjectNotNeededForDatabase" xml:space="preserve"><value>Cannot execute the {0} command: the database cannot have a parent object specified.</value></data>
+  <data name="ObjectPath_Partition_2Args" xml:space="preserve"><value>partition '{0}' in table '{1}'</value></data>
+  <data name="Exception_NoActiveTransactionInSession" xml:space="preserve"><value>There is no transaction in this session.</value></data>
+  <data name="DefaultNameForObject_LinguisticMetadata" xml:space="preserve"><value>Linguistic Metadata</value></data>
+  <data name="ObjectType_PerspectiveSet" xml:space="preserve"><value>Perspective Set</value></data>
+  <data name="ObjectPath_Hierarchy_1Arg" xml:space="preserve"><value>hierarchy '{0}'</value></data>
+  <data name="Exception_CannotReadPropertyObjectExpected" xml:space="preserve"><value>Cannot de-serialize {0} from property '{1}' which is not an object.</value></data>
+  <data name="ObjectPath_Hierarchy_2Args" xml:space="preserve"><value>hierarchy '{0}' in table '{1}'</value></data>
+  <data name="Exception_OverridesScopeObjectIsEmpty" xml:space="preserve"><value>Scope object for override is incorrectly specified.</value></data>
+  <data name="Exception_OverridesScopeObjectDoesntSupportRefresh" xml:space="preserve"><value>Object '{0}' cannot be the scope for overrides. The scope for overrides can be any refreshable object - Model, Table or Partition.</value></data>
+  <data name="Exception_ObjectTranslationAlreadyContainsTranslation" xml:space="preserve"><value>ObjectTranslation collection already contains a translation for property '{0}' of object '{1}'</value></data>
+  <data name="ObjectPath_RoleMembership_2Args" xml:space="preserve"><value>role membership '{0}' in role {1}</value></data>
+  <data name="Exception_InternalErrorOccured" xml:space="preserve"><value>An internal error has occured.</value></data>
+  <data name="Exception_CannotDeserializeObjectMalformedInput" xml:space="preserve"><value>Cannot de-serialize {0}. The JSON input is not properly formed.</value></data>
+  <data name="ObjectPath_PerspectiveMeasure_1Args" xml:space="preserve"><value>perspective measure '{0}'</value></data>
+  <data name="ObjectPath_PerspectiveMeasure_0Args" xml:space="preserve"><value>perspective measure</value></data>
+  <data name="ObjectPath_PerspectiveMeasure_3Args" xml:space="preserve"><value>perspective measure '{0}' in table '{1}' in perspective '{2}'</value></data>
+  <data name="ObjectPath_PerspectiveMeasure_2Args" xml:space="preserve"><value>perspective measure '{0}' in table '{1}'</value></data>
+  <data name="ObjectType_PerspectiveMeasure" xml:space="preserve"><value>Perspective Measure</value></data>
+  <data name="Exception_PartitionsFromDifferentTablesCannotBeMerged" xml:space="preserve"><value>The partition cannot be merged with partitions from different tables.</value></data>
+  <data name="ObjectPath_RoleMembership_1Arg" xml:space="preserve"><value>role membership '{0}'</value></data>
+  <data name="Exception_Json_PartitionMustHaveEmptyDescriptionForMergedMode" xml:space="preserve"><value>Partition of table '{0}' must have empty Description in order to be serialized with the PartitionsMergedWithTable flag.</value></data>
+  <data name="Exception_CannotReadMetadataObjectCollectionWithTypeFromJson" xml:space="preserve"><value>Cannot read object collection with item type '{0}' from json object which is not an array of objects.</value></data>
+  <data name="DefaultNameForObject_ModelRoleMember" xml:space="preserve"><value>Role Member</value></data>
+  <data name="Exception_CanNotReadFindTypePropObject" xml:space="preserve"><value>Cannot read or find the Type property of '{0}' object.</value></data>
+  <data name="Exception_JsonCommandMustContainExactlyOneObjectDefinition" xml:space="preserve"><value>{0} command must contain definition of exactly one object.</value></data>
+  <data name="ObjectPath_Model_1Arg" xml:space="preserve"><value>model '{0}'</value></data>
+  <data name="ObjectPath_DataSource_1Arg" xml:space="preserve"><value>data source '{0}'</value></data>
+  <data name="Exception_JsonCommandDatabaseNotFound" xml:space="preserve"><value>Cannot execute the {0} command: database '{1}' cannot be found.</value></data>
+  <data name="Exception_NonEmptyModelCannotBeReplaced" xml:space="preserve"><value>A Model which is not empty cannot be replaced.</value></data>
+  <data name="ObjectPath_Perspective_1Arg" xml:space="preserve"><value>perspective '{0}'</value></data>
+  <data name="Exception_NameCannotBeSetForReadOnlyNamedObjects" xml:space="preserve"><value>Cannot set the name of this object because its name is derived from other properties on the object.</value></data>
+  <data name="Exception_JsonCommandInvalidDatabaseName" xml:space="preserve"><value>Cannot execute the {0} command: the database name is either not specified or is invalid.</value></data>
+  <data name="Exception_ExecuteXmlaFailed" xml:space="preserve"><value>Failed to execute XMLA. Error returned: '{0}'.</value></data>
+  <data name="ObjectPath_AttributeHierarchy_1Arg" xml:space="preserve"><value>attribute hierarchy in column '{0}'</value></data>
+  <data name="Exception_PartitionSourceAlreadyRemoved" xml:space="preserve"><value>A PartitionSource object was removed from the object tree and cannot be attached to the object tree again.</value></data>
+  <data name="Error_NameCannotBeReservedString" xml:space="preserve"><value>The name of the object '{0}' cannot be the reserved string '{1}'.</value></data>
+  <data name="ObjectPath_Variation_1Arg" xml:space="preserve"><value>variation '{0}'</value></data>
+  <data name="DefaultNameForObject_Partition" xml:space="preserve"><value>Partition</value></data>
+  <data name="ObjectType_Column" xml:space="preserve"><value>Column</value></data>
+  <data name="ObjectType_Relationship" xml:space="preserve"><value>Relationship</value></data>
+  <data name="ObjectPath_KPI_1Arg" xml:space="preserve"><value>KPI in measure '{0}'</value></data>
+  <data name="Exception_CannotUndoChangesDisconnectedModel" xml:space="preserve"><value>Cannot undo changes when the model is in disconnected state.</value></data>
+  <data name="Exception_JsonCommandRefreshMultipleDbsNotSupported" xml:space="preserve"><value>Cannot execute the Refresh command: refreshing objects from multiple databases is not supported.</value></data>
+  <data name="ValidNameForReservedStringPattern" xml:space="preserve"><value>{0} 1</value></data>
+  <data name="Exception_JsonScriptCannotScriptOutObjectWithoutDatabase" xml:space="preserve"><value>Cannot script out an object that does not belong to a database.</value></data>
+  <data name="Exception_MergePartitionsForTableAlreadyRequested" xml:space="preserve"><value>Pending merge partition operation has been requested for this partition's table.</value></data>
+  <data name="Exception_JsonCommandCannotFindObject" xml:space="preserve"><value>Cannot execute the {0} command: object '{1}' with path {2} cannot be located.</value></data>
+  <data name="Exception_JsonCommandSequenceNestedNotSupported" xml:space="preserve"><value>Sequence command which is a child of another Sequence command is not supported.</value></data>
+  <data name="Exception_CannotFindItemWithId" xml:space="preserve"><value>Cannot find an item with ID '{0}' in the collection.</value></data>
+  <data name="DefaultNameForObject_Culture" xml:space="preserve"><value>Culture</value></data>
+  <data name="Exception_JsonCommandTypeNotSpecified" xml:space="preserve"><value>Cannot execute the {0} command: the type is not specified.</value></data>
+  <data name="Exception_JsonCommandChildCollectionNotFound" xml:space="preserve"><value>Cannot execute the {0} command: the specified parent object cannot have a child object of type {1}.</value></data>
+  <data name="DefaultNameForObject_ModelRole" xml:space="preserve"><value>Role</value></data>
+  <data name="DefaultNameForObject_PerspectiveSet" xml:space="preserve"><value>Perspective Set</value></data>
+  <data name="Exception_CommitTransactionFailed" xml:space="preserve"><value>The commit failed for this transaction. Error returned: '{0}'.</value></data>
+  <data name="Exception_Json_PartitionMustHaveNoAnnotationsForMergedMode" xml:space="preserve"><value>Partition of table '{0}' must have no Annotations in order to be serialized with the PartitionsMergedWithTable flag.</value></data>
+  <data name="ObjectPath_TablePermission_1Arg" xml:space="preserve"><value>table permission for table '{0}'</value></data>
+  <data name="DefaultNameForObject_Table" xml:space="preserve"><value>Table</value></data>
+  <data name="DefaultNameForObject_Model" xml:space="preserve"><value>Model</value></data>
+  <data name="DefaultNameForObject_Level" xml:space="preserve"><value>Level</value></data>
+  <data name="DefaultNameForObject_Set" xml:space="preserve"><value>Set</value></data>
+  <data name="DefaultNameForObject_KPI" xml:space="preserve"><value>KPI</value></data>
+  <data name="ObjectType_PerspectiveHierarchy" xml:space="preserve"><value>Perspective Hierarchy</value></data>
+  <data name="ObjectType_ModelRoleMember" xml:space="preserve"><value>Model Role Member</value></data>
+  <data name="Exception_UnexpectedTokensAfterJsonCommand" xml:space="preserve"><value>Additional text encountered after finished reading JSON command.</value></data>
+  <data name="DefaultNameForObject_PerspectiveColumn" xml:space="preserve"><value>Perspective Column</value></data>
+  <data name="Exception_RenameAlreadyRequested" xml:space="preserve"><value>A rename request is already pending for this object.</value></data>
+  <data name="ObjectPath_ObjectTranslation_0Args" xml:space="preserve"><value>object translation</value></data>
+  <data name="Exception_CannotDeserializeObjectUnknownType" xml:space="preserve"><value>Cannot de-serialize an object from JSON to unknown type '{0}'.</value></data>
+  <data name="DefaultNameForObject_Measure" xml:space="preserve"><value>Measure</value></data>
+  <data name="Exception_CannotConvert" xml:space="preserve"><value>Can't convert value '{0}' of type '{1}' to required type '{2}'.</value></data>
+  <data name="ObjectType_Set" xml:space="preserve"><value>Set</value></data>
+  <data name="ObjectType_KPI" xml:space="preserve"><value>KPI</value></data>
+  <data name="ObjectPath_Annotation_1Arg" xml:space="preserve"><value>annotation '{0}'</value></data>
+  <data name="Exception_JsonCommandMergePartitionsCantFindSourcePartition" xml:space="preserve"><value>Cannot execute the {0} command: the source partition '{1}' cannot be located.</value></data>
+  <data name="ObjectPath_Culture_1Arg" xml:space="preserve"><value>culture '{0}'</value></data>
+  <data name="Exception_TranslatedObjectNull" xml:space="preserve"><value>Property 'Object' of ObjectTranslation cannot be null.</value></data>
+  <data name="ObjectType_AttributeHierarchy" xml:space="preserve"><value>Attribute Hierarchy</value></data>
+  <data name="Validation_LinkToAnotherModel" xml:space="preserve"><value>Property '{0}' of object '{1}' refers to an object which belongs to a different Model.</value></data>
+  <data name="Exception_OverridesScopeObjectCannotBeFound" xml:space="preserve"><value>Scope object '{0}' for override cannot be located.</value></data>
+  <data name="ObjectPath_ExtendedMetadata_1Arg" xml:space="preserve"><value>extended metadata '{0}'</value></data>
+  <data name="Error_NameIsRequired" xml:space="preserve"><value>Objects cannot have empty names.</value></data>
+  <data name="Exception_ExternalRoleMemberEmptyIdentityProvider" xml:space="preserve"><value>Cannot set the property 'IdentityProvider' to an empty or null string.</value></data>
+  <data name="Error_NameHasInvalidXmlCharacter" xml:space="preserve"><value>The name of the object contains character '{0}' which is an invalid XML character.</value></data>
+  <data name="Exception_JsonScriptFailedToExecute" xml:space="preserve"><value>Failed to execute a JSON script. Error returned: {0}</value></data>
+  <data name="Exception_NoVersionColumnInRowset" xml:space="preserve"><value>The rowset is missing a Version column.</value></data>
+  <data name="Exception_Json_PartitionMustHaveSameNameAsParentTableForMergedMode" xml:space="preserve"><value>Partition of table '{0}' must have name '{0}' in order to be serialized with the PartitionsMergedWithTable flag.</value></data>
+  <data name="Exception_CannotSaveChangesDisconnectedModel" xml:space="preserve"><value>Cannot save changes when the model is in disconnected state.</value></data>
+  <data name="Exception_JsonCommandMergePartitionsSourceNameIsEmpty" xml:space="preserve"><value>Cannot execute the {0} command: the name of the source partition is missing.</value></data>
+  <data name="Exception_DiscoverModelFailed" xml:space="preserve"><value>Failed to discover the state of the model from the server. Error returned: '{0}'.</value></data>
+  <data name="Exception_CannotSyncModelDisconnected" xml:space="preserve"><value>A model in disconnected state cannot be synced with the server.</value></data>
+  <data name="ObjectPath_KPI_2Args" xml:space="preserve"><value>KPI in measure '{0}' in table '{1}'</value></data>
+  <data name="Exception_CannotProbeMetadataObjectCollectionFromJson" xml:space="preserve"><value>Cannot probe into object collection from a JSON object which is not an array of objects.</value></data>
+  <data name="ObjectPath_KPI_0Args" xml:space="preserve"><value>KPI</value></data>
+  <data name="Exception_JsonCommandMergePartitionsNoTargetPartition" xml:space="preserve"><value>Cannot execute the {0} command: the target partition is not specified.</value></data>
+  <data name="DefaultNameForObject_Hierarchy" xml:space="preserve"><value>Hierarchy</value></data>
+  <data name="ObjectPath_TablePermission_2Args" xml:space="preserve"><value>table permission for table '{0}' in role {1}</value></data>
+  <data name="Exception_JsonCommandDatabaseNotSpecified" xml:space="preserve"><value>Cannot execute the {0} command: database is not specified.</value></data>
+  <data name="ObjectType_ExtendedMetadata" xml:space="preserve"><value>ExtendedMetadata</value></data>
+  <data name="Validation_UnresolvedLink" xml:space="preserve"><value>Property '{0}' of object '{1}' refers to an object which cannot be found.</value></data>
+  <data name="Exception_JsonCommandParentObjectNotSpecified" xml:space="preserve"><value>Cannot execute the {0} command: the parent object is not specified.</value></data>
+  <data name="ObjectType_Variation" xml:space="preserve"><value>Variation</value></data>
+  <data name="Exception_JsonCommandAlterNotSupportedForObjectType" xml:space="preserve"><value>Object '{0}' cannot be altered using a JSON command - this operation is not supported for this type of objects.</value></data>
+  <data name="Error_NameIsTooLong" xml:space="preserve"><value>The '{0}' name of the object '{1}' is too long ({2} characters). The maximum number of characters is {3}.</value></data>
+  <data name="Exception_ItemAlreadyPresentInCollection" xml:space="preserve"><value>Item '{0}' already exists in the collection.</value></data>
+  <data name="Exception_OverridesOriginalObjectCannotBeFound" xml:space="preserve"><value>Original object '{0}' for override cannot be located.</value></data>
+  <data name="Exception_PartitionSourceAlreadyAttached" xml:space="preserve"><value>A PartitionSource object cannot be attached to multiple Partitions.</value></data>
+  <data name="Exception_JsonCommandParameterIsMissing" xml:space="preserve"><value>Cannot execute the {0} command: Parameter '{1}' is not specified.</value></data>
+  <data name="Exception_CannotDeserializeObjectWithDetails" xml:space="preserve"><value>Cannot de-serialize {0}. Error: {1}.</value></data>
+  <data name="Exception_ObjectDoesNotHaveName" xml:space="preserve"><value>Object of type '{0}' does not have a name.</value></data>
+  <data name="ObjectPath_PerspectiveColumn_2Args" xml:space="preserve"><value>perspective column '{0}' in table '{1}'</value></data>
+  <data name="DefaultNameForObject_PerspectiveHierarchy" xml:space="preserve"><value>Perspective Hierarchy</value></data>
+  <data name="ObjectPath_PerspectiveColumn_1Args" xml:space="preserve"><value>perspective column '{0}'</value></data>
+  <data name="ObjectPath_PerspectiveColumn_3Args" xml:space="preserve"><value>perspective column '{0}' in table '{1}' in perspective '{2}'</value></data>
+  <data name="ObjectPath_PerspectiveColumn_0Args" xml:space="preserve"><value>perspective column</value></data>
+  <data name="Exception_CannotConvertToType" xml:space="preserve"><value>Cannot convert value '{0}' to required type '{1}'.</value></data>
+  <data name="Exception_SaveModelChangesFailed" xml:space="preserve"><value>Failed to save modifications to the server. Error returned: '{0}'.</value></data>
+  <data name="DefaultNameForObject_AttributeHierarchy" xml:space="preserve"><value>Attribute Hierarchy</value></data>
+  <data name="Exception_JsonCommandCannotFindParentObject" xml:space="preserve"><value>Cannot execute the {0} command: cannot find the parent object of the new object.</value></data>
+  <data name="Exception_FailedToGenerateXmlaRequest" xml:space="preserve"><value>Failed to generate XMLA request. The changes cannot be submitted to the server. Error returned : '{0}'.</value></data>
+  <data name="Exception_CannotStartTransactionLocalchanges" xml:space="preserve"><value>Cannot start a transaction when the model has pending changes. Save or discard the changes before starting a transaction.</value></data>
+  <data name="Exception_UnexpectedJsonTag" xml:space="preserve"><value>Found unexpected tag '{0}'.</value></data>
+  <data name="Exception_JsonScriptCannotScriptOutNonTMDatabase" xml:space="preserve"><value>Cannot script out non-tabular database. Only tabular databases at compatibility level 1200 or higher can be scripted out into JSON.</value></data>
+  <data name="Exception_ModelCannotBeMotified_RenameRequested" xml:space="preserve"><value>A model cannot be modified while a rename request is pending. Save the model before making any more changes.</value></data>
+  <data name="Exception_DisconnectedPartitionCannotBeMerged" xml:space="preserve"><value>Disconnected partition cannot be merged with other partitions.</value></data>
+  <data name="Exception_DisconnectedObjectCannotBeRefreshed" xml:space="preserve"><value>A disconnected object is read only and cannot be refreshed.</value></data>
+  <data name="Exception_CannotDeserializeObjectPath" xml:space="preserve"><value>Cannot de-serialize object path.</value></data>
+  <data name="Exception_UnexpectedJsonToken" xml:space="preserve"><value>Found unexpected token '{1}' instead of expected token '{0}'.</value></data>
+  <data name="Exception_JsonCommandRefreshScriptOutObjectsNotSpecified" xml:space="preserve"><value>Cannot script out the Refresh command: objects are not specified.</value></data>
+  </root>

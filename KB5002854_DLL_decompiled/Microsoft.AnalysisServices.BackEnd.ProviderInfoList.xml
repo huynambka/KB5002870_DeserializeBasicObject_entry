@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- IsRealTimeSupported Note:
+     - The value of this attribute is the minimum compat level that is supported in realtime
+     - To set a provider as supported for any compat level, use 0 as the value
+     - Ex. If a provider is only supported in 1200 +, set the IsRealTimeSupported=1200-->
+<DataSources>
+    <_locDefinition>
+        <!--By default, nothing is localized-->
+        <_locDefault _loc="locNone"/>
+        <_locTag _locAttrData="DisplayName">Provider</_locTag>
+    </_locDefinition>
+    <!--List of Providers Supported for SQL Server-->
+    <DataSource Type="SqlServer" GroupType="Relational_Database" IsRealTimeSupported="0">
+        <Providers>
+            <Provider Id="SqlNative11" DisplayName="SQL Server Native Client 11.0" InvariantName="System.Data.OleDb" ProviderName="SQLNCLI11"  IsDefault="Y" IsRealTimeSupported="0" />
+            <Provider Id="SqlNative" DisplayName="SQL Server Native Client 10.0" InvariantName="System.Data.OleDb" ProviderName="SQLNCLI10" IsRealTimeSupported="0" />
+            <Provider Id="SqlOledb" DisplayName="Microsoft OLE DB Provider for SQL Server" InvariantName="System.Data.OleDb" ProviderName="SQLOLEDB" IsRealTimeSupported="0"/>
+            <Provider Id="SqlManaged" DisplayName=".Net Framework Data Provider For SQL Server" InvariantName="System.Data.SqlClient" IsManaged="Y" IsRealTimeSupported="0" />
+        </Providers>
+        <!--List of known OLEDB for ODBC drivers for SQL-->
+        <KnownOledbForOdbcDrivers>
+            <Driver DisplayName="SQL Native Client"></Driver>
+            <Driver DisplayName="SQL Server"></Driver>
+            <Driver DisplayName="SQL Server Native Client 10.0"></Driver>
+        </KnownOledbForOdbcDrivers>
+    </DataSource>
+  <!--List of Providers Supported for SQL Azure-->
+  <DataSource Type="SqlAzure" GroupType="Relational_Database">
+    <Providers>
+      <Provider Id="SqlAzureManaged" DisplayName=".Net Framework Data Provider For SQL Server" InvariantName="System.Data.SqlClient" IsManaged="Y" IsDefault="Y" />
+    </Providers>
+  </DataSource>
+  <!--List of Providers Supported for SQL PDW-->
+  <DataSource Type="Madison" GroupType="Relational_Database" IsRealTimeSupported="0">
+    <Providers>
+      <Provider Id="SqlNative11" DisplayName="SQL Server Native Client 11.0" InvariantName="System.Data.OleDb" ProviderName="SQLNCLI11"  IsDefault="Y" IsRealTimeSupported="0" />
+    </Providers>
+  </DataSource>
+  <!--List of Providers supported for Microsoft Access-->
+    <DataSource Type="Access" GroupType="Relational_Database">
+        <Providers>
+            <Provider Id="AccessJetOledb" DisplayName="Microsoft Jet 4.0 OLE DB Provider" InvariantName="System.Data.OleDb" ProviderName="Microsoft.Jet.OLEDB.4.0" SupportedExtension=".mdb" />
+            <Provider Id="AccessOffice12" DisplayName="Microsoft Office 12.0 Access Database Engine OLE DB Provider" InvariantName="System.Data.OleDb" ProviderName="Microsoft.ACE.OLEDB.12.0" IsDefault="Y" SupportedExtension=".mdb,.accdb" />
+        </Providers>
+    </DataSource>
+  <!--List of Providers supported for Microsoft Excel-->
+  <DataSource Type="Excel" GroupType="Text_File" SupportQueryPage="N">
+    <Providers>
+      <Provider Id="ExcelACE12" DisplayName="Microsoft Office 12.0 Access Database Engine OLE DB Provider" InvariantName="System.Data.OleDb" ProviderName="Microsoft.ACE.OLEDB.12.0" IsDefault="Y" SupportedExtension=".xlsx,.xlsm,.xlsb,.xltx,.xltm,.xls,.xlt" />
+    </Providers>
+  </DataSource>
+  <!--List of Providers Supported for Oracle-->
+    <DataSource Type="Oracle" GroupType="Relational_Database" IsRealTimeSupported="1200">
+        <Providers>
+            <Provider Id="OracleMicrosoftOledb" DisplayName="Microsoft OLE DB Provider for Oracle" InvariantName="System.Data.OleDb" ProviderName="MSDAORA"/>
+            <Provider Id="OracleOledb" DisplayName="Oracle Provider for OLE DB" InvariantName="System.Data.OleDb" ProviderName="OraOLEDB.Oracle" IsDefault="Y" IsRealTimeSupported="1200"/>
+            <Provider Id="OracleManaged" DisplayName="Oracle Data Provider for .Net" IsManaged="Y" InvariantName="Oracle.DataAccess.Client" />
+            <Provider Id="OracleClientManaged" DisplayName="OracleClient Data Provider" IsManaged="Y" InvariantName="System.Data.OracleClient" />
+        </Providers>
+    </DataSource>
+    <!--List of Providers Supported for TeraData-->
+    <DataSource Type="Teradata" GroupType="Relational_Database" IsRealTimeSupported="1200">
+        <Providers>
+            <Provider Id="TeradataOledb" DisplayName="OLE DB Provider for Teradata" InvariantName="System.Data.OleDb" ProviderName="TDOLEDB"  />
+            <Provider Id="TeradataManaged" DisplayName=".Net Data Provider for Teradata" IsManaged="Y" InvariantName="Teradata.Client.Provider" IsDefault="Y" IsRealTimeSupported="1200"/>
+        </Providers>
+    </DataSource>
+    <!--List of Providers Supported for Sybase-->
+    <DataSource Type="Sybase" GroupType="Relational_Database">
+        <Providers>
+            <Provider Id="SybaseOledb" DisplayName="OLE DB Provider for Sybase" InvariantName="System.Data.OleDb" ProviderName="ASEOLEDB" IsDefault="Y" />
+        </Providers>
+    </DataSource>
+    <!--List of Providers Supported for Informix-->
+    <DataSource Type="Informix" GroupType="Relational_Database">
+        <Providers>
+            <Provider Id="InformixOledb" DisplayName="OLE DB Provider for Informix" InvariantName="System.Data.OleDb" ProviderName="Ifxoledbc" IsDefault="Y" />
+        </Providers>
+    </DataSource>
+    <!--List of Providers Supported for DB2-->
+    <DataSource Type="DB2" GroupType="Relational_Database">
+        <Providers>
+            <Provider Id="DB2Oledb" DisplayName="OLE DB Provider for DB2" InvariantName="System.Data.OleDb" ProviderName="DB2OLEDB" IsDefault="Y" />
+        </Providers>
+    </DataSource>
+    <!--List of Providers Supported for Report Feed-->
+    <DataSource Type="Report" GroupType="Data_Feed" SupportQueryPage="N">
+        <Providers>
+            <Provider Id="DataFeedClient" DisplayName="Microsoft Data Feed Provider" IsManaged="Y" InvariantName="Microsoft.Data.DataFeedClient"  ProviderName="DataFeedClient.1.0"  IsDefault="Y"  />
+        </Providers>
+    </DataSource>
+  <!--List of Providers Supported for Other Data Feeds-->
+    <DataSource Type="DataFeed" GroupType="Data_Feed" SupportQueryPage="N">
+        <Providers>
+            <Provider Id="DataFeedClient" DisplayName="Microsoft Data Feed Provider" IsManaged="Y" InvariantName="Microsoft.Data.DataFeedClient"  ProviderName="DataFeedClient.1.0"  IsDefault="Y"  />
+        </Providers>
+    </DataSource>
+    <!--List of Providers Supported for Sql Server Analysis Services Database-->
+    <DataSource Type="AnalysisServices" GroupType="Multidimensional_Source" SupportTableListPage="N">
+        <Providers>
+            <Provider Id="ASOLEDB" DisplayName="Microsoft Analysis Services" InvariantName="System.Data.OleDb" ProviderName="MSOLAP" IsDefault="Y" />
+        </Providers>
+    </DataSource>
+    <!--List of Providers supported for Text Files-->
+    <DataSource Type="Text" GroupType="Text_File" SupportTableListPage="N" SupportQueryPage="N">
+        <Providers>
+            <Provider Id="TextOffice12" DisplayName="Microsoft Office 12.0 Access Database Engine OLE DB Provider" InvariantName="System.Data.OleDb" ProviderName="Microsoft.ACE.OLEDB.12.0" IsDefault="Y" SupportedExtension=".txt,.tab,.csv"  />
+        </Providers>
+    </DataSource>
+    <DataSource Type="Unspecified" GroupType="Relational_Database"/>
+</DataSources>
