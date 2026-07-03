@@ -1,0 +1,25 @@
+;*** BEGIN **********************************************************
+;**                                                                **
+;** Automatically generated on: Fri Jun 12 03:04:29 2026           **
+;**                                                                **
+;** MakeCAB Version: 5.00                                 **
+;**                                                                **
+;*** BEGIN **********************************************************
+[disk list]
+1,Disk 1
+[cabinet list]
+1,1,downloaded-package-wf.cab
+[file list]
+1,1,ExportSettings.xml,772
+1,1,Manifest.xml,871
+1,1,manifest1.xml,3069
+1,1,Requirements.xml,102
+1,1,RootObjectMap.xml,289
+1,1,SystemData.xml,728
+1,1,UserGroup.xml,148
+1,1,workflowassociation.xml,1992
+;*** END ************************************************************
+;**                                                                **
+;** Automatically generated on: Fri Jun 12 03:04:29 2026           **
+;**                                                                **
+;*** END ************************************************************

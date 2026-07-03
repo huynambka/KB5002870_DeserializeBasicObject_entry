@@ -1,0 +1,4 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RootObjects xmlns="urn:deployment-rootobjectmap-schema">
+    <RootObject Id="29719a80-d952-4620-b0a1-30e44129576e" Type="Folder" ParentId="f6f904c1-042f-4758-bd41-00cd3e5a1186" WebUrl="/" Url="/_cts/Item" IsDependency="false" />
+</RootObjects>

@@ -1,0 +1,17 @@
+.OPTION EXPLICIT
+.Set CabinetNameTemplate=rce-evil-gadget.cab
+.Set DiskDirectoryTemplate=D:\Research\KB5002870\CSOM\CSOMClient\bin\Debug\payloads\rce-evil-gadget
+.Set Cabinet=on
+.Set Compress=on
+.Set CompressionType=MSZIP
+.Set UniqueFiles=off
+.Set RptFileName=NUL
+.Set InfFileName=NUL
+"ExportSettings.xml"
+"Manifest.xml"
+"manifest1.xml"
+"Requirements.xml"
+"RootObjectMap.xml"
+"SystemData.xml"
+"UserGroup.xml"
+"workflowassociation.xml"

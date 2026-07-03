@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SPObjects xmlns="urn:deployment-manifest-schema">
+    <SPObject Id="c9bd85ca-83ef-4002-b630-969d4415b1d9" ObjectType="SPSite" ParentId="" ParentWebId="">
+        <Site Id="c9bd85ca-83ef-4002-b630-969d4415b1d9">
+            <UserCustomActions />
+        </Site>
+    </SPObject>
+    <SPObject Id="29719a80-d952-4620-b0a1-30e44129576e" ObjectType="SPFolder" ParentId="f6f904c1-042f-4758-bd41-00cd3e5a1186" ParentWebId="a76acc23-48a7-4f89-9ecc-f5855a8d059a" ParentWebUrl="/" Url="/_cts/Item">
+        <Folder Id="29719a80-d952-4620-b0a1-30e44129576e" Url="_cts/Item" Name="Item" ParentFolderId="f6f904c1-042f-4758-bd41-00cd3e5a1186" ParentWebId="a76acc23-48a7-4f89-9ecc-f5855a8d059a" ParentWebUrl="/" TimeCreated="2026-05-19T09:31:04" TimeLastModified="2026-05-19T09:31:04" SortBehavior="1" />
+    </SPObject>
+</SPObjects>

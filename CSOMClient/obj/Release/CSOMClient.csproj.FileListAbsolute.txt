@@ -1,0 +1,10 @@
+D:\Research\KB5002870\CSOM\CSOMClient\bin\Release\CSOMClient.exe
+D:\Research\KB5002870\CSOM\CSOMClient\bin\Release\CSOMClient.pdb
+D:\Research\KB5002870\CSOM\CSOMClient\bin\Release\Microsoft.SharePoint.Client.dll
+D:\Research\KB5002870\CSOM\CSOMClient\bin\Release\Microsoft.SharePoint.Client.Runtime.dll
+D:\Research\KB5002870\CSOM\CSOMClient\bin\Release\Microsoft.SharePoint.Client.Taxonomy.dll
+D:\Research\KB5002870\CSOM\CSOMClient\obj\Release\CSOMClient.csproj.AssemblyReference.cache
+D:\Research\KB5002870\CSOM\CSOMClient\obj\Release\CSOMClient.csproj.CoreCompileInputs.cache
+D:\Research\KB5002870\CSOM\CSOMClient\obj\Release\CSOMClient.csproj.Up2Date
+D:\Research\KB5002870\CSOM\CSOMClient\obj\Release\CSOMClient.exe
+D:\Research\KB5002870\CSOM\CSOMClient\obj\Release\CSOMClient.pdb

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37111.16 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CSOMClient", "CSOMClient.csproj", "{5EE33D8C-3938-485C-8FD7-E2E7F13E6DF2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5EE33D8C-3938-485C-8FD7-E2E7F13E6DF2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5EE33D8C-3938-485C-8FD7-E2E7F13E6DF2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5EE33D8C-3938-485C-8FD7-E2E7F13E6DF2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5EE33D8C-3938-485C-8FD7-E2E7F13E6DF2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {31A501D4-F42C-4F10-AE34-A9E04E18C41B}
+	EndGlobalSection
+EndGlobal

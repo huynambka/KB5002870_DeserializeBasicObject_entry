@@ -1,0 +1,6 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ExportSettings xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" SiteUrl="http://sp01/" FileLocation="C:\Users\sp_farm\AppData\Local\Temp\8d863bf266084db7b2bfff78603ac083" BaseFileName="9a16a6325506416d84a44a75390df666sp.cab" IncludeSecurity="None" IncludeVersions="LastMajor" ExportPublicSchema="true" ExportFrontEndFileStreams="true" ExportMethod="ExportAll" ExcludeDependencies="false" xmlns="urn:deployment-exportsettings-schema">
+    <ExportObjects>
+        <DeploymentObject Id="29719a80-d952-4620-b0a1-30e44129576e" Type="Folder" ParentId="f6f904c1-042f-4758-bd41-00cd3e5a1186" ExcludeChildren="false" IncludeDescendants="All" />
+    </ExportObjects>
+</ExportSettings>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WorkflowAssociations>
+  <WorkflowAssociation>
+    <object type="Microsoft.SharePoint.Workflow.SPWorkflowAssociation, Microsoft.SharePoint, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c">
+      <fld name="m_strName" type="Evil.Gadget, Evil, Version=1.0.0.0, Culture=neutral, PublicKeyToken=59e22c2173839606">
+        <sFld type="String">trigger</sFld>
+      </fld>
+    </object>
+  </WorkflowAssociation>
+</WorkflowAssociations>
